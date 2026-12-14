@@ -47,6 +47,9 @@ Sulla schermata iniziale, dopo «Gioca», si sceglie l'isola: **livello 1** (Hay
 ### Piano per la svolta (14 dicembre 2026): applicato, versione 12
 Indagine su grafica, gioco, testing, portabilità, innovazione e divertimento, con piano in 7 passi: `documentazione/piano-svolta.md`. Tutti i 7 passi sono nel gioco (riassunto in `documentazione/sviluppo.md`, sezione «La svolta»): qualità automatica e codice di salvataggio, soffio col microfono, planata e obiettivi, sfida di classe, stile greco e andaluso con musica, inclinazione nella tempesta, polso con la fotocamera. **Manca la prova vera con 5-8 ragazzi** (kit da stampare in `documentazione/prova-ragazzi/`) e la prova su telefoni veri (microfono in aula rumorosa, iPhone).
 
+### Prova di un pezzo alla volta e testi riscritti (versione 13)
+`prova.html` (anche su GitHub Pages) permette di giocare qualsiasi capitolo, prova a piattaforme o la sfida di classe, senza toccare i progressi veri. I testi dei due livelli sono stati riscritti in italiano più naturale, senza la formula «parola: spiegazione» (regole in `documentazione/sviluppo.md`, «Testi: come scriverli»).
+
 ### Collaudo automatico
 `python3 strumenti/collaudo.py` gioca i livelli da solo, fotografa, misura 26 voci e scrive la pagella «livello 2 contro livello 1» in `collaudo/rapporto.md` (dettagli in `documentazione/sviluppo.md`). Correzioni al livello 1 trovate dal collaudo: carta «Neuroni e riflessi» che usciva dallo schermo, numeri del filo della storia a 10 px, avviso iniziale troppo piccolo.
 

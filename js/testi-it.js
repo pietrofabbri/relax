@@ -7,7 +7,7 @@
 window.TESTI = {
   gioco: {
     titolo: "Respira",
-    sottotitolo: "Entra nelle storie. Scopri il tuo corpo.",
+    sottotitolo: "Storie antiche per scoprire come funziona il tuo corpo.",
     inizia: "Gioca",
     continua: "Continua",
     ricomincia: "Ricomincia",
@@ -18,7 +18,7 @@ window.TESTI = {
     ascolta: "Ascolta",
     battitoSimulato: "simulato",
     ruota: "Gira il telefono in orizzontale.",
-    avviso: "È un gioco, non una cura. Il battito sullo schermo è simulato. Il gioco non raccoglie dati.",
+    avviso: "Questo è un gioco e non cura niente. Il battito che vedi sullo schermo lo inventa il gioco. Nessun dato esce dal telefono.",
     tocca: "tocca",
     installa: "Installa l'app",
     iosTitolo: "Mettila sul telefono",
@@ -38,7 +38,18 @@ window.TESTI = {
     sfidaClasse: "Sfida di classe",
     obFatto: "Finito", obSenzaErrori: "Senza errori", obScoperte: "3 scoperte",
     obiettivi: "obiettivi",
-    indietro: "Indietro"
+    indietro: "Indietro",
+    /* modalità prova (pagina prova.html) */
+    prova: {
+      titolo: "Prova",
+      nota: "I tuoi progressi veri restano come sono.",
+      dallInizio: "dall'inizio",
+      finale: "il finale",
+      inizia: "Inizia",
+      scelta: "Torna alla scelta",
+      fatto: "Finito. Vuoi rifarlo?",
+      rifai: "Rifai"
+    }
   },
 
   impostazioni: {
@@ -53,7 +64,7 @@ window.TESTI = {
     disegno: "Il tuo disegno come fondale",
     scegliFoto: "Scegli le foto",
     togliFoto: "Togli",
-    disegnoNota: "Fotografa i fogli dall'alto, con buona luce. Più fogli? Sceglili da sinistra a destra. Le foto restano su questo telefono.",
+    disegnoNota: "Fotografa i fogli dall'alto, con buona luce. Se i fogli sono più di uno, sceglili in ordine da sinistra a destra. Le foto restano su questo telefono.",
     preparo: "Preparo il disegno…",
     codice: "Codice di salvataggio",
     copiaCodice: "Copia il mio codice",
@@ -71,7 +82,7 @@ window.TESTI = {
     nuovaPagina: "Nuova carta!",
     raccolte: "carte",
     bloccata: "Ancora da scoprire",
-    bloccataOro: "Carta d'oro: trova i 3 pezzi di carta in una prova"
+    bloccataOro: "Per aprire la carta d'oro trova i 3 pezzi di carta in una prova"
   },
 
   /* prove platform */
@@ -84,13 +95,13 @@ window.TESTI = {
     colpo: "PAF!",
     salto: "BOING!",
     perso: "Hai perso!",
-    persoSotto: "Era difficile. Riprova: ora conosci la strada.",
+    persoSotto: "Era difficile. Adesso conosci la strada, riprova.",
     riprova: "Riprova",
     vinto: "CE L'HAI FATTA!",
     frammento: "PEZZO DI CARTA",
     cuore: "+1 CUORE",
     frutto: "FIATO PIENO!",
-    piume: "PIUME D'AQUILA: DOPPIO SALTO!",
+    piume: "PIUME D'AQUILA! ORA SALTI DUE VOLTE",
     salvato: "FUOCO ACCESO",
     agitato: "AGITATO! Fermati e respira",
     freddo: "FREDDO! Cerca un fuoco",
@@ -98,20 +109,20 @@ window.TESTI = {
     pezzi: "pezzi di carta",
     semi: "semi di luce",
     cadute: "cadute",
-    tuttiPezzi: "Tutti e tre i pezzi: ecco la *carta d'oro*!",
-    mancano: "Mancano dei pezzi: la carta d'oro resta chiusa.\nRiprova, oppure vai avanti e torna dopo.",
+    tuttiPezzi: "Hai trovato tutti e tre i pezzi. Ecco la *carta d'oro*!",
+    mancano: "Ti mancano dei pezzi e la carta d'oro resta chiusa.\nPuoi riprovare adesso o tornare più tardi.",
     riprovaPezzi: "Riprova la prova",
     avanti: "Avanti",
     respiroBuono: "RESPIRO LENTO",
-    plana: "ESPIRI PIANO: PLANI!",
-    aiuto: "UN AIUTO: UN CUORE IN PIÙ",
+    plana: "SOFFI PIANO E PLANI!",
+    aiuto: "ECCO UN CUORE IN PIÙ",
     raffica: "RAFFICA! Fermati e respira",
     panico: "TROPPA PAURA! Respira piano",
     nomi: { porto: "Il porto di Eolo", scogli: "Gli scogli", tempesta: "La tempesta", bosco: "Il bosco", scogliera: "La scogliera", notte: "La notte dei fuochi" },
     intro: {
-      porto: "Nuovo tasto: *respira*.\nTienilo premuto quando sei agitato.",
+      porto: "C'è un tasto nuovo, *respira*.\nTienilo premuto quando sei agitato.",
       scogli: "Salta le *ondate*.\nSulle meduse non si salta.",
-      tempesta: "I *lampi* fanno paura: *respira*.\nFa freddo: stai vicino alle lanterne.",
+      tempesta: "Se i *lampi* ti spaventano, *respira*.\nFa freddo, stai vicino alle lanterne.",
       bosco: "Trova i *3 pezzi di carta*!",
       scogliera: "Se ti colpiscono ti agiti.\nFermati e *respira*.",
       notte: "Di notte fa freddo.\nResta vicino ai *fuochi*."
@@ -121,16 +132,16 @@ window.TESTI = {
   /* parole nuove: compaiono prima di essere usate */
   paroleNuove: {
     nastro: "Parola nuova",
-    cellula: { parola: "cellula", frase: "Il corpo è fatto di *cellule*:\npezzetti piccolissimi, come mattoncini." },
-    zuccheri: { parola: "zuccheri", frase: "Nel cibo ci sono gli *zuccheri*:\nil carburante del corpo, come la legna per il fuoco." },
+    cellula: { parola: "cellula", frase: "Il corpo è fatto di *cellule*,\npezzetti piccolissimi messi insieme come mattoncini." },
+    zuccheri: { parola: "zuccheri", frase: "Nel cibo ci sono gli *zuccheri*.\nDanno energia al corpo, come la legna al fuoco." },
     ossigeno: { parola: "ossigeno", frase: "Nell'aria c'è l'*ossigeno*.\nServe al fuoco per bruciare, e a te per vivere." },
-    evapora: { parola: "evaporare", frase: "Il panno al sole si asciuga: l'acqua *evapora*.\nE intanto porta via calore." },
-    millesimo: { parola: "millesimo di secondo", frase: "Dividi un secondo in 1000 pezzetti:\nognuno è un *millesimo* (ms)." },
-    otre: { parola: "otre", frase: "Un *otre* è un sacco di pelle cucita.\nSi riempie d'acqua, di vino… o di venti!" },
-    inspirare: { parola: "inspirare, espirare", frase: "*Inspirare*: l'aria entra.\n*Espirare*: l'aria esce." },
+    evapora: { parola: "evaporare", frase: "Quando un panno si asciuga al sole, l'acqua *evapora*.\nMentre evapora porta via calore." },
+    millesimo: { parola: "millesimo di secondo", frase: "Se dividi un secondo in 1000 pezzetti,\nogni pezzetto è un *millesimo* (ms)." },
+    otre: { parola: "otre", frase: "Un *otre* è un sacco di pelle cucita.\nDi solito si usava per l'acqua o il vino." },
+    inspirare: { parola: "inspirare, espirare", frase: "Quando *inspiri* l'aria entra.\nQuando *espiri* l'aria esce." },
     anidride: { parola: "anidride carbonica", frase: "L'*anidride carbonica* è un gas di scarto.\nIl corpo la produce e la butta fuori respirando." },
     timone: { parola: "timone", frase: "Il *timone* è il grande remo dietro la nave.\nChi lo tiene decide dove va la nave." },
-    alMinuto: { parola: "battiti al minuto", frase: "Quante volte batte il cuore in 1 minuto:\nsono i *battiti al minuto*." }
+    alMinuto: { parola: "battiti al minuto", frase: "I *battiti al minuto* sono le volte\nche il cuore batte in un minuto." }
   },
 
   /* etichette degli schemi */
@@ -171,7 +182,7 @@ window.TESTI = {
 
     /* prologo: poche parole, molte immagini */
     prologo: [
-      { immagine: "cartina-andalus", testo: "*Al-Andalus*: oggi Spagna e Portogallo.\nPiù di 800 anni fa." },
+      { immagine: "cartina-andalus", testo: "Più di 800 anni fa, in *al-Andalus*.\nOggi lì ci sono Spagna e Portogallo." },
       { immagine: "libro", testo: "Il medico *Ibn Tufayl*\nscrive una storia." },
       { immagine: "cartina-isola", testo: "Un'isola deserta,\nvicino all'*India*." },
       { immagine: "gazzella-bimbo", testo: "Un neonato è solo.\nUna *gazzella* lo cresce." },
@@ -182,18 +193,18 @@ window.TESTI = {
     capitoli: {
       segui: { icona: "gazzella", titolo: "La gazzella", libro: ["Una gazzella trova Hayy", "e lo allatta."], gioco: "Seguila nel bosco.",
         domanda: { testo: "Hayy cresce senza persone intorno. Che cosa NON potrà mai scoprire da solo, solo guardando?", opzioni: ["che il fuoco scotta", "come si chiama la gazzella nella lingua degli uomini", "che l'acqua toglie la sete"], giusta: 1, aiuto: "Le cose si scoprono provando. Ma i nomi chi li inventa?" } },
-      animali: { icona: "foglia", titolo: "Hayy è diverso", libro: ["Hayy non ha corna, pelo, guscio.", "Allora copia gli animali."], gioco: "Copia gli animali.",
-        domanda: { testo: "Gli animali nascono con corna, pelo o guscio. Hayy no. Allora qual è il suo punto di forza?", opzioni: ["le mani e la testa: può costruire ciò che gli manca", "è più veloce di tutti gli animali", "da grande gli crescerà il pelo"], giusta: 0, aiuto: "Corna, piume e guscio: Hayy come li ha ottenuti?" } },
+      animali: { icona: "foglia", titolo: "Hayy è diverso", libro: ["Hayy non ha corna, né pelo, né guscio.", "Allora copia gli animali."], gioco: "Copia gli animali.",
+        domanda: { testo: "Gli animali nascono con corna, pelo o guscio. Hayy no. Allora qual è il suo punto di forza?", opzioni: ["con le mani e la testa costruisce quello che gli manca", "è più veloce di tutti gli animali", "da grande gli crescerà il pelo"], giusta: 0, aiuto: "Hayy non ha corna, piume e guscio. Come se li è procurati?" } },
       corsa: { icona: "corsa", titolo: "Forte e veloce", libro: ["Hayy diventa grande e forte.", "Corre con le gazzelle."], gioco: "Corri nel bosco.",
-        domanda: { testo: "Hayy corre in salita con un sasso pesante in mano. Rispetto alla corsa senza sasso, il fiato finisce…", opzioni: ["prima: le gambe e le braccia fanno più fatica", "dopo: il sasso dà la spinta", "uguale: si corre allo stesso modo"], giusta: 0, aiuto: "Più fatica fanno i muscoli, più aria chiedono." } },
+        domanda: { testo: "Hayy corre in salita con un sasso pesante in mano. Rispetto alla corsa senza sasso, il fiato finisce…", opzioni: ["prima, perché gambe e braccia fanno più fatica", "dopo, perché il sasso dà la spinta", "uguale, si corre allo stesso modo"], giusta: 0, aiuto: "Più fatica fanno i muscoli, più aria chiedono." } },
       cocchi: { icona: "cocco", titolo: "Il cibo dell'isola", libro: ["Hayy mangia i frutti dell'isola."], gioco: "Prendi i cocchi al volo.",
-        domanda: { testo: "Un frutto è rosso e lucido, ma nessun animale lo mangia mai. Che cosa conviene pensare?", opzioni: ["è il più buono: gli animali lo lasciano a Hayy", "forse fa male: meglio non rischiare", "gli animali non vedono il rosso"], giusta: 1, aiuto: "Gli animali dell'isola sanno che cosa si mangia da molto prima di Hayy." } },
+        domanda: { testo: "Un frutto è rosso e lucido, ma nessun animale lo mangia mai. Che cosa conviene pensare?", opzioni: ["è il più buono e lo lasciano a Hayy", "forse fa male, meglio non rischiare", "gli animali non vedono il rosso"], giusta: 1, aiuto: "Gli animali dell'isola sanno che cosa si mangia da molto prima di Hayy." } },
       cerva: { icona: "cuore", titolo: "La gazzella muore", libro: ["La gazzella, vecchia, si ferma.", "Hayy vuole capire perché."], gioco: "Ascolta il suo cuore.",
-        domanda: { testo: "La gazzella è ferma. Fuori non ha ferite. Che cosa ha smesso di funzionare, secondo te?", opzioni: ["qualcosa dentro: il cuore, il respiro", "il pelo", "le corna"], giusta: 0, aiuto: "Quando la gazzella correva, che cosa sentivi battere?" } },
+        domanda: { testo: "La gazzella è ferma. Fuori non ha ferite. Che cosa ha smesso di funzionare, secondo te?", opzioni: ["qualcosa dentro, come il cuore o il respiro", "il pelo", "le corna"], giusta: 0, aiuto: "Quando la gazzella correva, che cosa sentivi battere?" } },
       fuoco: { icona: "fuoco", titolo: "Il fuoco", libro: ["Un fulmine incendia le canne.", "Hayy porta il fuoco nella grotta."], gioco: "Proteggi la fiamma dal vento.",
         domanda: { testo: "C'è vento forte. Come proteggi meglio una fiammella?", opzioni: ["la chiudi in una scatola senza buchi", "le metti le mani intorno, ma lasci passare un po' d'aria", "ci soffi sopra per farla crescere"], giusta: 1, aiuto: "Il vento forte la spegne. Ma senza aria si spegne lo stesso." } },
       calore: { icona: "termometro", titolo: "Il calore della vita", libro: ["Hayy nota una cosa:", "gli animali vivi sono caldi."], gioco: "Guarda il calore delle cose.",
-        domanda: { testo: "Capra e sasso, all'ombra. Hayy li tocca: chi è più caldo?", opzioni: ["uguali", "la capra", "il sasso"], giusta: 1, aiuto: "Il sasso prende calore solo dal sole. E la capra?" } },
+        domanda: { testo: "Una capra e un sasso sono all'ombra. Hayy li tocca. Chi è più caldo?", opzioni: ["uguali", "la capra", "il sasso"], giusta: 1, aiuto: "Il sasso prende calore solo dal sole. E la capra?" } },
       misura: { icona: "battito", titolo: "Il tuo cuore", libro: ["Hayy misura e confronta tutto."], gioco: "Ora conta il tuo battito." },
       alba: { icona: "barca", titolo: "Absal", libro: ["Anni dopo arriva Absal.", "Insegna a Hayy a parlare."], gioco: "Impara le parole con Absal.",
         domanda: { testo: "Absal vuole insegnare a Hayy la parola «fuoco». Hayy non sa leggere. Qual è il modo più rapido?", opzioni: ["scriverla sulla sabbia", "spiegarla con altre parole", "indicare il fuoco e dire la parola"], giusta: 2, aiuto: "Hayy non conosce ancora nessuna parola." } }
@@ -201,15 +212,15 @@ window.TESTI = {
 
     /* obiettivi: la riga fissa in alto */
     obiettivi: {
-      segui: "Tocca il sentiero: segui la gazzella",
+      segui: "Tocca il sentiero per seguire la gazzella",
       animali: "Tocca un animale",
       trascina: "Trascina l'oggetto su Hayy",
       salta: "Tocca per saltare!",
       cocchi: "Tocca appena cade un cocco!",
       ascolta: "Tieni il dito sulla gazzella",
-      fiori: "Tocca tre volte: tre fiori",
+      fiori: "Tocca tre volte per mettere tre fiori",
       accendi: "Tocca il bastone",
-      ripara: "Arriva il vento? Tieni premuto!",
+      ripara: "Quando arriva il vento, tieni premuto",
       calore: "Tocca l'occhio, poi le cose",
       spiaggia: "Vai verso la spiaggia",
       parole: "Tocca la cosa giusta"
@@ -261,21 +272,21 @@ window.TESTI = {
 
       inizio: "La gazzella ti chiama.",
       copia: "Copia gli animali!",
-      capra: "*Corna*: per difendersi.",
-      capraFatto: "Un bastone: le tue corna!",
-      uccello: "*Piume*: per stare al caldo.",
-      uccelloFatto: "Foglie: le tue piume!",
-      tartaruga: "*Guscio*: per proteggersi.",
-      tartarugaFatto: "Corteccia: il tuo guscio!",
+      capra: "Le *corna* servono a difendersi.",
+      capraFatto: "Il bastone ti fa da corna!",
+      uccello: "Le *piume* tengono al caldo.",
+      uccelloFatto: "Le foglie ti fanno da piume!",
+      tartaruga: "Il *guscio* protegge.",
+      tartarugaFatto: "La corteccia ti fa da guscio!",
       corsa: "La gazzella corre. Seguila!",
-      corsaFine: "*Cuore*, *respiro*, *calore*: insieme!",
-      riposo: "Riposa. Tutto torna calmo.",
+      corsaFine: "*Cuore*, *respiro* e *calore* salgono insieme!",
+      riposo: "Riposa, e tutto torna calmo.",
       inciampo: "OPS!",
       etichettaCuore: "cuore più veloce",
       etichettaRespiro: "respiro più veloce",
       etichettaCalore: "più caldo",
       cocchi: "Quanto sei veloce a reagire?",
-      cocchiRisultato: "Media: *{media}* ms",
+      cocchiRisultato: "In media *{media}* ms",
       sera: "È sera. La gazzella è vecchia e stanca.",
       cuoreCerva: "Il suo cuore ha battuto per tutta la vita.",
       fermo: "Ora si ferma.",
@@ -284,12 +295,12 @@ window.TESTI = {
       fulmine: "Un fulmine! Le canne bruciano!",
       acceso: "Portalo alla grotta!",
       spento: "Si è spento. Riaccendilo!",
-      grotta: "Luce e calore!",
+      grotta: "Nella grotta c'è luce e fa caldo!",
       calore: "Guarda il calore delle cose.",
-      sasso: "Sasso: 18 gradi.",
-      capra2: "Capra: 39 gradi.",
-      hayy: "Hayy: 37 gradi.",
-      caldoFine: "Chi è vivo resta caldo.",
+      sasso: "Il sasso ha 18 gradi.",
+      capra2: "La capra ha 39 gradi.",
+      hayy: "Hayy ha 37 gradi.",
+      caldoFine: "Gli animali vivi restano caldi.",
       misura: "E il tuo cuore? Contalo per 30 secondi.",
       alba: "All'alba arriva una barca.",
       absal: "È *Absal*. Viene da un'altra isola.",
@@ -320,9 +331,9 @@ window.TESTI = {
         titolo: "Come è fatto il corpo",
         schede: [
           { schema: "corpo", testo: "Il corpo ha tanti *organi*.\nOgnuno fa un lavoro.", attesa: 3.6 },
-          { schema: "corpo", testo: "Guarda lo schema: chi fa che cosa?" }
+          { schema: "corpo", testo: "Guarda lo schema. Chi fa che cosa?" }
         ],
-        domanda: { testo: "I polmoni di una persona prendono poca aria. Quale altro organo dovrà lavorare di più?", opzioni: ["lo stomaco", "il cuore: deve far girare il sangue più in fretta", "nessuno"], giusta: 1, aiuto: "Chi porta in giro per il corpo ciò che entra nei polmoni?" }
+        domanda: { testo: "I polmoni di una persona prendono poca aria. Quale altro organo dovrà lavorare di più?", opzioni: ["lo stomaco", "il cuore, che fa girare il sangue più in fretta", "nessuno"], giusta: 1, aiuto: "Chi porta in giro per il corpo ciò che entra nei polmoni?" }
       },
       insieme: {
         titolo: "Quando corri",
@@ -331,30 +342,30 @@ window.TESTI = {
           { parola: "ossigeno" },
           { schema: "cuorePolmoni", testo: "I *polmoni* passano l'ossigeno al sangue.", attesa: 3, fino: 3 },
           { schema: "cuorePolmoni", testo: "Il *cuore* spinge quel sangue ai *muscoli*.\nPoi il sangue torna, e ricomincia.", attesa: 3.4 },
-          { schema: "catena", testo: "Corri: i muscoli vogliono più ossigeno.\nPolmoni e cuore *accelerano insieme*.", attesa: 3.4, fino: 3 },
+          { schema: "catena", testo: "Quando corri i muscoli vogliono più ossigeno.\nPolmoni e cuore *accelerano insieme*.", attesa: 3.4, fino: 3 },
           { schema: "catena", testo: "I muscoli si scaldano. La pelle *suda*." }
         ],
-        domanda: { testo: "Se i polmoni respirassero veloci ma il cuore restasse lento, che cosa succederebbe ai muscoli?", opzioni: ["avrebbero lo stesso poco ossigeno: il sangue non lo porta", "avrebbero tanto ossigeno", "niente: il cuore non c'entra"], giusta: 0, aiuto: "Chi trasporta l'ossigeno dai polmoni ai muscoli?" }
+        domanda: { testo: "Se i polmoni respirassero veloci ma il cuore restasse lento, che cosa succederebbe ai muscoli?", opzioni: ["poco ossigeno, perché il sangue non lo porta", "avrebbero tanto ossigeno", "niente, il cuore non c'entra"], giusta: 0, aiuto: "Chi trasporta l'ossigeno dai polmoni ai muscoli?" }
       },
       veloci: {
         titolo: "Come viaggiano i messaggi nei nervi",
         schede: [
           { parola: "cellula" },
-          { schema: "neurone", testo: "I nervi sono fatti di cellule lunghe:\ni *neuroni*.", attesa: 3.2, fino: 2 },
-          { schema: "neurone", testo: "Dentro corre un *segnale elettrico*:\nfino a 100 metri al secondo!", fino: 3 },
-          { schema: "neurone", testo: "Tra due neuroni c'è un piccolo spazio:\nla *sinapsi*." },
-          { schema: "riflesso", testo: "Occhio, cervello, mano:\ncirca *200 ms*.", attesa: 3.4 },
-          { schema: "tempi", testo: "Il tempo più lungo?\nQuello del *cervello* che decide.", attesa: 3 }
+          { schema: "neurone", testo: "I nervi sono fatti di cellule lunghe\nche si chiamano *neuroni*.", attesa: 3.2, fino: 2 },
+          { schema: "neurone", testo: "Dentro corre un *segnale elettrico*,\nfino a 100 metri al secondo!", fino: 3 },
+          { schema: "neurone", testo: "Il piccolo spazio tra due neuroni\nsi chiama *sinapsi*." },
+          { schema: "riflesso", testo: "Dall'occhio al cervello alla mano\nci vogliono circa *200 ms*.", attesa: 3.4 },
+          { schema: "tempi", testo: "Il tempo più lungo è quello\ndel *cervello* che decide.", attesa: 3 }
         ],
         domanda: { testo: "Un amico distratto prende il cocco 100 ms dopo di te. Dove perde tempo?", opzioni: ["nei nervi", "nel cervello che decide", "nella mano"], giusta: 1, aiuto: "Guarda la barra: quale pezzo è il più lungo?" }
       },
       ripeti: {
         titolo: "Come lavora uno scienziato",
         schede: [
-          { schema: "media", testo: "Tre prove, tre tempi diversi.\nOgni misura varia un po'.", attesa: 2.8 },
+          { schema: "media", testo: "Tre prove danno tre tempi diversi.\nOgni misura cambia un po'.", attesa: 2.8 },
           { schema: "media", testo: "Si misura più volte e si fa la *media*." }
         ],
-        domanda: { testo: "Tre prove: 300, 200 e 250 ms. Fai una quarta prova. Che cosa è più probabile?", opzioni: ["esattamente 250", "un tempo vicino a 250, un po' più o un po' meno", "0 ms"], giusta: 1, aiuto: "Le tre misure erano tutte uguali?" }
+        domanda: { testo: "Tre prove danno 300, 200 e 250 ms. Ne fai una quarta. Che cosa è più probabile?", opzioni: ["esattamente 250", "un tempo vicino a 250, un po' più o un po' meno", "0 ms"], giusta: 1, aiuto: "Le tre misure erano tutte uguali?" }
       },
       cuore: {
         titolo: "Il cuore",
@@ -367,8 +378,8 @@ window.TESTI = {
       lenti: {
         titolo: "Due strade per i messaggi",
         schede: [
-          { schema: "dueStrade", testo: "I *nervi*: messaggi veloci, che durano poco.", attesa: 2.8, fino: 1 },
-          { schema: "dueStrade", testo: "Gli *ormoni*: messaggi nel *sangue*, lenti.\nLa paura porta l'*adrenalina*." },
+          { schema: "dueStrade", testo: "I *nervi* portano messaggi veloci che durano poco.", attesa: 2.8, fino: 1 },
+          { schema: "dueStrade", testo: "Gli *ormoni* sono messaggi lenti nel *sangue*.\nCon la paura arriva l'*adrenalina*." },
           { schema: "dueStrade", testo: "Gli ormoni restano per minuti.\nPer questo la paura non passa subito." }
         ],
         domanda: { testo: "Hai litigato con un amico. Lui è andato via, ma tu sei ancora agitato. Perché?", opzioni: ["l'adrenalina è ancora nel sangue", "i nervi sono rotti", "il cuore si è stancato"], giusta: 0, aiuto: "Quale strada dei messaggi dura più a lungo?" }
@@ -378,8 +389,8 @@ window.TESTI = {
         schede: [
           { schema: "termostato", testo: "Il corpo resta a *37 gradi*.\nIl cervello lo controlla.", attesa: 3.4, fino: 1 },
           { parola: "evapora" },
-          { schema: "termostato", testo: "Caldo? *Sudi*: il sudore evapora e rinfresca.", fino: 2 },
-          { schema: "termostato", testo: "Freddo? *Tremi*: i muscoli si scaldano." }
+          { schema: "termostato", testo: "Quando hai caldo *sudi*,\ne il sudore evaporando ti rinfresca.", fino: 2 },
+          { schema: "termostato", testo: "Quando hai freddo *tremi*,\ne i muscoli si scaldano." }
         ],
         domanda: { testo: "Esci dal mare bagnato e c'è vento. Hai freddo anche se è estate. Perché?", opzioni: ["l'acqua sulla pelle evapora e porta via calore", "il mare è salato", "il vento è sempre gelido"], giusta: 0, aiuto: "Pensa al panno bagnato al sole." }
       },
@@ -387,7 +398,7 @@ window.TESTI = {
         titolo: "Il fuoco e il corpo",
         schede: [
           { schema: "fuocoAria", testo: "Il fuoco brucia la legna con l'*ossigeno*.", attesa: 3.2, fino: 1 },
-          { schema: "fuocoAria", testo: "Le cellule fanno lo stesso, piano:\nossigeno + zuccheri = *energia*.", fino: 3 }
+          { schema: "fuocoAria", testo: "Le cellule fanno lo stesso, ma piano.\nCon ossigeno e zuccheri fanno *energia*.", fino: 3 }
         ],
         domanda: { testo: "Dopo una corsa respiri forte. Perché il corpo vuole tanta aria?", opzioni: ["per raffreddare i polmoni", "i muscoli vogliono più ossigeno", "per far uscire il sudore"], giusta: 1, aiuto: "Che cosa serve al fuoco, e ai muscoli, per bruciare?" }
       }
@@ -395,13 +406,13 @@ window.TESTI = {
 
     /* le carte dell'album: titolo, una frase, il simbolo e il passo della roadmap */
     pagine: {
-      parti: { titolo: "Ogni parte ha un compito", testo: "Cuore, polmoni, cervello: ognuno fa il suo lavoro.", icona: "puzzle", roadmap: "B1.1" },
+      parti: { titolo: "Ogni parte ha un compito", testo: "Cuore, polmoni e cervello fanno ognuno il suo lavoro.", icona: "puzzle", roadmap: "B1.1" },
       insieme: { titolo: "Cuore e polmoni, un solo giro", testo: "I polmoni caricano l'ossigeno, il cuore lo porta ai muscoli.", icona: "ingranaggi", roadmap: "B1.2" },
       veloci: { titolo: "Neuroni e riflessi", testo: "Nei neuroni il segnale corre velocissimo. Il tempo di una reazione serve quasi tutto al cervello.", icona: "fulmine", roadmap: "B1.3" },
-      ripeti: { titolo: "Misura più volte", testo: "Ogni misura varia un po': si ripete e si fa la media.", icona: "ripeti", roadmap: "B1.6" },
+      ripeti: { titolo: "Misura più volte", testo: "Ogni misura cambia un po', per questo si ripete e si fa la media.", icona: "ripeti", roadmap: "B1.6" },
       cuore: { titolo: "Il cuore non si ferma", testo: "Batte tutta la vita, anche quando dormi.", icona: "cuore", roadmap: "R1.1" },
       lenti: { titolo: "Ormoni: messaggi lenti", testo: "Gli ormoni, come l'adrenalina, viaggiano nel sangue e durano minuti.", icona: "sangue", roadmap: "B1.4" },
-      equilibrio: { titolo: "Sempre 37 gradi", testo: "Sudore per raffreddare, brividi per scaldare: il cervello regola la temperatura.", icona: "termometro", roadmap: "B1.5" },
+      equilibrio: { titolo: "Sempre 37 gradi", testo: "Il cervello tiene la temperatura giusta. Il sudore rinfresca, i brividi scaldano.", icona: "termometro", roadmap: "B1.5" },
       mioBattito: { titolo: "Il mio battito", testo: "{bpm} battiti al minuto.", icona: "battito", roadmap: "R1.2" },
       oroBosco: { titolo: "Carta d'oro: il bosco", testo: "Tre pezzi trovati. Hai corso, saltato e ripreso fiato.", icona: "corsa", roadmap: "★1", oro: true },
       oroScogliera: { titolo: "Carta d'oro: la scogliera", testo: "Tre pezzi trovati sulle rocce che crollano.", icona: "sasso", roadmap: "★2", oro: true },

@@ -1,8 +1,9 @@
 /* Service worker: conserva i file del gioco per giocare anche senza connessione. */
-var VERSIONE = "respira-v12";
+var VERSIONE = "respira-v13";
 var FILE = [
   "./",
   "index.html",
+  "prova.html",
   "css/stile.css",
   "js/testi-it.js",
   "js/testi-livello2.js",
@@ -60,6 +61,6 @@ self.addEventListener("fetch", function (e) {
       var copia = r.clone();
       caches.open(VERSIONE).then(function (c) { c.put(e.request, copia); });
       return r;
-    }).catch(function () { return caches.match(e.request); })
+    }).catch(function () { return caches.match(e.request, { ignoreSearch: true }); })
   );
 });

@@ -44,6 +44,7 @@ Torna a: [documentazione](README.md) · [presentazione del progetto](../README.m
 | `js/soffio.js` | **Il soffio col microfono** (facoltativo): calibrazione con silenzio e soffio di prova, poi «sta soffiando?» e «troppo forte?». Non registra niente |
 | `js/sensori.js` | **Inclinazione** del telefono (tempesta) e **polso con la fotocamera** (dito sulla fotocamera, onda e battiti al minuto). Facoltativi, non strumenti medici |
 | `js/metriche.js` | Misure per il collaudo automatico (azioni, effetti, premi, fotogrammi): restano nella pagina |
+| `prova.html` | **Pagina per provare il gioco**: si sceglie livello, capitolo o prova a piattaforme e si gioca solo quella parte |
 | `js/main.js` | Avvio, schermata iniziale, impostazioni |
 | `sw.js`, `manifest.webmanifest` | Installazione sul telefono e uso offline quando il gioco è online |
 | `strumenti/prepara_fondale.py` | Dalla scansione o foto dei fogli al fondale (PNG con la carta trasparente) |
@@ -182,6 +183,14 @@ Senza `--rapido` mostra anche tutte le schermate di testo su altri tre schermi (
 - **Una cultura, uno stile.** Livello 1: cornice a stelle andaluse; livello 2: cornice a meandro greco, mondo color terracotta e figure nere con elmo crestato. Musica di sottofondo a tempo col battito: lira pentatonica (greca) o scala simile all'oud (andalusa).
 - **Extra.** Nella tempesta si può anche inclinare il telefono (su iPhone il permesso si chiede col primo tocco). Al polso c'è il bottone «Con la fotocamera»: il dito sulla fotocamera posteriore mostra la propria onda e conta i battiti in 20 secondi (torcia accesa dove Android lo permette); se il segnale è debole si torna al polso.
 - **Prova con i ragazzi.** Kit stampabile in `documentazione/prova-ragazzi/`.
+
+## Provare un pezzo alla volta (versione 13)
+
+`prova.html` apre il gioco con dei parametri: `index.html?livello=2&tappa=timone` gioca solo il capitolo del timone; `&prova=tempesta` solo la prova a piattaforme; `&sfida=1` la sfida di classe; `&tutto=1` continua fino alla fine del livello; senza `tappa` si parte dal prologo. In questa modalità `Salvataggio` usa una memoria a parte (`respira.prova`) che riparte da zero a ogni apertura e tiene solo le impostazioni vere. I livelli hanno `inizia({ solo: true })` e `provaSola(nome)`.
+
+## Testi: come scriverli
+
+Frasi da dire ad alta voce a un ragazzo di 10-12 anni: soggetto, verbo, complemento. Evitare la formula «parola: spiegazione» con i due punti («Corna: per difendersi»), le coppie a effetto («non è X, è Y») e gli slogan: meglio «Le corna servono a difendersi». Una cosa per frase, ma la frase deve dire tutto quello che serve (chi, che cosa fare, come).
 
 ## Come provare il gioco
 

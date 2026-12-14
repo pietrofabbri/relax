@@ -19,6 +19,8 @@ Progetto scolastico · 25 ore con uno studente di quinta, indirizzo biotecnologi
 
 L'icona sul telefono apre sempre la versione pubblicata su GitHub: ogni modifica caricata su `main` arriva da sola all'app la volta dopo che la si apre con la rete. Senza rete si gioca con l'ultima versione scaricata. Si gioca a tutto schermo, in orizzontale, con un dito.
 
+**Per provare un pezzo alla volta:** apri [`prova.html`](https://pietrofabbri.github.io/relax/prova.html) e scegli il livello, il capitolo o una sola prova a piattaforme (c'è anche la sfida di classe). Si gioca solo quella parte, poi si può rifarla o tornare alla scelta. I progressi veri non vengono toccati.
+
 **Senza internet, dal computer:** *Code → Download ZIP*, scompatta e apri `index.html` con un browser.
 
 **Disponibile ora:** il livello 1, *Hayy e l'isola* (storia di Hayy ibn Yaqzan), e il livello 2, *Ulisse e i venti* (l'otre dei venti, dall'Odissea): si sceglie dalla mappa dopo «Gioca». Gli altri livelli sono progettati e documentati.

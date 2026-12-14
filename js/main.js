@@ -47,13 +47,7 @@
     if (window.Livello2 && window.Livello2.sfidaClasse) {
       el.azioni.appendChild(P.bottone(G.sfidaClasse, "secondario", function () {
         window.App.schermoIntero();
-        document.getElementById("pannello").classList.remove("titolo");
-        suTitolo = false;
-        P.chiudi();
-        document.getElementById("barra").classList.remove("nascosto");
-        if (livelloAttivo !== 2) { window.Livello2.carica(); livelloAttivo = 2; }
-        window.Suoni.musica("greca");
-        window.Livello2.sfidaClasse().then(function () { location.reload(); });
+        avviaSfida().then(function () { location.reload(); });
       }));
     }
     var b = P.bottone(giaIniziato ? G.continua : G.inizia, "principale grande-gioca", function () {
@@ -84,17 +78,67 @@
   }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && !suTitolo) schermoAcceso(); });
 
-  function avviaLivello(n) {
+  function preparaLivello(n) {
     schermoAcceso();
     window.Suoni.musica(n === 2 ? "greca" : "andalusa");
     var L = window["Livello" + n];
-    if (!L) return;
+    if (!L) return null;
     document.getElementById("pannello").classList.remove("titolo");
     suTitolo = false;
     P.chiudi();
     document.getElementById("barra").classList.remove("nascosto");
     if (n !== livelloAttivo) { L.carica(); livelloAttivo = n; }
-    L.inizia();
+    return L;
+  }
+
+  function avviaSfida() {
+    var L = preparaLivello(2);
+    return L.sfidaClasse();
+  }
+
+  /*
+   * Modalità prova (si arriva da prova.html): un pannello dice che cosa si prova,
+   * poi si gioca solo quel pezzo; alla fine si può rifare o tornare alla scelta.
+   */
+  function pannelloProva(mp) {
+    var GP = G.prova;
+    var T = window.TESTI["livello" + mp.livello] || {};
+    var nome = mp.sfida ? G.sfidaClasse :
+      mp.prova ? window.TESTI.avventura.nomi[mp.prova] :
+      mp.tappa && T.capitoli && T.capitoli[mp.tappa] ? T.capitoli[mp.tappa].titolo :
+      mp.tappa === "fine" ? GP.finale : GP.dallInizio;
+    var Lv = window["Livello" + mp.livello];
+    if (Lv && mp.livello !== livelloAttivo) { Lv.carica(); livelloAttivo = mp.livello; }
+    P.apri(GP.titolo);
+    var el = P.elementi();
+    el.testo.appendChild(P.paragrafo((T.nome || "") + " · " + nome, "centrato"));
+    el.testo.appendChild(P.paragrafo(GP.nota, "piccolo centrato"));
+    el.azioni.appendChild(P.bottone(GP.scelta, "secondario", function () { location.href = "prova.html"; }));
+    var b = P.bottone(GP.inizia, "principale", function () {
+      window.Suoni.sblocca();
+      var gioco;
+      if (mp.sfida) gioco = avviaSfida();
+      else if (mp.prova) gioco = preparaLivello(mp.livello).provaSola(mp.prova);
+      else gioco = avviaLivello(mp.livello, { solo: mp.solo });
+      Promise.resolve(gioco).then(function () { fineProva(mp); });
+    });
+    el.azioni.appendChild(b);
+    b.focus();
+  }
+
+  function fineProva(mp) {
+    var GP = G.prova;
+    if (!mp.solo && !mp.prova && !mp.sfida) return;
+    P.apri(GP.fatto);
+    var el = P.elementi();
+    el.azioni.appendChild(P.bottone(GP.scelta, "secondario", function () { location.href = "prova.html"; }));
+    el.azioni.appendChild(P.bottone(GP.rifai, "principale", function () { location.reload(); }));
+  }
+
+  function avviaLivello(n, opz) {
+    var L = preparaLivello(n);
+    if (!L) return;
+    return L.inizia(opz);
   }
 
   function contaObiettivi(pr) {
@@ -262,7 +306,8 @@
       if (!P.aperto()) impostazioni();
     });
 
-    schermataIniziale();
+    var mp = window.Salvataggio.modoProva();
+    if (mp) pannelloProva(mp); else schermataIniziale();
 
     /* App sul telefono: aggiornamenti da GitHub Pages e uso senza rete */
     window.App.sulTitolo = function () { return suTitolo; };

@@ -4,6 +4,19 @@
 
   var CHIAVE = "respira.v1";
 
+  /*
+   * Modalità prova (dalla pagina prova.html): index.html?livello=2&tappa=timone[&prova=tempesta][&sfida=1][&tutto=1]
+   * Si gioca da lì, con una memoria a parte: i progressi veri non vengono toccati.
+   */
+  var modoProva = null;
+  try {
+    var q = new URLSearchParams(window.location.search);
+    if (q.get("livello")) {
+      modoProva = { livello: parseInt(q.get("livello"), 10) || 1, tappa: q.get("tappa") || "", prova: q.get("prova") || "",
+        sfida: q.get("sfida") === "1", solo: q.get("tutto") !== "1" };
+    }
+  } catch (e) { /* niente */ }
+
   function leggi() {
     try {
       var grezzo = window.localStorage.getItem(CHIAVE);
@@ -14,6 +27,12 @@
   }
 
   var stato = leggi();
+  if (modoProva) {
+    /* si tengono le impostazioni vere, i progressi ripartono dalla tappa scelta */
+    CHIAVE = "respira.prova";
+    stato = { impostazioni: stato.impostazioni, progressi: {} };
+    stato.progressi["livello" + modoProva.livello] = modoProva.tappa ? { tappa: modoProva.tappa } : {};
+  }
   stato.impostazioni = stato.impostazioni || {
     testoGrande: false,
     voce: false,
@@ -41,6 +60,7 @@
   window.Salvataggio = {
     impostazioni: function () { return stato.impostazioni; },
     imposta: function (nome, valore) { stato.impostazioni[nome] = valore; salva(); applica(); },
+    modoProva: function () { return modoProva; },
     progressi: function (livello) {
       stato.progressi[livello] = stato.progressi[livello] || {};
       return stato.progressi[livello];

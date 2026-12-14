@@ -8,9 +8,9 @@ window.TESTI.livello2 = {
 
   prologo: [
     { immagine: "cartina-grecia", testo: "*Grecia*, quasi 3000 anni fa." },
-    { immagine: "libro", testo: "Il poeta *Omero* canta\nil viaggio di *Ulisse*: l'*Odissea*." },
+    { immagine: "libro", testo: "Il poeta *Omero* racconta\nil viaggio di *Ulisse* nell'*Odissea*." },
     { immagine: "cartina-rotta", testo: "Ulisse torna dalla guerra di *Troia*.\nCasa sua è l'isola di *Itaca*." },
-    { immagine: "nave-venti", testo: "Il mare è lungo.\nI venti sono forti." },
+    { immagine: "nave-venti", testo: "Il viaggio per mare è lungo\ne i venti sono forti." },
     { immagine: "ulisse", testo: "Ora Ulisse sei tu!" }
   ],
 
@@ -19,7 +19,7 @@ window.TESTI.livello2 = {
     eolo: {
       icona: "corona", titolo: "L'isola di Eolo",
       libro: ["Un'isola galleggia sul mare.", "Il re *Eolo* comanda i venti."],
-      gioco: "Calma Ulisse: tocca chi può aiutarlo.",
+      gioco: "Tocca chi può aiutare Ulisse a calmarsi.",
       domanda: {
         testo: "Eolo lo ascolta per un mese. Perché Ulisse si calma?",
         opzioni: ["si è confidato con qualcuno", "ha mangiato tanto", "il mare era calmo"],
@@ -28,8 +28,8 @@ window.TESTI.livello2 = {
     },
     otre: {
       icona: "otre", titolo: "Il dono",
-      libro: ["Eolo chiude i venti contrari in un *otre*:", "un sacco di pelle, legato con un filo d'argento."],
-      gioco: "Chiudi i venti nell'otre. Zefiro no!",
+      libro: ["Eolo chiude i venti contrari in un *otre*,", "un sacco di pelle legato con un filo d'argento."],
+      gioco: "Chiudi i venti nell'otre, ma lascia fuori Zefiro.",
       domanda: {
         testo: "Fuori dall'otre resta solo *Zefiro*. Perché lui?",
         opzioni: ["soffia verso Itaca", "è il più forte", "non c'era posto"],
@@ -42,18 +42,18 @@ window.TESTI.livello2 = {
       gioco: "Corri sugli scogli fino alla nave.",
       domanda: {
         testo: "Una raffica ti spinge. Cosa ti tiene fermo?",
-        opzioni: ["fermarti, ben piantato", "saltare in alto", "correre controvento"],
+        opzioni: ["fermarti con i piedi ben piantati", "saltare in alto", "correre controvento"],
         giusta: 0, aiuto: "Chi è fermo e ben appoggiato si sposta di meno."
       }
     },
     respiro: {
       icona: "vento", titolo: "La vela e il respiro",
       libro: ["Zefiro gonfia la vela.", "La nave parte verso Itaca."],
-      gioco: "Tieni premuto: prendi aria. Lascia: soffia nella vela.",
+      gioco: "Tieni premuto per prendere aria, lascia per soffiare nella vela.",
       domanda: {
         testo: "Quale soffio spinge più lontano una vela?",
-        opzioni: ["lungo e lento", "corto e veloce", "nessuno: trattengo l'aria"],
-        giusta: 0, aiuto: "Pensa a una candela: la fai piegare di più con un soffio lungo o a scatti?"
+        opzioni: ["lungo e lento", "corto e veloce", "nessuno, trattengo l'aria"],
+        giusta: 0, aiuto: "Pensa a una candela. La pieghi di più con un soffio lungo o a scatti?"
       }
     },
     timone: {
@@ -61,15 +61,15 @@ window.TESTI.livello2 = {
       libro: ["Per nove giorni Ulisse guida la nave.", "Non lascia mai il *timone* a nessuno."],
       gioco: "Guida la nave tra gli scogli. Se sei stanco, riposa.",
       domanda: {
-        testo: "Nove giorni senza dormire. E i riflessi?",
+        testo: "Dopo nove giorni senza dormire, come sono i riflessi?",
         opzioni: ["più lenti", "più veloci", "uguali"],
         giusta: 0, aiuto: "Ricordi i cocchi? Il tempo più lungo era quello del cervello che decide."
       }
     },
     battito: {
       icona: "battito", titolo: "Il battito del timoniere",
-      libro: ["Ulisse è stanchissimo.", "Cuore a mille!"],
-      gioco: "Conta il tuo battito: tocca a ogni colpo.",
+      libro: ["Ulisse è stanchissimo", "e il cuore gli batte forte."],
+      gioco: "Conta il tuo battito toccando a ogni colpo.",
       domanda: {
         testo: "40 battiti in 30 secondi. Quanti in un minuto?",
         opzioni: ["80", "40", "120"],
@@ -81,14 +81,14 @@ window.TESTI.livello2 = {
       libro: ["Si vedono i fuochi di Itaca.", "Ma Ulisse, sfinito, si addormenta."],
       gioco: "Batti il tempo del cuore che dorme.",
       domanda: {
-        testo: "Dormi, e il cuore batte lo stesso. Perché?",
+        testo: "Quando dormi il cuore batte lo stesso. Perché?",
         opzioni: ["va da solo, senza pensarci", "perché sogni", "non batte di notte"],
         giusta: 0, aiuto: "Hai mai deciso tu di far battere il cuore?"
       }
     },
     tempesta: {
       icona: "fulmine", titolo: "L'otre aperto",
-      libro: ["I compagni pensano che nell'otre ci sia oro.", "Lo aprono: escono tutti i venti!"],
+      libro: ["I compagni pensano che nell'otre ci sia oro.", "Lo aprono ed escono tutti i venti!"],
       gioco: "Tieni dritta la nave nella tempesta.",
       domanda: {
         testo: "Aprono l'otre di nascosto. Che cosa è mancato?",
@@ -109,52 +109,52 @@ window.TESTI.livello2 = {
     piano: {
       icona: "casa", titolo: "Piano piano, verso casa",
       libro: ["Nel libro Ulisse arriva a Itaca", "solo dopo tanti anni."],
-      gioco: "Nel gioco: calma i venti con il respiro.",
+      gioco: "Qui invece calmi i venti con il respiro.",
       domanda: {
         testo: "Respiri piano e il battito scende poco. Perché?",
-        opzioni: ["normale: l'effetto è piccolo", "ho sbagliato tutto", "il respiro non c'entra"],
-        giusta: 0, aiuto: "Il respiro è un freno leggero, non un interruttore."
+        opzioni: ["è normale, l'effetto è piccolo", "ho sbagliato tutto", "il respiro non c'entra"],
+        giusta: 0, aiuto: "Il respiro rallenta il cuore solo un po'."
       }
     }
   },
 
   obiettivi: {
     fiducia: "Tocca chi lo aiuta",
-    venti: "Venti nell'otre. Zefiro no!",
+    venti: "Metti i venti nell'otre, Zefiro no",
     lega: "Tieni premuto sul nodo",
-    respira: "Tieni: aria dentro. Lascia: fuori",
+    respira: "Premi per prendere aria, lascia per soffiare",
     respiraMic: "Annusa, poi soffia piano",
-    timone: "Trascina. Stanco? RIPOSA",
+    timone: "Trascina la nave, se sei stanco riposa",
     polso: "Tocca a ogni battito",
     camera: "Dito fermo sulla fotocamera",
     ritmo: "Tocca quando il cerchio arriva",
     tempesta: "Premi in alto o inclina",
-    piano: "Espira piano: calma i venti",
+    piano: "Soffia piano per calmare i venti",
     treRespiri: "Prima tre respiri lenti",
-    classe: "Tutti insieme: seguite il cerchio"
+    classe: "Seguite il cerchio tutti insieme"
   },
 
   /* frasi brevi durante il gioco */
   d: {
     arrivo: "Ulisse torna dalla guerra. Ha paura.",
-    cuoreAlto: "Cuore a mille!",
+    cuoreAlto: "Il cuore batte forte!",
     eoloNome: "EOLO", reginaNome: "LA REGINA", figlioNome: "UN FIGLIO", figliaNome: "UNA FIGLIA",
     calmo: "CALMO!", festa: "Un mese di feste!",
     dono: "Eolo ha un dono.",
-    chiuso: "CHIUSO!", zefiroNo: "ZEFIRO NO! Porta a casa", zefiroVa: "ZEFIRO → ITACA",
+    chiuso: "CHIUSO!", zefiroNo: "ZEFIRO NO! LUI PORTA A CASA", zefiroVa: "ZEFIRO → ITACA",
     tuttiChiusi: "Tutti dentro! Lega l'otre.", legato: "LEGATO!",
     aNave: "L'otre va sulla nave.",
     corri: "Presto, alla nave!",
-    lettura: "Vento e respiro:\nnon è nel libro.",
-    comeSempre: "Annusa un fiore, spegni una candela.",
-    oraPiano: "Segui il cerchio. Fuori piano.",
+    lettura: "Nel libro il respiro non c'è.\nL'abbiamo aggiunto noi.",
+    comeSempre: "Annusa un fiore, poi soffia su una candela.",
+    oraPiano: "Segui il cerchio e soffia piano.",
     lascia: "Lascia andare l'aria!",
-    mai: "Mai trattenere il fiato.\nLento e leggero.",
+    mai: "Non trattenere mai il fiato.\nRespira lento e leggero.",
     lento: "LENTO!", bene: "BENE!", veloce: "VELOCE…",
     salpati: "Mare aperto!",
     giorno: "Giorno", riposa: "RIPOSA", euriloco: "Euriloco guida un po'.",
     riposato: "RIPOSO!", addormentato: "Ulisse crolla dal sonno!", scoglio: "SCOGLIO!", nave: "nave",
-    affondata: "Nave rotta. Riprova!",
+    affondata: "La nave si è rotta. Riprova!",
     noveGiorni: "Nove giorni di mare.",
     eroiRiposo: "Anche gli eroi riposano.",
     polso: "Due dita sul polso, lato pollice.\nLo senti?",
@@ -162,9 +162,9 @@ window.TESTI.livello2 = {
     contato: "{n} battiti in 30 s.",
     perDue: "× 2 = *{bpm}* al minuto",
     strano: "Mmm… Riprova con calma.",
-    ulisseBpm: "Ulisse, stanco: *{bpm}*.",
-    itaca: "Itaca! I fuochi di casa.",
-    dorme: "Ulisse dorme. Cuore lento.",
+    ulisseBpm: "Ulisse è stanco e ha *{bpm}* battiti.",
+    itaca: "Ecco Itaca, si vedono i fuochi di casa.",
+    dorme: "Ulisse dorme e il cuore rallenta.",
     perfetto: "PERFETTO!", bene2: "BENE", fuoriTempo: "FUORI TEMPO",
     compagni: "I compagni guardano l'otre…",
     indovinaOtre: "Che cosa c'è nell'otre?",
@@ -178,31 +178,31 @@ window.TESTI.livello2 = {
     indovinaCompagni: "Scusa, Ulisse! E lui…",
     arrabbia: "si arrabbia", parla: "respira e parla",
     alleNavi: "Torniamo alla nave.",
-    altraStrada: "Nel gioco: i venti sono qui.",
-    calmaVento: "Fuori piano: un vento si calma.",
+    altraStrada: "Nel gioco invece i venti sono qui.",
+    calmaVento: "Soffia piano e un vento si calma.",
     calmato: "VENTO CALMO!", scappato: "TROPPO VELOCE!",
     casa: "ITACA!", arrivati: "A casa, finalmente.",
     tocca: "Tocca!",
     fotocamera: "Con la fotocamera",
-    camNo: "Niente fotocamera: usiamo il polso.",
+    camNo: "La fotocamera non va, usiamo il polso.",
     camAppoggia: "Appoggia il dito sulla fotocamera dietro",
     camFermo: "Resta fermo…",
     camDito: "Rimetti il dito!",
     camNota: "Non è uno strumento medico. Nessuna immagine viene salvata.",
-    camDebole: "Non lo sento bene: proviamo con il polso.",
+    camDebole: "Non lo sento bene, proviamo con il polso.",
     camRisultato: "La fotocamera conta *{bpm}* battiti al minuto.",
-    classe1: "Sfida di classe: tutti insieme, una nave sola.",
+    classe1: "Sfida di classe. Guidate la nave tutti insieme.",
     classe2: "Annusate un fiore per 4 secondi,\nsoffiate piano per 6.",
     classeFine: "Brava classe! {n} respiri lenti su {t}.",
-    riposoPremio: "Riposato:\nun cuore in più!",
-    micTitolo: "Respirare davvero?",
+    riposoPremio: "Hai riposato al timone,\nquindi hai un cuore in più!",
+    micTitolo: "Vuoi usare il tuo respiro vero?",
     micTesto: "Il telefono può sentire il tuo soffio leggero.\nNon registra niente e non manda niente.\nSe preferisci, usi il dito.",
     micSi: "Sì, col soffio", micNo: "No, col dito",
-    micNegato: "Niente microfono: col dito.",
-    micSilenzio: "Silenzio…", micProva: "Soffia piano: spegni una candela lontana", micPronto: "Pronto!",
-    micOk: "Ti sento! Soffia piano, a lungo.", micDebole: "Ti sento poco: avvicinati un po'.",
+    micNegato: "Il microfono non va, usa il dito.",
+    micSilenzio: "Silenzio…", micProva: "Soffia piano, come su una candela lontana", micPronto: "Pronto!",
+    micOk: "Ti sento! Soffia piano, a lungo.", micDebole: "Ti sento poco, avvicinati un po'.",
     piuPiano: "PIÙ PIANO!",
-    leggero: "Lento e leggero: non più forte del solito."
+    leggero: "Respira lento e leggero, non più forte del solito."
   },
 
   /* spiegazioni a schede (con domanda che fa ragionare) */
@@ -231,18 +231,18 @@ window.TESTI.livello2 = {
       domanda: {
         testo: "Nel soccorso si soffia aria in bocca. Perché aiuta?",
         opzioni: ["c'è ancora ossigeno", "c'è solo anidride carbonica", "scalda e basta"],
-        giusta: 0, aiuto: "Guarda lo schema: che cosa c'è ancora nell'aria che esce?"
+        giusta: 0, aiuto: "Guarda lo schema. Che cosa c'è ancora nell'aria che esce?"
       }
     },
     comando: {
       titolo: "Che cosa comandi tu",
       schede: [
         { schema: "comando", testo: "Il *respiro* lo puoi cambiare quando vuoi.", attesa: 2.8, fino: 2 },
-        { schema: "comando", testo: "Il *battito* no, non direttamente:\ncambia con il movimento e le emozioni.", attesa: 3.4 }
+        { schema: "comando", testo: "Il *battito* non lo comandi direttamente.\nCambia con il movimento e le emozioni.", attesa: 3.4 }
       ],
       domanda: {
         testo: "Devi parlare in classe e il cuore corre. Che fai?",
-        opzioni: ["respiro, aria fuori piano", "ordino al cuore: fermo!", "trattengo il fiato"],
+        opzioni: ["respiro e butto fuori l'aria piano", "ordino al cuore di fermarsi", "trattengo il fiato"],
         giusta: 0, aiuto: "Delle due cose, quale riesci a comandare?"
       }
     },
@@ -254,8 +254,8 @@ window.TESTI.livello2 = {
         { schema: "graficoBattito", testo: "*Scende* quando riposi.", attesa: 2.6 }
       ],
       domanda: {
-        testo: "Battito di Ulisse: 70, poi 130, poi 90. Cosa ha fatto?",
-        opzioni: ["fermo, remato, riposato", "ha sempre dormito", "remato sempre di più"],
+        testo: "Il battito di Ulisse fa 70, poi 130, poi 90. Che cosa ha fatto?",
+        opzioni: ["era fermo, poi ha remato, poi ha riposato", "ha sempre dormito", "remato sempre di più"],
         giusta: 0, aiuto: "Che cosa fa salire il battito? Che cosa lo fa scendere?"
       }
     },
@@ -263,11 +263,11 @@ window.TESTI.livello2 = {
       titolo: "Contare il battito",
       schede: [
         { schema: "conta30", testo: "Il battito si sente al *polso*,\ndal lato del pollice.", attesa: 2.8, fino: 1 },
-        { schema: "conta30", testo: "Conta per *30 secondi*. Poi fai per 2.", attesa: 2.8 }
+        { schema: "conta30", testo: "Conta per *30 secondi*, poi moltiplica per 2.", attesa: 2.8 }
       ],
       domanda: {
         testo: "Perché non contare 10 secondi, poi fare per 6?",
-        opzioni: ["l'errore crescerebbe 6 volte", "10 secondi sono troppi", "in 10 secondi non batte"],
+        opzioni: ["anche l'errore diventa 6 volte più grande", "10 secondi sono troppi", "in 10 secondi non batte"],
         giusta: 0, aiuto: "Se sbagli di un battito, poi moltiplichi anche l'errore."
       }
     },
@@ -275,11 +275,11 @@ window.TESTI.livello2 = {
       titolo: "Il cuore di notte",
       schede: [
         { schema: "battitoNotte", testo: "Il cuore batte *sempre*,\nanche quando dormi.", attesa: 2.8, fino: 2 },
-        { schema: "battitoNotte", testo: "Di notte batte più *piano*:\nil corpo riposa.", attesa: 2.8 }
+        { schema: "battitoNotte", testo: "Di notte batte più *piano*\nperché il corpo riposa.", attesa: 2.8 }
       ],
       domanda: {
         testo: "Di notte il cuore rallenta. Perché può?",
-        opzioni: ["muscoli fermi: meno ossigeno", "c'è meno aria", "il cuore dorme"],
+        opzioni: ["i muscoli fermi vogliono meno ossigeno", "c'è meno aria", "il cuore dorme"],
         giusta: 0, aiuto: "Per chi lavora il cuore? Per i muscoli che si muovono…"
       }
     },
@@ -287,13 +287,13 @@ window.TESTI.livello2 = {
       titolo: "Il freno del respiro",
       schede: [
         { schema: "freno", testo: "Espirare piano è come un *freno* leggero\nper il cuore.", attesa: 3, fino: 2 },
-        { schema: "freno", testo: "Dentro un po' più lento del solito.\nFuori ancora *più lento*.", attesa: 3.2, fino: 3 },
+        { schema: "freno", testo: "Prendi aria un po' più piano del solito.\nButtala fuori ancora *più piano*.", attesa: 3.2, fino: 3 },
         { schema: "freno", testo: "Non trattenere mai il fiato a lungo.\nSe gira la testa, fermati.", attesa: 3 }
       ],
       domanda: {
         testo: "Dopo un litigio, quale respiro ti calma?",
-        opzioni: ["dentro piano, fuori più piano", "veloce e veloce", "trattengo l'aria"],
-        giusta: 0, aiuto: "Che cosa fa da freno: l'aria che entra o quella che esce piano?"
+        opzioni: ["aria dentro piano e fuori più piano", "veloce e veloce", "trattengo l'aria"],
+        giusta: 0, aiuto: "Che cosa fa da freno, l'aria che entra o quella che esce piano?"
       }
     }
   },
@@ -302,11 +302,11 @@ window.TESTI.livello2 = {
   pagine: {
     fiducia: { titolo: "Persone di fiducia", testo: "Con chi ti vuole bene, la paura scende prima.", icona: "mano", roadmap: "M1.4" },
     scambio: { titolo: "Aria dentro, aria fuori", testo: "Entra ossigeno. Esce anidride carbonica, e anche un po' di ossigeno.", icona: "polmoni", roadmap: "R1.4" },
-    comando: { titolo: "Il respiro lo guidi tu", testo: "Il respiro si cambia quando vuoi. Il battito no, non direttamente.", icona: "timone", roadmap: "R1.5" },
+    comando: { titolo: "Il respiro lo guidi tu", testo: "Il respiro lo cambi quando vuoi. Il battito non lo comandi direttamente.", icona: "timone", roadmap: "R1.5" },
     cambia: { titolo: "Il battito cambia", testo: "Sale con il movimento e le emozioni, scende con il riposo.", icona: "battito", roadmap: "R1.3" },
     mioPolso: { titolo: "Il mio polso", testo: "{bpm} battiti al minuto, contati per 30 secondi × 2.", icona: "cuore", roadmap: "R1.2" },
-    sempre: { titolo: "Batte anche di notte", testo: "Il cuore non si ferma mai: di notte va più piano.", icona: "luna", roadmap: "R1.1" },
-    freno: { titolo: "Il freno del respiro", testo: "Espirare piano aiuta il cuore a rallentare. Un po', e non per tutti allo stesso modo.", icona: "vento", roadmap: "R1.6" },
+    sempre: { titolo: "Batte anche di notte", testo: "Il cuore non si ferma mai. Di notte va più piano.", icona: "luna", roadmap: "R1.1" },
+    freno: { titolo: "Il freno del respiro", testo: "Buttare fuori l'aria piano aiuta il cuore a rallentare un po'. Non funziona uguale per tutti.", icona: "vento", roadmap: "R1.6" },
     riposo: { titolo: "Il riposo è un diritto", testo: "Anche gli eroi devono riposare. Dichiarazione universale, articolo 24.", icona: "luna", roadmap: "M1.6" },
     casa: { titolo: "Tornare a casa", testo: "Ognuno ha diritto di tornare nel proprio paese. Dichiarazione universale, articolo 13.", icona: "casa", roadmap: "D13" },
     oroPorto: { titolo: "Carta d'oro: il porto", testo: "Tre pezzi trovati tra zattere e raffiche.", icona: "barca", roadmap: "★4", oro: true },

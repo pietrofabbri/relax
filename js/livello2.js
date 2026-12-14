@@ -1642,7 +1642,9 @@
       posiziona(progressi.tappa || "eolo");
     },
 
-    inizia: function () {
+    /* opz.solo: gioca solo la tappa scelta (per provare il gioco con calma) */
+    inizia: function (opz) {
+      opz = opz || {};
       var tappa = progressi.tappa;
       var sequenza = { eolo: tappaEolo, otre: tappaOtre, porto: tappaPorto, respiro: tappaRespiro, timone: tappaTimone,
         battito: tappaBattito, sonno: tappaSonno, tempesta: tappaTempesta, rifiuto: tappaRifiuto, piano: tappaPiano };
@@ -1651,7 +1653,9 @@
       var inizio = tappa ? Promise.resolve() : window.Storia.prologo(T.prologo);
       S.mostra();
       document.getElementById("inventario").classList.add("nascosto");
-      return ORDINE.slice(Math.max(0, da)).reduce(function (pr, nome) {
+      var scelte = ORDINE.slice(Math.max(0, da));
+      if (opz.solo) scelte = scelte.slice(0, 1);
+      return scelte.reduce(function (pr, nome) {
         return pr.then(function () {
           document.getElementById("num-capitolo").textContent = ORDINE.indexOf(nome) + 1;
           return S.sipario(null, null, null, undefined, undefined, function () { return window.Storia.capitolo(nome); });
@@ -1665,6 +1669,14 @@
     },
 
     obiettiviTotali: function () { return Object.keys(MASSIMI).length * 3; },
+
+    /* solo una prova platform, per provarla con calma */
+    provaSola: function (nome) {
+      var ORO = { porto: "oroPorto", scogli: "oroScogli", tempesta: "oroTempesta" };
+      if (!ORO[nome]) return Promise.resolve();
+      S.mostra();
+      return prova(nome, ORO[nome], function () { saliABordo(); });
+    },
 
     /*
      * Sfida di classe: da proiettare. Tutta la classe respira insieme seguendo il grande cerchio

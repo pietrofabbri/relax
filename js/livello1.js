@@ -1450,7 +1450,9 @@
       ripristinaFiori();
     },
 
-    inizia: function () {
+    /* opz.solo: gioca solo la tappa scelta (per provare il gioco con calma) */
+    inizia: function (opz) {
+      opz = opz || {};
       var tappa = progressi.tappa;
       var sequenza = { segui: tappaSegui, animali: tappaAnimali, corsa: tappaCorsa, cocchi: tappaCocchi, cerva: tappaCerva,
         fuoco: tappaFuoco, calore: tappaCalore, misura: tappaMisura, alba: tappaAlba };
@@ -1462,7 +1464,9 @@
       S.mostraInventario();
       ["bastone", "mantello", "scudo"].forEach(function (k) { if (hayy.equip[k]) S.oggetto(k === "mantello" ? "foglia" : k, true); });
       if (progressi.grotta) S.oggetto("fuoco", true);
-      return ordine.slice(Math.max(0, da)).reduce(function (pr, nome) {
+      var scelte = ordine.slice(Math.max(0, da));
+      if (opz.solo) scelte = scelte.slice(0, 1);
+      return scelte.reduce(function (pr, nome) {
         return pr.then(function () {
           document.getElementById("num-capitolo").textContent = ordine.indexOf(nome) + 1;
           return S.sipario(null, null, null, undefined, undefined, function () { return window.Storia.capitolo(nome); });
@@ -1476,6 +1480,17 @@
     },
 
     obiettiviTotali: function () { return Object.keys(MASSIMI).length * 3; },
+
+    /* solo una prova platform, per provarla con calma */
+    provaSola: function (nome) {
+      var PROVE = { bosco: ["oroBosco", 2720], scogliera: ["oroScogliera", 2900], notte: ["oroNotte", 3500] };
+      var p = PROVE[nome];
+      if (!p) return Promise.resolve();
+      S.mostra();
+      hayy.equip = progressi.equip || { bastone: true, mantello: true, scudo: true };
+      if (nome === "notte") { hayy.equip.fuoco = false; M.ora(3); }
+      return prova(nome, p[0], p[1]);
+    },
 
     /* Solo per i test automatici */
     debug: function () {
