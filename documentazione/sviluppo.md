@@ -55,6 +55,10 @@ Torna a: [documentazione](README.md) · [presentazione del progetto](../README.m
 | `strumenti/prestazioni.py` | Fotogrammi al secondo con la CPU 4 volte più lenta, scena per scena |
 | `strumenti/kit_prova.py` | Crea il kit da stampare per la prova con i ragazzi (`documentazione/prova-ragazzi/kit-prova.pdf`) |
 | `strumenti/bot2.py` | Il giocatore automatico del livello 2 (usato da `collaudo.py`) |
+| `strumenti/estrai_testi.js` | Scrive tutte le frasi del gioco in un unico elenco JSON (`node strumenti/estrai_testi.js > testi.json`) |
+| `strumenti/analisi_didattica.py` | Leggibilità (Gulpease) per capitolo, parole e schermate, posizione della risposta giusta, concetti per capitolo → `documentazione/verifica/analisi.md` (usa `collaudo/risultati.json`) |
+| `strumenti/accessibilita.py` | Sul gioco vero, su due telefoni piccoli: misura dei bottoni, testo più piccolo, contrasto WCAG → `documentazione/verifica/accessibilita.json` |
+| `strumenti/linguaggio.py` | Cerca esclamazioni, maiuscole urlate, parole enfatiche, superlativi, formule da testo generato, frasi lunghe → `documentazione/verifica/linguaggio.md` |
 
 ## Il fondale: il disegno del ragazzo
 

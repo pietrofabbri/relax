@@ -1071,7 +1071,9 @@
           if (st.riposo <= 0) {
             st.riposo = 4; st.riposi++;
             Mt("riposa");
-            M.scritta(D.euriloco, M.camera.x + vw / 2, 380, { dim: 48, colore: "#cfe6ff", vita: 2 });
+            /* la prima volta si dice che nel libro non succede; poi basta il nome */
+            M.scritta(st.detto ? D.eurilocoBreve : D.euriloco, M.camera.x + vw / 2, 380, { dim: st.detto ? 48 : 40, colore: "#cfe6ff", vita: st.detto ? 2 : 4 });
+            st.detto = true;
             if (st.riposi <= 3) S.premio(40, M.camera.x + vw - 200, 600, D.riposato, { colore: "#c9b6ff" });
             window.Suoni.ding(3);
           }

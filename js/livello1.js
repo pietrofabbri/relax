@@ -140,7 +140,7 @@
       M.emetti("polvere", an.capra.x, SUOLO, 12, { dispersione: 260 }); scopri("capra", an.capra.x, SUOLO - 120); return;
     }
     if (su(an.uccello.x, SUOLO - 140, 100)) {
-      mondo.salti.uccello = 0.7; Su.whoosh(); M.scritta("CIP CIP!", an.uccello.x, SUOLO - 320, { dim: 50, colore: "#fff", vita: 1 });
+      mondo.salti.uccello = 0.7; Su.whoosh(); M.scritta("cip cip", an.uccello.x, SUOLO - 320, { dim: 50, colore: "#fff", vita: 1 });
       M.emetti("foglia", an.uccello.x, SUOLO - 150, 14, { dispersione: 380, vy: -200, colori: [[250, 250, 255], [210, 220, 240]] }); scopri("uccello", an.uccello.x, SUOLO - 160); return;
     }
     if (su(an.tartaruga.x, SUOLO - 30, 100, 70)) {
@@ -1102,19 +1102,27 @@
     hayy.equip.bastone = false;
     ripristinaFiori();
     M.ora(3, 5);
-    return attendi(1500).then(function () {
-      /* il fulmine */
-      var lampo = document.getElementById("lampo");
-      lampo.classList.add("acceso");
-      setTimeout(function () { lampo.classList.remove("acceso"); }, 180);
-      M.lampo([235, 240, 255], 1);
-      M.scuoti(34, 0.8);
-      M.zoom(1.18, 1.4, { x: mondo.canneX, y: SUOLO - 200 });
-      window.Suoni.tuono();
-      setTimeout(function () { window.Suoni.fiammata(); }, 250);
+    return attendi(1200).then(function () {
+      /*
+       * Come nel libro di Ibn Tufayl: il vento sfrega tra loro le canne secche
+       * finché fanno fumo, poi scintille, poi prendono fuoco.
+       */
+      window.Suoni.vento();
+      M.zoom(1.12, 3.4, { x: mondo.canneX, y: SUOLO - 200 });
+      M.emetti("foglia", mondo.canneX - 500, SUOLO - 260, 30, { vx: 420, dispersione: 160, colori: [[214, 196, 140]] });
+      return attendi(900);
+    }).then(function () {
+      M.emetti("fumo", mondo.canneX, SUOLO - 180, 14, { vy: -60, dispersione: 120 });
+      return attendi(900);
+    }).then(function () {
+      M.emetti("scintilla", mondo.canneX, SUOLO - 200, 24, { dispersione: 260 });
+      return attendi(600);
+    }).then(function () {
+      window.Suoni.fiammata();
       mondo.canneFuoco = true;
-      M.emetti("scintilla", mondo.canneX, SUOLO - 200, 80, { dispersione: 700 });
-      M.emetti("brace", mondo.canneX, SUOLO - 260, 40, { vy: -600, dispersione: 600 });
+      M.scuoti(8, 0.3);
+      M.emetti("scintilla", mondo.canneX, SUOLO - 200, 60, { dispersione: 500 });
+      M.emetti("brace", mondo.canneX, SUOLO - 260, 30, { vy: -500, dispersione: 500 });
       return Did.mostra(D.fulmine);
     }).then(accendi);
 

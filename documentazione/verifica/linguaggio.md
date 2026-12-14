@@ -1,0 +1,46 @@
+# Controllo del linguaggio
+
+Generato da `strumenti/linguaggio.py`.
+
+Testi esaminati: 887. Esclamazioni in tutto: 1.
+
+| Tipo | Quante |
+|---|---|
+| formula «parola | 12 |
+| puntini | 11 |
+| enfasi | 5 |
+| maiuscole | 1 |
+| superlativo | 1 |
+
+## Segnalazioni
+
+- `impostazioni.preparo` «Preparo il disegno…» → puntini
+- `avventura.risultato` «Prova superata» → enfasi: superata
+- `avventura.record` «record {t} s» → enfasi: record
+- `avventura.nuovoRecord` «Nuovo record» → enfasi: record
+- `livello1.capitoli.segui.domanda.testo` «Hayy cresce senza persone intorno. Che cosa NON potrà mai scoprire da solo, solo guardando?» → maiuscole: NON
+- `livello1.capitoli.corsa.domanda.testo` «Hayy corre in salita con un sasso pesante in mano. Rispetto alla corsa senza sasso, il fiato finisce…» → puntini
+- `livello1.d.indovinaCorsa` «Se Hayy corre, il cuore…» → puntini
+- `livello1.d.indovinaCuore` «Dopo una grande emozione, il cuore si calma…» → puntini
+- `livello1.d.indovinaFuoco` «Per bruciare, il fuoco ha bisogno di…» → puntini
+- `livello1.spiegazioni.insieme.domanda.opzioni.0` «hanno poco ossigeno: il sangue non lo porta» → formula «parola: spiegazione»
+- `livello1.spiegazioni.veloci.domanda.aiuto` «Guarda la barra: quale pezzo è il più lungo?» → formula «parola: spiegazione»
+- `livello1.spiegazioni.cuore.domanda.aiuto` «100.000 al giorno. Un anno ha 365 giorni. Poi per 10…» → puntini
+- `livello1.pagine.lenti.titolo` «Ormoni: messaggi lenti» → formula «parola: spiegazione»
+- `livello1.pagine.oroBosco.titolo` «Carta d'oro: il bosco» → formula «parola: spiegazione»
+- `livello1.pagine.oroScogliera.titolo` «Carta d'oro: la scogliera» → formula «parola: spiegazione»
+- `livello1.pagine.oroNotte.titolo` «Carta d'oro: i fuochi» → formula «parola: spiegazione»
+- `livello1.finale.prossimo` «Prossima storia: Ulisse e il mare dei venti» → formula «parola: spiegazione»
+- `livello2.capitoli.battito.libro.0` «Ulisse è stanchissimo» → superlativo: stanchissimo
+- `livello2.d.eroiRiposo` «Anche gli eroi riposano.» → enfasi: eroi
+- `livello2.d.compagni` «I compagni guardano l'otre…» → puntini
+- `livello2.d.indovinaCompagni` ««Scusa, Ulisse.» E lui…» → puntini
+- `livello2.d.camFermo` «Resta fermo…» → puntini
+- `livello2.d.micSilenzio` «Silenzio…» → puntini
+- `livello2.spiegazioni.sempre.domanda.aiuto` «Per chi lavora il cuore? Per i muscoli che si muovono…» → puntini
+- `livello2.pagine.riposo.testo` «Anche gli eroi devono riposare. Dichiarazione universale, articolo 24.» → enfasi: eroi
+- `livello2.pagine.oroPorto.titolo` «Carta d'oro: il porto» → formula «parola: spiegazione»
+- `livello2.pagine.oroScogli.titolo` «Carta d'oro: gli scogli» → formula «parola: spiegazione»
+- `livello2.pagine.oroTempesta.titolo` «Carta d'oro: la tempesta» → formula «parola: spiegazione»
+- `livello2.finale.prossimo` «Prossima storia: in arrivo» → formula «parola: spiegazione»
+- `pannello.js:70` «Respira: testo mancante in un racconto» → formula «parola: spiegazione»

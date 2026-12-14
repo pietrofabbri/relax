@@ -1,0 +1,253 @@
+{
+ "conteggi": {
+  "esclamazioni": 1,
+  "stringhe": 887,
+  "puntini": 11,
+  "enfasi": 5,
+  "maiuscole": 1,
+  "formula «parola": 12,
+  "superlativo": 1
+ },
+ "segnalazioni": [
+  {
+   "gruppo": "testi",
+   "chiave": "impostazioni.preparo",
+   "testo": "Preparo il disegno…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "avventura.risultato",
+   "testo": "Prova superata",
+   "note": [
+    "enfasi: superata"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "avventura.record",
+   "testo": "record {t} s",
+   "note": [
+    "enfasi: record"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "avventura.nuovoRecord",
+   "testo": "Nuovo record",
+   "note": [
+    "enfasi: record"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.capitoli.segui.domanda.testo",
+   "testo": "Hayy cresce senza persone intorno. Che cosa NON potrà mai scoprire da solo, solo guardando?",
+   "note": [
+    "maiuscole: NON"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.capitoli.corsa.domanda.testo",
+   "testo": "Hayy corre in salita con un sasso pesante in mano. Rispetto alla corsa senza sasso, il fiato finisce…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.d.indovinaCorsa",
+   "testo": "Se Hayy corre, il cuore…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.d.indovinaCuore",
+   "testo": "Dopo una grande emozione, il cuore si calma…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.d.indovinaFuoco",
+   "testo": "Per bruciare, il fuoco ha bisogno di…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.spiegazioni.insieme.domanda.opzioni.0",
+   "testo": "hanno poco ossigeno: il sangue non lo porta",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.spiegazioni.veloci.domanda.aiuto",
+   "testo": "Guarda la barra: quale pezzo è il più lungo?",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.spiegazioni.cuore.domanda.aiuto",
+   "testo": "100.000 al giorno. Un anno ha 365 giorni. Poi per 10…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.pagine.lenti.titolo",
+   "testo": "Ormoni: messaggi lenti",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.pagine.oroBosco.titolo",
+   "testo": "Carta d'oro: il bosco",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.pagine.oroScogliera.titolo",
+   "testo": "Carta d'oro: la scogliera",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.pagine.oroNotte.titolo",
+   "testo": "Carta d'oro: i fuochi",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.finale.prossimo",
+   "testo": "Prossima storia: Ulisse e il mare dei venti",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.capitoli.battito.libro.0",
+   "testo": "Ulisse è stanchissimo",
+   "note": [
+    "superlativo: stanchissimo"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.d.eroiRiposo",
+   "testo": "Anche gli eroi riposano.",
+   "note": [
+    "enfasi: eroi"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.d.compagni",
+   "testo": "I compagni guardano l'otre…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.d.indovinaCompagni",
+   "testo": "«Scusa, Ulisse.» E lui…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.d.camFermo",
+   "testo": "Resta fermo…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.d.micSilenzio",
+   "testo": "Silenzio…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.spiegazioni.sempre.domanda.aiuto",
+   "testo": "Per chi lavora il cuore? Per i muscoli che si muovono…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.pagine.riposo.testo",
+   "testo": "Anche gli eroi devono riposare. Dichiarazione universale, articolo 24.",
+   "note": [
+    "enfasi: eroi"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.pagine.oroPorto.titolo",
+   "testo": "Carta d'oro: il porto",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.pagine.oroScogli.titolo",
+   "testo": "Carta d'oro: gli scogli",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.pagine.oroTempesta.titolo",
+   "testo": "Carta d'oro: la tempesta",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.finale.prossimo",
+   "testo": "Prossima storia: in arrivo",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "codice",
+   "chiave": "pannello.js:70",
+   "testo": "Respira: testo mancante in un racconto",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  }
+ ]
+}

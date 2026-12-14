@@ -45,8 +45,12 @@
     dove.appendChild(box);
     var scelte = box.querySelector(".dl-scelte");
     var errori = 0;
+    /* l'ordine delle risposte cambia ogni volta: la posizione non deve suggerire quella giusta */
+    var ordine = d.opzioni.map(function (op, i) { return i; });
+    for (var k = ordine.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = ordine[k]; ordine[k] = ordine[j]; ordine[j] = t; }
     return new Promise(function (fatto) {
-      d.opzioni.forEach(function (op, i) {
+      ordine.forEach(function (i) {
+        var op = d.opzioni[i];
         var b = document.createElement("button");
         b.className = "dl-scelta";
         b.innerHTML = formatta(op);

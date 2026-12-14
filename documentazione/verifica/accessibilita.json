@@ -1,0 +1,1250 @@
+{
+ "sintesi": {
+  "bottoni_sotto_44": [],
+  "bottoni_sotto_24": [],
+  "bottoni_senza_nome": [],
+  "testo_min_px": 13,
+  "testi_sotto_12px": [],
+  "contrasto_basso": [],
+  "testi_misurati": 110,
+  "testi_su_tela": 0
+ },
+ "schermate": [
+  {
+   "schermata": "titolo",
+   "telefono": [
+    667,
+    375
+   ],
+   "bottoni": [
+    {
+     "testo": "Impostazioni",
+     "w": 164,
+     "h": 55,
+     "etichetta": true
+    },
+    {
+     "testo": "Sfida di classe",
+     "w": 179,
+     "h": 55,
+     "etichetta": true
+    },
+    {
+     "testo": "Gioca",
+     "w": 199,
+     "h": 57,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "Storie antiche per scoprire come funzion",
+     "px": 20,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Questo è un gioco e non cura niente. Il ",
+     "px": 13,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Impostazioni",
+     "px": 18.1,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Sfida di classe",
+     "px": 18.1,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Gioca",
+     "px": 25.7,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    }
+   ]
+  },
+  {
+   "schermata": "impostazioni",
+   "telefono": [
+    667,
+    375
+   ],
+   "bottoni": [
+    {
+     "testo": "Scegli le foto",
+     "w": 164,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Copia il mio codice",
+     "w": 218,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Usa un codice",
+     "w": 174,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Chiudi",
+     "w": 104,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "Impostazioni",
+     "px": 24.7,
+     "contrasto": 4.4,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Testo grande",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Lettura ad alta voce",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Suoni",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Vibrazione col battito",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Soffio col microfono (non registra nient",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Meno movimento",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Mondo a colori (invece che a inchiostro)",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Il tuo disegno come fondale",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Scegli le foto",
+     "px": 18.1,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Fotografa i fogli dall'alto, con buona l",
+     "px": 15.2,
+     "contrasto": 6.4,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Codice di salvataggio",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Copia il mio codice",
+     "px": 18.1,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Usa un codice",
+     "px": 18.1,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Serve per continuare su un altro telefon",
+     "px": 15.2,
+     "contrasto": 6.4,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Chiudi",
+     "px": 18.1,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    }
+   ]
+  },
+  {
+   "schermata": "scheda capitolo",
+   "telefono": [
+    667,
+    375
+   ],
+   "bottoni": [
+    {
+     "testo": "3",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Album delle scoperte",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Impostazioni",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "10",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "CAPITOLO 3 / 9",
+     "px": 15.2,
+     "contrasto": 5.4,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Forte e veloce",
+     "px": 27.6,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "NEL LIBRO",
+     "px": 14.1,
+     "contrasto": 6.3,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Hayy diventa grande e forte.",
+     "px": 16.7,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "SEI QUI",
+     "px": 13,
+     "contrasto": 5.4,
+     "grande": false,
+     "sfondo": "pieno"
+    }
+   ]
+  },
+  {
+   "schermata": "domanda",
+   "telefono": [
+    667,
+    375
+   ],
+   "bottoni": [
+    {
+     "testo": "uguale, si corre allo stesso m",
+     "w": 199,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "prima, perché gambe e braccia ",
+     "w": 199,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "dopo, perché il sasso dà la sp",
+     "w": 199,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "3",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Album delle scoperte",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Impostazioni",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "10",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Forte e veloce",
+     "px": 24.7,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Hayy corre in salita con un sasso pesant",
+     "px": 18.1,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "uguale, si corre allo stesso modo",
+     "px": 13.7,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "prima, perché gambe e braccia fanno più ",
+     "px": 13.7,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "dopo, perché il sasso dà la spinta",
+     "px": 13.7,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "SEI QUI",
+     "px": 13,
+     "contrasto": 5.4,
+     "grande": false,
+     "sfondo": "pieno"
+    }
+   ]
+  },
+  {
+   "schermata": "fumetto",
+   "telefono": [
+    667,
+    375
+   ],
+   "bottoni": [
+    {
+     "testo": "3",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Album delle scoperte",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Impostazioni",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "70",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Trova i 3 pezzi di carta.",
+     "px": 21.3,
+     "contrasto": 14.7,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "3 pezzi di carta",
+     "px": 21.3,
+     "contrasto": 5,
+     "grande": true,
+     "sfondo": "pieno"
+    }
+   ]
+  },
+  {
+   "schermata": "comandi prova",
+   "telefono": [
+    667,
+    375
+   ],
+   "bottoni": [
+    {
+     "testo": "Sinistra",
+     "w": 64,
+     "h": 64,
+     "etichetta": true
+    },
+    {
+     "testo": "Destra",
+     "w": 64,
+     "h": 64,
+     "etichetta": true
+    },
+    {
+     "testo": "Bastone",
+     "w": 64,
+     "h": 64,
+     "etichetta": true
+    },
+    {
+     "testo": "Salta",
+     "w": 71,
+     "h": 71,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "70",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Trova i 3 pezzi di carta.",
+     "px": 21.3,
+     "contrasto": 14.7,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "3 pezzi di carta",
+     "px": 21.3,
+     "contrasto": 5,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "0:01",
+     "px": 20,
+     "contrasto": 14.3,
+     "grande": true,
+     "sfondo": "pieno"
+    }
+   ]
+  },
+  {
+   "schermata": "spiegazione",
+   "telefono": [
+    667,
+    375
+   ],
+   "bottoni": [
+    {
+     "testo": "3",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Album delle scoperte",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Impostazioni",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "77",
+     "px": 21.9,
+     "contrasto": 13.3,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "simulato",
+     "px": 13,
+     "contrasto": 13.3,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "70",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "PAROLA NUOVA",
+     "px": 13.7,
+     "contrasto": 11.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "zuccheri",
+     "px": 19.4,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "frutta",
+     "px": 22,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "pane",
+     "px": 22,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "miele",
+     "px": 22,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "zuccheri",
+     "px": 30,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "muscoli",
+     "px": 24,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "energia",
+     "px": 24,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Nel cibo ci sono gli zuccheri.\nDanno ene",
+     "px": 24.7,
+     "contrasto": 15,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "zuccheri",
+     "px": 24.7,
+     "contrasto": 5.1,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Riposa, e tutto torna calmo.",
+     "px": 21.3,
+     "contrasto": 14.7,
+     "grande": true,
+     "sfondo": "pieno"
+    }
+   ]
+  },
+  {
+   "schermata": "titolo",
+   "telefono": [
+    844,
+    390
+   ],
+   "bottoni": [
+    {
+     "testo": "Impostazioni",
+     "w": 164,
+     "h": 55,
+     "etichetta": true
+    },
+    {
+     "testo": "Sfida di classe",
+     "w": 179,
+     "h": 55,
+     "etichetta": true
+    },
+    {
+     "testo": "Gioca",
+     "w": 199,
+     "h": 57,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "Storie antiche per scoprire come funzion",
+     "px": 20,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Questo è un gioco e non cura niente. Il ",
+     "px": 13,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Impostazioni",
+     "px": 18.1,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Sfida di classe",
+     "px": 18.1,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Gioca",
+     "px": 25.7,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    }
+   ]
+  },
+  {
+   "schermata": "impostazioni",
+   "telefono": [
+    844,
+    390
+   ],
+   "bottoni": [
+    {
+     "testo": "Scegli le foto",
+     "w": 164,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Copia il mio codice",
+     "w": 218,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Usa un codice",
+     "w": 174,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Chiudi",
+     "w": 104,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "Impostazioni",
+     "px": 24.7,
+     "contrasto": 4.4,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Testo grande",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Lettura ad alta voce",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Suoni",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Vibrazione col battito",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Soffio col microfono (non registra nient",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Meno movimento",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Mondo a colori (invece che a inchiostro)",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Il tuo disegno come fondale",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Scegli le foto",
+     "px": 18.1,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Fotografa i fogli dall'alto, con buona l",
+     "px": 15.2,
+     "contrasto": 6.4,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Codice di salvataggio",
+     "px": 19,
+     "contrasto": 13.1,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Copia il mio codice",
+     "px": 18.1,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Usa un codice",
+     "px": 18.1,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Serve per continuare su un altro telefon",
+     "px": 15.2,
+     "contrasto": 6.4,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Chiudi",
+     "px": 18.1,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    }
+   ]
+  },
+  {
+   "schermata": "scheda capitolo",
+   "telefono": [
+    844,
+    390
+   ],
+   "bottoni": [
+    {
+     "testo": "3",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Album delle scoperte",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Impostazioni",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "10",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "CAPITOLO 3 / 9",
+     "px": 15.2,
+     "contrasto": 5.4,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Forte e veloce",
+     "px": 27.6,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "NEL LIBRO",
+     "px": 14.1,
+     "contrasto": 6.3,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Hayy diventa grande e forte.",
+     "px": 16.7,
+     "contrasto": 13.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "SEI QUI",
+     "px": 13,
+     "contrasto": 5.4,
+     "grande": false,
+     "sfondo": "pieno"
+    }
+   ]
+  },
+  {
+   "schermata": "domanda",
+   "telefono": [
+    844,
+    390
+   ],
+   "bottoni": [
+    {
+     "testo": "prima, perché gambe e braccia ",
+     "w": 149,
+     "h": 64,
+     "etichetta": true
+    },
+    {
+     "testo": "dopo, perché il sasso dà la sp",
+     "w": 149,
+     "h": 64,
+     "etichetta": true
+    },
+    {
+     "testo": "uguale, si corre allo stesso m",
+     "w": 149,
+     "h": 64,
+     "etichetta": true
+    },
+    {
+     "testo": "3",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Album delle scoperte",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Impostazioni",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "10",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Forte e veloce",
+     "px": 24.7,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Hayy corre in salita con un sasso pesant",
+     "px": 18.1,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "prima, perché gambe e braccia fanno più ",
+     "px": 13.7,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "dopo, perché il sasso dà la spinta",
+     "px": 13.7,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "uguale, si corre allo stesso modo",
+     "px": 13.7,
+     "contrasto": null,
+     "grande": false,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "SEI QUI",
+     "px": 13,
+     "contrasto": 5.4,
+     "grande": false,
+     "sfondo": "pieno"
+    }
+   ]
+  },
+  {
+   "schermata": "fumetto",
+   "telefono": [
+    844,
+    390
+   ],
+   "bottoni": [
+    {
+     "testo": "3",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Album delle scoperte",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Impostazioni",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "120",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Trova i 3 pezzi di carta.",
+     "px": 21.3,
+     "contrasto": 14.7,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "3 pezzi di carta",
+     "px": 21.3,
+     "contrasto": 5,
+     "grande": true,
+     "sfondo": "pieno"
+    }
+   ]
+  },
+  {
+   "schermata": "comandi prova",
+   "telefono": [
+    844,
+    390
+   ],
+   "bottoni": [
+    {
+     "testo": "Sinistra",
+     "w": 64,
+     "h": 64,
+     "etichetta": true
+    },
+    {
+     "testo": "Destra",
+     "w": 64,
+     "h": 64,
+     "etichetta": true
+    },
+    {
+     "testo": "Bastone",
+     "w": 64,
+     "h": 64,
+     "etichetta": true
+    },
+    {
+     "testo": "Salta",
+     "w": 74,
+     "h": 74,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "120",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Trova i 3 pezzi di carta.",
+     "px": 21.3,
+     "contrasto": 14.7,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "3 pezzi di carta",
+     "px": 21.3,
+     "contrasto": 5,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "0:01",
+     "px": 20,
+     "contrasto": 14.3,
+     "grande": true,
+     "sfondo": "pieno"
+    }
+   ]
+  },
+  {
+   "schermata": "spiegazione",
+   "telefono": [
+    844,
+    390
+   ],
+   "bottoni": [
+    {
+     "testo": "3",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Album delle scoperte",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    },
+    {
+     "testo": "Impostazioni",
+     "w": 48,
+     "h": 48,
+     "etichetta": true
+    }
+   ],
+   "testi": [
+    {
+     "testo": "77",
+     "px": 21.9,
+     "contrasto": 13.3,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "simulato",
+     "px": 13,
+     "contrasto": 13.3,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "120",
+     "px": 19,
+     "contrasto": 10.6,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "PAROLA NUOVA",
+     "px": 13.7,
+     "contrasto": 11.1,
+     "grande": false,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "zuccheri",
+     "px": 19.4,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "frutta",
+     "px": 22,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "pane",
+     "px": 22,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "miele",
+     "px": 22,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "zuccheri",
+     "px": 30,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "muscoli",
+     "px": 24,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "energia",
+     "px": 24,
+     "contrasto": null,
+     "grande": true,
+     "sfondo": "immagine"
+    },
+    {
+     "testo": "Nel cibo ci sono gli zuccheri.\nDanno ene",
+     "px": 24.7,
+     "contrasto": 15,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "zuccheri",
+     "px": 24.7,
+     "contrasto": 5.1,
+     "grande": true,
+     "sfondo": "pieno"
+    },
+    {
+     "testo": "Riposa, e tutto torna calmo.",
+     "px": 21.3,
+     "contrasto": 14.7,
+     "grande": true,
+     "sfondo": "pieno"
+    }
+   ]
+  }
+ ]
+}

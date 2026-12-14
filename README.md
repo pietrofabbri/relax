@@ -128,6 +128,7 @@ Le presentazioni sono private finché non vengono condivise dal proprietario.
 - [ ] Scegliere con il ragazzo i nomi dei livelli
 - [ ] Sostituire i disegni provvisori con le scansioni del ragazzo
 - [ ] Roadmap v3: tutti i passi riscritti in linguaggio per dodicenni
+- [x] Verifica scientifica, didattica e narrativa con fonti, e correzioni (versione 16): [verifica](documentazione/verifica/verifica.md)
 - [ ] Revisione scientifica e storica da parte dei docenti
 - [ ] Scegliere una licenza per il codice e per i contenuti
 

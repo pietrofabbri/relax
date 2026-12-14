@@ -56,6 +56,9 @@ Mano che guida in ogni minigioco, testi che vanno avanti solo col dito, minigioc
 ### Festa, luce e sfida (versione 15)
 Fuochi d'artificio veri, punti che volano nel contatore, raggi di sole e pulviscolo, eroe che si schiaccia e si allunga, catena di semi, cronometro e record per ogni prova: dettagli in `documentazione/sviluppo.md`, «Festa, luce e sfida».
 
+### Verifica scientifica, didattica e narrativa (versione 16)
+Controllo di scienza, storia, gradualità, accessibilità e linguaggio, con fonti: `documentazione/verifica/verifica.md` (stesso testo del documento «Respira: verifica scientifica, didattica e narrativa» su claude.ai). Corretti: fuoco dalle canne sfregate dal vento (non da un fulmine, come nel libro), 6 punti di scienza, data dell'Odissea, domanda su Eolo, Euriloco al timone dichiarato come scelta del gioco, risposte in ordine casuale, linguaggio senza esclamazioni e maiuscole urlate, contrasto e misura del testo. Strumenti nuovi: `estrai_testi.js`, `analisi_didattica.py`, `accessibilita.py`, `linguaggio.py`. Da fare (in ordine): prova con una classe; una riga di spiegazione dopo la risposta giusta; alleggerire il capitolo dei cocchi; ripasso del livello 1 nel livello 2; opzione «più tempo».
+
 ### Collaudo automatico
 `python3 strumenti/collaudo.py` gioca i livelli da solo, fotografa, misura 26 voci e scrive la pagella «livello 2 contro livello 1» in `collaudo/rapporto.md` (dettagli in `documentazione/sviluppo.md`). Correzioni al livello 1 trovate dal collaudo: carta «Neuroni e riflessi» che usciva dallo schermo, numeri del filo della storia a 10 px, avviso iniziale troppo piccolo.
 

@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #battito .cuore { width: 24px; height: 22px; fill: var(--accento); animation: pulsa var(--periodo, 0.83s) infinite ease-out; transform-origin: 50% 60%; }
 body.movimento-ridotto #battito .cuore { animation: none; }
 #battito-numero { font-size: 1.15em; font-weight: bold; }
-.battito-etichetta { font-size: 0.62em; color: var(--chiaro-2); letter-spacing: 0.04em; }
+.battito-etichetta { font-size: max(13px, 0.62em); color: var(--chiaro-2); letter-spacing: 0.04em; }
 @keyframes pulsa { 0% { transform: scale(1); } 12% { transform: scale(1.25); } 24% { transform: scale(0.97); } 36% { transform: scale(1.1); } 60%, 100% { transform: scale(1); } }
 
 /* ---------- obiettivo ---------- */
@@ -188,7 +188,7 @@ body.movimento-ridotto #battito .cuore { animation: none; }
 #pannello h2 { margin: 0 0 10px; font-size: 1.3em; font-weight: normal; font-style: italic; }
 #pannello h2:empty { display: none; }
 #pannello-testo p { margin: 0 0 0.6em; line-height: 1.45; }
-#pannello-testo .piccolo { font-size: 0.78em; color: #7a6f63; }
+#pannello-testo .piccolo { font-size: 0.8em; color: #5f554b; }
 #pannello-testo .grande { font-size: 1.35em; line-height: 1.3; }
 #pannello-testo .centrato { text-align: center; }
 #pannello-testo .grande-numero { font-size: 3.4em; text-align: center; margin: 0.1em 0; font-variant-numeric: tabular-nums; color: var(--accento); }
@@ -561,14 +561,14 @@ body.movimento-ridotto #indovina .etichetta-indovina, body.movimento-ridotto #pu
 .cap-nastro {
   align-self: flex-start;
   font: 900 0.8em var(--gioco); letter-spacing: 0.14em; text-transform: uppercase;
-  background: #e5484d; color: #fff; padding: 4px 16px 4px 12px;
+  background: #c62f34; color: #fff; padding: 4px 16px 4px 12px;
   clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%);
   animation: scivola 0.4s ease-out backwards;
 }
 .cap-titolo { font: 900 2.1em/1.05 var(--gioco); margin: 0; color: #ffd86b; text-shadow: 0 4px 0 #c4421a; animation: scivola 0.45s ease-out 0.1s backwards; }
 @keyframes scivola { from { transform: translateX(-40px); opacity: 0; } }
 .cap-libro { background: #f6efe2; color: #2b2622; border-radius: 16px; padding: 8px 16px 8px; box-shadow: 0 6px 0 #c9b48e; }
-.etichetta-libro { display: flex; align-items: center; gap: 6px; font: 800 0.7em var(--gioco); text-transform: uppercase; letter-spacing: 0.1em; color: #8a6a44; }
+.etichetta-libro { display: flex; align-items: center; gap: 6px; font: 800 0.74em var(--gioco); text-transform: uppercase; letter-spacing: 0.1em; color: #6f5233; }
 .etichetta-libro .icona { width: 24px; height: 24px; }
 .cap-libro ul { margin: 4px 0 0; padding-left: 1.1em; font: 700 0.95em/1.3 var(--gioco); }
 .cap-libro li { animation: scivola 0.4s ease-out backwards; }
@@ -585,8 +585,8 @@ body.movimento-ridotto #indovina .etichetta-indovina, body.movimento-ridotto #pu
 .nodo.fatto .tondo-nodo { background: rgba(47,178,122,0.35); border-color: #2fb27a; }
 .nodo.attuale .tondo-nodo { width: 9vh; height: 9vh; background: #fff3d1; border-color: #ffd86b; box-shadow: 0 0 0 6px rgba(255,216,107,0.35), 0 0 30px rgba(255,216,107,0.7); animation: richiamo 1.2s ease-in-out infinite; }
 .nodo .num { font: 800 max(12px, 0.55em) var(--gioco); opacity: 0.7; margin-top: 2px; }
-.sei-qui { position: absolute; top: -3.4vh; white-space: nowrap; font: 900 max(12px, 0.6em) var(--gioco); text-transform: uppercase; letter-spacing: 0.08em; background: #e5484d; color: #fff; padding: 2px 8px; border-radius: 8px; }
-.sei-qui::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #e5484d; }
+.sei-qui { position: absolute; top: -3.4vh; white-space: nowrap; font: 900 max(13px, 0.6em) var(--gioco); text-transform: uppercase; letter-spacing: 0.08em; background: #c62f34; color: #fff; padding: 2px 8px; border-radius: 8px; }
+.sei-qui::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #c62f34; }
 .tratto { width: 2.6vw; height: 4px; background: rgba(255,255,255,0.25); border-radius: 2px; margin-bottom: 14px; }
 .tratto.fatto { background: #2fb27a; }
 #pannello .filo { padding-top: 30px; }

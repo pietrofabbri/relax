@@ -1,0 +1,875 @@
+{
+ "capitoli": {
+  "1:segui": {
+   "livello": 1,
+   "n": 1,
+   "tappa": "segui",
+   "schermate": 7,
+   "parole": 139,
+   "parole_per_schermata": 19.9,
+   "gulpease_media": 89.8,
+   "gulpease_min": 70.6,
+   "durata_bot_s": 18,
+   "gulpease_frasi": 96.2,
+   "frasi": 4
+  },
+  "1:animali": {
+   "livello": 1,
+   "n": 2,
+   "tappa": "animali",
+   "schermate": 15,
+   "parole": 239,
+   "parole_per_schermata": 15.9,
+   "gulpease_media": 83.5,
+   "gulpease_min": 53.6,
+   "durata_bot_s": 35,
+   "gulpease_frasi": 98.0,
+   "frasi": 11
+  },
+  "1:corsa": {
+   "livello": 1,
+   "n": 3,
+   "tappa": "corsa",
+   "schermate": 18,
+   "parole": 419,
+   "parole_per_schermata": 23.3,
+   "gulpease_media": 67.1,
+   "gulpease_min": 43.5,
+   "durata_bot_s": 61,
+   "gulpease_frasi": 94.1,
+   "frasi": 11
+  },
+  "1:cocchi": {
+   "livello": 1,
+   "n": 4,
+   "tappa": "cocchi",
+   "schermate": 23,
+   "parole": 635,
+   "parole_per_schermata": 27.6,
+   "gulpease_media": 65.5,
+   "gulpease_min": 43.3,
+   "durata_bot_s": 84,
+   "gulpease_frasi": 86.3,
+   "frasi": 16
+  },
+  "1:cerva": {
+   "livello": 1,
+   "n": 5,
+   "tappa": "cerva",
+   "schermate": 21,
+   "parole": 463,
+   "parole_per_schermata": 22.0,
+   "gulpease_media": 72.2,
+   "gulpease_min": 53.3,
+   "durata_bot_s": 71,
+   "gulpease_frasi": 95.4,
+   "frasi": 18
+  },
+  "1:fuoco": {
+   "livello": 1,
+   "n": 6,
+   "tappa": "fuoco",
+   "schermate": 8,
+   "parole": 161,
+   "parole_per_schermata": 20.1,
+   "gulpease_media": 80.3,
+   "gulpease_min": 59.5,
+   "durata_bot_s": 34,
+   "gulpease_frasi": 98.5,
+   "frasi": 8
+  },
+  "1:calore": {
+   "livello": 1,
+   "n": 7,
+   "tappa": "calore",
+   "schermate": 16,
+   "parole": 335,
+   "parole_per_schermata": 20.9,
+   "gulpease_media": 78.1,
+   "gulpease_min": 56.0,
+   "durata_bot_s": 52,
+   "gulpease_frasi": 101.2,
+   "frasi": 8
+  },
+  "1:misura": {
+   "livello": 1,
+   "n": 8,
+   "tappa": "misura",
+   "schermate": 37,
+   "parole": 261,
+   "parole_per_schermata": 7.1,
+   "gulpease_media": 100.9,
+   "gulpease_min": 69.0,
+   "durata_bot_s": 44,
+   "gulpease_frasi": 109.6,
+   "frasi": 5
+  },
+  "1:alba": {
+   "livello": 1,
+   "n": 9,
+   "tappa": "alba",
+   "schermate": 5,
+   "parole": 22,
+   "parole_per_schermata": 4.4,
+   "gulpease_media": 112.7,
+   "gulpease_min": 97.3,
+   "durata_bot_s": null,
+   "gulpease_frasi": 97.3,
+   "frasi": 1
+  },
+  "2:eolo": {
+   "livello": 2,
+   "n": 1,
+   "tappa": "eolo",
+   "schermate": 11,
+   "parole": 171,
+   "parole_per_schermata": 15.5,
+   "gulpease_media": 75.7,
+   "gulpease_min": 54.2,
+   "durata_bot_s": 34,
+   "gulpease_frasi": 89.3,
+   "frasi": 8
+  },
+  "2:otre": {
+   "livello": 2,
+   "n": 2,
+   "tappa": "otre",
+   "schermate": 17,
+   "parole": 314,
+   "parole_per_schermata": 18.5,
+   "gulpease_media": 76.5,
+   "gulpease_min": 47.9,
+   "durata_bot_s": 61,
+   "gulpease_frasi": 104.6,
+   "frasi": 9
+  },
+  "2:porto": {
+   "livello": 2,
+   "n": 3,
+   "tappa": "porto",
+   "schermate": 6,
+   "parole": 149,
+   "parole_per_schermata": 24.8,
+   "gulpease_media": 80.1,
+   "gulpease_min": 63.0,
+   "durata_bot_s": 23,
+   "gulpease_frasi": 84.7,
+   "frasi": 3
+  },
+  "2:respiro": {
+   "livello": 2,
+   "n": 4,
+   "tappa": "respiro",
+   "schermate": 14,
+   "parole": 251,
+   "parole_per_schermata": 17.9,
+   "gulpease_media": 77.7,
+   "gulpease_min": 52.3,
+   "durata_bot_s": 80,
+   "gulpease_frasi": 95.4,
+   "frasi": 14
+  },
+  "2:timone": {
+   "livello": 2,
+   "n": 5,
+   "tappa": "timone",
+   "schermate": 9,
+   "parole": 118,
+   "parole_per_schermata": 13.1,
+   "gulpease_media": 87.9,
+   "gulpease_min": 67.2,
+   "durata_bot_s": 66,
+   "gulpease_frasi": 109.9,
+   "frasi": 5
+  },
+  "2:battito": {
+   "livello": 2,
+   "n": 6,
+   "tappa": "battito",
+   "schermate": 17,
+   "parole": 363,
+   "parole_per_schermata": 21.4,
+   "gulpease_media": 68.5,
+   "gulpease_min": 54.8,
+   "durata_bot_s": 73,
+   "gulpease_frasi": 94.6,
+   "frasi": 10
+  },
+  "2:sonno": {
+   "livello": 2,
+   "n": 7,
+   "tappa": "sonno",
+   "schermate": 12,
+   "parole": 200,
+   "parole_per_schermata": 16.7,
+   "gulpease_media": 79.6,
+   "gulpease_min": 57.5,
+   "durata_bot_s": 45,
+   "gulpease_frasi": 99.5,
+   "frasi": 9
+  },
+  "2:tempesta": {
+   "livello": 2,
+   "n": 8,
+   "tappa": "tempesta",
+   "schermate": 7,
+   "parole": 156,
+   "parole_per_schermata": 22.3,
+   "gulpease_media": 84.6,
+   "gulpease_min": 65.8,
+   "durata_bot_s": 53,
+   "gulpease_frasi": 103.2,
+   "frasi": 5
+  },
+  "2:rifiuto": {
+   "livello": 2,
+   "n": 9,
+   "tappa": "rifiuto",
+   "schermate": 9,
+   "parole": 165,
+   "parole_per_schermata": 18.3,
+   "gulpease_media": 93.2,
+   "gulpease_min": 65.8,
+   "durata_bot_s": 51,
+   "gulpease_frasi": 99.6,
+   "frasi": 3
+  },
+  "2:piano": {
+   "livello": 2,
+   "n": 10,
+   "tappa": "piano",
+   "schermate": 12,
+   "parole": 271,
+   "parole_per_schermata": 22.6,
+   "gulpease_media": 69.7,
+   "gulpease_min": 53.1,
+   "durata_bot_s": null,
+   "gulpease_frasi": 83.2,
+   "frasi": 12
+  }
+ },
+ "schermate_difficili": [
+  {
+   "livello": 1,
+   "tappa": "cocchi",
+   "gulpease": 43.3,
+   "testo": "PAROLA NUOVA / cellula / corpo / pelle / cellule · come mattoncini /  / Il corpo è fatto di cellule, / pezzetti piccolissimi messi insieme come mattoncini. /  /"
+  },
+  {
+   "livello": 1,
+   "tappa": "corsa",
+   "gulpease": 43.5,
+   "testo": "Quando corri / muscoli / respiro / cuore / calore / sudore / tutto insieme / Se i polmoni respirassero veloci ma il cuore restasse lento, che cosa succederebbe "
+  },
+  {
+   "livello": 1,
+   "tappa": "corsa",
+   "gulpease": 44.1,
+   "testo": "Quando corri / muscoli / respiro / cuore / calore / sudore / tutto insieme / Se i polmoni respirassero veloci ma il cuore restasse lento, che cosa succederebbe "
+  },
+  {
+   "livello": 1,
+   "tappa": "cocchi",
+   "gulpease": 46.4,
+   "testo": "Come viaggiano i messaggi nei nervi / neurone / filo lungo / segnale elettrico / fino a 100 metri al secondo / sinapsi / passa una sostanza chimica /  / Il picc"
+  },
+  {
+   "livello": 2,
+   "tappa": "otre",
+   "gulpease": 47.9,
+   "testo": "Aria dentro, aria fuori / aria che entra / ossigeno / aria che esce / anidride carbonica / ancora un po' di ossigeno /  / Quando espiri esce l'anidride carbonic"
+  },
+  {
+   "livello": 1,
+   "tappa": "cocchi",
+   "gulpease": 49.3,
+   "testo": "Come viaggiano i messaggi nei nervi / neurone / filo lungo / segnale elettrico / fino a 100 metri al secondo /  / Dentro corre un segnale elettrico, / fino a 10"
+  },
+  {
+   "livello": 1,
+   "tappa": "cocchi",
+   "gulpease": 50.7,
+   "testo": "PAROLA NUOVA / millesimo di secondo / 1 secondo / 1000 millesimi / battito di ciglia ≈ 300 ms /  / Se dividi un secondo in 1000 pezzetti, / ogni pezzetto è un m"
+  },
+  {
+   "livello": 1,
+   "tappa": "corsa",
+   "gulpease": 52.3,
+   "testo": "Quando corri / polmoni / aria / cuore / ossigeno /  / I polmoni passano l'ossigeno al sangue. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 2,
+   "tappa": "respiro",
+   "gulpease": 52.3,
+   "testo": "Che cosa comandi tu / respiro / lo comandi tu / battito / non direttamente /  / Il respiro lo puoi cambiare quando vuoi. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 1,
+   "tappa": "cocchi",
+   "gulpease": 52.5,
+   "testo": "Come viaggiano i messaggi nei nervi / neurone / filo lungo /  / I nervi sono fatti di cellule lunghe / che si chiamano neuroni. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 1,
+   "tappa": "cocchi",
+   "gulpease": 53.0,
+   "testo": "Come viaggiano i messaggi nei nervi / occhio / nervo / cervello / nervo / mano / ≈ 0,2-0,3 secondi /  / Dall'occhio al cervello alla mano / ci vogliono circa 20"
+  },
+  {
+   "livello": 2,
+   "tappa": "otre",
+   "gulpease": 53.0,
+   "testo": "Aria dentro, aria fuori / aria che entra / ossigeno /  / Quando inspiri, entra l'ossigeno. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 2,
+   "tappa": "piano",
+   "gulpease": 53.1,
+   "testo": "Il freno del respiro / dentro / fuori, più piano / il cuore rallenta un po' / Dopo un litigio, quale respiro ti calma? / veloce e veloce / aria dentro piano e f"
+  },
+  {
+   "livello": 1,
+   "tappa": "cerva",
+   "gulpease": 53.3,
+   "testo": "Due strade per i messaggi / nervi / molto veloci / durano poco /  / I nervi portano messaggi veloci che durano poco. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 1,
+   "tappa": "cerva",
+   "gulpease": 53.3,
+   "testo": "Carta nuova / B1.4 / Ormoni: messaggi lenti / Gli ormoni, come l'adrenalina, viaggiano nel sangue e durano minuti. / Tocca per continuare"
+  },
+  {
+   "livello": 1,
+   "tappa": "animali",
+   "gulpease": 53.6,
+   "testo": "Come è fatto il corpo / cervello / pensa e comanda / polmoni / prendono l'aria / cuore / spinge il sangue / stomaco / digerisce / muscoli / muovono / I polmoni "
+  },
+  {
+   "livello": 2,
+   "tappa": "piano",
+   "gulpease": 53.7,
+   "testo": "Il freno del respiro / dentro / fuori, più piano / il cuore rallenta un po' / Dopo un litigio, quale respiro ti calma? / veloce e veloce / aria dentro piano e f"
+  },
+  {
+   "livello": 1,
+   "tappa": "cocchi",
+   "gulpease": 54.0,
+   "testo": "Come viaggiano i messaggi nei nervi / viaggio nei nervi / il cervello capisce e decide / il muscolo si muove / in tutto ≈ 0,2-0,3 secondi /  / Il tempo più lung"
+  },
+  {
+   "livello": 2,
+   "tappa": "eolo",
+   "gulpease": 54.2,
+   "testo": "Persone di fiducia / paura / persone di fiducia /  / Stare con una persona di fiducia / aiuta la paura a scendere. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 2,
+   "tappa": "battito",
+   "gulpease": 54.8,
+   "testo": "Contare il battito / polso / 30 secondi / × 2 / Perché non contare 10 secondi, poi fare per 6? / anche l'errore diventa 6 volte più grande / in 10 secondi non b"
+  },
+  {
+   "livello": 2,
+   "tappa": "battito",
+   "gulpease": 55.0,
+   "testo": "Il battito cambia / battiti al minuto / fermo / remi / riposi /  / Scende quando riposi. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 2,
+   "tappa": "battito",
+   "gulpease": 55.7,
+   "testo": "Contare il battito / polso / 30 secondi / × 2 / Perché non contare 10 secondi, poi fare per 6? / anche l'errore diventa 6 volte più grande / in 10 secondi non b"
+  },
+  {
+   "livello": 2,
+   "tappa": "otre",
+   "gulpease": 55.9,
+   "testo": "Aria dentro, aria fuori / aria che entra / ossigeno / aria che esce / anidride carbonica / ancora un po' di ossigeno / Nel soccorso si soffia aria in bocca. Per"
+  },
+  {
+   "livello": 1,
+   "tappa": "calore",
+   "gulpease": 56.0,
+   "testo": "La temperatura del corpo / 37 °C / caldo / sudi / freddo / tremi / il cervello riporta il corpo a 37 °C /  / Quando hai freddo tremi, / e i muscoli si scaldano."
+  },
+  {
+   "livello": 2,
+   "tappa": "piano",
+   "gulpease": 56.0,
+   "testo": "Fine del capitolo / 9985 / PUNTI / 20/21 / STELLE / 9/12 / CARTE /  / Tutti hanno diritto al riposo. /  / Dichiarazione universale dei diritti umani, articolo 2"
+  },
+  {
+   "livello": 1,
+   "tappa": "calore",
+   "gulpease": 56.1,
+   "testo": "La temperatura del corpo / 37 °C / caldo / sudi /  / Quando hai caldo sudi, / e il sudore evaporando ti rinfresca. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 1,
+   "tappa": "corsa",
+   "gulpease": 56.8,
+   "testo": "Quando corri / polmoni / aria / cuore / ossigeno / muscoli / sangue / il sangue torna indietro e ricomincia il giro /  / Il cuore spinge quel sangue ai muscoli."
+  },
+  {
+   "livello": 2,
+   "tappa": "otre",
+   "gulpease": 56.8,
+   "testo": "Aria dentro, aria fuori / aria che entra / ossigeno / aria che esce / anidride carbonica / ancora un po' di ossigeno / Nel soccorso si soffia aria in bocca. Per"
+  },
+  {
+   "livello": 1,
+   "tappa": "cerva",
+   "gulpease": 57.3,
+   "testo": "Carta nuova / B1.4 / Ormoni: messaggi lenti / Gli ormoni, come l'adrenalina, viaggiano nel sangue e durano minuti."
+  },
+  {
+   "livello": 1,
+   "tappa": "animali",
+   "gulpease": 57.4,
+   "testo": "Come è fatto il corpo / cervello / pensa e comanda / polmoni / prendono l'aria / cuore / spinge il sangue / stomaco / digerisce / muscoli / muovono /  / Il corp"
+  },
+  {
+   "livello": 2,
+   "tappa": "battito",
+   "gulpease": 57.4,
+   "testo": "Il battito cambia / battiti al minuto / fermo /  / Il battito sale quando ti muovi / o ti emozioni. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 2,
+   "tappa": "sonno",
+   "gulpease": 57.5,
+   "testo": "Il cuore di notte / giorno / notte / batte sempre /  / Di notte batte più piano / perché il corpo riposa. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 2,
+   "tappa": "piano",
+   "gulpease": 57.6,
+   "testo": "Il freno del respiro / dentro / fuori, più piano /  / Espirare piano è come un freno leggero / per il cuore. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 1,
+   "tappa": "animali",
+   "gulpease": 58.7,
+   "testo": "Come è fatto il corpo / cervello / pensa e comanda / polmoni / prendono l'aria / cuore / spinge il sangue / stomaco / digerisce / muscoli / muovono /  / Guarda "
+  },
+  {
+   "livello": 2,
+   "tappa": "respiro",
+   "gulpease": 58.8,
+   "testo": "Che cosa comandi tu / respiro / lo comandi tu / battito / non direttamente / Devi parlare in classe e il cuore corre. Che fai? / trattengo il fiato / respiro e "
+  },
+  {
+   "livello": 1,
+   "tappa": "corsa",
+   "gulpease": 59.0,
+   "testo": "Carta nuova / B1.2 / Cuore e polmoni, un solo giro / I polmoni caricano l'ossigeno, il cuore lo porta ai muscoli. / Tocca per continuare"
+  },
+  {
+   "livello": 1,
+   "tappa": "cocchi",
+   "gulpease": 59.0,
+   "testo": "Come viaggiano i messaggi nei nervi / viaggio nei nervi / il cervello capisce e decide / il muscolo si muove / in tutto ≈ 0,2-0,3 secondi / Un amico distratto p"
+  },
+  {
+   "livello": 1,
+   "tappa": "cerva",
+   "gulpease": 59.0,
+   "testo": "Due strade per i messaggi / nervi / molto veloci / durano poco / sangue / lenti / durano a lungo /  / Gli ormoni sono messaggi lenti nel sangue. / Con la paura "
+  },
+  {
+   "livello": 1,
+   "tappa": "calore",
+   "gulpease": 59.0,
+   "testo": "PAROLA NUOVA / evaporare / panno bagnato / vapore / porta via calore /  / Quando un panno si asciuga al sole, l'acqua evapora. / Mentre evapora porta via calore"
+  },
+  {
+   "livello": 1,
+   "tappa": "fuoco",
+   "gulpease": 59.5,
+   "testo": "Il fuoco e il corpo / legna / + / ossigeno / cibo / Dopo una corsa respiri forte. Perché il corpo vuole tanta aria? / i muscoli vogliono più ossigeno / per raff"
+  },
+  {
+   "livello": 2,
+   "tappa": "sonno",
+   "gulpease": 59.6,
+   "testo": "Il cuore di notte / giorno / notte /  / Il cuore batte sempre, / anche quando dormi. /  / Tocca per continuare ▸"
+  },
+  {
+   "livello": 1,
+   "tappa": "animali",
+   "gulpease": 59.9,
+   "testo": "Carta nuova / B1.1 / Ogni parte ha un compito / Cuore, polmoni e cervello fanno ognuno il suo lavoro. / Tocca per continuare"
+  }
+ ],
+ "domande": {
+  "1": {
+   "quante": 16,
+   "posizione_giusta": {
+    "1": 9,
+    "0": 6,
+    "2": 1
+   }
+  },
+  "2": {
+   "quante": 17,
+   "posizione_giusta": {
+    "0": 17
+   }
+  },
+  "con_aiuto": 33,
+  "totale_testi": 33
+ },
+ "concetti": {
+  "cuore e battito": {
+   "1": [
+    "animali",
+    "corsa",
+    "cocchi",
+    "cerva",
+    "calore",
+    "misura"
+   ],
+   "2": [
+    "eolo",
+    "respiro",
+    "timone",
+    "battito",
+    "sonno",
+    "rifiuto",
+    "piano"
+   ]
+  },
+  "respiro e polmoni": {
+   "1": [
+    "animali",
+    "corsa",
+    "cocchi",
+    "fuoco"
+   ],
+   "2": [
+    "otre",
+    "porto",
+    "respiro",
+    "rifiuto",
+    "piano"
+   ]
+  },
+  "ossigeno": {
+   "1": [
+    "corsa",
+    "fuoco"
+   ],
+   "2": [
+    "otre",
+    "sonno"
+   ]
+  },
+  "anidride carbonica": {
+   "1": [],
+   "2": [
+    "otre"
+   ]
+  },
+  "sangue e circolazione": {
+   "1": [
+    "animali",
+    "corsa",
+    "cerva"
+   ],
+   "2": []
+  },
+  "muscoli": {
+   "1": [
+    "animali",
+    "corsa",
+    "cocchi",
+    "cerva",
+    "fuoco",
+    "calore"
+   ],
+   "2": [
+    "sonno"
+   ]
+  },
+  "energia dal cibo (zuccheri)": {
+   "1": [
+    "corsa",
+    "fuoco"
+   ],
+   "2": []
+  },
+  "cellule": {
+   "1": [
+    "cocchi",
+    "fuoco"
+   ],
+   "2": []
+  },
+  "nervi e neuroni": {
+   "1": [
+    "cocchi",
+    "cerva"
+   ],
+   "2": []
+  },
+  "tempo di reazione": {
+   "1": [
+    "cocchi"
+   ],
+   "2": [
+    "respiro"
+   ]
+  },
+  "ormoni e adrenalina": {
+   "1": [
+    "cerva"
+   ],
+   "2": []
+  },
+  "temperatura del corpo": {
+   "1": [
+    "animali",
+    "corsa",
+    "fuoco",
+    "calore"
+   ],
+   "2": [
+    "eolo"
+   ]
+  },
+  "misurare e fare la media": {
+   "1": [
+    "cocchi",
+    "calore"
+   ],
+   "2": []
+  },
+  "contare il polso": {
+   "1": [
+    "misura"
+   ],
+   "2": [
+    "timone",
+    "battito"
+   ]
+  },
+  "respiro lento che calma": {
+   "1": [
+    "corsa",
+    "cerva",
+    "fuoco"
+   ],
+   "2": [
+    "porto",
+    "respiro",
+    "sonno",
+    "tempesta",
+    "rifiuto",
+    "piano"
+   ]
+  },
+  "persone di fiducia": {
+   "1": [
+    "cocchi"
+   ],
+   "2": [
+    "eolo"
+   ]
+  },
+  "sonno e riposo": {
+   "1": [
+    "cerva"
+   ],
+   "2": [
+    "respiro",
+    "timone",
+    "battito",
+    "sonno",
+    "piano"
+   ]
+  }
+ },
+ "livelli": {
+  "1": {
+   "gulpease_media": 82.0,
+   "schermate": 152,
+   "parole": 2724,
+   "sotto_60": 25,
+   "sotto_80": 81,
+   "misurate": 150
+  },
+  "2": {
+   "gulpease_media": 77.9,
+   "schermate": 115,
+   "parole": 2174,
+   "sotto_60": 17,
+   "sotto_80": 82,
+   "misurate": 114
+  }
+ },
+ "frasi": {
+  "1": {
+   "quante": 151,
+   "media": 97.1,
+   "sotto_80": 24,
+   "sotto_60": 0,
+   "mai_viste_dal_collaudo": 69,
+   "piu_difficili": [
+    {
+     "chiave": "livello1.finale.fonte",
+     "tappa": null,
+     "gulpease": 63.3,
+     "testo": "Dichiarazione universale dei diritti umani, articolo 26"
+    },
+    {
+     "chiave": "livello1.pagine.lenti.testo",
+     "tappa": "cerva",
+     "gulpease": 64.0,
+     "testo": "Gli ormoni, come l'adrenalina, viaggiano nel sangue e durano minuti."
+    },
+    {
+     "chiave": "paroleNuove.millesimo.frase",
+     "tappa": "cocchi",
+     "gulpease": 68.2,
+     "testo": "Se dividi un secondo in 1000 pezzetti, / ogni pezzetto è un *millesimo* (ms)."
+    },
+    {
+     "chiave": "livello1.capitoli.cocchi.domanda.aiuto",
+     "tappa": null,
+     "gulpease": 68.2,
+     "testo": "Gli animali dell'isola sanno che cosa si mangia da molto prima di Hayy."
+    },
+    {
+     "chiave": "livello1.spiegazioni.veloci.schede.2.testo",
+     "tappa": "cocchi",
+     "gulpease": 69.9,
+     "testo": "Dentro corre un *segnale elettrico*, / fino a 100 metri al secondo."
+    },
+    {
+     "chiave": "livello1.spiegazioni.veloci.schede.4.testo",
+     "tappa": "cocchi",
+     "gulpease": 69.9,
+     "testo": "Dall'occhio al cervello alla mano / ci vogliono circa *200-300 ms*."
+    },
+    {
+     "chiave": "livello1.spiegazioni.veloci.schede.1.testo",
+     "tappa": "cocchi",
+     "gulpease": 70.8,
+     "testo": "I nervi sono fatti di cellule lunghe / che si chiamano *neuroni*."
+    },
+    {
+     "chiave": "livello1.spiegazioni.equilibrio.schede.2.testo",
+     "tappa": null,
+     "gulpease": 71.0,
+     "testo": "Quando hai caldo *sudi*, / e il sudore evaporando ti rinfresca."
+    },
+    {
+     "chiave": "livello1.pagine.insieme.testo",
+     "tappa": "corsa",
+     "gulpease": 71.0,
+     "testo": "I polmoni caricano l'ossigeno, il cuore lo porta ai muscoli."
+    },
+    {
+     "chiave": "livello1.capitoli.cerva.domanda.aiuto",
+     "tappa": null,
+     "gulpease": 71.5,
+     "testo": "Quando la gazzella correva, che cosa sentivi battere?"
+    },
+    {
+     "chiave": "livello1.pagine.veloci.testo",
+     "tappa": "cocchi",
+     "gulpease": 72.7,
+     "testo": "Nei neuroni il segnale corre molto veloce. Quasi tutto il tempo di una reazione serve al cervello per decidere."
+    },
+    {
+     "chiave": "paroleNuove.alMinuto.frase",
+     "tappa": null,
+     "gulpease": 73.3,
+     "testo": "I *battiti al minuto* sono le volte / che il cuore batte in un minuto."
+    }
+   ]
+  },
+  "2": {
+   "quante": 138,
+   "media": 95.7,
+   "sotto_80": 21,
+   "sotto_60": 0,
+   "mai_viste_dal_collaudo": 60,
+   "piu_difficili": [
+    {
+     "chiave": "livello2.spiegazioni.scambio.schede.4.testo",
+     "tappa": "otre",
+     "gulpease": 61.1,
+     "testo": "Quando *espiri* esce l'anidride carbonica, / ma anche ossigeno che il corpo non ha usato."
+    },
+    {
+     "chiave": "livello2.finale.fonte",
+     "tappa": "piano",
+     "gulpease": 63.3,
+     "testo": "Dichiarazione universale dei diritti umani, articolo 24"
+    },
+    {
+     "chiave": "livello2.finale.fonte2",
+     "tappa": "piano",
+     "gulpease": 63.3,
+     "testo": "Dichiarazione universale dei diritti umani, articolo 13"
+    },
+    {
+     "chiave": "livello2.capitoli.respiro.gioco",
+     "tappa": "porto",
+     "gulpease": 66.0,
+     "testo": "Tieni premuto per prendere aria, lascia per soffiare nella vela."
+    },
+    {
+     "chiave": "livello2.capitoli.otre.gioco",
+     "tappa": "eolo",
+     "gulpease": 69.0,
+     "testo": "Guarda le frecce e chiudi nell'otre i venti che non vanno verso Itaca."
+    },
+    {
+     "chiave": "livello2.prologo.1.testo",
+     "tappa": null,
+     "gulpease": 71.0,
+     "testo": "Il poeta *Omero* racconta / il viaggio di *Ulisse* nell'*Odissea*."
+    },
+    {
+     "chiave": "livello2.capitoli.tempesta.gioco",
+     "tappa": "sonno",
+     "gulpease": 71.2,
+     "testo": "Tieni dritta la nave premendo, o inclinando il telefono."
+    },
+    {
+     "chiave": "livello2.spiegazioni.conta.domanda.aiuto",
+     "tappa": null,
+     "gulpease": 72.3,
+     "testo": "Se sbagli di un battito, poi moltiplichi anche l'errore."
+    },
+    {
+     "chiave": "livello2.spiegazioni.fiducia.schede.1.testo",
+     "tappa": "eolo",
+     "gulpease": 72.6,
+     "testo": "Stare con una *persona di fiducia* / aiuta la paura a scendere."
+    },
+    {
+     "chiave": "livello2.pagine.freno.testo",
+     "tappa": "piano",
+     "gulpease": 72.9,
+     "testo": "Respirare lento, buttando fuori l'aria piano, aiuta il cuore a rallentare un po'. Non funziona uguale per tutti."
+    },
+    {
+     "chiave": "livello2.pagine.cambia.testo",
+     "tappa": "battito",
+     "gulpease": 74.5,
+     "testo": "Sale con il movimento e le emozioni, scende con il riposo."
+    },
+    {
+     "chiave": "livello2.spiegazioni.freno.domanda.aiuto",
+     "tappa": null,
+     "gulpease": 75.2,
+     "testo": "Che cosa fa da freno, l'aria che entra o quella che esce piano?"
+    }
+   ]
+  }
+ }
+}
