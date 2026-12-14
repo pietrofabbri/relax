@@ -587,6 +587,7 @@
    */
   function prova(nome, oro, xDopo) {
     var def = window.AVVENTURE1[nome], TA = window.TESTI.avventura;
+    def.nome = nome;
     var prima = { x: xDopo || hayy.x, cx: cerva.x, cv: cerva.visibile, ora: M.oraAttuale() };
     Did.obiettivo(null);
     return S.sipario(null, TA.nomi[nome], function () {
@@ -631,13 +632,16 @@
     box.innerHTML = '<p class="ris-titolo">' + TA.risultato + "</p>" +
       '<div class="ris-righe">' +
       '<div class="ris-voce" style="animation-delay:.2s"><div class="ris-framm">' + framm + "</div><small>" + r.frammenti + "/" + r.totFrammenti + " " + TA.pezzi + "</small></div>" +
-      '<div class="ris-voce" style="animation-delay:.6s">' + I.svg("sole") + "<span>" + r.semi + "</span><small>" + TA.semi + "</small></div>" +
+      '<div class="ris-voce" style="animation-delay:.6s">' + I.svg("sole") + "<span>" + r.semi + (r.totSemi ? "<em>/" + r.totSemi + "</em>" : "") + "</span><small>" + TA.semi + "</small></div>" +
       '<div class="ris-voce" style="animation-delay:1s">' + I.svg("cuore") + "<span>" + (r.cadute + r.colpiti) + "</span><small>" + TA.cadute + "</small></div>" +
+      (r.tempo ? '<div class="ris-voce' + (r.nuovoRecord ? " record" : "") + '" style="animation-delay:1.4s">' + I.svg("orologio") + "<span>" + r.tempo.toFixed(1).replace(".", ",") + "<em> s</em></span><small>" +
+        (r.nuovoRecord ? TA.nuovoRecord : r.record !== null && r.record !== undefined ? TA.record.replace("{t}", r.record.toFixed(1).replace(".", ",")) : TA.tempo) + "</small></div>" : "") +
       "</div>" +
       '<p class="ris-nota">' + F(tutti ? TA.tuttiPezzi : TA.mancano) + "</p>" +
       '<div class="ris-azioni"></div>';
     box.classList.remove("nascosto");
     window.Suoni.fanfara(tutti ? 3 : 1);
+    if (r.nuovoRecord) setTimeout(function () { M.fuochi(4, {}); window.Suoni.scoperta(); }, 1500);
     var az = box.querySelector(".ris-azioni");
     return new Promise(function (fatto) {
       function bottone(testo, classe, valore) {
@@ -1467,6 +1471,9 @@
   function finale() {
     var F = T.finale;
     return new Promise(function (r) {
+      /* la grande festa finale: fuochi d'artificio dietro al pannello */
+      M.fuochi(12, { ogni: 0.45 });
+      setTimeout(function () { M.fuochi(8, { ogni: 0.6 }); }, 6500);
       P.apri(F.titolo);
       var el = P.elementi();
       var r = S.riepilogo(), I = window.Icone, Fm = window.Storia.formatta;

@@ -51,7 +51,15 @@
     stella: { colore: [255, 240, 180], vita: 0.9, gravita: 0, dimensione: 5, luce: true },
     fumo: { colore: [180, 180, 190], vita: 2.5, gravita: -40, dimensione: 18, sfuma: true },
     coriandolo: { colore: [255, 255, 255], vita: 2.6, gravita: 520, dimensione: 9 },
-    brace: { colore: [255, 120, 40], vita: 0.9, gravita: 300, dimensione: 4, luce: true }
+    brace: { colore: [255, 120, 40], vita: 0.9, gravita: 300, dimensione: 4, luce: true },
+    /* fuochi d'artificio: scintille con la scia, che rallentano nell'aria e alla fine tremolano */
+    favilla: { colore: [255, 220, 140], vita: 1.5, gravita: 230, dimensione: 6, luce: true, scia: true, attrito: 1.4 },
+    salice: { colore: [255, 200, 110], vita: 2.6, gravita: 150, dimensione: 5, luce: true, scia: true, attrito: 2.2 },
+    codaRazzo: { colore: [255, 214, 150], vita: 0.35, gravita: 200, dimensione: 4, luce: true },
+    /* un lampo di luce morbido, che si allarga e svanisce */
+    bagliore: { colore: [255, 236, 190], vita: 0.55, gravita: 0, dimensione: 150, luce: true, alone: true },
+    /* pulviscolo dorato che galleggia nella luce del giorno */
+    pulviscolo: { colore: [255, 236, 180], vita: 7, gravita: -4, dimensione: 2.2, luce: true }
   };
 
   function emetti(tipo, x, y, n, o) {
@@ -68,7 +76,7 @@
       });
       particelle[particelle.length - 1].max = particelle[particelle.length - 1].vita;
     }
-    var maxP = Math.round(500 * (0.4 + 0.6 * qualita));
+    var maxP = Math.round(650 * (0.4 + 0.6 * qualita));
     if (particelle.length > maxP) particelle.splice(0, particelle.length - maxP);
   }
 
@@ -77,7 +85,9 @@
       var q = particelle[i], t = TIPI[q.tipo];
       q.vita -= dt;
       if (q.vita <= 0) { particelle.splice(i, 1); continue; }
+      if (t.attrito) { var at = Math.max(0, 1 - t.attrito * dt); q.vx *= at; q.vy *= at; }
       q.vy += t.gravita * dt;
+      if (q.tipo === "pulviscolo") { q.vx = Math.sin(tempo * 0.5 + q.ph) * 14; }
       if (q.tipo === "lucciola") { q.vx = Math.sin(tempo + q.ph) * 30; q.vy = Math.cos(tempo * 0.7 + q.ph) * 20; }
       if (q.tipo === "foglia") q.vx += Math.sin(tempo * 3 + q.ph) * 40 * dt;
       if (q.tipo === "coriandolo") { q.vx *= 1 - dt * 1.5; q.vy = Math.min(q.vy, 260); }
@@ -91,7 +101,32 @@
       var t = TIPI[q.tipo], f = q.vita / q.max;
       var a = t.sfuma ? f * 0.6 : Math.min(1, f * 2);
       if (q.tipo === "lucciola") a *= 0.5 + 0.5 * Math.sin(tempo * 6 + q.ph);
+      if (q.tipo === "pulviscolo") a = Math.min(f * 3, 1) * Math.min((1 - f) * 4, 1) * (0.35 + 0.3 * Math.sin(tempo * 3 + q.ph)) * luceGiorno;
+      if (t.scia && f < 0.4) a *= Math.sin(tempo * 38 + q.ph * 7) > -0.2 ? 1 : 0.25;
       if (t.luce) ctx.globalCompositeOperation = "lighter";
+      if (t.alone) {
+        /* bagliore: cerchio morbido che si allarga */
+        var rr = q.d * (1.6 - f * 0.8);
+        var gb = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, rr);
+        gb.addColorStop(0, A.rgba(q.col || t.colore, f * 0.55));
+        gb.addColorStop(1, A.rgba(q.col || t.colore, 0));
+        ctx.fillStyle = gb;
+        ctx.fillRect(q.x - rr, q.y - rr, rr * 2, rr * 2);
+        ctx.globalCompositeOperation = "source-over";
+        return;
+      }
+      if (t.scia) {
+        /* la scia: un trattino lungo quanto la velocità */
+        ctx.strokeStyle = A.rgba(q.col || t.colore, a);
+        ctx.lineWidth = q.d * (0.5 + f * 0.5);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(q.x - q.vx * 0.05, q.y - q.vy * 0.05);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
+        ctx.globalCompositeOperation = "source-over";
+        return;
+      }
       ctx.fillStyle = A.rgba(q.col || t.colore, a);
       if (q.tipo === "coriandolo") {
         ctx.save();
@@ -108,6 +143,114 @@
       ctx.fill();
       ctx.globalCompositeOperation = "source-over";
     });
+  }
+
+  /* ---------- fuochi d'artificio ----------
+   * M.fuochi(n, { x, y, colori, ogni }) lancia n razzi (uno ogni "ogni" secondi) dal basso;
+   * ognuno sale con una scia e scoppia in una forma: sfera, anello, salice dorato o doppia corona.
+   */
+  var razzi = [], luceGiorno = 0, festa = 0, veloFesta = 0;
+  var TAVOLOZZE = [
+    [[255, 214, 90], [255, 250, 220]], [[255, 110, 130], [255, 200, 210]], [[120, 210, 255], [220, 245, 255]],
+    [[170, 255, 150], [240, 255, 220]], [[200, 150, 255], [255, 220, 255]], [[255, 160, 70], [255, 230, 160]]
+  ];
+  function lanciaRazzo(o) {
+    var x = o.x !== undefined ? o.x + (Math.random() - 0.5) * (o.largo || 700) : camera.x + vw * (0.15 + Math.random() * 0.7);
+    var alto = (o.alto || 230) + Math.random() * 200;
+    festa = Math.max(festa, 3.5);
+    var y0 = o.y !== undefined ? o.y : 900;
+    razzi.push({ x: x, y: y0, vx: (Math.random() - 0.5) * 120, vy: -Math.sqrt(2 * 700 * Math.max(200, y0 - alto)),
+      col: o.colori || TAVOLOZZE[Math.floor(Math.random() * TAVOLOZZE.length)], forma: o.forma || ["sfera", "anello", "salice", "doppia"][Math.floor(Math.random() * 4)] });
+    if (window.Suoni && window.Suoni.razzo) window.Suoni.razzo();
+  }
+  function scoppia(r) {
+    var k = calmo() ? 0.4 : 0.55 + 0.45 * qualita, i, n, a, v;
+    function scintilla(tipo, ang, vel, col) {
+      emetti(tipo, r.x, r.y, 1, { spazio: 4, dispersione: 0 });
+      var q = particelle[particelle.length - 1];
+      q.vx = Math.cos(ang) * vel + r.vx * 0.3; q.vy = Math.sin(ang) * vel + r.vy * 0.2; q.col = col;
+    }
+    if (r.forma === "anello") {
+      n = Math.round(44 * k);
+      for (i = 0; i < n; i++) scintilla("favilla", i / n * Math.PI * 2, 520, r.col[0]);
+    } else if (r.forma === "salice") {
+      n = Math.round(60 * k);
+      for (i = 0; i < n; i++) { a = Math.random() * Math.PI * 2; scintilla("salice", a, 320 + Math.random() * 260, [255, 200 + Math.random() * 40, 110]); }
+    } else if (r.forma === "doppia") {
+      n = Math.round(36 * k);
+      for (i = 0; i < n; i++) { scintilla("favilla", i / n * Math.PI * 2, 560, r.col[0]); scintilla("favilla", (i + 0.5) / n * Math.PI * 2, 300, r.col[1]); }
+    } else {
+      n = Math.round(70 * k);
+      for (i = 0; i < n; i++) { a = Math.random() * Math.PI * 2; v = 520 * Math.sqrt(Math.random()); scintilla("favilla", a, v, r.col[Math.random() < 0.75 ? 0 : 1]); }
+    }
+    festa = Math.max(festa, 2.2);
+    if (!calmo()) emetti("bagliore", r.x, r.y, 1, { spazio: 0, dispersione: 0, colori: [r.col[1]] });
+    onda(r.x - camera.x, r.y, { r: 200, colore: r.col[0], vita: 0.45, spessore: 6 });
+    if (window.Suoni && window.Suoni.scoppio) window.Suoni.scoppio();
+  }
+  function aggiornaRazzi(dt) {
+    for (var i = razzi.length - 1; i >= 0; i--) {
+      var r = razzi[i];
+      r.vy += 700 * dt; r.x += r.vx * dt; r.y += r.vy * dt;
+      if (Math.random() < 0.85) {
+        emetti("codaRazzo", r.x, r.y + 8, 1, { vy: 60, dispersione: 40, spazio: 6 });
+      }
+      if (r.vy > -60) { scoppia(r); razzi.splice(i, 1); }
+    }
+  }
+
+  /* ---------- punti che volano nel contatore ---------- */
+  var volanti = [];
+  function aggiornaVolanti(dt) {
+    for (var i = volanti.length - 1; i >= 0; i--) {
+      var v = volanti[i];
+      v.t += dt;
+      if (v.t >= v.durata) {
+        volanti.splice(i, 1);
+        if (v.arrivo) v.arrivo();
+      }
+    }
+  }
+  function disegnaVolanti(c) {
+    volanti.forEach(function (v) {
+      if (v.t < 0) return;
+      var f = Math.min(1, v.t / v.durata), e = f * f;
+      /* curva: prima scatta fuori, poi vola verso il contatore */
+      var x = (1 - e) * (1 - e) * v.x0 + 2 * (1 - e) * e * v.cx + e * e * v.x1;
+      var y = (1 - e) * (1 - e) * v.y0 + 2 * (1 - e) * e * v.cy + e * e * v.y1;
+      c.globalCompositeOperation = "lighter";
+      var g = c.createRadialGradient(x, y, 0, x, y, 26);
+      g.addColorStop(0, A.rgba(v.col, 0.95));
+      g.addColorStop(0.35, A.rgba(v.col, 0.5));
+      g.addColorStop(1, A.rgba(v.col, 0));
+      c.fillStyle = g;
+      c.fillRect(x - 26, y - 26, 52, 52);
+      c.fillStyle = "rgba(255,255,255,0.95)";
+      c.beginPath(); c.arc(x, y, 6, 0, Math.PI * 2); c.fill();
+      c.globalCompositeOperation = "source-over";
+    });
+  }
+
+  /* ---------- raggi di sole (di giorno, quando la qualità lo permette) ---------- */
+  function disegnaRaggi(c, giorno) {
+    if (giorno < 0.05 || qualita < 0.55 || calmo()) return;
+    c.save();
+    c.globalCompositeOperation = "lighter";
+    for (var i = 0; i < 5; i++) {
+      var x0 = vw * (0.5 + i * 0.12) + Math.sin(tempo * 0.13 + i * 1.7) * 40 - (camera.x * 0.03) % 80;
+      var largo = 70 + (i % 3) * 45, inclina = -vw * 0.28;
+      var g = c.createLinearGradient(0, 0, 0, ALTEZZA);
+      var forza = giorno * (0.09 + 0.04 * Math.sin(tempo * 0.4 + i * 2.1));
+      g.addColorStop(0, "rgba(255,238,180," + forza.toFixed(3) + ")");
+      g.addColorStop(0.7, "rgba(255,238,180," + (forza * 0.35).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(255,238,180,0)");
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(x0, -20); c.lineTo(x0 + largo, -20);
+      c.lineTo(x0 + largo * 2.2 + inclina, ALTEZZA); c.lineTo(x0 + inclina, ALTEZZA);
+      c.closePath(); c.fill();
+    }
+    c.restore();
   }
 
   /* ---------- carta (grana leggera, per restare nello stile del quaderno) ---------- */
@@ -266,6 +409,11 @@
     ctx = cc;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    luceGiorno = Math.max(0, 1 - p.notte * 1.6 - forzaBuio * 1.4) * (scena.raggi === false ? 0 : 1);
+    if (termica.mix < 0.05) {
+      ctx.setTransform(scala, 0, 0, scala, fx.sx * 0.2 * dpr, fx.sy * 0.2 * dpr);
+      disegnaRaggi(ctx, luceGiorno);
+    }
 
     /* bagliore caldo delle luci (fuoco): il colore che scalda il bianco e nero */
     if (forzaBuio > 0.02 || inchiostro) {
@@ -279,6 +427,15 @@
         ctx.fillStyle = g2;
         ctx.fillRect(l.x - l.r, l.y - l.r, l.r * 2, l.r * 2);
       });
+    }
+
+    if (veloFesta > 0.01) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      var gv = ctx.createLinearGradient(0, 0, 0, H);
+      gv.addColorStop(0, "rgba(14,16,48," + veloFesta.toFixed(3) + ")");
+      gv.addColorStop(1, "rgba(14,16,48," + (veloFesta * 0.45).toFixed(3) + ")");
+      ctx.fillStyle = gv;
+      ctx.fillRect(0, 0, W, H);
     }
 
     /* ciò che va a colori: fuoco, cuore, cose da toccare */
@@ -333,6 +490,7 @@
       attivita.disegnaSchermo(ctx, vw, ALTEZZA, p, tempo);
     }
     ctx.setTransform(scala, 0, 0, scala, 0, 0);
+    disegnaVolanti(ctx);
     disegnaGuida(ctx);
     disegnaSipario();
     segna("colore", t0);
@@ -518,6 +676,15 @@
       if (scena.aggiorna) scena.aggiorna(dt, tempo);
       if (attivita && attivita.aggiorna) attivita.aggiorna(dt, tempo);
       aggiornaParticelle(dt);
+      aggiornaRazzi(dt);
+      /* durante i fuochi il cielo si scurisce un po', come di sera: così le scintille si vedono */
+      festa = Math.max(0, festa - dtVero);
+      veloFesta += ((festa > 0 ? 0.42 * luceGiorno + 0.12 : 0) - veloFesta) * Math.min(1, dtVero * 2.5);
+      aggiornaVolanti(dtVero);
+      /* pulviscolo nella luce: pochi granelli che galleggiano */
+      if (luceGiorno > 0.3 && qualita > 0.5 && !calmo() && particelle.length < 220 && Math.random() < dt * 5) {
+        emetti("pulviscolo", camera.x + Math.random() * vw, 150 + Math.random() * 650, 1, { dispersione: 10, vy: -6 });
+      }
       aggiornaCamera(dt);
       disegna();
     }
@@ -821,6 +988,30 @@
     },
     /* un tocco fatto altrove (un bottone): la mano si fa da parte */
     toccatoFuori: function () { guida.ultimo = tempo; guida.toccato = true; },
+    /* fuochi d'artificio: n razzi, uno ogni o.ogni secondi */
+    fuochi: function (n, o) {
+      o = o || {};
+      if (calmo()) n = Math.min(n, 2);
+      for (var i = 0; i < n; i++) setTimeout(function () { lanciaRazzo(o); }, i * (o.ogni || 0.32) * 1000);
+    },
+    /* un lampo morbido di luce in un punto del mondo */
+    bagliore: function (wx, wy, colore, grande) {
+      if (calmo()) return;
+      emetti("bagliore", wx, wy, 1, { spazio: 0, dispersione: 0, colori: [colore || [255, 236, 190]] });
+      if (grande) particelle[particelle.length - 1].d *= grande;
+    },
+    /* luci che volano da un punto del mondo a un elemento della pagina (il contatore dei punti) */
+    volaVerso: function (wx, wy, el, n, colore, arrivo) {
+      var q = window.Mondo.aSchermo(wx, wy), k = dpr / scala;
+      var r = el.getBoundingClientRect(), rc = canvas.getBoundingClientRect(), kk = vw / rc.width;
+      if (!r.width) { if (arrivo) arrivo(); return; }
+      var x1 = (r.left + r.width * 0.3 - rc.left) * kk, y1 = (r.top + r.height / 2 - rc.top) * kk;
+      for (var i = 0; i < n; i++) {
+        var x0 = q.x * k, y0 = q.y * k;
+        volanti.push({ x0: x0, y0: y0, x1: x1, y1: y1, cx: x0 + (Math.random() - 0.5) * 500, cy: y0 - 150 - Math.random() * 250,
+          t: -i * 0.06, durata: 0.75 + Math.random() * 0.2, col: colore || [255, 214, 90], arrivo: i === n - 1 ? arrivo : null });
+      }
+    },
     /* per il collaudo: dove indica la mano adesso (in pixel della pagina), o null */
     guidaOra: function () {
       var g = attivita && attivita.guida ? (typeof attivita.guida === "function" ? attivita.guida() : attivita.guida) : null;

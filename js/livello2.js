@@ -648,6 +648,7 @@
 
   function prova(nome, oro, dopo, cuoriInPiu) {
     var def = window.AVVENTURE2[nome], TA = window.TESTI.avventura;
+    def.nome = nome;
     if (cuoriInPiu) { def = Object.assign({}, def); def.cuori0 = (def.cuori0 || 3) + cuoriInPiu; }
     var prima = { ora: M.oraAttuale(), equip: ulisse.equip, bordo: ulisse.aBordo };
     Did.obiettivo(null);
@@ -695,13 +696,16 @@
     box.innerHTML = '<p class="ris-titolo">' + TA.risultato + "</p>" +
       '<div class="ris-righe">' +
       '<div class="ris-voce" style="animation-delay:.2s"><div class="ris-framm">' + framm + "</div><small>" + r.frammenti + "/" + r.totFrammenti + " " + TA.pezzi + "</small></div>" +
-      '<div class="ris-voce" style="animation-delay:.6s">' + I.svg("sole") + "<span>" + r.semi + "</span><small>" + TA.semi + "</small></div>" +
+      '<div class="ris-voce" style="animation-delay:.6s">' + I.svg("sole") + "<span>" + r.semi + (r.totSemi ? "<em>/" + r.totSemi + "</em>" : "") + "</span><small>" + TA.semi + "</small></div>" +
       '<div class="ris-voce" style="animation-delay:1s">' + I.svg("cuore") + "<span>" + (r.cadute + r.colpiti) + "</span><small>" + TA.cadute + "</small></div>" +
+      (r.tempo ? '<div class="ris-voce' + (r.nuovoRecord ? " record" : "") + '" style="animation-delay:1.4s">' + I.svg("orologio") + "<span>" + r.tempo.toFixed(1).replace(".", ",") + "<em> s</em></span><small>" +
+        (r.nuovoRecord ? TA.nuovoRecord : r.record !== null && r.record !== undefined ? TA.record.replace("{t}", r.record.toFixed(1).replace(".", ",")) : TA.tempo) + "</small></div>" : "") +
       "</div>" +
       '<p class="ris-nota">' + F(tutti ? TA.tuttiPezzi : TA.mancano) + "</p>" +
       '<div class="ris-azioni"></div>';
     box.classList.remove("nascosto");
     window.Suoni.fanfara(tutti ? 3 : 1);
+    if (r.nuovoRecord) setTimeout(function () { M.fuochi(4, {}); window.Suoni.scoperta(); }, 1500);
     var az = box.querySelector(".ris-azioni");
     return new Promise(function (fatto) {
       function bottone(testo, classe, valore) {
@@ -1727,6 +1731,9 @@
   function finale() {
     var F = T.finale;
     return new Promise(function (fatto) {
+      /* la grande festa finale: fuochi d'artificio dietro al pannello */
+      M.fuochi(12, { ogni: 0.45 });
+      setTimeout(function () { M.fuochi(8, { ogni: 0.6 }); }, 6500);
       P.apri(F.titolo);
       var el = P.elementi();
       var r = S.riepilogo(), I = window.Icone, Fm = window.Storia.formatta;
@@ -1885,6 +1892,7 @@
         M.coriandoli(ulisse.x, SUOLO - 500, 140);
         M.emetti("stella", ulisse.x, 260, 300, { dispersione: 1400, colori: [[255, 210, 120], [140, 220, 255], [255, 140, 170]] });
         window.Suoni.fanfara(3);
+        M.fuochi(lenti >= totale - 1 ? 7 : 3, {});
         return Did.mostra(D.classeFine.replace("{n}", lenti).replace("{t}", totale), { icona: "casa" });
       });
     },

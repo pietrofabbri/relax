@@ -843,6 +843,13 @@ body.stile-inchiostro #mondo { filter: grayscale(1) brightness(1.4) contrast(1.0
 .ris-voce { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 800; font-size: 1.4em; opacity: 0; animation: entra-voce .5s forwards; }
 .ris-voce .icona { width: 11vh; height: 11vh; }
 .ris-voce small { font-size: .55em; opacity: .8; font-weight: 700; }
+.ris-voce em { font-style: normal; font-size: .6em; opacity: .7; }
+.ris-voce.record small { color: #ffd65a; opacity: 1; animation: invita-tocco-basso 0.8s ease-in-out infinite; }
+/* il cronometro delle prove */
+#avv-crono {
+  font: 900 1.05em var(--gioco); color: #fff; background: rgba(30,24,20,0.55);
+  padding: 2px 12px; border-radius: 999px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums;
+}
 @keyframes entra-voce { from { opacity: 0; transform: translateY(20px) scale(.6); } to { opacity: 1; transform: none; } }
 .ris-framm { display: flex; gap: 6px; }
 .ris-framm .icona { width: 9vh; height: 9vh; }

@@ -58,10 +58,15 @@
         M.scritta(testo || ("+" + tot), x, y, { dim: o.dim || (testo ? 80 : 54), colore: o.colore || "#ffd27a" });
         if (testo && tot) M.scritta("+" + tot, x + 10, y + 70, { dim: 40, colore: "#ffffff", vita: 1.1 });
         M.emetti("stella", x, y + 20, o.scintille || 12, { dispersione: 380 });
+        if (tot >= 40) M.bagliore(x, y, null, Math.min(2, tot / 60));
       }
       window.Suoni.ding(o.nota !== undefined ? o.nota : stato.serie);
-      aggiornaHud(true);
       salva();
+      /* le luci volano nel contatore: il numero sale quando arrivano */
+      if (x !== undefined && tot > 0 && !hud.classList.contains("nascosto")) {
+        var c = o.colore && o.colore.charAt(0) === "#" ? [parseInt(o.colore.substr(1, 2), 16), parseInt(o.colore.substr(3, 2), 16), parseInt(o.colore.substr(5, 2), 16)] : null;
+        M.volaVerso(x, y, hud, Math.min(7, 2 + Math.floor(tot / 15)), c, function () { aggiornaHud(true); window.Suoni.stella(0); });
+      } else aggiornaHud(true);
       return tot;
     },
 
@@ -114,12 +119,19 @@
         function prossima() {
           if (i < 3) {
             figli[i].classList.add("accesa");
-            if (i < n) { figli[i].classList.add("piena"); window.Suoni.stella(i); M.scuoti(6, 0.15); }
+            if (i < n) {
+              figli[i].classList.add("piena"); window.Suoni.stella(i); M.scuoti(6, 0.15);
+              /* ogni stella che si accende fa una piccola esplosione di luce */
+              var r = figli[i].getBoundingClientRect(), k = M.vista() / window.innerWidth;
+              M.bagliore(M.camera.x + (r.left + r.width / 2) * k, (r.top + r.height / 2) * (1000 / window.innerHeight), [255, 220, 120], 1.2);
+            }
             i++;
             setTimeout(prossima, 260);
           } else {
             window.Suoni.fanfara(n);
             if (n === 3) M.coriandoli(M.camera.x + M.vista() / 2, 300, 70);
+            /* i fuochi d'artificio: tanti quante le stelle (con tre stelle, una vera festa) */
+            M.fuochi(n === 3 ? 6 : n, {});
             /* si va avanti con un tocco, quando si vuole */
             setTimeout(function () {
               var avanti = box.querySelector(".tocca-avanti") || box.appendChild(document.createElement("div"));

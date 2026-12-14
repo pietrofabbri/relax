@@ -196,6 +196,13 @@ Senza `--rapido` mostra anche tutte le schermate di testo su altri tre schermi (
 - **Minigiochi rifatti perché fossero meno banali:** le orme della gazzella da toccare prima che spariscano (livello 1); alla festa di Eolo si tocca solo chi è libero e ti guarda; nell'otre si chiudono i venti che non vanno verso Itaca guardando le frecce e la rosa dei venti (non c'è più scritto «Zefiro no»); il nodo si fa girando il dito intorno al collo dell'otre.
 - **Grafica:** gazzella sdraiata ridisegnata con contorno (prima spariva nella sabbia), timone con mare a sfumature, schiuma e rocce in luce, pulsante del respiro più grande, bersaglio fisso nel ritmo del cuore, lato da premere illuminato nella tempesta.
 
+## Festa, luce e sfida (versione 15)
+
+- **Fuochi d'artificio veri.** `Mondo.fuochi(n, { x, y, ogni, largo })` lancia razzi con la scia che scoppiano in quattro forme (sfera, anello, salice dorato, doppia corona), con un lampo di luce, l'onda e il botto. Mentre scoppiano il cielo si scurisce un po', come di sera, così le scintille si vedono anche di giorno. Si usano: tre stelle a fine capitolo (6 razzi; con 1 o 2 stelle, 1 o 2 razzi), traguardo delle prove, tutti i semi presi, nuovo record, sfida di classe, finale del livello. Con «movimento ridotto» al massimo 2 razzi e niente lampi.
+- **I punti volano nel contatore.** `Mondo.volaVerso()`: dal punto del premio partono delle luci che volano in curva fino al contatore; il numero sale quando arrivano. Premi grandi: anche un lampo morbido (`Mondo.bagliore`). Ogni stella che si accende a fine capitolo fa un lampo.
+- **Luce del giorno.** Raggi di sole che si muovono piano e pulviscolo dorato che galleggia (solo di giorno, con qualità alta, mai con movimento ridotto).
+- **Prove a piattaforme più vive.** L'eroe si schiaccia quando atterra e si allunga quando salta; polvere quando corre e quando cade. **Catena di semi**: semi presi uno dopo l'altro (entro 1,3 s) valgono 10, 20, 30… fino a 60 punti; **tutti i semi** di una prova danno 100 punti e i fuochi. **Cronometro** in alto e **record** per ogni prova (memoria `respira.record`, vale anche nella pagina di prova): il risultato mostra il tempo, il record di prima o «NUOVO RECORD!».
+
 ## Testi: come scriverli
 
 Frasi da dire ad alta voce a un ragazzo di 10-12 anni: soggetto, verbo, complemento. Evitare la formula «parola: spiegazione» con i due punti («Corna: per difendersi»), le coppie a effetto («non è X, è Y») e gli slogan: meglio «Le corna servono a difendersi». Una cosa per frase, ma la frase deve dire tutto quello che serve (chi, che cosa fare, come).

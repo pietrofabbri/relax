@@ -53,6 +53,9 @@ Indagine su grafica, gioco, testing, portabilità, innovazione e divertimento, c
 ### Gioco più chiaro (versione 14)
 Mano che guida in ogni minigioco, testi che vanno avanti solo col dito, minigiochi meno banali (orme, festa di Eolo, venti con la rosa dei venti, nodo da girare): dettagli in `documentazione/sviluppo.md`, «Capire subito cosa fare».
 
+### Festa, luce e sfida (versione 15)
+Fuochi d'artificio veri, punti che volano nel contatore, raggi di sole e pulviscolo, eroe che si schiaccia e si allunga, catena di semi, cronometro e record per ogni prova: dettagli in `documentazione/sviluppo.md`, «Festa, luce e sfida».
+
 ### Collaudo automatico
 `python3 strumenti/collaudo.py` gioca i livelli da solo, fotografa, misura 26 voci e scrive la pagella «livello 2 contro livello 1» in `collaudo/rapporto.md` (dettagli in `documentazione/sviluppo.md`). Correzioni al livello 1 trovate dal collaudo: carta «Neuroni e riflessi» che usciva dallo schermo, numeri del filo della storia a 10 px, avviso iniziale troppo piccolo.
 

@@ -61,6 +61,18 @@
     impostazioni: function () { return stato.impostazioni; },
     imposta: function (nome, valore) { stato.impostazioni[nome] = valore; salva(); applica(); },
     modoProva: function () { return modoProva; },
+    /* record di una prova: restituisce il record di prima (o null) e salva quello nuovo se è migliore */
+    record: function (chiave, tempo) {
+      /* i record stanno in una memoria a parte: valgono anche giocando dalla pagina di prova */
+      var tutti = {};
+      try { tutti = JSON.parse(localStorage.getItem("respira.record") || "{}"); } catch (e) { tutti = {}; }
+      var prima = tutti[chiave] === undefined ? null : tutti[chiave];
+      if (prima === null || tempo < prima) {
+        tutti[chiave] = tempo;
+        try { localStorage.setItem("respira.record", JSON.stringify(tutti)); } catch (e) { /* niente */ }
+      }
+      return prima;
+    },
     progressi: function (livello) {
       stato.progressi[livello] = stato.progressi[livello] || {};
       return stato.progressi[livello];

@@ -132,7 +132,7 @@
       raffiche: (d.raffiche || []).map(function (q) { q.t = q.ritardo || 0; q.stato = "calma"; return q; }),
       ondate: (d.ondate || []).map(function (q) { q.t = q.ritardo || 0; q.x = null; return q; }),
       respiro: { t: 0, anelli: 0 }, panico: 0, lampoT: d.lampi ? d.lampi * 0.6 : 0,
-      razzi: [],
+      razzi: [], crono: 0, catena: 0, ultimoSeme: -9,
       contatori: { semi: 0, frammenti: 0, cadute: 0, colpiti: 0 },
       avvisi: {}
     };
@@ -315,16 +315,12 @@
     M.scritta(T.vinto, p.x + 120, SUOLO - 420, { dim: 110, colore: "#ffd27a", vita: 2.6 });
     M.coriandoli(p.x + 100, 200, 110);
     window.Suoni.fanfara(3);
-    for (var i = 0; i < 7; i++) {
-      (function (k) {
-        setTimeout(function () {
-          if (!st) return;
-          st.razzi.push({ x: p.x - 300 + Math.random() * 900, y: SUOLO, vy: -1100 - Math.random() * 300, col: [[255, 200, 80], [255, 110, 120], [120, 220, 255], [190, 255, 140]][k % 4], t: 0 });
-          window.Suoni.whoosh();
-        }, k * 260);
-      })(i);
-    }
-    var risultato = { frammenti: st.contatori.frammenti, totFrammenti: st.frammenti.length, semi: st.contatori.semi, cadute: st.contatori.cadute, colpiti: st.contatori.colpiti, sconfitte: st.sconfitte || 0 };
+    M.fuochi(8, { x: p.x + 150, y: SUOLO, largo: 1000, ogni: 0.26 });
+    /* il tempo e il record di questa prova (tenuto sul telefono) */
+    var tempo = Math.round(st.crono * 10) / 10, chiave = "prova-" + (st.def.nome || "");
+    var vecchio = window.Salvataggio.record ? window.Salvataggio.record(chiave, tempo) : null;
+    var risultato = { frammenti: st.contatori.frammenti, totFrammenti: st.frammenti.length, semi: st.contatori.semi, totSemi: st.semi.length, cadute: st.contatori.cadute, colpiti: st.contatori.colpiti, sconfitte: st.sconfitte || 0,
+      tempo: tempo, record: vecchio, nuovoRecord: vecchio !== null && tempo < vecchio };
     var fatto = st.fatto;
     setTimeout(function () { fine(); fatto(risultato); }, 2800);
   }
@@ -339,6 +335,17 @@
     var f = "";
     for (var j = 0; j < st.frammenti.length; j++) f += '<span class="avv-framm' + (st.frammenti[j].preso ? " preso" : "") + '">' + I.svg("stella") + "</span>";
     document.getElementById("avv-frammenti").innerHTML = f;
+  }
+
+  function aggiornaCrono() {
+    var el = document.getElementById("avv-crono");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "avv-crono";
+      hud.appendChild(el);
+    }
+    var t = st.crono, testo = Math.floor(t / 60) + ":" + ("0" + Math.floor(t % 60)).slice(-2);
+    if (el.textContent !== testo) el.textContent = testo;
   }
 
   function aggiornaFiato() {
@@ -464,6 +471,8 @@
     }
     if (atterrato) {
       if (!p.aTerra && p.vy > 900) M.emetti("polvere", p.x, p.y, 12, { dispersione: 260 });
+      /* atterrando il corpo si schiaccia un attimo, tanto più quanto più forte cade */
+      if (!p.aTerra) { p.schiaccia = Math.min(1, p.vy / 1500); if (p.vy > 600) M.emetti("polvere", p.x, p.y, 6, { dispersione: 180, vy: -60 }); }
       p.vy = 0; p.aTerra = true; p.coyote = 0.14; p.doppio = false;
     } else if (p.aTerra && !(p.su && p.su.stato !== "via")) {
       /* camminando oltre un bordo */
@@ -570,8 +579,17 @@
       if (sm.preso) { sm.t += dt; return; }
       if (preso(sm, 34)) {
         sm.preso = true; st.contatori.semi++;
-        M.onda(sm.x, sm.y, { r: 90, colore: [255, 230, 140], vita: 0.45 });
-        S.premio(10, sm.x, sm.y - 50, null, { nota: st.contatori.semi % 10, dim: 44, scintille: 8 });
+        /* catena: semi presi uno dopo l'altro valgono sempre di più */
+        st.catena = st.crono - st.ultimoSeme < 1.3 ? Math.min(6, st.catena + 1) : 1;
+        st.ultimoSeme = st.crono;
+        M.onda(sm.x, sm.y, { r: 90 + st.catena * 14, colore: [255, 230, 140], vita: 0.45 });
+        S.premio(10 * st.catena, sm.x, sm.y - 50, st.catena > 1 ? window.TESTI.avventura.catena + " x" + st.catena : null,
+          { nota: Math.min(9, st.catena + 2), dim: st.catena > 1 ? 50 : 44, scintille: 8 + st.catena * 3, colore: st.catena > 2 ? "#9cf0ff" : "#ffd27a" });
+        if (st.contatori.semi === st.semi.length && st.semi.length > 3) {
+          S.premio(100, p.x, p.y - 360, window.TESTI.avventura.tuttiSemi, { colore: "#ffe27a", dim: 70, scintille: 30 });
+          M.fuochi(3, { x: p.x + 200, y: SUOLO, largo: 500 });
+          window.Suoni.scoperta();
+        }
       }
     });
     st.frammenti.forEach(function (f) {
@@ -580,6 +598,7 @@
         M.rallenta(0.4, 0.4);
         M.lampo([255, 240, 190], 0.4);
         M.coriandoli(f.x, f.y - 60, 40);
+        M.bagliore(f.x, f.y, [255, 230, 150], 1.6);
         S.premio(50, f.x, f.y - 90, window.TESTI.avventura.frammento + " " + st.contatori.frammenti + "/" + st.frammenti.length, { colore: "#ffe27a", scintille: 30 });
         window.Suoni.scoperta();
         aggiornaHud();
@@ -717,6 +736,11 @@
     });
     st.razzi = st.razzi.filter(function (r) { return !r.esploso; });
 
+    /* schiacciata che torna normale, polvere quando si corre, cronometro */
+    p.schiaccia = Math.max(0, (p.schiaccia || 0) - dt * 5);
+    if (p.aTerra && Math.abs(p.vx) > 260 && Math.random() < dt * 9) M.emetti("polvere", p.x - Math.sign(p.vx) * 30, p.y - 6, 1, { vx: -p.vx * 0.15, vy: -40, dispersione: 50 });
+    if (!st.fermo) { st.crono += dt; aggiornaCrono(); }
+
     /* traguardo */
     if (!st.fermo && p.x >= st.fine) vinci();
 
@@ -851,7 +875,16 @@
 
     /* Hayy */
     var h = eroe();
-    if (!st.lampeggia) { h.strato = "corpo"; A.persona(ctx, pal, h, tempo); }
+    if (!st.lampeggia) {
+      h.strato = "corpo";
+      /* schiaccia e allunga: atterrando si appiattisce, saltando si allunga */
+      var pp = st.p, allunga = pp.aTerra ? 0 : Math.max(-0.06, Math.min(0.12, -pp.vy / 2600));
+      var sy = 1 - (pp.schiaccia || 0) * 0.2 + allunga, sx = 1 + (pp.schiaccia || 0) * 0.16 - allunga * 0.5;
+      ctx.save();
+      ctx.translate(pp.x, pp.y); ctx.scale(sx, sy); ctx.translate(-pp.x, -pp.y);
+      A.persona(ctx, pal, h, tempo);
+      ctx.restore();
+    }
     if (st.p.colpo > 0) {
       var f = 1 - st.p.colpo / 0.28;
       ctx.strokeStyle = "rgba(255,255,255," + (0.8 * (1 - f)).toFixed(2) + ")";

@@ -154,6 +154,20 @@
       if (!attivo()) return;
       rumore(0.45, "bandpass", 300, 2200, 0.18);
     },
+    /* razzo dei fuochi: un fischio che sale */
+    razzo: function () {
+      if (!attivo()) return;
+      var c = contesto();
+      if (!c) return;
+      var f = 700 + Math.random() * 200;
+      nota(f, c.currentTime + 0.01, 0.55, 0.025, "sine", f * 2.4);
+    },
+    /* scoppio dei fuochi: un colpo sordo e poi lo scoppiettio */
+    scoppio: function () {
+      if (!attivo()) return;
+      rumore(0.5, "lowpass", 900, 90, 0.28);
+      setTimeout(function () { rumore(0.7, "highpass", 3000, 7000, 0.05); }, 140);
+    },
     /* fanfara: arpeggio che sale */
     fanfara: function (stelle) {
       if (!attivo()) return;
