@@ -272,8 +272,9 @@
       w.t = (w.t || 0) + dt;
       w.x += w.vx * dt; w.y += w.vy * dt + Math.sin(w.t * 3) * 20 * dt;
       if (w.x < cx0 + 120) { w.x = cx0 + 120; w.vx = Math.abs(w.vx); }
-      if (w.x > cx0 + vw0 - 120) { w.x = cx0 + vw0 - 120; w.vx = -Math.abs(w.vx); }
-      if (w.y < 170) { w.y = 170; w.vy = Math.abs(w.vy); }
+      var dx = w.margineDx || 120, alto = w.alto || 170;
+      if (w.x > cx0 + vw0 - dx) { w.x = cx0 + vw0 - dx; w.vx = -Math.abs(w.vx); }
+      if (w.y < alto) { w.y = alto; w.vy = Math.abs(w.vy); }
       if (w.y > (w.basso || 600)) { w.y = w.basso || 600; w.vy = -Math.abs(w.vy); }
     });
     mondo.venti = mondo.venti.filter(function (w) { return !(w.chiuso && w.k <= 0.02); });
@@ -339,6 +340,55 @@
 
   function disegnaDavanti(ctx, p, tempo, camX, vw) {
     AM.ondeDavanti(ctx, p, camX, vw, tempo, SUOLO + 46, mondo.tempesta);
+  }
+
+  /* dove spinge ogni vento (verso cui soffia), con nord in alto */
+  var DIREZIONE = { borea: [0, 1], noto: [0, -1], euro: [-1, 0], zefiro: [1, 0] };
+  var NOMI_VENTI = { borea: "BOREA", noto: "NOTO", euro: "EURO", zefiro: "ZEFIRO" };
+
+  function frecciaVento(ctx, x, y, tipo, tempo) {
+    var d = DIREZIONE[tipo] || [1, 0], spinta = (tempo * 1.2) % 1;
+    ctx.save();
+    ctx.translate(x, y);
+    /* il nome */
+    ctx.font = "900 26px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 6; ctx.strokeStyle = "rgba(30,24,20,0.8)"; ctx.fillStyle = "#fff";
+    ctx.strokeText(NOMI_VENTI[tipo], 0, -52); ctx.fillText(NOMI_VENTI[tipo], 0, -52);
+    /* la freccia, che "spinge" nella sua direzione */
+    ctx.translate(d[0] * spinta * 10, d[1] * spinta * 10);
+    ctx.rotate(Math.atan2(d[1], d[0]));
+    ctx.fillStyle = "#ffd65a"; ctx.strokeStyle = "#2a2420"; ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-34, -9); ctx.lineTo(10, -9); ctx.lineTo(10, -22); ctx.lineTo(38, 0); ctx.lineTo(10, 22); ctx.lineTo(10, 9); ctx.lineTo(-34, 9);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* la rosa dei venti: Itaca è a est */
+  function rosaDeiVenti(ctx, x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "rgba(255,250,240,0.92)"; ctx.strokeStyle = "#2a2420"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(0, 0, 120, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#c4421a";
+    [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(function (d) {
+      ctx.beginPath();
+      ctx.moveTo(d[0] * 92, d[1] * 92);
+      ctx.lineTo(d[1] * 16, -d[0] * 16);
+      ctx.lineTo(-d[1] * 16, d[0] * 16);
+      ctx.closePath(); ctx.fill();
+    });
+    ctx.fillStyle = "#2a2420"; ctx.font = "900 28px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var P = D.puntiCardinali;
+    ctx.fillText(P[0], 0, -100); ctx.fillText(P[2], 0, 102); ctx.fillText(P[3], -100, 0);
+    /* a est, la casetta di Itaca */
+    ctx.translate(150, 0);
+    ctx.fillStyle = "#e5484d"; ctx.strokeStyle = "#2a2420"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-26, -4); ctx.lineTo(0, -30); ctx.lineTo(26, -4); ctx.lineTo(26, 26); ctx.lineTo(-26, 26); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fff"; ctx.font = "900 26px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
+    ctx.lineWidth = 6; ctx.strokeStyle = "rgba(30,24,20,0.85)";
+    ctx.strokeText(D.itacaEst, -10, 62); ctx.fillText(D.itacaEst, -10, 62);
+    ctx.restore();
   }
 
   function anelloInvito(ctx, x, y, tempo) {
@@ -449,9 +499,16 @@
         /* polmoni e cuore di Ulisse seguono il respiro */
         ulisse.respiro = st.fase === "dentro" ? 3 : 1.2;
       },
+      guida: function () {
+        if (SF && SF.attivo()) return null;
+        var cx = M.vista() - 260, cy = 1000 - 280;
+        if (st.fase === "pronto") return { sx: cx, sy: cy, gesto: "tieni", etichetta: D.gestoAnnusa };
+        if (st.fase === "dentro" && st.n >= calibra && st.t >= meta.dentro) return { sx: cx, sy: cy, gesto: "lascia", etichetta: D.gestoSoffia };
+        return null;
+      },
       disegnaSchermo: function (ctx, vw, h, p, tempo) {
-        /* il grande pulsante del respiro: è anche la guida */
-        var cx = vw - 230, cy = h - 250, base = 64, max = 140;
+        /* il grande pulsante del respiro: è anche la guida (si può tenere premuto dovunque) */
+        var cx = vw - 260, cy = h - 280, base = 84, max = 170;
         var r = base;
         if (st.fase === "dentro") r = base + (max - base) * Math.min(1, st.t / meta.dentro);
         else if (st.fase === "fuori") r = max - (max - base) * Math.min(1, st.t / meta.fuori);
@@ -480,7 +537,7 @@
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
         ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 5; ctx.stroke();
         ctx.fillStyle = "#1d1815"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.font = "900 34px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
+        ctx.font = "900 40px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
         var conMic = SF && SF.attivo();
         var scritta = st.fase === "dentro" ? (calibrato && st.t >= meta.dentro ? (conMic ? "SOFFIA" : "LASCIA") : "ANNUSA") : st.fase === "fuori" ? "PIANO…" : (conMic ? "SOFFIA" : "TIENI");
         ctx.fillText(scritta, cx, cy);
@@ -545,7 +602,7 @@
     return chiedi.then(function (si) {
       if (!si) return false;
       return SF.accendi().then(function (ok) {
-        if (!ok) { window.Salvataggio.imposta("microfono", false); return Did.mostra(D.micNegato, { tocca: false, durata: 2.4 }).then(function () { return false; }); }
+        if (!ok) { window.Salvataggio.imposta("microfono", false); return Did.mostra(D.micNegato).then(function () { return false; }); }
         window.Salvataggio.imposta("microfono", true);
         Mt("microfono");
         return calibraSoffio();
@@ -583,7 +640,7 @@
     attivita(schermo);
     lavoro.then(function () { finito = true; if (schermo.fine) schermo.fine(); });
     return lavoro.then(function (r) {
-      return Did.mostra(r.buona ? D.micOk : D.micDebole, { tocca: false, durata: 2 }).then(function () { return true; });
+      return Did.mostra(r.buona ? D.micOk : D.micDebole).then(function () { return true; });
     });
   }
 
@@ -603,13 +660,14 @@
       M.camera.segui = ulisse;
       M.camera.x = 0;
     }).then(function () {
+      return Did.mostra(TA.intro[nome]);
+    }).then(function () {
       var gioco = window.Avventura.gioca(def);
       ["cmd-dx", "cmd-salta", "cmd-colpo", "cmd-respira"].forEach(function (id) {
         var b = document.getElementById(id);
         b.classList.add("invito");
         setTimeout(function () { b.classList.remove("invito"); }, 3500);
       });
-      Did.mostra(TA.intro[nome], { tocca: false, durata: 3.4 });
       return gioco;
     }).then(function (ris) {
       return risultato(ris, oro);
@@ -677,19 +735,50 @@
     B.mostra();
     ulisse.cuore = 120; ulisse.cuoreMeta = 120;
     M.camera.segui = ulisse;
-    return Did.mostra(D.arrivo, { tocca: false, durata: 2.6 }).then(function () {
+    return Did.mostra(D.arrivo).then(function () {
       mondo.anelli.push({ x: ulisse.x, y: SUOLO - 150, t: 0 });
       M.scritta(D.cuoreAlto, ulisse.x, SUOLO - 380, { dim: 46, colore: "#ffb0c0", vita: 2.2 });
       Did.obiettivo(OB.fiducia);
       var nomi = [D.eoloNome, D.reginaNome, D.figlioNome, D.figliaNome];
       var fatti = 0;
-      famiglia.forEach(function (f) { f.fatto = false; });
+      /*
+       * Alla festa tutti sono indaffarati: ognuno ogni tanto si gira verso Ulisse e lo guarda.
+       * Si tocca chi è libero e ti guarda: lui ascolta. Chi è occupato non sente.
+       */
+      famiglia.forEach(function (f, i) { f.fatto = false; f.libero = false; f.timer = 0.6 + i * 1.1 + Math.random() * 0.6; f.verso = f.x < ulisse.x ? -1 : 1; });
+      function verso(f) { return f.libero || f.fatto ? (ulisse.x > f.x ? 1 : -1) : (ulisse.x > f.x ? -1 : 1); }
       return attivita({
+        guida: function () {
+          var f = famiglia.filter(function (q) { return q.libero && !q.fatto; })[0];
+          return f ? { x: f.x, y: SUOLO - 110 } : null;
+        },
+        aggiorna: function (dt) {
+          famiglia.forEach(function (f) {
+            if (f.fatto) return;
+            f.timer -= dt;
+            if (f.timer <= 0) {
+              f.libero = !f.libero;
+              f.timer = f.libero ? 1.9 : 2.2 + Math.random() * 2.2;
+              if (f.libero) window.Suoni.pop();
+            }
+            if (f.dest === undefined || Math.abs(f.dest - f.x) < 2) f.verso = verso(f);
+          });
+          /* nessuno libero da troppo: il prossimo si gira subito */
+          if (!famiglia.some(function (f) { return f.libero && !f.fatto; })) {
+            var prossimo = famiglia.filter(function (f) { return !f.fatto; }).sort(function (a, b) { return a.timer - b.timer; })[0];
+            if (prossimo && prossimo.timer > 1.2) prossimo.timer = 1.2;
+          }
+        },
         giu: function (wx, wy) {
           var self = this;
           famiglia.forEach(function (f, i) {
             if (f.fatto || !vicino(wx, wy, f.x, SUOLO - 110, 120)) return;
-            f.fatto = true;
+            if (!f.libero) {
+              S.rompi(); window.Suoni.ops();
+              M.scritta(D.occupato, f.x, SUOLO - 330, { dim: 40, colore: "#ffffff", vita: 1.3 });
+              return;
+            }
+            f.fatto = true; f.libero = false;
             fatti++;
             var lato = fatti % 2 ? 1 : -1;
             vai(f, ulisse.x + lato * (80 + fatti * 40), 300).then(function () { f.verso = ulisse.x > f.x ? 1 : -1; });
@@ -703,11 +792,31 @@
           });
         },
         disegnaColore: function (ctx, p, tempo) {
-          famiglia.forEach(function (f) { if (!f.fatto) anelloInvito(ctx, f.x, SUOLO - 110, tempo); });
+          famiglia.forEach(function (f) {
+            if (f.fatto) return;
+            var y = SUOLO - 300 + Math.sin(tempo * 3 + f.x) * 5;
+            /* il fumetto: un cuore se ti guarda e ti ascolta, tre puntini se è occupato */
+            ctx.save();
+            ctx.translate(f.x, y);
+            ctx.fillStyle = f.libero ? "#fffaf0" : "rgba(230,225,215,0.85)";
+            ctx.strokeStyle = "#2a2420"; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.ellipse(0, 0, 54, 42, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(-10, 38); ctx.lineTo(0, 62); ctx.lineTo(12, 37); ctx.fill(); ctx.stroke();
+            if (f.libero) {
+              ctx.fillStyle = "#e5484d";
+              ctx.beginPath(); ctx.moveTo(0, 20); ctx.bezierCurveTo(-34, -4, -18, -30, 0, -12); ctx.bezierCurveTo(18, -30, 34, -4, 0, 20); ctx.fill();
+            } else {
+              ctx.fillStyle = "#7a7068";
+              [-20, 0, 20].forEach(function (dx, k) { ctx.beginPath(); ctx.arc(dx, 2 + Math.sin(tempo * 6 + k) * 3, 7, 0, Math.PI * 2); ctx.fill(); });
+            }
+            ctx.restore();
+            if (f.libero) anelloInvito(ctx, f.x, SUOLO - 110, tempo);
+          });
         }
       });
     }).then(function () {
       Did.obiettivo(null);
+      famiglia.forEach(function (f) { f.libero = false; });
       M.coriandoli(ulisse.x, SUOLO - 420, 90);
       window.Suoni.fanfara(3);
       S.premio(60, ulisse.x, SUOLO - 440, D.calmo, { colore: "#9cf0b6", dim: 90 });
@@ -727,15 +836,21 @@
     eolo.dest = 1240; eolo.vel = 200;
     return vai(ulisse, 1060, 260).then(function () {
       ulisse.verso = 1;
-      return Did.mostra(D.dono, { tocca: false, durata: 2 });
+      return Did.mostra(D.dono);
     }).then(function () {
       return parola("otre");
     }).then(function () {
       var cx = M.camera.x, vw = M.vista();
+      /*
+       * Ogni vento soffia in una direzione (la freccia). Itaca è a est, a destra sulla rosa dei venti.
+       * Si chiudono nell'otre i venti che NON portano a Itaca: bisogna guardare le frecce.
+       */
       var tipi = ["borea", "noto", "euro", "zefiro", "borea", "noto", "euro"];
       mondo.venti = tipi.map(function (t, i) {
         var a = (i / tipi.length) * Math.PI * 2;
-        return { tipo: t, x: cx + vw * (0.2 + 0.6 * ((i * 0.37) % 1)), y: 260 + (i % 3) * 110, vx: Math.cos(a) * 140, vy: Math.sin(a) * 80, s: t === "zefiro" ? 1.15 : 1 };
+        /* restano sotto i nomi e lontani dalla rosa dei venti, a destra */
+        return { tipo: t, x: cx + (vw - 480) * (0.15 + 0.75 * ((i * 0.37) % 1)), y: 330 + (i % 3) * 90, vx: Math.cos(a) * 140, vy: Math.sin(a) * 80,
+          alto: 320, basso: 560, margineDx: 480, s: 0.85 };
       });
       Did.obiettivo(OB.venti);
       mondo.noTocchi = true;
@@ -751,6 +866,10 @@
           });
           if (migliore) { preso = migliore; preso.preso = true; dx = preso.x - wx; dy = preso.y - wy; window.Suoni.pop(); }
         },
+        guida: function () {
+          var w = mondo.venti.filter(function (q) { return !q.chiuso && q.tipo !== "zefiro"; })[0];
+          return w ? { x: w.x, y: w.y, gesto: "trascina", a: { x: otre.x, y: SUOLO - 90 } } : null;
+        },
         muovi: function (wx, wy) {
           if (!preso) return;
           preso.x = wx + dx; preso.y = wy + dy;
@@ -761,7 +880,7 @@
           if (Math.hypot(w.x - otre.x, w.y - (SUOLO - 80)) < 170) {
             if (w.tipo === "zefiro") {
               S.rompi(); window.Suoni.ops(); M.scuoti(8, 0.25);
-              M.scritta(D.zefiroNo, w.x, w.y - 140, { dim: 50, colore: "#ff9a8a", vita: 2 });
+              M.scritta(D.zefiroNo, w.x, w.y - 140, { dim: 46, colore: "#9cf0b6", vita: 2.4 });
               w.y = 260; w.vy = 120; w.vx = 220;
               return;
             }
@@ -778,33 +897,49 @@
           }
         },
         disegnaColore: function (ctx, p, tempo) {
-          var z = mondo.venti.filter(function (w) { return w.tipo === "zefiro"; })[0];
-          if (z && !z.preso) {
-            ctx.fillStyle = "rgba(120,220,150,0.9)"; ctx.font = "900 30px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "center";
-            ctx.fillText("ZEFIRO", z.x, z.y - 90);
-          }
-        }
+          /* sopra ogni vento: il nome e la freccia di dove soffia */
+          mondo.venti.forEach(function (w) {
+            if (w.chiuso) return;
+            frecciaVento(ctx, w.x, w.y - 110, w.tipo, tempo);
+          });
+        },
+        disegnaSchermo: function (ctx, vw2) { rosaDeiVenti(ctx, vw2 - 330, 330); }
       });
     }).then(function () {
       mondo.noTocchi = false;
       Did.obiettivo(null);
-      return Did.mostra(D.tuttiChiusi, { tocca: false, durata: 1.8 });
+      return Did.mostra(D.tuttiChiusi);
     }).then(function () {
       Did.obiettivo(OB.lega);
-      var tenuto = 0, tiene = false;
+      /* il nodo si fa girando il dito intorno al collo dell'otre: due giri completi */
+      var giri = 0, angolo = null, NX = otre.x, NY = SUOLO - 175, GIRI = 2;
       return attivita({
         nome: "lega",
-        giu: function (wx, wy) { if (vicino(wx, wy, otre.x, SUOLO - 120, 150)) tiene = true; },
-        su: function () { tiene = false; },
-        aggiorna: function (dt) {
-          tenuto = tiene ? tenuto + dt : Math.max(0, tenuto - dt * 0.6);
-          if (tiene && Math.random() < dt * 20) M.emetti("scintilla", otre.x + (Math.random() - 0.5) * 60, SUOLO - 175, 1, { colori: [[230, 240, 255]], dispersione: 80 });
-          if (tenuto >= 1.3) this.fine();
+        gesto: "gira",
+        guida: function () { return giri < 0.2 ? { x: NX, y: NY, gesto: "gira" } : null; },
+        giu: function (wx, wy) { angolo = vicino(wx, wy, NX, NY, 260) ? Math.atan2(wy - NY, wx - NX) : null; },
+        muovi: function (wx, wy) {
+          if (angolo === null) return;
+          if (Math.hypot(wx - NX, wy - NY) < 25) return;
+          var a = Math.atan2(wy - NY, wx - NX), d = a - angolo;
+          if (d > Math.PI) d -= Math.PI * 2;
+          if (d < -Math.PI) d += Math.PI * 2;
+          angolo = a;
+          giri += Math.abs(d) / (Math.PI * 2);
+          if (Math.random() < 0.3) M.emetti("scintilla", NX + Math.cos(a) * 60, NY + Math.sin(a) * 60, 1, { colori: [[230, 240, 255]], dispersione: 60 });
+          otre.trema = 0.4;
+          if (giri >= GIRI) { angolo = null; this.fine(); }
         },
+        su: function () { angolo = null; },
         disegnaColore: function (ctx, p, tempo) {
-          anelloInvito(ctx, otre.x, SUOLO - 175, tempo);
-          ctx.strokeStyle = "#e8eef8"; ctx.lineWidth = 10; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.arc(otre.x, SUOLO - 175, 46, -Math.PI / 2, -Math.PI / 2 + Math.min(1, tenuto / 1.3) * Math.PI * 2); ctx.stroke();
+          anelloInvito(ctx, NX, NY, tempo);
+          /* il filo d'argento: si avvolge mentre si gira */
+          ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.lineWidth = 12; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.arc(NX, NY, 50, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = "#e8eef8";
+          ctx.beginPath(); ctx.arc(NX, NY, 50, -Math.PI / 2, -Math.PI / 2 + Math.min(1, giri / GIRI) * Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = "#fff"; ctx.font = "900 34px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(Math.min(GIRI, Math.floor(giri)) + " / " + GIRI, NX, NY - 90);
         }
       });
     }).then(function () {
@@ -827,7 +962,7 @@
     salvaTappa("porto");
     M.ora(1);
     otre.visibile = true; otre.legato = true;
-    return Did.mostra(D.corri, { tocca: false, durata: 1.6 }).then(function () {
+    return Did.mostra(D.corri).then(function () {
       return prova("porto", "oroPorto", function () { saliABordo(); });
     });
   }
@@ -851,11 +986,12 @@
     if (!mondo.venti.length) mondo.venti.push({ tipo: "zefiro", calmo: true, x: nave.x - 300, y: SUOLO - 380, k: 0.9 });
     M.camera.segui = ulisse;
     return Did.mostra(D.lettura, { icona: "vento" }).then(function () {
-      return Did.mostra(D.mai, { tocca: false, durata: 2.4 });
+      return Did.mostra(D.mai);
     }).then(function () {
       return preparaSoffio();
     }).then(function () {
-      if (!progressi.ritmo) Did.mostra(D.comeSempre, { tocca: false, durata: 2.4 });
+      return progressi.ritmo ? null : Did.mostra(D.comeSempre);
+    }).then(function () {
       var buoni = 0;
       return respira({
         respiri: 7,
@@ -896,7 +1032,7 @@
     nave.x = Math.max(nave.x, 3200);
     ulisse.offset = -380; ulisse.verso = -1;
     return parola("timone").then(function () {
-      return Did.mostra(D.noveGiorni, { tocca: false, durata: 1.8 });
+      return Did.mostra(D.noveGiorni);
     }).then(giocaTimone).then(function (st) {
       progressi.riposi = st.riposi;
       mondo.itaca = 0.6;
@@ -921,6 +1057,11 @@
     var tasto = { x: vw - 250, y: H - 230, w: 220, h: 150 };
     return attivita({
       gesto: "timone",
+      guida: function () {
+        if (st.riposo <= 0 && st.fatica > 0.55) return { sx: tasto.x + tasto.w / 2, sy: tasto.y + tasto.h / 2, etichetta: D.gestoRiposa };
+        var lato = st.x < vw / 2 ? 1 : -1;
+        return { sx: st.x, sy: H - 290, gesto: "trascina", a: { sx: st.x + lato * 280, sy: H - 290 } };
+      },
       giu: function (wx, wy, sx, sy) {
         if (sx > tasto.x && sx < tasto.x + tasto.w && sy > tasto.y && sy < tasto.y + tasto.h) {
           if (st.riposo <= 0) {
@@ -1012,21 +1153,32 @@
         /* il mare visto dall'alto */
         var notte = ((st.giorno - 1) % 1) >= 0.75;
         ctx.save();
-        ctx.fillStyle = notte ? "rgba(10,24,60,0.92)" : "rgba(40,120,170,0.9)";
+        /* il mare dall'alto: più chiaro al centro, più scuro ai bordi */
+        var mare = ctx.createRadialGradient(vw2 / 2, h * 0.6, 100, vw2 / 2, h * 0.6, vw2 * 0.75);
+        mare.addColorStop(0, notte ? "rgba(26,48,96,0.96)" : "rgba(70,165,200,0.96)");
+        mare.addColorStop(1, notte ? "rgba(8,16,44,0.98)" : "rgba(24,86,140,0.98)");
+        ctx.fillStyle = mare;
         ctx.fillRect(0, 0, vw2, h);
-        ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 3;
-        for (var i = 0; i < 12; i++) {
-          var y = ((i * 97 + st.t * 300) % (h + 60)) - 30;
-          ctx.beginPath(); ctx.moveTo((i * 211) % vw2, y); ctx.quadraticCurveTo((i * 211) % vw2 + 40, y - 8, (i * 211) % vw2 + 80, y); ctx.stroke();
+        /* increspature che scorrono */
+        ctx.strokeStyle = notte ? "rgba(180,200,255,0.14)" : "rgba(255,255,255,0.22)"; ctx.lineWidth = 4; ctx.lineCap = "round";
+        for (var i = 0; i < 22; i++) {
+          var y = ((i * 71 + st.t * 300) % (h + 60)) - 30, x = (i * 263) % vw2;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 30, y - 10, x + 60, y); ctx.quadraticCurveTo(x + 90, y + 10, x + 120, y); ctx.stroke();
         }
         st.semi.forEach(function (s) {
-          ctx.fillStyle = "rgba(255,230,140,0.95)"; ctx.beginPath(); ctx.arc(s.x, s.y, 12, 0, 7); ctx.fill();
+          var g = ctx.createRadialGradient(s.x, s.y, 2, s.x, s.y, 30);
+          g.addColorStop(0, "rgba(255,240,170,1)"); g.addColorStop(1, "rgba(255,210,90,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, 30, 0, 7); ctx.fill();
+          ctx.fillStyle = "#fff2b8"; ctx.beginPath(); ctx.arc(s.x, s.y, 10, 0, 7); ctx.fill();
         });
         st.scogli.forEach(function (s) {
-          ctx.fillStyle = "#6b6670"; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 5;
+          /* schiuma intorno, poi la roccia con un lato in luce */
+          ctx.fillStyle = "rgba(255,255,255,0.5)";
+          ctx.beginPath(); ctx.ellipse(s.x, s.y + 8, s.r + 18 + Math.sin(st.t * 4 + s.x) * 4, s.r * 0.8 + 14, 0.3, 0, 7); ctx.fill();
+          ctx.fillStyle = "#5d5862"; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 5;
           ctx.beginPath(); ctx.ellipse(s.x, s.y, s.r, s.r * 0.8, 0.3, 0, 7); ctx.fill(); ctx.stroke();
-          ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.ellipse(s.x, s.y + 6, s.r + 14, s.r * 0.8 + 10, 0.3, 0, 7); ctx.stroke();
+          ctx.fillStyle = "#8f8994";
+          ctx.beginPath(); ctx.ellipse(s.x - s.r * 0.25, s.y - s.r * 0.25, s.r * 0.5, s.r * 0.35, 0.3, 0, 7); ctx.fill();
         });
         /* la nave dall'alto */
         var NY = h - 290, lamp = st.invul > 0 && Math.floor(st.invul * 10) % 2 === 0;
@@ -1042,16 +1194,16 @@
         }
         /* indicatori: giorno, scafo, stanchezza */
         ctx.fillStyle = "#fff"; ctx.font = "900 40px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
-        ctx.fillText(D.giorno + " " + Math.min(9, Math.floor(st.giorno)) + " / 9", 40, 160);
+        ctx.fillText(D.giorno + " " + Math.min(9, Math.floor(st.giorno)) + " / 9", 40, 330);
         for (var c = 0; c < 3; c++) {
           ctx.fillStyle = c < st.scafo ? "#f2c94c" : "rgba(255,255,255,0.25)";
-          ctx.beginPath(); ctx.moveTo(60 + c * 60, 240); ctx.lineTo(90 + c * 60, 240); ctx.lineTo(80 + c * 60, 262); ctx.lineTo(70 + c * 60, 262); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(60 + c * 60, 396); ctx.lineTo(90 + c * 60, 396); ctx.lineTo(80 + c * 60, 418); ctx.lineTo(70 + c * 60, 418); ctx.closePath(); ctx.fill();
         }
-        ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(40, 290, 320, 30);
+        ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(40, 446, 320, 30);
         ctx.fillStyle = st.fatica > 0.7 ? "#ff7a6a" : st.fatica > 0.45 ? "#ffd27a" : "#9cf0b6";
-        ctx.fillRect(40, 290, 320 * st.fatica, 30);
-        ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.strokeRect(40, 290, 320, 30);
-        ctx.fillStyle = "#fff"; ctx.font = "800 26px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.fillText("😴", 370, 288);
+        ctx.fillRect(40, 446, 320 * st.fatica, 30);
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.strokeRect(40, 446, 320, 30);
+        ctx.fillStyle = "#fff"; ctx.font = "800 26px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.font = "800 30px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.fillText(D.stanchezza, 40, 486);
         if (st.sonno > 0) { ctx.fillStyle = "rgba(10,10,30,0.5)"; ctx.fillRect(0, 0, vw2, h); ctx.fillStyle = "#fff"; ctx.font = "900 70px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "center"; ctx.fillText("Z z z", vw2 / 2, h / 2 - 60); }
         /* il tasto RIPOSA */
         var pronto = st.riposo <= 0;
@@ -1072,7 +1224,7 @@
       M.ora(1);
       if (esito === "affondata") {
         window.Suoni.tonfo();
-        return Did.mostra(D.affondata, { tocca: false, durata: 2 }).then(giocaTimone);
+        return Did.mostra(D.affondata).then(giocaTimone);
       }
       return st;
     });
@@ -1130,6 +1282,7 @@
       mondo.noTocchi = true;
       return attivita({
         gesto: "polso",
+        guida: function () { return st.n < 2 ? { sx: M.vista() / 2, sy: 450, etichetta: D.gestoBattito } : null; },
         giu: function () {
           st.n++; st.lampo = 1;
           M.onda(M.camera.x + M.vista() / 2, 470, { r: 260, colore: [255, 150, 170], vita: 0.5 });
@@ -1167,7 +1320,7 @@
         var bpm = n * 2;
         if (bpm < 40 || bpm > 180) {
           window.Suoni.ops();
-          if (tentativo < 1) return Did.mostra(D.strano, { tocca: false, durata: 1.8 }).then(function () { return contaPolso(tentativo + 1); });
+          if (tentativo < 1) return Did.mostra(D.strano).then(function () { return contaPolso(tentativo + 1); });
           return null;
         }
         window.Suoni.fanfara(3);
@@ -1184,7 +1337,7 @@
   function polsoFotocamera() {
     var PC = window.PolsoCamera;
     return PC.accendi().then(function (ok) {
-      if (!ok) return Did.mostra(D.camNo, { tocca: false, durata: 2.2 }).then(function () { return 0; });
+      if (!ok) return Did.mostra(D.camNo).then(function () { return 0; });
       Mt("fotocamera");
       var st = { t: 0, misura: -1, bpm: 0 };
       mondo.noTocchi = true;
@@ -1229,7 +1382,7 @@
         mondo.noTocchi = false;
         Did.obiettivo(null);
         var bpm = st.bpm;
-        if (bpm < 40 || bpm > 180) return Did.mostra(D.camDebole, { tocca: false, durata: 2.4 }).then(function () { return 0; });
+        if (bpm < 40 || bpm > 180) return Did.mostra(D.camDebole).then(function () { return 0; });
         window.Suoni.fanfara(3);
         S.premio(80, M.camera.x + M.vista() / 2, 400, bpm + " bpm", { colore: "#ffb0c0", dim: 80 });
         return Did.mostra(D.camRisultato.replace("{bpm}", bpm), { icona: "battito" }).then(function () { return bpm; });
@@ -1249,11 +1402,11 @@
     return Did.mostra(D.itaca, { icona: "casa" }).then(function () {
       ulisse.posa = "dorme"; ulisse.offset = -120;
       ulisse.cuoreMeta = 56;
-      return Did.mostra(D.dorme, { tocca: false, durata: 2.2 });
+      return Did.mostra(D.dorme);
     }).then(function () {
       return giocaRitmo();
     }).then(function () {
-      return Did.mostra(D.compagni, { tocca: false, durata: 2.4 });
+      return Did.mostra(D.compagni);
     }).then(function () {
       return pagina("sempre");
     });
@@ -1267,6 +1420,7 @@
     Did.obiettivo(OB.ritmo);
     return attivita({
       gesto: "ritmo",
+      guida: function () { return st.punti < 2 ? { sx: M.vista() / 2, sy: 330, etichetta: D.gestoRitmo } : null; },
       giu: function () {
         /* il battito più vicino */
         var i = Math.round(st.t / periodo);
@@ -1295,8 +1449,11 @@
         var f = ((st.t % periodo) + periodo) % periodo / periodo;
         var vicinoBattito = Math.min(f, 1 - f);
         ctx.save();
+        /* il bersaglio fisso: quando il cerchio che si stringe arriva qui, si tocca */
+        ctx.strokeStyle = vicinoBattito < 0.08 ? "#ffd65a" : "rgba(255,255,255,0.55)"; ctx.lineWidth = vicinoBattito < 0.08 ? 12 : 6;
+        ctx.setLineDash([14, 10]); ctx.beginPath(); ctx.arc(cx, cy, 80, 0, 7); ctx.stroke(); ctx.setLineDash([]);
         ctx.strokeStyle = "rgba(255,190,200,0.9)"; ctx.lineWidth = 8;
-        ctx.beginPath(); ctx.arc(cx, cy, 70 + (1 - f) * 190, 0, 7); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, 80 + (1 - f) * 190, 0, 7); ctx.stroke();
         var s = 1 + (vicinoBattito < 0.08 ? 0.25 : 0);
         ctx.translate(cx, cy); ctx.scale(2.6 * s, 2.6 * s);
         ctx.fillStyle = "#e5484d"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
@@ -1305,6 +1462,11 @@
         ctx.save();
         ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = "800 34px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
         ctx.fillText("54 bpm · " + Math.min(colpi, Math.max(0, st.k)) + " / " + colpi, cx, cy + 300);
+        /* i primi battiti: la parola ORA quando è il momento */
+        if (st.k < 4 && vicinoBattito < 0.1 && st.t > 0) {
+          ctx.font = "900 64px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.fillStyle = "#ffd65a";
+          ctx.fillText(D.ora, cx + 230, cy);
+        }
         ctx.restore();
       }
     }).then(function () {
@@ -1343,7 +1505,7 @@
     }).then(giocaEquilibrio).then(function () {
       /* chi ha riposato al timone ha più forze nella tempesta */
       var riposato = (progressi.riposi || 0) > 0;
-      var prima = riposato ? Did.mostra(D.riposoPremio, { icona: "luna", tocca: false, durata: 2.4 }) : Promise.resolve();
+      var prima = riposato ? Did.mostra(D.riposoPremio, { icona: "luna" }) : Promise.resolve();
       return prima.then(function () { return prova("tempesta", "oroTempesta", function () { saliABordo(); }, riposato ? 1 : 0); });
     });
   }
@@ -1355,6 +1517,11 @@
     Did.obiettivo(OB.tempesta);
     return attivita({
       gesto: "equilibrio",
+      guida: function () {
+        if (Math.abs(st.a) < 0.12 && st.t > 2) return null;
+        var lato = st.a > 0 ? -1 : 1;
+        return { sx: M.vista() * (lato < 0 ? 0.25 : 0.75), sy: 1000 - 140, gesto: "tieni" };
+      },
       giu: function (wx, wy, sx) {
         st.lato = sx < M.vista() / 2 ? -1 : 1; st.dito = true;
         if (!st.chiestaInclinazione && window.Inclinazione) { st.chiestaInclinazione = true; window.Inclinazione.accendi(); }
@@ -1393,12 +1560,14 @@
         AM.pioggia(ctx, vw, h, tempo, 1);
         ctx.save();
         /* metà sinistra e destra: dove tenere premuto */
+        /* il lato da premere è quello che si alza: si illumina */
+        var giusto = Math.abs(st.a) < 0.12 ? 0 : (st.a > 0 ? -1 : 1);
         [-1, 1].forEach(function (l) {
           var x = l < 0 ? 0 : vw / 2;
-          ctx.fillStyle = st.lato === l ? "rgba(255,217,138,0.25)" : "rgba(255,255,255,0.06)";
+          ctx.fillStyle = st.lato === l ? "rgba(255,217,138,0.35)" : giusto === l ? "rgba(255,217,138," + (0.14 + 0.1 * Math.sin(tempo * 8)) + ")" : "rgba(255,255,255,0.05)";
           ctx.fillRect(x, h - 260, vw / 2, 260);
-          ctx.fillStyle = "#fff"; ctx.font = "900 70px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.fillText(l < 0 ? "◀" : "▶", x + vw / 4, h - 130);
+          ctx.fillStyle = giusto === l ? "#ffd65a" : "rgba(255,255,255,0.7)"; ctx.font = "900 44px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(giusto === l ? D.qui : (l < 0 ? D.sinistra : D.destra), x + vw / 4, h - 130);
         });
         /* inclinometro */
         var cx = vw / 2, cy = 260;
@@ -1421,7 +1590,7 @@
       mondo.noTocchi = false;
       Did.obiettivo(null);
       nave.sbanda = 0;
-      if (esito === "persa") return Did.mostra(D.affondata, { tocca: false, durata: 2 }).then(giocaEquilibrio);
+      if (esito === "persa") return Did.mostra(D.affondata).then(giocaEquilibrio);
       window.Suoni.fanfara(2);
       S.premio(100, nave.x, SUOLO - 460, D.resistito, { colore: "#9cf0ff", dim: 64 });
       return attendi(1200);
@@ -1443,7 +1612,7 @@
       M.camera.segui = ulisse;
       M.camera.x = Math.max(0, ulisse.x - M.vista() * 0.5);
     }).then(function () {
-      return Did.mostra(D.indietro, { tocca: false, durata: 2 });
+      return Did.mostra(D.indietro);
     }).then(function () {
       return vai(eolo, 1150, 200);
     }).then(function () {
@@ -1452,7 +1621,7 @@
       ulisse.cuoreMeta = 124;
       return Did.mostra(D.eoloNo, { icona: "corona" });
     }).then(function () {
-      return Did.mostra(D.tristi, { tocca: false, durata: 2 });
+      return Did.mostra(D.tristi);
     }).then(function () {
       /* prima di decidere, tre respiri lenti */
       return respira({
@@ -1467,7 +1636,7 @@
       return S.indovina(D.indovinaCompagni, [{ icona: "😠", testo: D.arrabbia }, { icona: "🌬️", testo: D.parla }], 1);
     }).then(function () {
       ulisse.cuoreMeta = 90;
-      return Did.mostra(D.alleNavi, { tocca: false, durata: 1.6 });
+      return Did.mostra(D.alleNavi);
     }).then(function () {
       return prova("scogli", "oroScogli", function () { saliABordo(); });
     });
@@ -1483,7 +1652,7 @@
     mondo.tempesta = 0.4; mondo.itaca = 0.15;
     ulisse.cuoreMeta = 112;
     return pagina("freno").then(preparaSoffio).then(function () {
-      return Did.mostra(D.altraStrada, { tocca: false, durata: 2.2 });
+      return Did.mostra(D.altraStrada);
     }).then(function () {
       var cx = M.camera.x, vw = M.vista();
       mondo.venti = [];
@@ -1693,7 +1862,7 @@
       M.camera.segui = ulisse;
       var lenti = 0, totale = 8;
       return Did.mostra(D.classe1, { icona: "vento" }).then(function () {
-        return Did.mostra(D.classe2, { tocca: false, durata: 2.6 });
+        return Did.mostra(D.classe2);
       }).then(preparaSoffio).then(function () {
         return respira({
           respiri: totale, meta: { dentro: 4, fuori: 6 }, obiettivo: OB.classe,

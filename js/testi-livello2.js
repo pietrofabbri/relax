@@ -19,7 +19,7 @@ window.TESTI.livello2 = {
     eolo: {
       icona: "corona", titolo: "L'isola di Eolo",
       libro: ["Un'isola galleggia sul mare.", "Il re *Eolo* comanda i venti."],
-      gioco: "Tocca chi può aiutare Ulisse a calmarsi.",
+      gioco: "Tocca chi è libero e guarda Ulisse.",
       domanda: {
         testo: "Eolo lo ascolta per un mese. Perché Ulisse si calma?",
         opzioni: ["si è confidato con qualcuno", "ha mangiato tanto", "il mare era calmo"],
@@ -29,7 +29,7 @@ window.TESTI.livello2 = {
     otre: {
       icona: "otre", titolo: "Il dono",
       libro: ["Eolo chiude i venti contrari in un *otre*,", "un sacco di pelle legato con un filo d'argento."],
-      gioco: "Chiudi i venti nell'otre, ma lascia fuori Zefiro.",
+      gioco: "Guarda le frecce e chiudi nell'otre i venti che non vanno verso Itaca.",
       domanda: {
         testo: "Fuori dall'otre resta solo *Zefiro*. Perché lui?",
         opzioni: ["soffia verso Itaca", "è il più forte", "non c'era posto"],
@@ -89,7 +89,7 @@ window.TESTI.livello2 = {
     tempesta: {
       icona: "fulmine", titolo: "L'otre aperto",
       libro: ["I compagni pensano che nell'otre ci sia oro.", "Lo aprono ed escono tutti i venti!"],
-      gioco: "Tieni dritta la nave nella tempesta.",
+      gioco: "Tieni dritta la nave premendo, o inclinando il telefono.",
       domanda: {
         testo: "Aprono l'otre di nascosto. Che cosa è mancato?",
         opzioni: ["chiedere a Ulisse", "la forza", "il cibo"],
@@ -119,16 +119,16 @@ window.TESTI.livello2 = {
   },
 
   obiettivi: {
-    fiducia: "Tocca chi lo aiuta",
-    venti: "Chiudi i venti nell'otre, non Zefiro",
-    lega: "Tieni premuto sul nodo",
+    fiducia: "Tocca chi ti guarda",
+    venti: "Chiudi chi non va verso Itaca",
+    lega: "Gira il dito intorno al nodo",
     respira: "Premi e prendi aria, lascia e soffia",
     respiraMic: "Annusa, poi soffia piano",
     timone: "Trascina la nave. Stanco? Riposa",
     polso: "Tocca a ogni battito",
     camera: "Dito fermo sulla fotocamera",
     ritmo: "Tocca quando il cerchio arriva",
-    tempesta: "Premi in alto o inclina",
+    tempesta: "Premi dal lato che si alza",
     piano: "Soffia piano sui venti",
     treRespiri: "Prima tre respiri lenti",
     classe: "Seguite il cerchio tutti insieme"
@@ -141,7 +141,7 @@ window.TESTI.livello2 = {
     eoloNome: "EOLO", reginaNome: "LA REGINA", figlioNome: "UN FIGLIO", figliaNome: "UNA FIGLIA",
     calmo: "CALMO!", festa: "Un mese di feste!",
     dono: "Eolo ha un dono.",
-    chiuso: "CHIUSO!", zefiroNo: "ZEFIRO NO! LUI PORTA A CASA", zefiroVa: "ZEFIRO → ITACA",
+    chiuso: "CHIUSO!", zefiroNo: "Questo va verso Itaca! Lascialo fuori", zefiroVa: "ZEFIRO → ITACA",
     tuttiChiusi: "Tutti dentro! Lega l'otre.", legato: "LEGATO!",
     aNave: "L'otre va sulla nave.",
     corri: "Presto, alla nave!",
@@ -162,7 +162,7 @@ window.TESTI.livello2 = {
     contato: "{n} battiti in 30 s.",
     perDue: "× 2 = *{bpm}* al minuto",
     strano: "Mmm… Riprova con calma.",
-    ulisseBpm: "Ulisse è stanco e ha *{bpm}* battiti.",
+    ulisseBpm: "Ulisse stanco ha *{bpm}* battiti.",
     itaca: "Ecco i fuochi di Itaca!",
     dorme: "Ulisse dorme, il cuore rallenta.",
     perfetto: "PERFETTO!", bene2: "BENE", fuoriTempo: "FUORI TEMPO",
@@ -183,6 +183,13 @@ window.TESTI.livello2 = {
     calmato: "VENTO CALMO!", scappato: "TROPPO VELOCE!",
     casa: "ITACA!", arrivati: "A casa, finalmente.",
     tocca: "Tocca!",
+    occupato: "È occupato, aspetta che ti guardi",
+    puntiCardinali: ["N", "E", "S", "O"],
+    itacaEst: "ITACA",
+    gestoAnnusa: "TIENI E ANNUSA", gestoSoffia: "LASCIA E SOFFIA",
+    gestoRiposa: "RIPOSA", gestoBattito: "A OGNI BATTITO", gestoRitmo: "QUANDO IL CERCHIO ARRIVA",
+    stanchezza: "stanchezza",
+    ora: "ORA!", qui: "PREMI QUI", sinistra: "sinistra", destra: "destra",
     fotocamera: "Con la fotocamera",
     camNo: "La fotocamera non va, usiamo il polso.",
     camAppoggia: "Appoggia il dito sulla fotocamera dietro",

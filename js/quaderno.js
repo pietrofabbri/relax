@@ -52,8 +52,14 @@
         setTimeout(function () { box.classList.add("nascosto"); box.classList.remove("vola"); r(); }, 500);
         setTimeout(function () { btn.classList.remove("nuovo"); }, 2000);
       }
-      setTimeout(function () { box.onclick = chiudi; }, 600);
-      setTimeout(chiudi, 2600);
+      /* resta finché non si tocca */
+      setTimeout(function () {
+        box.onclick = chiudi;
+        var t = document.createElement("div");
+        t.className = "tocca-avanti";
+        t.textContent = window.TESTI.gioco.tocchi;
+        box.appendChild(t);
+      }, 900);
     });
   }
 

@@ -120,10 +120,21 @@
           } else {
             window.Suoni.fanfara(n);
             if (n === 3) M.coriandoli(M.camera.x + M.vista() / 2, 300, 70);
+            /* si va avanti con un tocco, quando si vuole */
             setTimeout(function () {
-              box.classList.remove("visibile");
-              setTimeout(function () { box.classList.add("nascosto"); fatto(n); }, 300);
-            }, 2000);
+              var avanti = box.querySelector(".tocca-avanti") || box.appendChild(document.createElement("div"));
+              avanti.className = "tocca-avanti";
+              avanti.textContent = window.TESTI.gioco.tocchi;
+              box.classList.add("aspetta");
+              function chiudi(e) {
+                if (e) e.stopPropagation();
+                box.removeEventListener("pointerdown", chiudi);
+                box.classList.remove("visibile", "aspetta");
+                window.Suoni.pop();
+                setTimeout(function () { box.classList.add("nascosto"); fatto(n); }, 300);
+              }
+              box.addEventListener("pointerdown", chiudi);
+            }, 700);
           }
         }
         setTimeout(prossima, 250);

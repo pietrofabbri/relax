@@ -73,7 +73,8 @@ COMUNE = """(n) => {
     testoPannello: document.getElementById('pannello').innerText,
     campo: !!document.querySelector('#pannello input'),
     avv: window.Avventura.attivo(), avvX: window.Avventura.attivo() ? window.Avventura.debug().p.x : 0,
-    risultato: vis('avv-risultato'), sconfitta: vis('sconfitta'), stelle: vis('stelle')
+    risultato: vis('avv-risultato'), sconfitta: vis('sconfitta'), stelle: vis('stelle'),
+    stelleAspetta: document.getElementById('stelle').classList.contains('aspetta')
   };
 }"""
 
@@ -173,6 +174,7 @@ STATO1 = """(() => {
   const d = Livello1.debug(), m = d.mondo, h = d.hayyRef, sch = (x, y) => d.aSchermo(x, y);
   return {
     parola: m.parola && !m.parola.risolta ? m.parola.w.id : null,
+    orma: m.orma && !m.orma.presa ? sch(m.orma.x, m.orma.y) : null,
     bersagli: { fuoco: sch(m.grottaX, 700), capra: sch(m.capra2.x, 700), barca: sch(m.barca.x, 680) },
     hayy: [h.x, h.salto], oggetto: m.oggetto ? sch(m.oggetto.x, m.oggetto.y) : null,
     animali: Object.fromEntries(Object.entries(m.animali).map(([k, a]) => [k, {fatto: a.fatto, s: sch(a.x, 700)}])),
@@ -194,7 +196,9 @@ class Bot1:
     async def mossa(self, g, s):
         pg, mouse, t, ob = g.pg, g.pg.mouse, s["tappa"], s["obiettivo"]
         if t == "segui":
-            await g.tocca(800, 330)
+            if s.get("orma"):
+                await g.tocca(s["orma"]["x"], s["orma"]["y"])
+                await pg.wait_for_timeout(500)
         elif t == "animali":
             if s["oggetto"]:
                 await g.trascina(s["oggetto"], s["hayyCorpo"])
@@ -417,6 +421,11 @@ async def gioca_livello(browser, n, viewport, cartella, completo=True, tappe_sco
                 await pg.wait_for_timeout(350)
             else:
                 await pg.wait_for_timeout(300)
+            continue
+        if s.get("stelleAspetta"):
+            await pg.wait_for_timeout(400)
+            await pg.evaluate("document.getElementById('stelle').dispatchEvent(new PointerEvent('pointerdown', {bubbles: true}))")
+            await pg.wait_for_timeout(500)
             continue
         if s["sconfitta"]:
             await pg.wait_for_timeout(900)

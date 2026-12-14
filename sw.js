@@ -1,5 +1,5 @@
 /* Service worker: conserva i file del gioco per giocare anche senza connessione. */
-var VERSIONE = "respira-v13";
+var VERSIONE = "respira-v14";
 var FILE = [
   "./",
   "index.html",

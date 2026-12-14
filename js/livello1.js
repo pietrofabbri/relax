@@ -68,7 +68,7 @@
   };
 
   /* punteggio pieno di ogni tappa: serve per le stelle */
-  var MASSIMI = { segui: 30, animali: 170, corsa: 900, cocchi: 1100, cerva: 170, fuoco: 270, calore: 1100, alba: 260 };
+  var MASSIMI = { segui: 130, animali: 170, corsa: 900, cocchi: 1100, cerva: 170, fuoco: 270, calore: 1100, alba: 260 };
   var scenaLivello = null;
 
   /* ---------- utilità ---------- */
@@ -596,6 +596,9 @@
       M.camera.segui = hayy;
       M.camera.x = 0;
     }).then(function () {
+      /* le istruzioni prima di partire: si va avanti con un tocco */
+      return Did.mostra(TA.intro[nome]);
+    }).then(function () {
       var gioco = window.Avventura.gioca(def);
       /* i comandi lampeggiano: si capisce subito che cosa toccare */
       ["cmd-dx", "cmd-salta"].concat(def.bastone === false ? [] : ["cmd-colpo"]).forEach(function (id) {
@@ -603,7 +606,6 @@
         b.classList.add("invito");
         setTimeout(function () { b.classList.remove("invito"); }, 3500);
       });
-      Did.mostra(TA.intro[nome], { tocca: false, durata: 3.2 });
       return gioco;
     }).then(function (ris) {
       return risultato(ris, oro);
@@ -668,12 +670,76 @@
     M.ora(0.15);
     M.ora(1, 14);
     M.camera.segui = hayy;
-    return Did.mostra(D.inizio, { tocca: false, durata: 2 }).then(function () {
+    return Did.mostra(D.inizio).then(function () {
       vai(cerva, 900, 220);
       Did.obiettivo(OB.segui);
+      /*
+       * Le orme della gazzella compaiono una alla volta sulla sabbia e svaniscono:
+       * bisogna toccarle prima che spariscano. Ogni orma toccata, Hayy fa un passo.
+       */
+      var TOT = 5, fatte = 0, orma = null;
+      var x0 = hayy.x, passo = (700 - x0) / TOT;
+      function nuova() {
+        var vita = 3.4 - fatte * 0.3;
+        orma = { x: x0 + passo * (fatte + 1) + (Math.random() - 0.5) * 40, y: SUOLO + 5 + Math.random() * 35, t: 0, vita: vita, verso: fatte % 2 };
+        mondo.orma = orma;
+      }
+      nuova();
       return attivita({
-        giu: function (wx) { hayy.dest = Math.max(100, Math.min(820, wx)); hayy.vel = 340; },
-        aggiorna: function () { if (hayy.x > 640) this.fine(); }
+        gesto: "orme",
+        giu: function (wx, wy) {
+          if (!orma || orma.presa) return;
+          if (vicino(wx, wy, orma.x, orma.y, 95)) {
+            orma.presa = true;
+            fatte++;
+            hayy.dest = orma.x; hayy.vel = 300;
+            M.onda(orma.x, orma.y, { r: 150, colore: [255, 220, 120], vita: 0.5, spessore: 12 });
+            M.emetti("stella", orma.x, orma.y, 10, { dispersione: 220 });
+            S.premio(20, orma.x, orma.y - 150, null, { colore: "#ffe08a", nota: fatte + 2, dim: 48 });
+            var self = this;
+            setTimeout(function () { if (fatte >= TOT) { mondo.orma = null; self.fine(); } else nuova(); }, 420);
+          } else {
+            M.scritta(D.orme, wx, wy - 90, { colore: "#ffe9a8", dim: 40, vita: 0.9 });
+          }
+        },
+        aggiorna: function (dt) {
+          if (!orma || orma.presa) return;
+          orma.t += dt;
+          if (orma.t > orma.vita) {
+            /* svanita: ne torna una nello stesso punto, un po' più lenta */
+            M.scritta(D.svanita, orma.x, orma.y - 120, { colore: "#ffffff", dim: 44, vita: 1 });
+            orma.t = 0; orma.vita = Math.min(3.6, orma.vita + 0.4);
+          }
+        },
+        guida: function () { return orma && !orma.presa ? { x: orma.x, y: orma.y } : null; },
+        disegnaColore: function (ctx) {
+          if (!orma) return;
+          var f = orma.presa ? 1 : Math.max(0, 1 - orma.t / orma.vita);
+          var a = orma.presa ? 0.35 : 0.35 + 0.65 * f;
+          /* l'orma: due mezze gocce, come uno zoccolo diviso */
+          ctx.save();
+          ctx.translate(orma.x, orma.y);
+          ctx.rotate(orma.verso ? 0.15 : -0.15);
+          ctx.scale(1.7, 1.7);
+          ctx.fillStyle = "rgba(255,214,90," + (0.28 * a) + ")";
+          ctx.beginPath(); ctx.ellipse(0, 0, 70, 40, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "rgba(92,58,30," + a + ")";
+          [-1, 1].forEach(function (lato) {
+            ctx.beginPath();
+            ctx.moveTo(lato * 6, -28);
+            ctx.quadraticCurveTo(lato * 26, -18, lato * 22, 10);
+            ctx.quadraticCurveTo(lato * 16, 28, lato * 6, 22);
+            ctx.closePath();
+            ctx.fill();
+          });
+          /* il tempo che resta: un anello che si accorcia */
+          if (!orma.presa) {
+            ctx.strokeStyle = "rgba(255,214,90," + a + ")";
+            ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.arc(0, 0, 58, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); ctx.stroke();
+          }
+          ctx.restore();
+        }
       });
     });
   }
@@ -694,6 +760,14 @@
       Did.obiettivo(OB.animali);
       return attivita({
         occupato: false,
+        guida: function () {
+          if (this.occupato) return null;
+          var o = mondo.oggetto;
+          if (o) return { x: o.x, y: o.y, gesto: "trascina", a: { x: hayy.x, y: SUOLO - 150 } };
+          var k = Object.keys(dati).filter(function (q) { return !mondo.animali[q].fatto; })
+            .sort(function (p1, p2) { return Math.abs(mondo.animali[p1].x - hayy.x) - Math.abs(mondo.animali[p2].x - hayy.x); })[0];
+          return k ? { x: mondo.animali[k].x, y: SUOLO - 90 } : null;
+        },
         giu: function (wx, wy) {
           var self = this;
           var o = mondo.oggetto;
@@ -753,12 +827,12 @@
         mondo.evidenzia = { x: a.x + d.parte[0], y: SUOLO + d.parte[1], r: d.parte[2] };
         M.zoom(1.3, 2.2, { x: a.x, y: SUOLO + d.parte[1] });
         window.Suoni.pop();
-        return Did.mostra(d.testo, { tocca: false, durata: 2.2 });
+        return Did.mostra(d.testo);
       }).then(function () {
         mondo.evidenzia = null;
         var ox = hayy.x + lato * 110;
         mondo.oggetto = { tipo: d.tipo, animale: k, x: ox, y: SUOLO - 60, casaX: ox, casaY: SUOLO - 60 };
-        Did.obiettivo(OB.trascina);
+        Did.obiettivo(OB.trascina.replace("{cosa}", { bastone: D.ilBastone, foglie: D.leFoglie, corteccia: D.laCorteccia }[d.tipo] || ""));
         self.occupato = false;
       });
     }
@@ -788,7 +862,8 @@
       return Did.mostra(D.corsaFine);
     }).then(function () {
       hayy.posa = "siede";
-      Did.mostra(D.riposo, { tocca: false, durata: 3 });
+      return Did.mostra(D.riposo);
+    }).then(function () {
       return attivita({
         aggiorna: function (dt) {
           hayy.cuore += (74 - hayy.cuore) * dt * 0.7;
@@ -829,6 +904,7 @@
       }
       nuovo();
       return attivita({
+        guida: function () { return stato === "cade" && cocco ? { x: cocco.x, y: cocco.y, etichetta: D.oraTocca } : null; },
         giu: function () {
           if (risultati) { if (risultati.t > 1) this.fine(tempi); return; }
           if (stato === "attesa") {
@@ -943,6 +1019,7 @@
       Did.obiettivo(OB.ascolta);
       var intervalli = [0.9, 1.0, 1.15, 1.3, 1.5, 1.8, 2.2, 2.7], battito = 0, attesaBattito = 0.3, tiene = false, detto = false;
       return attivita({
+        guida: { x: cerva.x - 20, y: SUOLO - 40, gesto: "tieni" },
         giu: function (wx, wy) { if (vicino(wx, wy, cerva.x, SUOLO - 40, 160)) tiene = true; },
         su: function () { tiene = false; },
         aggiorna: function (dt) {
@@ -969,6 +1046,7 @@
       Did.obiettivo(OB.fiori);
       var colori = ["#f39ab2", "#f6d36b", "#b9a2f0"];
       return attivita({
+        guida: function () { return { x: cerva.x - 200 + mondo.fiori.length * 110, y: SUOLO - 40 }; },
         giu: function (wx) {
           var x = Math.max(cerva.x - 220, Math.min(cerva.x + 160, wx));
           mondo.fiori.push({ x: x, s: 0, c: colori[mondo.fiori.length % 3] });
@@ -989,7 +1067,7 @@
       });
     }).then(function () {
       progressi.fiori = mondo.fiori.map(function (f) { return f.x; });
-      return Did.mostra(D.fiori, { tocca: false, durata: 2.2 });
+      return Did.mostra(D.fiori);
     }).then(function () {
       hayy.posa = "fermo";
       hayy.raggiX = true;
@@ -1043,6 +1121,7 @@
         hayy.verso = 1;
         Did.obiettivo(OB.accendi);
         return attivita({
+          guida: { x: mondo.bastone.x, y: SUOLO - 20 },
           giu: function (wx, wy) {
             if (vicino(wx, wy, mondo.bastone.x, SUOLO - 20, 120)) this.fine();
           }
@@ -1058,7 +1137,7 @@
         M.onda(hayy.x + 40, SUOLO - 270, { r: 220, colore: [255, 170, 80], vita: 0.6, spessore: 14 });
         window.Suoni.fiammata();
         S.premio(50, hayy.x, SUOLO - 380, D.fuocoPreso, { colore: "#ffb36a" });
-        return Did.mostra(D.acceso, { tocca: false, durata: 2 });
+        return Did.mostra(D.acceso);
       }).then(porta);
     }
 
@@ -1067,6 +1146,9 @@
       var vento = { prossimo: 1.5, avviso: 0, soffia: 0 }, tiene = false;
       hayy.dest = hayy.x;
       return attivita({
+        guida: function () {
+          return vento.avviso > 0 || vento.soffia > 0 ? { x: hayy.x + 40, y: SUOLO - 260, gesto: "tieni", etichetta: D.ripara } : null;
+        },
         giu: function () { tiene = true; hayy.ripara = true; },
         su: function () { tiene = false; hayy.ripara = false; },
         aggiorna: function (dt) {
@@ -1126,7 +1208,7 @@
           M.scritta(D.spentoBreve, hayy.x, SUOLO - 380, { colore: "#bbbbbb", dim: 66 });
           window.Suoni.ops();
           S.rompi();
-          return Did.mostra(D.spento, { tocca: false, durata: 1.8 }).then(accendi);
+          return Did.mostra(D.spento).then(accendi);
         }
         hayy.equip.fuoco = false;
         return attivita({
@@ -1142,7 +1224,7 @@
           S.premio(100, mondo.grottaX, SUOLO - 380, D.casa, { colore: "#ffb36a" });
           progressi.grotta = true;
           S.oggetto("fuoco", true);
-          return Did.mostra(D.grotta, { tocca: false, durata: 2 });
+          return Did.mostra(D.grotta);
         }).then(function () {
           /* il fuoco respira: ponte verso il livello 2 */
           return S.indovina(D.indovinaFuoco, [{ icona: "🌬️", testo: D.aria }, { icona: "💧", testo: D.acqua }], 0);
@@ -1172,7 +1254,7 @@
       hayy.verso = 1;
       return S.indovina(D.indovinaCalore, [{ icona: "🪨", testo: D.ilSasso }, { icona: "🐐", testo: D.laCapra }], 1);
     }).then(function () {
-      return Did.mostra(D.calore, { tocca: false, durata: 1.6 });
+      return Did.mostra(D.calore);
     }).then(function () {
       bottone.classList.remove("nascosto");
       bottone.onclick = function () {
@@ -1183,21 +1265,28 @@
       };
       Did.obiettivo(OB.calore);
       var visti = {};
+      function bersagli() {
+        return [
+          ["sasso", mondo.sasso.x, SUOLO - 30, 110, "#7fb8ff"],
+          ["capra2", mondo.capra2.x, SUOLO - 90, 130, "#ff9a5a"],
+          ["hayy", hayy.x, SUOLO - 130, 110, "#ffb36a"]
+        ];
+      }
       return attivita({
+        guida: function () {
+          if (!bottone.classList.contains("attivo") && !Object.keys(visti).length) return { el: bottone };
+          var b = bersagli().filter(function (q) { return !visti[q[0]]; })[0];
+          return b ? { x: b[1], y: b[2] } : null;
+        },
         giu: function (wx, wy) {
           var self = this;
-          var bersagli = [
-            ["sasso", mondo.sasso.x, SUOLO - 30, 110, "#7fb8ff"],
-            ["capra2", mondo.capra2.x, SUOLO - 90, 130, "#ff9a5a"],
-            ["hayy", hayy.x, SUOLO - 130, 110, "#ffb36a"]
-          ];
-          bersagli.forEach(function (b) {
+          bersagli().forEach(function (b) {
             if (visti[b[0]] || !vicino(wx, wy, b[1], b[2], b[3])) return;
             visti[b[0]] = true;
             if (!bottone.classList.contains("attivo")) { bottone.classList.add("attivo"); M.termica(true); M.lampo([80, 140, 255], 0.5); window.Suoni.whoosh(); }
             S.premio(30, b[1], b[2] - 260, D[b[0]].replace(/[^0-9]/g, "") + "°", { colore: b[4], dim: 90 });
             M.onda(b[1], b[2], { r: 200, colore: b[0] === "sasso" ? [120, 180, 255] : [255, 150, 90], vita: 0.6, spessore: 14 });
-            mondo.temperature.push({ testo: D[b[0]].replace(/:.*/, "") + " " + D[b[0]].replace(/[^0-9]/g, "") + "°", x: b[1], y: b[2] - 150, colore: b[4], t: 0 });
+            mondo.temperature.push({ testo: { sasso: D.ilSasso, capra2: D.laCapra, hayy: "Hayy" }[b[0]] + " " + D[b[0]].replace(/[^0-9]/g, "") + "°", x: b[1], y: b[2] - 150, colore: b[4], t: 0 });
             Did.mostra(D[b[0]], { tocca: false, durata: 1.8 });
             if (Object.keys(visti).length === 3) setTimeout(function () { self.fine(); }, 2000);
           });
@@ -1290,10 +1379,11 @@
     M.ora(4, 7);
     mondo.barca.visibile = true;
     mondo.barca.x = 5000;
-    return Did.mostra(D.alba, { tocca: false, durata: 2.5 }).then(function () {
+    return Did.mostra(D.alba).then(function () {
       Did.obiettivo(OB.spiaggia);
       var arrivata = false;
       return attivita({
+        guida: function () { return arrivata ? { x: 4180, y: SUOLO + 30 } : null; },
         giu: function (wx) { hayy.dest = Math.max(3300, Math.min(4250, wx)); hayy.vel = 340; },
         aggiorna: function (dt) {
           if (!arrivata) {
@@ -1317,7 +1407,7 @@
       S.premio(100, (hayy.x + absal.x) / 2, SUOLO - 420, D.amico, { colore: "#c9a6ff" });
       return Did.mostra(D.absal, { icona: "barca" });
     }).then(function () {
-      return Did.mostra(D.absalParole, { tocca: false, durata: 2 });
+      return Did.mostra(D.absalParole);
     }).then(paroleConAbsal).then(function () {
       M.coriandoli(hayy.x, SUOLO - 400, 60);
       return Did.mostra(D.scuola, { icona: "scuola" });
@@ -1341,7 +1431,13 @@
         mondo.parola = { w: w, t: 0, risolta: false };
         Did.obiettivo(OB.parole);
         window.Suoni.pop();
+        var errori = 0;
         return attivita({
+          guida: function () {
+            if (mondo.parola.risolta || (mondo.parola.t < 8 && errori < 2)) return null;
+            var b = bersagli[w.id]();
+            return { x: b[0], y: b[1] };
+          },
           giu: function (wx, wy) {
             var self = this;
             if (mondo.parola.risolta) return;
@@ -1355,6 +1451,7 @@
               M.scritta(w.ar + " = " + w.it, b[0], b[1] - 120, { colore: "#ffffff", dim: 50, vita: 2, sale: 10 });
               setTimeout(function () { self.fine(); }, 1500);
             } else if (altro) {
+              errori++;
               S.rompi();
               window.Suoni.ops();
               M.scuoti(6, 0.2);

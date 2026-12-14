@@ -11,7 +11,7 @@ STATO2 = """(() => {
   const k = innerWidth / Mondo.vista();
   return {
     k, vw: Mondo.vista(),
-    famiglia: d.famiglia.map(f => ({ fatto: !!f.fatto, s: sch(f.x, 690) })),
+    famiglia: d.famiglia.map(f => ({ fatto: !!f.fatto, libero: !!f.libero, s: sch(f.x, 690) })),
     venti: m.venti.map(w => ({ tipo: w.tipo, chiuso: !!w.chiuso, calmo: !!w.calmo, s: sch(w.x, w.y) })),
     otre: sch(d.otre.x, 700), collo: sch(d.otre.x, 615),
     respiro: m.respiro ? { fase: m.respiro.fase, t: m.respiro.t } : null,
@@ -107,15 +107,22 @@ class Bot:
             return
         if t == "eolo":
             for f in s["famiglia"]:
-                if not f["fatto"]:
+                if not f["fatto"] and f.get("libero"):
                     await g.tocca(min(W - 5, max(5, f["s"]["x"])), f["s"]["y"])
                     await pg.wait_for_timeout(700)
                     break
         elif t == "otre":
             if "nodo" in ob:
-                await g.tieni(s["collo"]["x"], s["collo"]["y"])
-                await pg.wait_for_timeout(1700)
-                await g.lascia()
+                import math
+                cx, cy, r = s["collo"]["x"], s["collo"]["y"], 45
+                await m.move(cx + r, cy)
+                await m.down()
+                for k in range(1, 90):
+                    a = k / 30 * 2 * math.pi
+                    await m.move(cx + r * math.cos(a), cy + r * math.sin(a))
+                    await pg.wait_for_timeout(15)
+                await m.up()
+                await pg.wait_for_timeout(600)
             else:
                 for w in s["venti"]:
                     if not w["chiuso"] and w["tipo"] != "zefiro" and 0 < w["s"]["x"] < W:

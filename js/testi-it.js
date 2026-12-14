@@ -39,6 +39,8 @@ window.TESTI = {
     obFatto: "Finito", obSenzaErrori: "Senza errori", obScoperte: "3 scoperte",
     obiettivi: "obiettivi",
     indietro: "Indietro",
+    /* le scritte sotto la mano che guida */
+    gesti: { tocca: "TOCCA", tieni: "TIENI PREMUTO", trascina: "TRASCINA", lascia: "LASCIA ANDARE", gira: "GIRA IL DITO" },
     /* modalità prova (pagina prova.html) */
     prova: {
       titolo: "Prova",
@@ -191,7 +193,7 @@ window.TESTI = {
 
     /* i capitoli della storia: uno per tappa. libro = cosa succede nel libro; gioco = cosa fai tu */
     capitoli: {
-      segui: { icona: "gazzella", titolo: "La gazzella", libro: ["Una gazzella trova Hayy", "e lo allatta."], gioco: "Seguila nel bosco.",
+      segui: { icona: "gazzella", titolo: "La gazzella", libro: ["Una gazzella trova Hayy", "e lo allatta."], gioco: "Segui le sue orme sulla sabbia.",
         domanda: { testo: "Hayy cresce senza persone intorno. Che cosa NON potrà mai scoprire da solo, solo guardando?", opzioni: ["che il fuoco scotta", "come si chiama la gazzella nella lingua degli uomini", "che l'acqua toglie la sete"], giusta: 1, aiuto: "Le cose si scoprono provando. Ma i nomi chi li inventa?" } },
       animali: { icona: "foglia", titolo: "Hayy è diverso", libro: ["Hayy non ha corna, né pelo, né guscio.", "Allora copia gli animali."], gioco: "Copia gli animali.",
         domanda: { testo: "Gli animali nascono con corna, pelo o guscio. Hayy no. Allora qual è il suo punto di forza?", opzioni: ["con le mani e la testa costruisce quello che gli manca", "è più veloce di tutti gli animali", "da grande gli crescerà il pelo"], giusta: 0, aiuto: "Hayy non ha corna, piume e guscio. Come se li è procurati?" } },
@@ -212,9 +214,9 @@ window.TESTI = {
 
     /* obiettivi: la riga fissa in alto */
     obiettivi: {
-      segui: "Tocca il sentiero per seguire la gazzella",
-      animali: "Tocca un animale",
-      trascina: "Trascina l'oggetto su Hayy",
+      segui: "Tocca le orme prima che spariscano",
+      animali: "Tocca un animale per guardarlo bene",
+      trascina: "Trascina {cosa} su Hayy",
       salta: "Tocca per saltare!",
       cocchi: "Tocca appena cade un cocco!",
       ascolta: "Tieni il dito sulla gazzella",
@@ -271,6 +273,11 @@ window.TESTI = {
       acqua: "acqua",
 
       inizio: "La gazzella ti chiama.",
+      orme: "Tocca l'orma!",
+      ilBastone: "il bastone", leFoglie: "le foglie", laCorteccia: "la corteccia",
+      svanita: "Svanita! Eccola di nuovo",
+      oraTocca: "ORA!",
+      ripara: "COPRI IL FUOCO",
       copia: "Copia gli animali!",
       capra: "Le *corna* servono a difendersi.",
       capraFatto: "Il bastone ti fa da corna!",

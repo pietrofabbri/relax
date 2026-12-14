@@ -613,20 +613,41 @@
       var pelo = mescola(Arte.inchiostro ? [120, 78, 48] : [176, 120, 78], p.bordo, 0.12);
       var scuro = rgba(mescola(pelo, [0, 0, 0], 0.35));
       if (c.stato === "sdraiata") {
-        var g0 = ctx.createLinearGradient(0, -70, 0, 0);
-        g0.addColorStop(0, rgba(pelo));
-        g0.addColorStop(1, rgba(mescola(pelo, [255, 240, 220], 0.4)));
-        ctx.fillStyle = g0;
-        ctx.beginPath();
-        ctx.ellipse(0, -30, 86, 32, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.ellipse(86, -36, 30, 15, -0.2, 0, Math.PI * 2);
-        ctx.fill();
+        /* la gazzella sdraiata: corpo, zampe piegate, testa appoggiata a terra. Contorno a china ben visibile */
+        var inchi = "#2a2420";
+        ctx.lineWidth = 5; ctx.strokeStyle = inchi; ctx.lineJoin = "round";
+        /* zampe piegate sotto il corpo */
         ctx.fillStyle = scuro;
+        ctx.beginPath(); ctx.ellipse(52, -6, 34, 9, 0.05, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(-54, -6, 30, 9, -0.05, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        /* coda */
+        ctx.fillStyle = "#f4eadc";
+        ctx.beginPath(); ctx.ellipse(-96, -44, 10, 15, -0.7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        /* corpo */
+        var g0 = ctx.createLinearGradient(0, -74, 0, 0);
+        g0.addColorStop(0, rgba(mescola(pelo, [0, 0, 0], 0.12)));
+        g0.addColorStop(0.65, rgba(pelo));
+        g0.addColorStop(1, rgba(mescola(pelo, [255, 240, 220], 0.55)));
+        ctx.fillStyle = g0;
+        ctx.beginPath(); ctx.ellipse(0, -36, 92, 36, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        /* collo allungato in avanti e testa appoggiata */
+        ctx.fillStyle = rgba(pelo);
         ctx.beginPath();
-        ctx.ellipse(78, -52, 7, 16, -0.6, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(62, -62); ctx.quadraticCurveTo(110, -50, 124, -26); ctx.lineTo(104, -14); ctx.quadraticCurveTo(86, -30, 60, -30);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(140, -20, 34, 17, 0.12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        /* orecchio e corno */
+        ctx.fillStyle = scuro;
+        ctx.beginPath(); ctx.ellipse(122, -42, 8, 19, -0.9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = inchi; ctx.lineWidth = 6; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(132, -34); ctx.quadraticCurveTo(128, -66, 108, -78); ctx.stroke();
+        /* occhio chiuso e naso */
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(146, -24, 7, 0.2, Math.PI - 0.2); ctx.stroke();
+        ctx.fillStyle = inchi; ctx.beginPath(); ctx.arc(172, -18, 5, 0, Math.PI * 2); ctx.fill();
+        /* pancia chiara */
+        ctx.fillStyle = "rgba(255,246,230,0.55)";
+        ctx.beginPath(); ctx.ellipse(6, -16, 62, 10, 0, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
         return;
       }

@@ -188,6 +188,14 @@ Senza `--rapido` mostra anche tutte le schermate di testo su altri tre schermi (
 
 `prova.html` apre il gioco con dei parametri: `index.html?livello=2&tappa=timone` gioca solo il capitolo del timone; `&prova=tempesta` solo la prova a piattaforme; `&sfida=1` la sfida di classe; `&tutto=1` continua fino alla fine del livello; senza `tappa` si parte dal prologo. In questa modalità `Salvataggio` usa una memoria a parte (`respira.prova`) che riparte da zero a ogni apertura e tiene solo le impostazioni vere. I livelli hanno `inizia({ solo: true })` e `provaSola(nome)`.
 
+## Capire subito cosa fare (versione 14)
+
+- **La mano che guida.** Ogni attività può avere `guida()`: restituisce il punto da toccare (nel mondo `{ x, y }`, sullo schermo `{ sx, sy }` oppure un bottone `{ el }`), il gesto (`tocca`, `tieni`, `trascina` con `a`, `lascia`, `gira`) e un'etichetta. `Mondo` disegna un alone dorato sempre acceso sul bersaglio e una mano animata con la scritta del gesto: compare subito, sparisce mentre si tocca e torna dopo 3 secondi senza fare niente. `Mondo.guidaOra()` dice dove indica (lo usano i test).
+- **Il testo va avanti solo col dito.** Le frasi che fermano il gioco aspettano un tocco (sopra il fumetto c'è scritto «tocca per andare avanti»); restano automatiche solo le frasi brevi che compaiono mentre si sta già giocando. Anche le stelle a fine capitolo e la carta nuova restano finché non si tocca. Le istruzioni di una prova a piattaforme compaiono prima che la prova parta.
+- **La riga del compito** in alto salta quando cambia.
+- **Minigiochi rifatti perché fossero meno banali:** le orme della gazzella da toccare prima che spariscano (livello 1); alla festa di Eolo si tocca solo chi è libero e ti guarda; nell'otre si chiudono i venti che non vanno verso Itaca guardando le frecce e la rosa dei venti (non c'è più scritto «Zefiro no»); il nodo si fa girando il dito intorno al collo dell'otre.
+- **Grafica:** gazzella sdraiata ridisegnata con contorno (prima spariva nella sabbia), timone con mare a sfumature, schiuma e rocce in luce, pulsante del respiro più grande, bersaglio fisso nel ritmo del cuore, lato da premere illuminato nella tempesta.
+
 ## Testi: come scriverli
 
 Frasi da dire ad alta voce a un ragazzo di 10-12 anni: soggetto, verbo, complemento. Evitare la formula «parola: spiegazione» con i due punti («Corna: per difendersi»), le coppie a effetto («non è X, è Y») e gli slogan: meglio «Le corna servono a difendersi». Una cosa per frase, ma la frase deve dire tutto quello che serve (chi, che cosa fare, come).

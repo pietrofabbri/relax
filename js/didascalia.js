@@ -61,8 +61,12 @@
     /* Indicazione fissa in alto ("cosa devo fare"), finché non cambia. */
     obiettivo: function (frase) {
       if (!frase) { suggerimento.classList.add("nascosto"); return; }
+      var nuovo = suggerimento.classList.contains("nascosto") || suggerimento.getAttribute("data-frase") !== frase;
       suggerimento.innerHTML = "<span class=\"freccia-obiettivo\">▶</span>" + window.Storia.formatta(frase);
+      suggerimento.setAttribute("data-frase", frase);
       suggerimento.classList.remove("nascosto");
+      /* quando cambia il compito, la riga in alto salta per farsi notare */
+      if (nuovo) { suggerimento.classList.remove("cambia"); void suggerimento.offsetWidth; suggerimento.classList.add("cambia"); }
     }
   };
 })();

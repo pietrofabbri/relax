@@ -332,6 +332,8 @@
       ctx.setTransform(scala, 0, 0, scala, 0, 0);
       attivita.disegnaSchermo(ctx, vw, ALTEZZA, p, tempo);
     }
+    ctx.setTransform(scala, 0, 0, scala, 0, 0);
+    disegnaGuida(ctx);
     disegnaSipario();
     segna("colore", t0);
     if (tempi) tempi.frame = (tempi.frame || 0) + 1;
@@ -522,6 +524,170 @@
     window.requestAnimationFrame(ciclo);
   }
 
+  /* ---------- la mano che guida ----------
+   * Un'attività può avere guida(): restituisce { x, y } nel mondo (oppure { sx, sy } sullo schermo,
+   * oppure { el } per un bottone), il gesto ("tocca", "tieni", "trascina" con a: { x, y }, "lascia")
+   * e un'etichetta facoltativa. La mano compare subito, sparisce mentre si tocca
+   * e torna dopo qualche secondo se non si fa niente.
+   */
+  var guida = { att: null, inizio: 0, ultimo: -99, toccato: false, alfa: 0 };
+  function puntoGuida(g) {
+    if (g.el) {
+      var r = g.el.getBoundingClientRect(), rc = canvas.getBoundingClientRect();
+      if (!r.width) return null;
+      var k = vw / rc.width;
+      return { x: (r.left + r.width / 2 - rc.left) * k, y: (r.top + r.height / 2 - rc.top) * k };
+    }
+    if (g.sx !== undefined) return { x: g.sx, y: g.sy };
+    var q = window.Mondo.aSchermo(g.x, g.y), k2 = dpr / scala;
+    return { x: q.x * k2, y: q.y * k2 };
+  }
+  function mano(c, x, y, s, premuto) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(-0.35);
+    c.scale(s, s);
+    c.translate(0, premuto ? 6 : 0);
+    c.lineJoin = "round";
+    c.lineWidth = 6;
+    c.strokeStyle = "#2a2420";
+    c.fillStyle = "#fffaf0";
+    c.shadowColor = "rgba(0,0,0,0.35)";
+    c.shadowBlur = 14;
+    c.shadowOffsetY = 6;
+    c.beginPath();
+    /* indice teso: la punta è il punto da toccare */
+    c.moveTo(-13, 14);
+    c.lineTo(-13, 70);
+    c.lineTo(-40, 62);
+    c.quadraticCurveTo(-56, 62, -52, 78);
+    c.lineTo(-24, 128);
+    c.quadraticCurveTo(-12, 150, 14, 150);
+    c.lineTo(42, 150);
+    c.quadraticCurveTo(66, 148, 66, 120);
+    c.lineTo(66, 88);
+    c.quadraticCurveTo(66, 74, 54, 74);
+    c.quadraticCurveTo(44, 74, 42, 84);
+    c.quadraticCurveTo(42, 66, 28, 66);
+    c.quadraticCurveTo(15, 66, 14, 78);
+    c.lineTo(14, 14);
+    c.arc(0, 14, 13.5, 0, Math.PI, true);
+    c.closePath();
+    c.fill();
+    c.shadowColor = "transparent";
+    c.stroke();
+    c.restore();
+  }
+  function disegnaGuida(c) {
+    var a = attivita;
+    if (a !== guida.att) { guida.att = a; guida.inizio = tempo; guida.toccato = false; guida.alfa = 0; }
+    var g = a && a.guida ? (typeof a.guida === "function" ? a.guida() : a.guida) : null;
+    var pausa = guida.toccato ? 3.2 : 0.4;
+    /* "lascia" si mostra proprio mentre il dito è giù; gli altri gesti quando il dito è fermo da un po' */
+    var vuole = g && !fx.sipario && (g.gesto === "lascia" || (!tocchi.giu && tempo - Math.max(guida.inizio, guida.ultimo) > pausa));
+    guida.alfa += ((vuole ? 1 : 0) - guida.alfa) * 0.18;
+    if (!g) return;
+    var p = puntoGuida(g);
+    if (!p) return;
+    /* sempre, anche senza mano: un alone dorato che respira sul bersaglio */
+    if (!g.el && g.alone !== false && !fx.sipario) {
+      var pulsa = 0.5 + 0.5 * Math.sin(tempo * 4);
+      var ga = c.createRadialGradient(p.x, p.y, 10, p.x, p.y, 90);
+      ga.addColorStop(0, "rgba(255,214,90," + (0.28 + 0.14 * pulsa) + ")");
+      ga.addColorStop(1, "rgba(255,214,90,0)");
+      c.fillStyle = ga;
+      c.beginPath(); c.arc(p.x, p.y, 90, 0, Math.PI * 2); c.fill();
+    }
+    if (guida.alfa < 0.02) return;
+    var t = tempo - guida.inizio, gesto = g.gesto || "tocca";
+    var colore = g.colore || [255, 214, 90];
+    c.save();
+    c.globalAlpha = guida.alfa;
+    var giro = (t % 1.3) / 1.3;
+    var mx = p.x, my = p.y, premuto = false;
+    if (gesto === "trascina" && g.a) {
+      var q = puntoGuida(g.a.el || g.a.sx !== undefined ? g.a : { x: g.a.x, y: g.a.y });
+      if (q) {
+        /* scia tratteggiata e freccia verso la meta */
+        c.setLineDash([18, 16]);
+        c.lineDashOffset = -t * 60;
+        c.strokeStyle = A.rgba(colore, 0.9);
+        c.lineWidth = 8;
+        c.lineCap = "round";
+        c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke();
+        c.setLineDash([]);
+        var ang = Math.atan2(q.y - p.y, q.x - p.x);
+        c.fillStyle = A.rgba(colore, 0.95);
+        c.beginPath();
+        c.moveTo(q.x, q.y);
+        c.lineTo(q.x - Math.cos(ang - 0.5) * 40, q.y - Math.sin(ang - 0.5) * 40);
+        c.lineTo(q.x - Math.cos(ang + 0.5) * 40, q.y - Math.sin(ang + 0.5) * 40);
+        c.fill();
+        c.strokeStyle = A.rgba(colore, 0.8);
+        c.lineWidth = 6;
+        c.beginPath(); c.arc(q.x, q.y, 60, 0, Math.PI * 2); c.stroke();
+        var f = Math.min(1, Math.max(0, (giro - 0.15) / 0.7)), e = f * f * (3 - 2 * f);
+        mx = p.x + (q.x - p.x) * e; my = p.y + (q.y - p.y) * e;
+        premuto = giro > 0.1 && giro < 0.9;
+      }
+    } else if (gesto === "tieni") {
+      premuto = true;
+      c.strokeStyle = A.rgba(colore, 0.35);
+      c.lineWidth = 14;
+      c.beginPath(); c.arc(p.x, p.y, 62, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = A.rgba(colore, 1);
+      c.beginPath(); c.arc(p.x, p.y, 62, -Math.PI / 2, -Math.PI / 2 + giro * Math.PI * 2); c.stroke();
+    } else if (gesto === "gira") {
+      /* la mano fa il giro intorno al punto */
+      premuto = true;
+      c.setLineDash([14, 12]);
+      c.strokeStyle = A.rgba(colore, 0.9);
+      c.lineWidth = 7;
+      c.beginPath(); c.arc(p.x, p.y, 95, 0, Math.PI * 2); c.stroke();
+      c.setLineDash([]);
+      var ag = giro * Math.PI * 2 - Math.PI / 2;
+      mx = p.x + Math.cos(ag) * 95; my = p.y + Math.sin(ag) * 95;
+      c.fillStyle = A.rgba(colore, 1);
+      c.beginPath();
+      c.moveTo(p.x + 95 + 20, p.y - 10); c.lineTo(p.x + 95, p.y + 22); c.lineTo(p.x + 95 - 20, p.y - 10);
+      c.fill();
+    } else if (gesto === "lascia") {
+      my = p.y - 40 * giro;
+      c.strokeStyle = A.rgba(colore, 1 - giro);
+      c.lineWidth = 10;
+      c.beginPath(); c.arc(p.x, p.y, 30 + giro * 70, 0, Math.PI * 2); c.stroke();
+    } else {
+      /* tocca: anelli che si allargano a ogni tocco */
+      premuto = giro < 0.25;
+      for (var i = 0; i < 2; i++) {
+        var f2 = (giro + i * 0.5) % 1;
+        c.strokeStyle = A.rgba(colore, (1 - f2) * 0.95);
+        c.lineWidth = 10 * (1 - f2) + 2;
+        c.beginPath(); c.arc(p.x, p.y, 26 + f2 * 80, 0, Math.PI * 2); c.stroke();
+      }
+    }
+    /* la punta del dito tocca il bordo del bersaglio: così il bersaglio resta visibile */
+    var spost = gesto === "trascina" || gesto === "gira" ? 0 : 34;
+    mx += spost; my += spost;
+    mano(c, mx, my + (premuto ? 0 : 10 + Math.sin(t * 6) * 4), 0.9, premuto);
+    var etichetta = g.etichetta || (window.TESTI && window.TESTI.gioco.gesti ? window.TESTI.gioco.gesti[gesto] : "");
+    if (etichetta) {
+      c.font = "900 34px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      var lx = Math.max(110, Math.min(vw - 110, mx + 20)), ly = my + 175;
+      if (ly > ALTEZZA - 40) ly = p.y - 110;
+      var w = c.measureText(etichetta).width + 36;
+      c.fillStyle = "rgba(30,24,20,0.82)";
+      c.beginPath();
+      if (c.roundRect) c.roundRect(lx - w / 2, ly - 26, w, 52, 26); else c.rect(lx - w / 2, ly - 26, w, 52);
+      c.fill();
+      c.fillStyle = A.rgba(colore, 1);
+      c.fillText(etichetta, lx, ly + 2);
+    }
+    c.restore();
+  }
+
   /* ---------- tocchi ---------- */
 
   function coordinate(e) {
@@ -542,6 +708,7 @@
     try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* niente */ }
     var c = coordinate(e);
     tocchi.t0 = performance.now(); tocchi.x0 = c.sx; tocchi.y0 = c.sy; tocchi.via = 0; tocchi.att = attivita;
+    guida.ultimo = tempo; guida.toccato = true;
     if (window.Metriche && attivita && attivita.gesto) window.Metriche.gesto(attivita.gesto, attivita.nome || "");
     onda(c.sx, c.sy, { r: 70, vita: 0.45, colore: [255, 255, 255], spessore: 6 });
     /* le cose del paesaggio rispondono sempre al tocco (solo effetti: non cambiano l'attività) */
@@ -557,6 +724,7 @@
   function su(e) {
     if (!tocchi.giu) return;
     tocchi.giu = false;
+    guida.ultimo = tempo;
     var c = coordinate(e);
     /* per il collaudo: che gesto era? (tocco, tieni premuto, trascina) */
     var att = tocchi.att || attivita;
@@ -650,6 +818,17 @@
         fx.sipario = { fase: "chiude", t: 0, durata: 0.6, pausa: o.pausa || 1.1, titolo: o.titolo, numero: o.numero,
           x: o.x, y: o.y, alBuio: o.alBuio, attendi: o.attendi, fatto: r };
       });
+    },
+    /* un tocco fatto altrove (un bottone): la mano si fa da parte */
+    toccatoFuori: function () { guida.ultimo = tempo; guida.toccato = true; },
+    /* per il collaudo: dove indica la mano adesso (in pixel della pagina), o null */
+    guidaOra: function () {
+      var g = attivita && attivita.guida ? (typeof attivita.guida === "function" ? attivita.guida() : attivita.guida) : null;
+      if (!g) return null;
+      var q = puntoGuida(g), rc = canvas.getBoundingClientRect(), k = rc.width / vw;
+      var qa = g.a ? puntoGuida(g.a.el || g.a.sx !== undefined ? g.a : { x: g.a.x, y: g.a.y }) : null;
+      return q ? { x: rc.left + q.x * k, y: rc.top + q.y * k, gesto: g.gesto || "tocca", visibile: guida.alfa > 0.5,
+        a: qa ? { x: rc.left + qa.x * k, y: rc.top + qa.y * k } : null } : null;
     },
     aSchermo: function (wx, wy) {
       var z = fx.zoom, W = canvas.width, H = canvas.height;
