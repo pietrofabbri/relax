@@ -35,6 +35,9 @@ window.TESTI = {
     primoColpo: "Al primo colpo!",
     scoperta: "scoperte",
     nuovo: "Nuovo!",
+    sfidaClasse: "Sfida di classe",
+    obFatto: "Finito", obSenzaErrori: "Senza errori", obScoperte: "3 scoperte",
+    obiettivi: "obiettivi",
     indietro: "Indietro"
   },
 
@@ -100,6 +103,8 @@ window.TESTI = {
     riprovaPezzi: "Riprova la prova",
     avanti: "Avanti",
     respiroBuono: "RESPIRO LENTO",
+    plana: "ESPIRI PIANO: PLANI!",
+    aiuto: "UN AIUTO: UN CUORE IN PIÙ",
     raffica: "RAFFICA! Fermati e respira",
     panico: "TROPPA PAURA! Respira piano",
     nomi: { porto: "Il porto di Eolo", scogli: "Gli scogli", tempesta: "La tempesta", bosco: "Il bosco", scogliera: "La scogliera", notte: "La notte dei fuochi" },

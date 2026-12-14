@@ -13,7 +13,8 @@
   "use strict";
 
   var M = window.Mondo;
-  var stato = { totale: 0, serie: 0, tappa: null, max: 1, presi: 0, stelleTot: 0, stelleMax: 0 };
+  var stato = { totale: 0, serie: 0, tappa: null, max: 1, presi: 0, stelleTot: 0, stelleMax: 0, errori: 0, scoperte: {} };
+  var archivio = null;   /* i progressi del livello: ci si salvano anche gli obiettivi raggiunti */
   var hud, numero, salva = function () {};
 
   function aggiornaHud(salta) {
@@ -29,6 +30,7 @@
     prepara: function (salvataggio) {
       hud = document.getElementById("punti");
       numero = document.getElementById("punti-numero");
+      archivio = salvataggio || null;
       if (salvataggio) {
         stato.totale = salvataggio.punti || 0;
         stato.stelleTot = salvataggio.stelle || 0;
@@ -64,10 +66,26 @@
     },
 
     serie: function () { stato.serie++; return stato.serie; },
-    rompi: function () { stato.serie = 0; },
+    rompi: function () { stato.serie = 0; stato.errori++; },
+    /* errore senza serie da rompere (risposta sbagliata, sconfitta) */
+    errore: function () { stato.errori++; },
+    /* una cosa del paesaggio scoperta in questa tappa */
+    scoperta: function (k) { stato.scoperte[k] = true; },
     valoreSerie: function () { return stato.serie; },
 
-    tappa: function (nome, max) { stato.tappa = nome; stato.max = max || 1; stato.presi = 0; stato.serie = 0; },
+    tappa: function (nome, max) { stato.tappa = nome; stato.max = max || 1; stato.presi = 0; stato.serie = 0; stato.errori = 0; stato.scoperte = {}; },
+
+    /* i tre obiettivi di ogni capitolo: finirlo, senza errori, scoprendo almeno 3 cose del paesaggio */
+    obiettivi: function () {
+      var o = [true, stato.errori === 0, Object.keys(stato.scoperte).length >= 3];
+      if (archivio && stato.tappa) {
+        archivio.obiettivi = archivio.obiettivi || {};
+        var prima = archivio.obiettivi[stato.tappa] || [false, false, false];
+        archivio.obiettivi[stato.tappa] = o.map(function (v, i) { return v || prima[i]; });
+        window.Salvataggio.salvaProgressi();
+      }
+      return o;
+    },
 
     /* fine tappa: stelle che arrivano una alla volta */
     stelle: function () {
@@ -78,6 +96,12 @@
       salva();
       var box = document.getElementById("stelle");
       var figli = box.querySelectorAll(".stella");
+      var ob = this.obiettivi(), T = window.TESTI.gioco;
+      var riga = box.querySelector(".obiettivi") || box.appendChild(document.createElement("div"));
+      riga.className = "obiettivi";
+      riga.innerHTML = [T.obFatto, T.obSenzaErrori, T.obScoperte].map(function (t, i) {
+        return '<span class="' + (ob[i] ? "si" : "no") + '">' + (ob[i] ? "✓ " : "○ ") + t + "</span>";
+      }).join("");
       figli.forEach(function (s) { s.classList.remove("piena", "accesa"); });
       box.classList.remove("nascosto");
       box.classList.add("visibile");
@@ -95,7 +119,7 @@
             setTimeout(function () {
               box.classList.remove("visibile");
               setTimeout(function () { box.classList.add("nascosto"); fatto(n); }, 300);
-            }, 1100);
+            }, 2000);
           }
         }
         setTimeout(prossima, 250);

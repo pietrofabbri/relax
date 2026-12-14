@@ -72,6 +72,7 @@
             b.disabled = true;
             errori++;
             window.Suoni.ops();
+            if (window.Spettacolo) window.Spettacolo.errore();
             /* un aiuto per ragionare, non la risposta */
             if (d.aiuto) {
               var a = box.querySelector(".dl-aiuto");

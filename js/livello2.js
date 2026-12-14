@@ -126,6 +126,7 @@
   function saltello(k, alto) { var t = mondo.salti[k] || 0; return -Math.sin(Math.min(1, t / 0.7) * Math.PI) * (alto || 60); }
 
   function scopri(k, x, y) {
+    if (window.Spettacolo.scoperta) window.Spettacolo.scoperta(k.replace(/[0-9]+$/, ""));
     if (window.Metriche) window.Metriche.toccato(k);
     if (mondo.scoperte[k]) return;
     mondo.scoperte[k] = true;
@@ -399,8 +400,8 @@
   function respira(o) {
     var st = { fase: "pronto", t: 0, dentro: 0, n: 0, misure: [], fermo: 0, silenzio: 0, forte: 0, mic: false };
     var SF = window.Soffio;
-    var meta = progressi.ritmo || { dentro: 2.4, fuori: 3.6 };
-    var calibra = o.calibra === undefined ? (progressi.ritmo ? 0 : 2) : o.calibra;
+    var meta = o.meta || progressi.ritmo || { dentro: 2.4, fuori: 3.6 };
+    var calibra = o.meta ? 0 : o.calibra === undefined ? (progressi.ritmo ? 0 : 2) : o.calibra;
     mondo.respiro = st;
     Did.obiettivo(o.obiettivo || (SF && SF.attivo() ? OB.respiraMic : OB.respira));
     return attivita({
@@ -513,7 +514,7 @@
           var m = st.misure.reduce(function (a, b) { return a + b; }, 0) / st.misure.length;
           meta = { dentro: limita(m * 1.1, 1.6, 3.4), fuori: 0 };
           meta.fuori = limita(meta.dentro * 1.5, 2.6, 5.2);
-          progressi.ritmo = meta;
+          if (!o.meta) progressi.ritmo = meta;
           window.Salvataggio.salvaProgressi();
           Did.mostra(D.oraPiano, { tocca: false, durata: 2.4 });
         }
@@ -588,8 +589,9 @@
 
   /* ================= PROVE PLATFORM ================= */
 
-  function prova(nome, oro, dopo) {
+  function prova(nome, oro, dopo, cuoriInPiu) {
     var def = window.AVVENTURE2[nome], TA = window.TESTI.avventura;
+    if (cuoriInPiu) { def = Object.assign({}, def); def.cuori0 = (def.cuori0 || 3) + cuoriInPiu; }
     var prima = { ora: M.oraAttuale(), equip: ulisse.equip, bordo: ulisse.aBordo };
     Did.obiettivo(null);
     return S.sipario(null, TA.nomi[nome], function () {
@@ -612,7 +614,7 @@
     }).then(function (ris) {
       return risultato(ris, oro);
     }).then(function (scelta) {
-      if (scelta === "riprova") return prova(nome, oro, dopo);
+      if (scelta === "riprova") return prova(nome, oro, dopo, cuoriInPiu);
       return S.sipario(null, null, function () {
         window.EroeAvventura = null;
         M.caricaScena(scenaLivello);
@@ -1277,12 +1279,15 @@
       ulisse.cuoreMeta = 130;
       return attendi(1800);
     }).then(giocaEquilibrio).then(function () {
-      return prova("tempesta", "oroTempesta", function () { saliABordo(); });
+      /* chi ha riposato al timone ha più forze nella tempesta */
+      var riposato = (progressi.riposi || 0) > 0;
+      var prima = riposato ? Did.mostra(D.riposoPremio, { icona: "luna", tocca: false, durata: 2.4 }) : Promise.resolve();
+      return prima.then(function () { return prova("tempesta", "oroTempesta", function () { saliABordo(); }, riposato ? 1 : 0); });
     });
   }
 
   function giocaEquilibrio() {
-    var st = { a: 0, va: 0, t: 0, spinta: 0, prossima: 1, lato: 0, colpi: 3, durata: 22, lampo: 3 };
+    var st = { a: 0, va: 0, t: 0, spinta: 0, prossima: 1, lato: 0, colpi: (progressi.riposi || 0) > 0 ? 4 : 3, durata: 22, lampo: 3 };
     mondo.equilibrio = st;
     mondo.noTocchi = true;
     Did.obiettivo(OB.tempesta);
@@ -1334,7 +1339,7 @@
         ctx.strokeStyle = Math.abs(st.a) > 0.55 ? "#ff7a6a" : "#fff"; ctx.lineWidth = 10; ctx.lineCap = "round";
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -110); ctx.stroke();
         ctx.restore();
-        for (var c = 0; c < 3; c++) { ctx.fillStyle = c < st.colpi ? "#f2c94c" : "rgba(255,255,255,0.25)"; ctx.beginPath(); ctx.arc(cx - 50 + c * 50, cy + 50, 14, 0, 7); ctx.fill(); }
+        for (var c = 0; c < Math.max(3, st.colpi); c++) { ctx.fillStyle = c < st.colpi ? "#f2c94c" : "rgba(255,255,255,0.25)"; ctx.beginPath(); ctx.arc(cx - 50 + c * 50, cy + 50, 14, 0, 7); ctx.fill(); }
         ctx.fillStyle = "#fff"; ctx.font = "800 34px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "center";
         ctx.fillText(Math.max(0, Math.ceil(st.durata - st.t)) + " s", cx, cy + 110);
         ctx.restore();
@@ -1582,6 +1587,50 @@
           if (MASSIMI[nome]) return S.stelle();
         });
       }, inizio).catch(function (e) { if (window.console) console.error(e); });
+    },
+
+    obiettiviTotali: function () { return Object.keys(MASSIMI).length * 3; },
+
+    /*
+     * Sfida di classe: da proiettare. Tutta la classe respira insieme seguendo il grande cerchio
+     * (aria dentro 4 secondi, fuori 6); con il microfono acceso la nave avanza solo se la classe soffia piano.
+     */
+    sfidaClasse: function () {
+      progressi = progressi || window.Salvataggio.progressi("livello2");
+      S.mostra();
+      B.mostra();
+      saliABordo();
+      nave.x = 2700; mondo.itaca = 0.15; mondo.tempesta = 0.3; mondo.famiglia = false;
+      ulisse.cuore = 96; ulisse.cuoreMeta = 96;
+      M.ora(1.2);
+      M.camera.segui = ulisse;
+      var lenti = 0, totale = 8;
+      return Did.mostra(D.classe1, { icona: "vento" }).then(function () {
+        return Did.mostra(D.classe2, { tocca: false, durata: 2.6 });
+      }).then(preparaSoffio).then(function () {
+        return respira({
+          respiri: totale, meta: { dentro: 4, fuori: 6 }, obiettivo: OB.classe,
+          durante: function (dt, fase, f) {
+            if (fase === "fuori") { nave.vela = 0.3 + 0.7 * Math.min(1, f); nave.vx = Math.max(nave.vx, 120); }
+            mondo.itaca = 0.15 + 0.85 * lenti / totale;
+            mondo.tempesta = 0.3 * (1 - lenti / totale);
+          },
+          respiro: function (q) {
+            if (q === "lento" || q === "bene") {
+              lenti++;
+              S.serie();
+              S.premio(50, ulisse.x, SUOLO - 440, q === "lento" ? D.lento : D.bene, { serie: true, colore: "#9cf0b6", dim: 70 });
+              ulisse.cuoreMeta = Math.max(72, ulisse.cuoreMeta - 3);
+              nave.x += 260;
+            } else { S.rompi(); M.scritta(D.veloce, ulisse.x, SUOLO - 440, { dim: 50, colore: "#ffb0a0" }); }
+          }
+        });
+      }).then(function () {
+        M.coriandoli(ulisse.x, SUOLO - 500, 140);
+        M.emetti("stella", ulisse.x, 260, 300, { dispersione: 1400, colori: [[255, 210, 120], [140, 220, 255], [255, 140, 170]] });
+        window.Suoni.fanfara(3);
+        return Did.mostra(D.classeFine.replace("{n}", lenti).replace("{t}", totale), { icona: "casa" });
+      });
     },
 
     /* Solo per i test automatici */

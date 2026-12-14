@@ -122,6 +122,7 @@
   }
 
   function scopri(k, x, y) {
+    if (window.Spettacolo.scoperta) window.Spettacolo.scoperta(k.replace(/[0-9]+$/, ""));
     if (window.Metriche) window.Metriche.toccato(k.replace(/[0-9]+$/, ""));
     if (mondo.scoperte[k]) return;
     mondo.scoperte[k] = true;
@@ -1470,6 +1471,8 @@
         });
       }, inizio).catch(function (e) { if (window.console) console.error(e); });
     },
+
+    obiettiviTotali: function () { return Object.keys(MASSIMI).length * 3; },
 
     /* Solo per i test automatici */
     debug: function () {

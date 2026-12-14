@@ -129,7 +129,8 @@ window.TESTI.livello2 = {
     ritmo: "Tocca quando il cerchio arriva",
     tempesta: "Tieni premuto sul lato alto",
     piano: "Espira piano: calma i venti",
-    treRespiri: "Prima tre respiri lenti"
+    treRespiri: "Prima tre respiri lenti",
+    classe: "Tutti insieme: seguite il cerchio"
   },
 
   /* frasi brevi durante il gioco */
@@ -181,6 +182,10 @@ window.TESTI.livello2 = {
     calmato: "VENTO CALMO!", scappato: "TROPPO VELOCE!",
     casa: "ITACA!", arrivati: "A casa, finalmente.",
     tocca: "Tocca!",
+    classe1: "Sfida di classe: tutti insieme, una nave sola.",
+    classe2: "Annusate un fiore per 4 secondi,\nsoffiate piano per 6.",
+    classeFine: "Brava classe! {n} respiri lenti su {t}.",
+    riposoPremio: "Hai riposato al timone:\nnella tempesta hai un cuore in più.",
     micTitolo: "Respirare davvero?",
     micTesto: "Il telefono può sentire il tuo soffio leggero.\nNon registra niente e non manda niente.\nSe preferisci, usi il dito.",
     micSi: "Sì, col soffio", micNo: "No, col dito",

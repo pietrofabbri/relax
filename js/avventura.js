@@ -84,7 +84,7 @@
 
   function premuto(k) {
     if (st.fermo) return;
-    if (k === "salta") st.bufferSalto = 0.14;
+    if (k === "salta") st.bufferSalto = 0.18;
     if (k === "colpo") colpisci();
     if (k === "respira" && st.corpo.indexOf("respiro") >= 0) { Mt("respira"); st.respiro.t = 0; }
   }
@@ -277,6 +277,7 @@
   function perdi() {
     st.fermo = true;
     st.sconfitte = (st.sconfitte || 0) + 1;
+    if (window.Spettacolo.errore) window.Spettacolo.errore();
     if (window.Metriche) window.Metriche.sconfitta();
     var T = window.TESTI.avventura;
     M.rallenta(0.3, 1.2);
@@ -295,6 +296,11 @@
         var sconfitte = st.sconfitte, fatto = st.fatto, punti = st.puntiInizio;
         st = costruisci(st.def);
         st.sconfitte = sconfitte; st.fatto = fatto; st.puntiInizio = punti;
+        /* dopo due sconfitte, un aiuto: un cuore in più */
+        if (sconfitte >= 2) {
+          st.cuori++; st.cuoriMax = Math.max(st.cuoriMax, st.cuori);
+          setTimeout(function () { M.scritta(window.TESTI.avventura.aiuto, st.p.x + 100, SUOLO - 380, { dim: 52, colore: "#ffb0c0", vita: 2.4 }); }, 600);
+        }
         posizionaHayy();
         aggiornaHud();
         M.camera.x = Math.max(0, st.p.x - M.vista() * 0.38);
@@ -431,6 +437,12 @@
     var yPrima = p.y;
     if (!(p.su && p.aTerra)) {
       p.vy += G * dt;
+      /* planata: in aria, espirando piano, si scende lenti (come una vela) */
+      if (!p.aTerra && p.vy > 200 && st.corpo.indexOf("respiro") >= 0 && respiraOra()) {
+        p.vy = Math.min(p.vy, 230);
+        if (!st.plana) { st.plana = true; Mt("plana"); if (!st.avvisi.plana) { st.avvisi.plana = 1; M.scritta(window.TESTI.avventura.plana, p.x, p.y - 300, { dim: 52, colore: "#9cf0ff", vita: 1.6 }); } }
+        if (Math.random() < dt * 25) M.emetti("foglia", p.x, p.y - 40, 1, { vy: 160, dispersione: 60, colori: [[210, 240, 255]] });
+      } else st.plana = false;
       p.y += p.vy * dt;
     }
     var atterrato = false;
@@ -452,7 +464,7 @@
     }
     if (atterrato) {
       if (!p.aTerra && p.vy > 900) M.emetti("polvere", p.x, p.y, 12, { dispersione: 260 });
-      p.vy = 0; p.aTerra = true; p.coyote = 0.1; p.doppio = false;
+      p.vy = 0; p.aTerra = true; p.coyote = 0.14; p.doppio = false;
     } else if (p.aTerra && !(p.su && p.su.stato !== "via")) {
       /* camminando oltre un bordo */
       var ancora = false;

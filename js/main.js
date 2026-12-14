@@ -44,6 +44,17 @@
         else istruzioniIos().then(schermataIniziale);
       }));
     }
+    if (window.Livello2 && window.Livello2.sfidaClasse) {
+      el.azioni.appendChild(P.bottone(G.sfidaClasse, "secondario", function () {
+        window.App.schermoIntero();
+        document.getElementById("pannello").classList.remove("titolo");
+        suTitolo = false;
+        P.chiudi();
+        document.getElementById("barra").classList.remove("nascosto");
+        if (livelloAttivo !== 2) { window.Livello2.carica(); livelloAttivo = 2; }
+        window.Livello2.sfidaClasse().then(function () { location.reload(); });
+      }));
+    }
     var b = P.bottone(giaIniziato ? G.continua : G.inizia, "principale grande-gioca", function () {
       window.App.schermoIntero();
       scegliLivello();
@@ -84,6 +95,12 @@
     L.inizia();
   }
 
+  function contaObiettivi(pr) {
+    var n = 0;
+    Object.keys(pr.obiettivi || {}).forEach(function (k) { pr.obiettivi[k].forEach(function (v) { if (v) n++; }); });
+    return n;
+  }
+
   /* la mappa dei livelli: due isole, si sceglie toccando */
   function scegliLivello() {
     var disponibili = LIVELLI.filter(function (l) { return window["Livello" + l.n]; });
@@ -102,7 +119,8 @@
       b.id = "scegli-livello-" + l.n;
       b.innerHTML = '<span class="il-numero">' + l.n + '</span><span class="il-icona">' + I.svg(l.icona) + '</span>' +
         '<span class="il-nome">' + T.nome + '</span>' +
-        '<span class="il-stato">' + (pr.completato ? "★ " + (pr.stelle || 0) : pr.tappa ? G.continua : G.nuovo) + "</span>";
+        '<span class="il-stato">' + (pr.completato ? "★ " + (pr.stelle || 0) : pr.tappa ? G.continua : G.nuovo) + "</span>" +
+        '<span class="il-obiettivi">✓ ' + contaObiettivi(pr) + " / " + window["Livello" + l.n].obiettiviTotali() + " " + G.obiettivi + "</span>";
       b.addEventListener("click", function () { window.Suoni.sblocca(); avviaLivello(l.n); });
       mappa.appendChild(b);
     });
