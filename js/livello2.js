@@ -1119,9 +1119,11 @@
       var el = P.elementi();
       D.polso.split("\n").forEach(function (riga) { el.testo.appendChild(P.paragrafo(riga, "centrato")); });
       el.azioni.appendChild(P.bottone(D.salta, "secondario", function () { P.chiudi(); r(null); }));
+      if (window.PolsoCamera && window.PolsoCamera.disponibile()) el.azioni.appendChild(P.bottone(D.fotocamera, "secondario", function () { P.chiudi(); r("camera"); }));
       el.azioni.appendChild(P.bottone(D.via, "principale", function () { P.chiudi(); r("via"); }));
     }).then(function (scelta) {
       if (!scelta) return null;
+      if (scelta === "camera") return polsoFotocamera().then(function (bpm) { return bpm || contaPolso(tentativo + 1); });
       Did.obiettivo(OB.polso);
       var st = { t: 0, n: 0, lampo: 0 };
       mondo.polso = st;
@@ -1171,6 +1173,66 @@
         window.Suoni.fanfara(3);
         S.premio(80, M.camera.x + M.vista() / 2, 400, bpm + " bpm", { colore: "#ffb0c0", dim: 80 });
         return Did.mostra(D.contato.replace("{n}", n) + "\n" + D.perDue.replace("{bpm}", bpm), { icona: "battito" }).then(function () { return bpm; });
+      });
+    });
+  }
+
+  /*
+   * Il polso con la fotocamera: il dito appoggiato sopra, si vede la propria onda del polso.
+   * Non è uno strumento medico; nessuna immagine viene salvata.
+   */
+  function polsoFotocamera() {
+    var PC = window.PolsoCamera;
+    return PC.accendi().then(function (ok) {
+      if (!ok) return Did.mostra(D.camNo, { tocca: false, durata: 2.2 }).then(function () { return 0; });
+      Mt("fotocamera");
+      var st = { t: 0, misura: -1, bpm: 0 };
+      mondo.noTocchi = true;
+      Did.obiettivo(OB.camera);
+      return attivita({
+        gesto: "fotocamera",
+        aggiorna: function (dt) {
+          st.t += dt;
+          if (st.misura < 0) { if (PC.ditoSopra()) { st.sopra = (st.sopra || 0) + dt; if (st.sopra > 1.5) st.misura = 0; } else st.sopra = 0; }
+          else {
+            st.misura += dt;
+            if (!PC.ditoSopra()) { st.misura = -1; st.sopra = 0; M.scritta(D.camDito, M.camera.x + M.vista() / 2, 300, { dim: 46, colore: "#ffe08a", vita: 1.4 }); }
+            if (st.misura >= 20) { st.bpm = PC.bpm(15); this.fine(); }
+          }
+          if (st.t > 60 || (st.t > 25 && st.misura < 0)) this.fine();
+        },
+        disegnaSchermo: function (ctx, vw, h) {
+          ctx.save();
+          ctx.fillStyle = "rgba(20,10,14,0.75)"; ctx.fillRect(0, 0, vw, h);
+          ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.font = "900 44px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
+          ctx.fillText(st.misura < 0 ? D.camAppoggia : D.camFermo + " " + Math.ceil(20 - st.misura) + " s", vw / 2, 170);
+          /* la propria onda del polso */
+          var o = st.misura >= 0 ? PC.onda(5) : [];
+          if (o.length > 10) {
+            var vs = o.map(function (x) { return x[1]; }), mx = Math.max.apply(null, vs), mn = Math.min.apply(null, vs), t0 = o[0][0], t1 = o[o.length - 1][0];
+            ctx.strokeStyle = "#ff6b7a"; ctx.lineWidth = 6; ctx.lineJoin = "round";
+            ctx.beginPath();
+            o.forEach(function (x, i) {
+              var px = vw * 0.1 + (x[0] - t0) / Math.max(1, t1 - t0) * vw * 0.8, py = 600 - (x[1] - mn) / Math.max(0.01, mx - mn) * 260;
+              if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+            });
+            ctx.stroke();
+          }
+          ctx.font = "700 26px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
+          ctx.fillStyle = "rgba(255,255,255,0.8)";
+          ctx.fillText(D.camNota, vw / 2, h - 90);
+          ctx.restore();
+        }
+      }).then(function () {
+        PC.spegni();
+        mondo.noTocchi = false;
+        Did.obiettivo(null);
+        var bpm = st.bpm;
+        if (bpm < 40 || bpm > 180) return Did.mostra(D.camDebole, { tocca: false, durata: 2.4 }).then(function () { return 0; });
+        window.Suoni.fanfara(3);
+        S.premio(80, M.camera.x + M.vista() / 2, 400, bpm + " bpm", { colore: "#ffb0c0", dim: 80 });
+        return Did.mostra(D.camRisultato.replace("{bpm}", bpm), { icona: "battito" }).then(function () { return bpm; });
       });
     });
   }
@@ -1293,15 +1355,25 @@
     Did.obiettivo(OB.tempesta);
     return attivita({
       gesto: "equilibrio",
-      giu: function (wx, wy, sx) { st.lato = sx < M.vista() / 2 ? -1 : 1; },
+      giu: function (wx, wy, sx) {
+        st.lato = sx < M.vista() / 2 ? -1 : 1; st.dito = true;
+        if (!st.chiestaInclinazione && window.Inclinazione) { st.chiestaInclinazione = true; window.Inclinazione.accendi(); }
+      },
       muovi: function (wx, wy, sx) { st.lato = sx < M.vista() / 2 ? -1 : 1; },
-      su: function () { st.lato = 0; },
+      su: function () { st.lato = 0; st.dito = false; },
       aggiorna: function (dt) {
         st.t += dt;
         st.prossima -= dt;
         if (st.prossima <= 0) { st.prossima = 0.9 + Math.random() * 1.1; st.spinta = (Math.random() < 0.5 ? -1 : 1) * (0.7 + Math.random() * 0.6 + st.t * 0.02); window.Suoni.whoosh(); M.scuoti(6, 0.3); M.onda(nave.x + st.spinta * 300, SUOLO + 60, { r: 260, colore: [220, 240, 255], vita: 0.8 }); M.emetti("goccia", nave.x + st.spinta * 300, SUOLO + 40, 30, { vy: -700, dispersione: 500 }); }
         st.lampo -= dt;
         if (st.lampo <= 0) { st.lampo = 3 + Math.random() * 3; M.lampo([235, 240, 255], 0.8); window.Suoni.tuono(); M.scuoti(14, 0.4); }
+        /* anche inclinando il telefono: si sposta il peso della ciurma da quella parte */
+        var IN = window.Inclinazione;
+        if (!st.dito && IN && IN.attiva()) {
+          var g = IN.gradi();
+          st.lato = Math.abs(g) < 4 ? 0 : limita(g / 15, -1, 1);
+          if (st.lato && !st.usataInclinazione) { st.usataInclinazione = true; Mt("inclina"); }
+        }
         st.va += (st.spinta * 1.3 + st.lato * 2.2 - st.a * 0.8 - st.va * 1.4) * dt;
         st.a += st.va * dt;
         nave.sbanda = st.a * 0.6;

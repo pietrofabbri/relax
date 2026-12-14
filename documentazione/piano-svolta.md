@@ -34,6 +34,8 @@ Qui trovi la sintesi, così chi riparte dalla repository ha il piano a portata d
 | 6 Prova con i ragazzi | 5-8 ragazzi di 10-12 anni con il consenso dei genitori, solo appunti; correggere e riprovare | 4 | obiettivo: faccine con mediana 4 su 5; più risposte giuste dopo il gioco |
 | 7 Extra | Battito con il dito sulla fotocamera (non è uno strumento medico); inclinare il telefono; vibrazione su Android | 4 | si fa solo dopo i passi 1-6 |
 
+**Stato (14 dicembre 2026):** passi 1-5 e 7 sono nel gioco (versione 12); per il passo 6 è pronto il kit da stampare (`documentazione/prova-ragazzi/`), la prova con i ragazzi va fatta a scuola.
+
 ## Vincoli che restano
 
 - **Nessun dato esce dal telefono.** In Italia, sotto i 14 anni il consenso lo danno i genitori (art. 2-quinquies del Codice privacy).

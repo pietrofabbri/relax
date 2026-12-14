@@ -44,8 +44,8 @@ Sulla schermata iniziale, dopo «Gioca», si sceglie l'isola: **livello 1** (Hay
 - **Tre prove platform sul mare:** il porto, gli scogli, la tempesta (zattere, raffiche, ondate, gabbiani, meduse, otri-molla, reti, lanterne, lampi, pioggia, freddo).
 - Scheda completa: `documentazione/livelli/02-mare-dei-venti-ulisse.md`, sezione 11.
 
-### Piano per la svolta (14 dicembre 2026)
-Indagine su grafica, gioco, testing, portabilità, innovazione e divertimento, con piano in 7 passi: `documentazione/piano-svolta.md`.
+### Piano per la svolta (14 dicembre 2026): applicato, versione 12
+Indagine su grafica, gioco, testing, portabilità, innovazione e divertimento, con piano in 7 passi: `documentazione/piano-svolta.md`. Tutti i 7 passi sono nel gioco (riassunto in `documentazione/sviluppo.md`, sezione «La svolta»): qualità automatica e codice di salvataggio, soffio col microfono, planata e obiettivi, sfida di classe, stile greco e andaluso con musica, inclinazione nella tempesta, polso con la fotocamera. **Manca la prova vera con 5-8 ragazzi** (kit da stampare in `documentazione/prova-ragazzi/`) e la prova su telefoni veri (microfono in aula rumorosa, iPhone).
 
 ### Collaudo automatico
 `python3 strumenti/collaudo.py` gioca i livelli da solo, fotografa, misura 26 voci e scrive la pagella «livello 2 contro livello 1» in `collaudo/rapporto.md` (dettagli in `documentazione/sviluppo.md`). Correzioni al livello 1 trovate dal collaudo: carta «Neuroni e riflessi» che usciva dallo schermo, numeri del filo della storia a 10 px, avviso iniziale troppo piccolo.
@@ -106,6 +106,8 @@ Martedì sera esce la nuova versione → a casa si prova sul telefono e si diseg
 sh strumenti/prepara_ambiente.sh          # una volta: collega i percorsi usati dagli script
 python3 strumenti/collaudo.py              # gioca e misura i livelli 1 e 2 (~20 min, più gli altri schermi); rapporto in collaudo/
 python3 strumenti/collaudo.py 2 --rapido   # solo il livello 2, solo il telefono principale (~10 min)
+python3 strumenti/prestazioni.py 1 2       # fotogrammi con CPU 4 volte più lenta
+python3 strumenti/kit_prova.py             # rigenera il kit per la prova con i ragazzi
 python3 strumenti/test_livello1.py         # gioca tutto il livello 1 da solo (~10 min); foto in /tmp/foto_test
 python3 strumenti/test_avventure.py        # prova le tre prove platform
 python3 strumenti/test_mobile.py           # schermate su 667x375, 844x390, 375x667
@@ -119,4 +121,5 @@ Servono Python 3 con Playwright e Google Chrome in `/usr/bin/google-chrome`.
 - **Testi DUDU** nel PDF: confronto parola per parola con il sito del Senato consigliato prima della distribuzione.
 - **Caratteri dei PDF**: generati con Lora e un carattere senza grazie di sistema (EB Garamond e Public Sans non scaricabili nell'ambiente); per i caratteri esatti esportare dagli artifact.
 - **Roadmap disciplinare**: bozza da rivedere con un docente di scienze.
+- **Da provare su telefoni veri:** soffio in aula rumorosa, inclinazione e permesso su iPhone, polso con la fotocamera (la torcia si accende solo su alcuni Android).
 - **Livelli 3-7**: progettati sulla carta, da realizzare (il livello 2 è fatto); proseguire con prove platform graduali e controllo del corpo/emozioni sempre più ricco.

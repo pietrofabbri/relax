@@ -41,6 +41,8 @@ Torna a: [documentazione](README.md) · [presentazione del progetto](../README.m
 | `js/livello2.js` | Il livello 2: Eolo, l'otre, il respiro, il timone, il polso, il cuore che dorme, la tempesta |
 | `js/arte-mare.js` | Disegni del livello 2: nave, mare vicino, isola di Eolo, venti, otre, delfini, gabbiani, meduse, Itaca |
 | `js/livelli/avventure-2.js` | Le tre prove platform del livello 2 (porto, scogli, tempesta) |
+| `js/soffio.js` | **Il soffio col microfono** (facoltativo): calibrazione con silenzio e soffio di prova, poi «sta soffiando?» e «troppo forte?». Non registra niente |
+| `js/sensori.js` | **Inclinazione** del telefono (tempesta) e **polso con la fotocamera** (dito sulla fotocamera, onda e battiti al minuto). Facoltativi, non strumenti medici |
 | `js/metriche.js` | Misure per il collaudo automatico (azioni, effetti, premi, fotogrammi): restano nella pagina |
 | `js/main.js` | Avvio, schermata iniziale, impostazioni |
 | `sw.js`, `manifest.webmanifest` | Installazione sul telefono e uso offline quando il gioco è online |
@@ -49,6 +51,8 @@ Torna a: [documentazione](README.md) · [presentazione del progetto](../README.m
 | `strumenti/qr.py` | Crea il codice QR del gioco (`assets/qr-gioco.png`) |
 | `strumenti/test_livello1.py` | Gioca il livello 1 dall'inizio alla fine e segnala errori |
 | `strumenti/collaudo.py` | **Collaudo**: gioca i livelli da soli, fotografa, misura e confronta il livello 2 con il livello 1 |
+| `strumenti/prestazioni.py` | Fotogrammi al secondo con la CPU 4 volte più lenta, scena per scena |
+| `strumenti/kit_prova.py` | Crea il kit da stampare per la prova con i ragazzi (`documentazione/prova-ragazzi/kit-prova.pdf`) |
 | `strumenti/bot2.py` | Il giocatore automatico del livello 2 (usato da `collaudo.py`) |
 
 ## Il fondale: il disegno del ragazzo
@@ -168,6 +172,16 @@ Ogni livello salva la tappa raggiunta, così si può riprendere dopo aver chiuso
 5. scrive `collaudo/rapporto.md` e `collaudo/rapporto.html` con la **pagella** "livello 2 contro livello 1" voce per voce.
 
 Senza `--rapido` mostra anche tutte le schermate di testo su altri tre schermi (667×375, 740×360, 915×412) e ne controlla l'impaginazione.
+
+## La svolta (versione 12, piano in `documentazione/piano-svolta.md`)
+
+- **Misure più serie.** `?seme=N` rende ripetibile il caso; il collaudo misura i fotogrammi con la CPU 4 volte più lenta (soglia 30) e fa un mosaico in grigio sfocato per controllare la leggibilità; `--distratto` aggiunge pause a caso come un ragazzo che si distrae.
+- **Fluido ovunque.** Qualità automatica (`Mondo.qualita()`, da 0,4 a 1, ricordata sul telefono): scende se i fotogrammi calano, risale piano. Il buio è disegnato a un quarto della risoluzione; grana della carta e vignetta sono strati CSS; il fondale è già ridotto alla misura dello schermo. Schermo sempre acceso durante il gioco. **Codice di salvataggio** nelle impostazioni per passare i progressi a un altro telefono.
+- **Il soffio vero.** `Soffio` legge il microfono sul telefono, senza registrare: prima 2 secondi di silenzio, poi un soffio di prova, e la soglia si adatta al rumore dell'aula. Nel livello 2 il respiro, la vela, la sfida e il tasto «respira» delle prove accettano il soffio; il dito resta sempre possibile. Se si soffia troppo forte il gioco dice «più piano»: lento e leggero.
+- **Più gioco.** Planata col respiro nelle prove, salto più facile (tocco anticipato e un attimo di grazia dopo il bordo), un cuore in più dopo due cadute. Tre obiettivi per tappa (finita, senza errori, 3 scoperte) mostrati sotto le stelle e contati sulla mappa. Riposare al timone dà un vantaggio nella tempesta. **Sfida di classe** dalla schermata iniziale: 8 respiri lenti tutti insieme.
+- **Una cultura, uno stile.** Livello 1: cornice a stelle andaluse; livello 2: cornice a meandro greco, mondo color terracotta e figure nere con elmo crestato. Musica di sottofondo a tempo col battito: lira pentatonica (greca) o scala simile all'oud (andalusa).
+- **Extra.** Nella tempesta si può anche inclinare il telefono (su iPhone il permesso si chiede col primo tocco). Al polso c'è il bottone «Con la fotocamera»: il dito sulla fotocamera posteriore mostra la propria onda e conta i battiti in 20 secondi (torcia accesa dove Android lo permette); se il segnale è debole si torna al polso.
+- **Prova con i ragazzi.** Kit stampabile in `documentazione/prova-ragazzi/`.
 
 ## Come provare il gioco
 

@@ -1,5 +1,5 @@
 /* Service worker: conserva i file del gioco per giocare anche senza connessione. */
-var VERSIONE = "respira-v11";
+var VERSIONE = "respira-v12";
 var FILE = [
   "./",
   "index.html",
@@ -10,6 +10,7 @@ var FILE = [
   "js/voce.js",
   "js/suoni.js",
   "js/soffio.js",
+  "js/sensori.js",
   "js/battito.js",
   "js/pannello.js",
   "js/icone.js",
