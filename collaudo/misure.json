@@ -7,8 +7,8 @@
   "elementi delle prove": 19,
   "tipi di nemici": 3,
   "barre del corpo da gestire": 3,
-  "tipi di azioni del giocatore": 7,
-  "minigiochi diversi (attività x gesto)": 10,
+  "tipi di azioni del giocatore": 10,
+  "minigiochi diversi (attività x gesto)": 9,
   "cose del paesaggio che reagiscono": 10,
   "domande di ragionamento": 16,
   "parole nuove spiegate": 5,
@@ -16,25 +16,29 @@
   "carte d'oro": 3,
   "parole per schermata (media)": 17.7,
   "parole per schermata (massimo)": 54,
-  "parole nelle frasi di gioco (media)": 4.7,
-  "schermate con più di 25 parole": 30,
+  "parole nelle frasi di gioco (media)": 4.6,
+  "schermate con più di 25 parole": 29,
   "problemi di impaginazione": 0,
   "parole difficili non spiegate prima": 0,
-  "premi guadagnati": 100,
-  "effetti speciali (scritte, onde, lampi, scosse...)": 3149,
-  "particelle sullo schermo (picco)": 500,
-  "movimento dell'immagine (media)": 5.7,
-  "fotogrammi al secondo (mediana)": 40,
+  "premi guadagnati": 101,
+  "effetti speciali (scritte, onde, lampi, scosse...)": 3362,
+  "particelle sullo schermo (picco)": 470,
+  "movimento dell'immagine (media)": 6.2,
+  "fotogrammi al secondo (mediana)": 51,
   "fotogrammi al secondo (minimo)": 23,
+  "fotogrammi su telefono lento (minimo tra le scene)": 27,
   "_dettagli": {
    "azioni": {
-    "tocca-paesaggio": 369,
-    "tocca": 43,
+    "tocca-paesaggio": 368,
+    "tocca": 45,
     "trascina": 3,
     "bastone": 10,
-    "salto": 8,
-    "tieni": 2,
-    "accendi-fuoco": 5
+    "salto": 11,
+    "sconfiggi-salto": 1,
+    "tieni": 1,
+    "accendi-fuoco": 5,
+    "piume": 1,
+    "doppio-salto": 2
    },
    "gesti": {
     "segui|tocca": 6,
@@ -43,10 +47,9 @@
     "cocchi|tocca": 3,
     "cerva|tieni": 1,
     "cerva|tocca": 3,
-    "fuoco|tocca": 1,
-    "fuoco|tieni": 1,
+    "fuoco|tocca": 2,
     "calore|tocca": 3,
-    "alba|tocca": 16
+    "alba|tocca": 17
    },
    "toccate": {
     "cielo": 164,
@@ -55,7 +58,7 @@
     "capra": 12,
     "uccello": 9,
     "tartaruga": 6,
-    "cerva": 2,
+    "cerva": 1,
     "palma": 80,
     "hayy": 4,
     "grotta": 26
@@ -94,15 +97,15 @@
    "violazioni": [],
    "problemi": [],
    "effetti": {
-    "premio": 100,
-    "emetti": 2526,
-    "onda": 325,
-    "scritta": 196,
+    "premio": 101,
+    "emetti": 2730,
+    "onda": 326,
+    "scritta": 198,
     "coriandoli": 30,
-    "scuoti": 53,
-    "zoom": 10,
-    "rallenta": 4,
-    "lampo": 5
+    "scuoti": 55,
+    "zoom": 11,
+    "rallenta": 5,
+    "lampo": 7
    },
    "errori": [],
    "tappe": [
@@ -112,19 +115,19 @@
     ],
     [
      "animali",
-     38
+     39
     ],
     [
      "corsa",
-     79
+     81
     ],
     [
      "cocchi",
-     140
+     142
     ],
     [
      "cerva",
-     223
+     222
     ],
     [
      "fuoco",
@@ -132,19 +135,19 @@
     ],
     [
      "calore",
-     332
+     331
     ],
     [
      "misura",
-     385
+     383
     ],
     [
      "alba",
-     429
+     426
     ],
     [
      "fine",
-     444
+     441
     ]
    ]
   }
@@ -164,26 +167,27 @@
   "parole nuove spiegate": 6,
   "carte dell'album": 12,
   "carte d'oro": 3,
-  "parole per schermata (media)": 16.1,
+  "parole per schermata (media)": 16.0,
   "parole per schermata (massimo)": 42,
-  "parole nelle frasi di gioco (media)": 4.5,
-  "schermate con più di 25 parole": 14,
+  "parole nelle frasi di gioco (media)": 4.4,
+  "schermate con più di 25 parole": 15,
   "problemi di impaginazione": 0,
   "parole difficili non spiegate prima": 0,
-  "premi guadagnati": 121,
-  "effetti speciali (scritte, onde, lampi, scosse...)": 3704,
+  "premi guadagnati": 114,
+  "effetti speciali (scritte, onde, lampi, scosse...)": 3871,
   "particelle sullo schermo (picco)": 500,
-  "movimento dell'immagine (media)": 9.0,
-  "fotogrammi al secondo (mediana)": 46.0,
-  "fotogrammi al secondo (minimo)": 27,
+  "movimento dell'immagine (media)": 9.8,
+  "fotogrammi al secondo (mediana)": 56,
+  "fotogrammi al secondo (minimo)": 32,
+  "fotogrammi su telefono lento (minimo tra le scene)": 45,
   "_dettagli": {
    "azioni": {
-    "tocca-paesaggio": 304,
+    "tocca-paesaggio": 305,
     "tocca": 4,
     "trascina": 7,
     "tieni": 1,
-    "bastone": 12,
-    "salto": 13,
+    "bastone": 11,
+    "salto": 11,
     "respiro": 20,
     "respiro-completo": 17,
     "timone": 5,
@@ -206,8 +210,8 @@
     "piano|respiro": 8
    },
    "toccate": {
-    "cielo": 116,
-    "gabbiano": 2,
+    "cielo": 115,
+    "gabbiano": 4,
     "palazzo": 24,
     "famiglia": 7,
     "eolo": 3,
@@ -258,13 +262,13 @@
    "violazioni": [],
    "problemi": [],
    "effetti": {
-    "premio": 121,
-    "scritta": 242,
-    "emetti": 3026,
+    "premio": 114,
+    "scritta": 234,
+    "emetti": 3223,
     "coriandoli": 32,
-    "onda": 340,
+    "onda": 319,
     "scuoti": 48,
-    "lampo": 10,
+    "lampo": 9,
     "rallenta": 4,
     "zoom": 2
    },
@@ -272,19 +276,19 @@
    "tappe": [
     [
      "eolo",
-     26
+     25
     ],
     [
      "otre",
-     60
+     59
     ],
     [
      "porto",
-     123
+     120
     ],
     [
      "respiro",
-     147
+     144
     ],
     [
      "timone",
@@ -292,7 +296,7 @@
     ],
     [
      "battito",
-     295
+     294
     ],
     [
      "sonno",
@@ -300,19 +304,19 @@
     ],
     [
      "tempesta",
-     415
+     416
     ],
     [
      "rifiuto",
-     468
+     472
     ],
     [
      "piano",
-     523
+     527
     ],
     [
      "fine",
-     601
+     604
     ]
    ]
   }

@@ -68,7 +68,11 @@
     serie: function () { stato.serie++; return stato.serie; },
     rompi: function () { stato.serie = 0; stato.errori++; },
     /* errore senza serie da rompere (risposta sbagliata, sconfitta) */
-    errore: function () { stato.errori++; },
+    errore: function () {
+      stato.errori++;
+      /* una piccola vibrazione (solo Android, se attiva nelle impostazioni) */
+      if (navigator.vibrate && window.Salvataggio.impostazioni().vibrazione) { try { navigator.vibrate([40, 60, 40]); } catch (e) { /* niente */ } }
+    },
     /* una cosa del paesaggio scoperta in questa tappa */
     scoperta: function (k) { stato.scoperte[k] = true; },
     valoreSerie: function () { return stato.serie; },

@@ -1,6 +1,6 @@
 # Collaudo automatico di Respira
 
-Data: 2026-12-14 10:59
+Data: 2026-12-14 15:52
 
 ## Pagella: livello 2 contro livello 1
 
@@ -15,29 +15,30 @@ Esito: **il livello 2 supera o eguaglia il livello 1 su ogni voce**
 | elementi delle prove | 19 | 22 | ok |
 | tipi di nemici | 3 | 4 | ok |
 | barre del corpo da gestire | 3 | 4 | ok |
-| tipi di azioni del giocatore | 7 | 14 | ok |
-| minigiochi diversi (attività x gesto) | 10 | 10 | ok |
+| tipi di azioni del giocatore | 10 | 14 | ok |
+| minigiochi diversi (attività x gesto) | 9 | 10 | ok |
 | cose del paesaggio che reagiscono | 10 | 12 | ok |
 | domande di ragionamento | 16 | 17 | ok |
 | parole nuove spiegate | 5 | 6 | ok |
 | carte dell'album | 11 | 12 | ok |
 | carte d'oro | 3 | 3 | ok |
-| parole per schermata (media) | 17.7 | 16.1 | ok |
+| parole per schermata (media) | 17.7 | 16.0 | ok |
 | parole per schermata (massimo) | 54 | 42 | ok |
-| parole nelle frasi di gioco (media) | 4.7 | 4.5 | ok |
-| schermate con più di 25 parole | 30 | 14 | ok |
+| parole nelle frasi di gioco (media) | 4.6 | 4.4 | ok |
+| schermate con più di 25 parole | 29 | 15 | ok |
 | problemi di impaginazione | 0 | 0 | ok |
 | parole difficili non spiegate prima | 0 | 0 | ok |
-| premi guadagnati | 100 | 121 | ok |
-| effetti speciali (scritte, onde, lampi, scosse...) | 3149 | 3704 | ok |
-| particelle sullo schermo (picco) | 500 | 500 | ok |
-| movimento dell'immagine (media) | 5.7 | 9.0 | ok |
-| fotogrammi al secondo (mediana) | 40 | 46.0 | ok |
-| fotogrammi al secondo (minimo) | 23 | 27 | ok |
+| premi guadagnati | 101 | 114 | ok |
+| effetti speciali (scritte, onde, lampi, scosse...) | 3362 | 3871 | ok |
+| particelle sullo schermo (picco) | 470 | 500 | ok |
+| movimento dell'immagine (media) | 6.2 | 9.8 | ok |
+| fotogrammi al secondo (mediana) | 51 | 56 | ok |
+| fotogrammi al secondo (minimo) | 23 | 32 | ok |
+| fotogrammi su telefono lento (minimo tra le scene) | 27 | 45 | ok |
 
 ## Livello 1
 
-Partita completata: sì, in 445 s di gioco automatico.
+Partita completata: sì, in 442 s di gioco automatico.
 
 | Voce | Valore |
 | --- | --- |
@@ -48,8 +49,8 @@ Partita completata: sì, in 445 s di gioco automatico.
 | elementi delle prove | 19 |
 | tipi di nemici | 3 |
 | barre del corpo da gestire | 3 |
-| tipi di azioni del giocatore | 7 |
-| minigiochi diversi (attività x gesto) | 10 |
+| tipi di azioni del giocatore | 10 |
+| minigiochi diversi (attività x gesto) | 9 |
 | cose del paesaggio che reagiscono | 10 |
 | domande di ragionamento | 16 |
 | parole nuove spiegate | 5 |
@@ -57,20 +58,21 @@ Partita completata: sì, in 445 s di gioco automatico.
 | carte d'oro | 3 |
 | parole per schermata (media) | 17.7 |
 | parole per schermata (massimo) | 54 |
-| parole nelle frasi di gioco (media) | 4.7 |
-| schermate con più di 25 parole | 30 |
+| parole nelle frasi di gioco (media) | 4.6 |
+| schermate con più di 25 parole | 29 |
 | problemi di impaginazione | 0 |
 | parole difficili non spiegate prima | 0 |
-| premi guadagnati | 100 |
-| effetti speciali (scritte, onde, lampi, scosse...) | 3149 |
-| particelle sullo schermo (picco) | 500 |
-| movimento dell'immagine (media) | 5.7 |
-| fotogrammi al secondo (mediana) | 40 |
+| premi guadagnati | 101 |
+| effetti speciali (scritte, onde, lampi, scosse...) | 3362 |
+| particelle sullo schermo (picco) | 470 |
+| movimento dell'immagine (media) | 6.2 |
+| fotogrammi al secondo (mediana) | 51 |
 | fotogrammi al secondo (minimo) | 23 |
+| fotogrammi su telefono lento (minimo tra le scene) | 27 |
 
-Azioni del giocatore: accendi-fuoco (5), bastone (10), salto (8), tieni (2), tocca (43), tocca-paesaggio (369), trascina (3)
+Azioni del giocatore: accendi-fuoco (5), bastone (10), doppio-salto (2), piume (1), salto (11), sconfiggi-salto (1), tieni (1), tocca (45), tocca-paesaggio (368), trascina (3)
 
-Minigiochi (attività|gesto): alba|tocca, animali|tocca, animali|trascina, calore|tocca, cerva|tieni, cerva|tocca, cocchi|tocca, fuoco|tieni, fuoco|tocca, segui|tocca
+Minigiochi (attività|gesto): alba|tocca, animali|tocca, animali|trascina, calore|tocca, cerva|tieni, cerva|tocca, cocchi|tocca, fuoco|tocca, segui|tocca
 
 Paesaggio toccato: capra, cerva, cespuglio, cielo, grotta, hayy, palma, sasso, tartaruga, uccello
 
@@ -78,7 +80,11 @@ Elementi delle prove: buche, buio, crolla, cuori, frammenti, freddo, frutti, fuo
 
 Nemici: granchio, riccio, vespa
 
-Tappe (secondo di inizio): segui 24s, animali 38s, corsa 79s, cocchi 140s, cerva 223s, fuoco 295s, calore 332s, misura 385s, alba 429s, fine 444s
+Tappe (secondo di inizio): segui 24s, animali 39s, corsa 81s, cocchi 142s, cerva 222s, fuoco 295s, calore 331s, misura 383s, alba 426s, fine 441s
+
+Fotogrammi al secondo con CPU rallentata 4 volte, densità 3 (soglia 30): segui 38, corsa 44, fuoco 27, alba 32, prova 38
+
+Leggibilità (grigio e sfocato): `collaudo/livello1/leggibilita.jpg`
 
 Mosaico delle schermate: `collaudo/livello1/mosaico.jpg`
 
@@ -93,7 +99,7 @@ Schermate con più parole:
 
 ## Livello 2
 
-Partita completata: sì, in 602 s di gioco automatico.
+Partita completata: sì, in 605 s di gioco automatico.
 
 | Voce | Valore |
 | --- | --- |
@@ -111,20 +117,21 @@ Partita completata: sì, in 602 s di gioco automatico.
 | parole nuove spiegate | 6 |
 | carte dell'album | 12 |
 | carte d'oro | 3 |
-| parole per schermata (media) | 16.1 |
+| parole per schermata (media) | 16.0 |
 | parole per schermata (massimo) | 42 |
-| parole nelle frasi di gioco (media) | 4.5 |
-| schermate con più di 25 parole | 14 |
+| parole nelle frasi di gioco (media) | 4.4 |
+| schermate con più di 25 parole | 15 |
 | problemi di impaginazione | 0 |
 | parole difficili non spiegate prima | 0 |
-| premi guadagnati | 121 |
-| effetti speciali (scritte, onde, lampi, scosse...) | 3704 |
+| premi guadagnati | 114 |
+| effetti speciali (scritte, onde, lampi, scosse...) | 3871 |
 | particelle sullo schermo (picco) | 500 |
-| movimento dell'immagine (media) | 9.0 |
-| fotogrammi al secondo (mediana) | 46.0 |
-| fotogrammi al secondo (minimo) | 27 |
+| movimento dell'immagine (media) | 9.8 |
+| fotogrammi al secondo (mediana) | 56 |
+| fotogrammi al secondo (minimo) | 32 |
+| fotogrammi su telefono lento (minimo tra le scene) | 45 |
 
-Azioni del giocatore: accendi-fuoco (8), bastone (12), equilibrio (1), polso (35), respiro (20), respiro-completo (17), riposa (2), ritmo (14), salto (13), tieni (1), timone (5), tocca (4), tocca-paesaggio (304), trascina (7)
+Azioni del giocatore: accendi-fuoco (8), bastone (11), equilibrio (1), polso (35), respiro (20), respiro-completo (17), riposa (2), ritmo (14), salto (11), tieni (1), timone (5), tocca (4), tocca-paesaggio (305), trascina (7)
 
 Minigiochi (attività|gesto): battito|polso, eolo|tocca, lega|tieni, otre|trascina, piano|respiro, respiro|respiro, rifiuto|respiro, sonno|ritmo, tempesta|equilibrio, timone|timone
 
@@ -134,13 +141,17 @@ Elementi delle prove: buche, buio, crolla, cuori, frammenti, freddo, frutti, fuo
 
 Nemici: gabbiano, granchio, medusa, riccio
 
-Tappe (secondo di inizio): eolo 26s, otre 60s, porto 123s, respiro 147s, timone 227s, battito 295s, sonno 367s, tempesta 415s, rifiuto 468s, piano 523s, fine 601s
+Tappe (secondo di inizio): eolo 25s, otre 59s, porto 120s, respiro 144s, timone 227s, battito 294s, sonno 367s, tempesta 416s, rifiuto 472s, piano 527s, fine 604s
+
+Fotogrammi al secondo con CPU rallentata 4 volte, densità 3 (soglia 30): eolo 50, respiro 49, sonno 45, tempesta 58, prova 50
+
+Leggibilità (grigio e sfocato): `collaudo/livello2/leggibilita.jpg`
 
 Mosaico delle schermate: `collaudo/livello2/mosaico.jpg`
 
 Schermate con più parole:
 
-- 42 parole (pannello, piano): Fine del capitolo / 9570 / PUNTI / 19/21 / STELLE / 9/12 / CARTE /  / Tutti hanno diritto al riposo. /  / Dichiarazione universale dei dirit
+- 42 parole (pannello, piano): Fine del capitolo / 9490 / PUNTI / 19/21 / STELLE / 9/12 / CARTE /  / Tutti hanno diritto al riposo. /  / Dichiarazione universale dei dirit
 - 40 parole (spiegazione, otre): Aria dentro, aria fuori / aria che entra / ossigeno / aria che esce / anidride carbonica / ancora un po' di ossigeno / Nel soccorso si soffi
 - 35 parole (spiegazione, respiro): Che cosa comandi tu / respiro / lo comandi tu / battito / non direttamente / Devi parlare in classe e il cuore corre. Che fai? / respiro, ar
 - 33 parole (spiegazione, battito): Contare il battito / polso / 30 secondi / × 2 / Perché non contare 10 secondi, poi fare per 6? / l'errore crescerebbe 6 volte / 10 secondi s
