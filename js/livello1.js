@@ -1426,6 +1426,9 @@
 
   window.Livello1 = {
     carica: function () {
+      document.body.classList.remove("cultura-greca", "cultura-andalusa");
+      document.body.classList.add("cultura-andalusa");
+      window.Arte.figureNere = false;
       progressi = window.Salvataggio.progressi("livello1");
       M.caricaScena(scenaLivello = {
         larghezza: LARGHEZZA,

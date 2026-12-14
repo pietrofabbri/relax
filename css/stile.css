@@ -904,3 +904,18 @@ body.movimento-ridotto .isola-livello { animation: none; }
 #stelle .obiettivi span { font: 800 max(14px, 2.6vh) var(--gioco); padding: 6px 12px; border-radius: 999px; background: rgba(20,24,40,0.75); color: #fff; }
 #stelle .obiettivi span.si { background: rgba(40,150,90,0.9); }
 #stelle .obiettivi span.no { opacity: 0.75; }
+
+/* =====================================================================
+   UNA CULTURA, UNO STILE: ogni livello ha il colore e la cornice della sua cultura
+   - livello 1 (al-Andalus): inchiostro su carta, cornice di piastrelle con stelle (azulejos)
+   - livello 2 (Grecia antica): ceramica a figure nere: sagome scure su fondo terracotta, cornice a meandro
+   ===================================================================== */
+#cornice { position: fixed; inset: 0; pointer-events: none; z-index: 2; display: none; }
+#cornice::before, #cornice::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; opacity: 0.95; background-repeat: repeat-x; background-size: auto 10px; }
+#cornice::before { top: 0; }
+#cornice::after { bottom: 0; }
+body.stile-inchiostro.cultura-greca #cornice, body.stile-inchiostro.cultura-andalusa #cornice { display: block; }
+body.cultura-greca #cornice::before, body.cultura-greca #cornice::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='12'%20viewBox='0%200%2024%2012'%3E%3Crect%20width='24'%20height='12'%20fill='%23c9753e'/%3E%3Cpath%20d='M0%2011H20V2H8V8H14V5'%20fill='none'%20stroke='%231d1512'%20stroke-width='2'/%3E%3Cpath%20d='M0%201H24M0%2011.5H24'%20stroke='%231d1512'%20stroke-width='1'/%3E%3C/svg%3E"); }
+body.cultura-andalusa #cornice::before, body.cultura-andalusa #cornice::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='16'%20height='12'%20viewBox='0%200%2016%2012'%3E%3Crect%20width='16'%20height='12'%20fill='%23f4ecd8'/%3E%3Cpath%20d='M8%201l1.6%203.4L13%206l-3.4%201.6L8%2011%206.4%207.6%203%206l3.4-1.6z'%20fill='%232f5f9e'/%3E%3Ccircle%20cx='8'%20cy='6'%20r='1.3'%20fill='%23e0a32a'/%3E%3Cpath%20d='M0%200.5H16M0%2011.5H16'%20stroke='%232f5f9e'%20stroke-width='1'/%3E%3C/svg%3E"); }
+body.stile-inchiostro.cultura-greca #mondo { filter: grayscale(1) sepia(1) saturate(2.4) hue-rotate(-24deg) brightness(1.02) contrast(1.3); }
+body.stile-inchiostro.cultura-greca #velo-carta { background: radial-gradient(ellipse at 50% 45%, #f3c79a, #d9915a); }

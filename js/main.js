@@ -52,6 +52,7 @@
         P.chiudi();
         document.getElementById("barra").classList.remove("nascosto");
         if (livelloAttivo !== 2) { window.Livello2.carica(); livelloAttivo = 2; }
+        window.Suoni.musica("greca");
         window.Livello2.sfidaClasse().then(function () { location.reload(); });
       }));
     }
@@ -85,6 +86,7 @@
 
   function avviaLivello(n) {
     schermoAcceso();
+    window.Suoni.musica(n === 2 ? "greca" : "andalusa");
     var L = window["Livello" + n];
     if (!L) return;
     document.getElementById("pannello").classList.remove("titolo");

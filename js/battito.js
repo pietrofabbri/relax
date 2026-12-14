@@ -20,7 +20,7 @@
     if (!elemento) return;
     numero.textContent = Math.round(valore);
     elemento.style.setProperty("--periodo", (60 / Math.max(30, valore)).toFixed(3) + "s");
-    elemento.setAttribute("aria-label", "Battito di Hayy: " + Math.round(valore) + " al minuto, simulato");
+    elemento.setAttribute("aria-label", "Battito simulato: " + Math.round(valore) + " al minuto");
   }
 
   window.Battito = {

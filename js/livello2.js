@@ -40,7 +40,7 @@
     Object.keys(o).forEach(function (k) { b[k] = o[k]; });
     return b;
   }
-  var ulisse = persona({ x: 380, veste: "#3f5f8a", barba: true, capelli: [72, 46, 30], pelleColore: [196, 146, 104], cuore: 118, aBordo: false, offset: 0 });
+  var ulisse = persona({ x: 380, veste: "#3f5f8a", barba: true, elmo: true, capelli: [72, 46, 30], pelleColore: [196, 146, 104], cuore: 118, aBordo: false, offset: 0 });
   var eolo = persona({ x: 960, verso: -1, veste: "#2f4f8f", barba: true, capelli: [236, 236, 240], pelleColore: [210, 166, 126] });
   var regina = persona({ x: 1120, verso: -1, veste: "#8a3f6b", capelli: [60, 32, 22], pelleColore: [214, 170, 130] });
   var figlio = persona({ x: 640, verso: -1, veste: "#3f8a5a", capelli: [44, 30, 20], pelleColore: [200, 150, 110] });
@@ -1545,6 +1545,9 @@
 
   window.Livello2 = {
     carica: function () {
+      document.body.classList.remove("cultura-greca", "cultura-andalusa");
+      document.body.classList.add("cultura-greca");
+      window.Arte.figureNere = true;
       progressi = window.Salvataggio.progressi("livello2");
       M.caricaScena(scenaLivello = {
         larghezza: LARGHEZZA,

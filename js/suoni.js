@@ -72,7 +72,40 @@
   /* scala pentatonica: le note dei premi salgono con la serie */
   var PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
 
+  /*
+   * Musica che segue il cuore: una nota ogni due battiti, sulla scala della cultura del livello
+   * (lira greca: scala pentatonica; liuto andaluso: scala con il secondo grado abbassato).
+   * Quando il battito rallenta, rallenta anche la musica: si sente che ci si sta calmando.
+   */
+  var musica = { stile: null, prossima: 0, passo: 0, timer: null };
+  var SCALE = {
+    greca: [293.66, 329.63, 392.0, 440.0, 523.25, 587.33],
+    andalusa: [329.63, 349.23, 415.3, 440.0, 493.88, 523.25, 587.33]
+  };
+  var MELODIA = [0, 2, 4, 3, 1, 2, 5, 4, 2, 3, 1, 0];
+  function suonaMusica() {
+    var c = contesto();
+    if (!c || !musica.stile || !attivo() || document.hidden) return;
+    var ora = c.currentTime;
+    if (musica.prossima < ora) musica.prossima = ora + 0.05;
+    while (musica.prossima < ora + 0.3) {
+      var bpm = window.Battito ? Math.max(40, window.Battito.valore()) : 70;
+      var sc = SCALE[musica.stile], k = MELODIA[musica.passo % MELODIA.length] % sc.length;
+      var f = sc[k] / (musica.passo % 4 === 0 ? 2 : 1);
+      if (musica.stile === "greca") { nota(f, musica.prossima, 0.9, 0.035, "triangle"); nota(f * 2, musica.prossima, 0.35, 0.012, "sine"); }
+      else { nota(f, musica.prossima, 0.55, 0.022, "sawtooth"); nota(f / 2, musica.prossima, 0.8, 0.02, "triangle"); }
+      musica.passo++;
+      musica.prossima += 120 / bpm;
+    }
+  }
+
   window.Suoni = {
+    /* stile: "greca", "andalusa" oppure null per spegnere */
+    musica: function (stile) {
+      musica.stile = stile || null;
+      if (musica.stile && !musica.timer) musica.timer = setInterval(suonaMusica, 120);
+      if (!musica.stile && musica.timer) { clearInterval(musica.timer); musica.timer = null; }
+    },
     /* premio: una nota che sale con la serie (combo) */
     ding: function (serie) {
       if (!attivo()) return;

@@ -826,10 +826,13 @@
       ctx.scale(o.verso || 1, 1);
       var buio = p.notte || 0;
       var base = o.pelleColore || [156, 100, 66];
+      /* stile a figure nere (ceramica greca): le persone sono sagome scure; si riconoscono dalla forma */
+      var nere = Arte.figureNere && o.strato !== "colore";
+      if (nere) base = [14, 9, 7];
       var pelleRgb = mescola(mescola(base, p.bordo, 0.18), [22, 20, 34], buio * 0.55);
       var pelle = rgba(pelleRgb);
       var pelleScura = rgba(mescola(pelleRgb, [20, 14, 18], 0.38));
-      var capelliCol = rgba(mescola(o.capelli || [38, 26, 22], [10, 10, 20], buio * 0.4));
+      var capelliCol = rgba(mescola(nere ? [8, 6, 5] : (o.capelli || [38, 26, 22]), [10, 10, 20], buio * 0.4));
       var luce = rgba(p.bordo, 0.85);
       var ph = o.passo || 0, posa = o.posa || "fermo";
       var amp = posa === "corre" ? 0.9 : posa === "cammina" ? 0.45 : 0;
@@ -1015,7 +1018,7 @@
 
       /* veste (Absal) */
       if (o.veste) {
-        ctx.fillStyle = rgba(mescola(mescola(hex(o.veste), p.bordo, 0.15), [20, 18, 30], buio * 0.5));
+        ctx.fillStyle = rgba(mescola(mescola(nere ? [22, 14, 10] : hex(o.veste), p.bordo, 0.15), [20, 18, 30], buio * 0.5));
         ctx.beginPath();
         ctx.moveTo(-22, spalla - 6);
         ctx.lineTo(18, spalla - 6);
@@ -1061,6 +1064,24 @@
         var punta = [mano[0] + 20, mano[1] - 70];
         capsula(ctx, mano[0] - 10, mano[1] + 30, punta[0], punta[1], 6, rgba(mescola([120, 85, 50], p.bordo, 0.2)));
         if (o.equip.fuoco && o.strato !== "corpo") Arte.fiamma(ctx, punta[0], punta[1] + 4, 0.45 * (o.fuocoForza === undefined ? 1 : o.fuocoForza), tempo, 3);
+      }
+      if (o.elmo && o.strato !== "colore") {
+        /* elmo greco con cresta: la sagoma di Ulisse si riconosce da lontano */
+        var hx = 4, hy = spalla - 40;
+        ctx.fillStyle = nere ? "#2a1a12" : "#b5823c";
+        ctx.beginPath();
+        ctx.arc(hx, hy, 28, Math.PI * 0.95, Math.PI * 2.05);
+        ctx.lineTo(hx + 26, hy + 14); ctx.lineTo(hx + 16, hy + 6); ctx.lineTo(hx + 14, hy + 22); ctx.lineTo(hx + 8, hy + 22);
+        ctx.lineTo(hx + 6, hy + 2); ctx.lineTo(hx - 26, hy + 10);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = nere ? "#1d1815" : "#a8322a";
+        ctx.beginPath();
+        ctx.moveTo(hx - 30, hy - 6);
+        ctx.quadraticCurveTo(hx - 34, hy - 58, hx + 8, hy - 52);
+        ctx.quadraticCurveTo(hx + 30, hy - 48, hx + 26, hy - 20);
+        ctx.quadraticCurveTo(hx + 10, hy - 36, hx - 30, hy - 6);
+        ctx.fill();
       }
       if (o.barba) {
         ctx.fillStyle = capelliCol;
