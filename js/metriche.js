@@ -48,6 +48,19 @@
   };
   window.Metriche = M;
 
+  /* casualità ripetibile per il collaudo: index.html?seme=42 (il gioco normale non cambia) */
+  var seme = /[?&]seme=(\d+)/.exec(location.search);
+  if (seme) {
+    var st = parseInt(seme[1], 10) >>> 0;
+    Math.random = function () {
+      st = (st + 0x6D2B79F5) >>> 0;
+      var t = st;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
   /* avvolge le funzioni degli effetti, senza cambiarne il comportamento */
   function avvolgi(oggetto, nome, quanti) {
     if (!oggetto || typeof oggetto[nome] !== "function") return;

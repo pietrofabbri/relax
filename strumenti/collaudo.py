@@ -20,11 +20,11 @@ Che cosa fa, per ogni livello:
 Le misure in pagina le raccoglie js/metriche.js (nessun dato esce dal telefono).
 Serve Playwright per Python e Google Chrome in /usr/bin/google-chrome.
 """
-import asyncio, json, os, re, sys, time, statistics
+import asyncio, json, os, random, re, sys, time, statistics
 from playwright.async_api import async_playwright
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGINA = "file://" + os.path.join(RADICE, "index.html")
+PAGINA = "file://" + os.path.join(RADICE, "index.html") + "?seme=7"
 USCITA = os.path.join(RADICE, "collaudo")
 CHROME = "/usr/bin/google-chrome"
 SCHERMO = (844, 390)
@@ -325,7 +325,7 @@ class Giocatore:
                 self.schermate[k]["problemi"] = prob
 
 
-async def gioca_livello(browser, n, viewport, cartella, completo=True, tappe_scorcio=None):
+async def gioca_livello(browser, n, viewport, cartella, completo=True, tappe_scorcio=None, distratto=False):
     os.makedirs(cartella, exist_ok=True)
     for f in os.listdir(cartella):
         if f.endswith(".png") or f.endswith(".jpg"):
@@ -351,6 +351,8 @@ async def gioca_livello(browser, n, viewport, cartella, completo=True, tappe_sco
     inventario = await pg.evaluate(INVENTARIO, n)
 
     tappa_vista, inizio_tappa, foto_fatte, conta, sondate = None, time.time(), set(), {}, set()
+    distrazioni = [0]
+    random.seed(11)
     ultimo_testo, inizio = 0, time.time()
     finito = False
     while True:
@@ -497,13 +499,19 @@ async def gioca_livello(browser, n, viewport, cartella, completo=True, tappe_sco
                 await g.lascia()
             await pg.wait_for_timeout(60)
             continue
+        if distratto and random.random() < 0.2 and not s.get("respiro") and not s.get("ritmo"):
+            # il giocatore distratto ogni tanto guarda altrove
+            await g.lascia()
+            await pg.wait_for_timeout(random.randint(500, 1600))
+            distrazioni[0] += 1
+            continue
         await bot.mossa(g, s)
         if not completo and tappe_scorcio is not None and len(tappe_scorcio) > 0 and conta.get("scorcio" + str(s["tappa"]), 0) == 0:
             conta["scorcio" + str(s["tappa"])] = 1
 
     metriche = await pg.evaluate("Metriche.leggi()")
     await ctx.close()
-    return {"livello": n, "viewport": viewport, "finito": finito, "errori": [e for e in errori if "favicon" not in e],
+    return {"livello": n, "viewport": viewport, "finito": finito, "distrazioni": distrazioni[0], "errori": [e for e in errori if "favicon" not in e],
             "durata_bot": round(time.time() - inizio), "metriche": metriche, "inventario": inventario,
             "schermate": list(g.schermate.values()), "domande": g.domande, "prove": g.prove, "tappe": g.tappe, "foto": g.foto}
 
@@ -562,6 +570,7 @@ def misura(r):
         "movimento dell'immagine (media)": round(statistics.mean(mov), 1) if mov else 0,
         "fotogrammi al secondo (mediana)": statistics.median(fps) if fps else 0,
         "fotogrammi al secondo (minimo)": min(fps) if fps else 0,
+        "fotogrammi su telefono lento (minimo tra le scene)": min(r.get("prestazioni", {"x": 0}).values()),
         "_dettagli": {"azioni": azioni, "gesti": m.get("gesti", {}), "toccate": m.get("toccate", {}), "elementi": inv["elementi"],
                       "nemici": inv["nemici"], "corpo": inv["corpo"], "violazioni": violazioni, "problemi": problemi[:40],
                       "effetti": m["effetti"], "errori": r["errori"][:20], "tappe": r["tappe"]}
@@ -578,6 +587,7 @@ DIREZIONE = {
     "problemi di impaginazione": -1, "parole difficili non spiegate prima": -1, "premi guadagnati": 1,
     "effetti speciali (scritte, onde, lampi, scosse...)": 1, "particelle sullo schermo (picco)": 1,
     "movimento dell'immagine (media)": 1, "fotogrammi al secondo (mediana)": 1, "fotogrammi al secondo (minimo)": 1,
+    "fotogrammi su telefono lento (minimo tra le scene)": 1,
 }
 # voci che devono essere a zero, a prescindere dal confronto
 ZERO = ["errori JavaScript", "problemi di impaginazione", "parole difficili non spiegate prima"]
@@ -597,7 +607,9 @@ def pagella(m1, m2):
             ok = b <= a
         else:
             ok = True
-        if k.startswith("fotogrammi"):
+        if k.startswith("fotogrammi su telefono"):
+            ok = b >= 30
+        elif k.startswith("fotogrammi"):
             ok = b >= min(a, 50) - 3
         tutte = tutte and ok
         righe.append((k, a, b, ok))
@@ -655,6 +667,12 @@ def scrivi_rapporto(risultati, scorci):
             righe_md += ["Problemi di impaginazione:", ""] + ["- %s: %s" % tuple(p) for p in det["problemi"]] + [""]
         if det["errori"]:
             righe_md += ["Errori:", ""] + ["- " + e for e in det["errori"]] + [""]
+        if r.get("prestazioni"):
+            righe_md += ["Fotogrammi al secondo con CPU rallentata 4 volte, densità 3 (soglia 30): " + ", ".join("%s %s" % kv for kv in r["prestazioni"].items()), ""]
+        if r.get("distratto"):
+            dd = r["distratto"]
+            righe_md += ["Giocatore distratto: %s, %d s, %d sconfitte, %d distrazioni." % ("arrivato in fondo" if dd["finito"] else "NON arrivato in fondo", dd["durata"], dd["sconfitte"], dd["distrazioni"]), ""]
+        righe_md += ["Leggibilità (grigio e sfocato): `collaudo/livello%d/leggibilita.jpg`" % n, ""]
         righe_md += ["Mosaico delle schermate: `collaudo/livello%d/mosaico.jpg`" % n, ""]
         lunghe = sorted(schermate_vere(r["schermate"]), key=lambda x: -x["parole"])[:6]
         righe_md += ["Schermate con più parole:", ""] + ["- %d parole (%s, %s): %s" % (x["parole"], x["id"], x["tappa"], x["testo"].replace("\n", " / ")[:140]) for x in lunghe] + [""]
@@ -768,6 +786,51 @@ async def scorcio(browser, n, viewport):
     return {"schermate": len(g.schermate), "problemi": problemi, "errori": errori, "finito": True}
 
 
+PRESTAZIONI_TAPPE = {1: ["segui", "corsa", "fuoco", "alba"], 2: ["eolo", "respiro", "sonno", "tempesta"]}
+
+
+async def prestazioni(browser, n, rallenta=4):
+    """Fotogrammi al secondo su un telefono lento simulato (CPU rallentata, densità 3): mondo in 4 tappe e una prova."""
+    ris = {}
+    for t in PRESTAZIONI_TAPPE[n] + ["prova"]:
+        ctx = await browser.new_context(viewport={"width": SCHERMO[0], "height": SCHERMO[1]}, device_scale_factor=3, is_mobile=True, has_touch=True)
+        pg = await ctx.new_page()
+        cdp = await ctx.new_cdp_session(pg)
+        await cdp.send("Emulation.setCPUThrottlingRate", {"rate": rallenta})
+        await pg.goto(PAGINA)
+        await pg.wait_for_timeout(1500)
+        if t == "prova":
+            await pg.evaluate("(n) => { Pannello.chiudi(); const A = window['AVVENTURE' + n]; const d = A[Object.keys(A).at(-1)]; if (n === 2) window.EroeAvventura = Livello2Ulisse; Mondo.caricaScena(Avventura.scena(d)); Mondo.ora(d.ora || 1); void Avventura.gioca(d); 0 }", n)
+            await pg.keyboard.down("ArrowRight")
+        else:
+            await pg.evaluate("([n, t]) => { Pannello.chiudi(); const p = Salvataggio.progressi('livello' + n); p.tappa = t; window['Livello' + n].carica(); 0 }", [n, t])
+        await pg.wait_for_timeout(1500)
+        f0 = await pg.evaluate("Metriche.campioni.length")
+        await pg.wait_for_timeout(6000)
+        camp = await pg.evaluate("Metriche.campioni")
+        fps = [c[1] for c in camp[f0:] if c[1] > 0]
+        ris[t] = round(statistics.median(fps)) if fps else 0
+        await ctx.close()
+    return ris
+
+
+def leggibilita(foto, destinazione):
+    """Le schermate di gioco in grigio e sfocate: si devono ancora capire personaggi e oggetti."""
+    from PIL import Image, ImageFilter
+    scelte = [f for f in foto if "-gioco" in f or "prova-" in f][:24]
+    if not scelte:
+        return
+    tmp = []
+    for f in scelte:
+        im = Image.open(f).convert("L").resize((422, 195)).filter(ImageFilter.GaussianBlur(2.2)).convert("RGB")
+        p = f + ".grigio.jpg"
+        im.save(p, quality=80)
+        tmp.append(p)
+    mosaico(tmp, destinazione, colonne=4, larghezza=422)
+    for p in tmp:
+        os.remove(p)
+
+
 async def main():
     argomenti = [a for a in sys.argv[1:] if not a.startswith("--")]
     livelli = [int(a) for a in argomenti] or [1, 2]
@@ -793,6 +856,14 @@ async def main():
                 cartella = os.path.join(USCITA, "livello%d" % n)
                 r = await gioca_livello(browser, n, SCHERMO, cartella)
                 mosaico(r["foto"], os.path.join(cartella, "mosaico.jpg"))
+                leggibilita(r["foto"], os.path.join(cartella, "leggibilita.jpg"))
+                print("Livello %d: prestazioni con CPU rallentata 4 volte" % n, flush=True)
+                r["prestazioni"] = await prestazioni(browser, n)
+                if "--distratto" in sys.argv:
+                    print("Livello %d: giocatore distratto" % n, flush=True)
+                    rd = await gioca_livello(browser, n, SCHERMO, os.path.join(USCITA, "distratto%d" % n), completo=False, distratto=True)
+                    r["distratto"] = {"finito": rd["finito"], "durata": rd["durata_bot"], "sconfitte": rd["metriche"]["sconfitte"],
+                                      "distrazioni": rd["distrazioni"], "tappe": rd["tappe"]}
                 risultati[n] = r
             if not rapido and n in livelli:
                 for v in SCORCI:
