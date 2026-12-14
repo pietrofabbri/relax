@@ -191,6 +191,10 @@ async def main():
                     await pg.screenshot(path=f"{FOTO}/99-finale.png")
                     print("FINALE raggiunto")
                     break
+                if await pg.query_selector("#scegli-livello-1"):
+                    await pg.click("#scegli-livello-1", force=True)
+                    await pg.wait_for_timeout(400)
+                    continue
                 if s["campo"]:
                     await pg.fill("#pannello input", "36")
                     await pg.click("#pannello-azioni button:has-text('Ok')")

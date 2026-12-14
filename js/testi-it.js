@@ -33,7 +33,9 @@ window.TESTI = {
     capitolo: "Capitolo",
     storia: "La storia",
     primoColpo: "Al primo colpo!",
-    scoperta: "scoperte"
+    scoperta: "scoperte",
+    nuovo: "Nuovo!",
+    indietro: "Indietro"
   },
 
   impostazioni: {
@@ -88,8 +90,14 @@ window.TESTI = {
     mancano: "Mancano dei pezzi: la carta d'oro resta chiusa.\nRiprova, oppure vai avanti e torna dopo.",
     riprovaPezzi: "Riprova la prova",
     avanti: "Avanti",
-    nomi: { bosco: "Il bosco", scogliera: "La scogliera", notte: "La notte dei fuochi" },
+    respiroBuono: "RESPIRO LENTO",
+    raffica: "RAFFICA! Fermati e respira",
+    panico: "TROPPA PAURA! Respira piano",
+    nomi: { porto: "Il porto di Eolo", scogli: "Gli scogli", tempesta: "La tempesta", bosco: "Il bosco", scogliera: "La scogliera", notte: "La notte dei fuochi" },
     intro: {
+      porto: "Nuovo tasto: *respira*.\nTienilo premuto quando sei agitato.",
+      scogli: "Salta le *ondate*.\nSulle meduse non si salta.",
+      tempesta: "I *lampi* fanno paura: *respira*.\nFa freddo: stai vicino alle lanterne.",
       bosco: "Trova i *3 pezzi di carta*!",
       scogliera: "Se ti colpiscono ti agiti.\nFermati e *respira*.",
       notte: "Di notte fa freddo.\nResta vicino ai *fuochi*."
@@ -103,7 +111,12 @@ window.TESTI = {
     zuccheri: { parola: "zuccheri", frase: "Nel cibo ci sono gli *zuccheri*:\nil carburante del corpo, come la legna per il fuoco." },
     ossigeno: { parola: "ossigeno", frase: "Nell'aria c'è l'*ossigeno*.\nServe al fuoco per bruciare, e a te per vivere." },
     evapora: { parola: "evaporare", frase: "Il panno al sole si asciuga: l'acqua *evapora*.\nE intanto porta via calore." },
-    millesimo: { parola: "millesimo di secondo", frase: "Dividi un secondo in 1000 pezzetti:\nognuno è un *millesimo* (ms)." }
+    millesimo: { parola: "millesimo di secondo", frase: "Dividi un secondo in 1000 pezzetti:\nognuno è un *millesimo* (ms)." },
+    otre: { parola: "otre", frase: "Un *otre* è un sacco di pelle cucita.\nSi riempie d'acqua, di vino… o di venti!" },
+    inspirare: { parola: "inspirare, espirare", frase: "*Inspirare*: l'aria entra.\n*Espirare*: l'aria esce." },
+    anidride: { parola: "anidride carbonica", frase: "L'*anidride carbonica* è un gas di scarto.\nIl corpo la produce e la butta fuori respirando." },
+    timone: { parola: "timone", frase: "Il *timone* è il grande remo dietro la nave.\nChi lo tiene decide dove va la nave." },
+    alMinuto: { parola: "battiti al minuto", frase: "Quante volte batte il cuore in 1 minuto:\nsono i *battiti al minuto*." }
   },
 
   /* etichette degli schemi */
@@ -124,11 +137,23 @@ window.TESTI = {
     dueStrade: { nervi: "nervi", veloce: "velocissimi", breve: "durano poco", sangue: "sangue", lento: "lenti", dura: "durano a lungo" },
     termostato: { caldo: "caldo", sudi: "sudi", freddo: "freddo", tremi: "tremi", sempre: "il cervello riporta il corpo a 37 °C" },
     ossigeno: { aria: "aria", ossigeno: "ossigeno", altro: "altri gas" },
-    fuocoAria: { legna: "legna", aria: "ossigeno", corpo: "cibo", energia: "ossigeno + cibo = energia" }
+    fuocoAria: { legna: "legna", aria: "ossigeno", corpo: "cibo", energia: "ossigeno + cibo = energia" },
+    otre: { pelle: "pelle cucita", filo: "filo d'argento", dentro: "i venti" },
+    inspirare: { dentro: "inspiri", fuori: "espiri" },
+    anidride: { entra: "entra", esce: "esce", scarto: "scarto" },
+    timone: { timone: "timone", rotta: "la rotta" },
+    alMinuto: { minuto: "1 minuto", battiti: "battiti" },
+    fiducia: { paura: "paura", amici: "persone di fiducia", calma: "calma" },
+    scambio: { entra: "aria che entra", esce: "aria che esce", ossigeno: "ossigeno", anidride: "anidride carbonica", ancora: "ancora un po' di ossigeno" },
+    comando: { respiro: "respiro", si: "lo comandi tu", battito: "battito", no: "non direttamente" },
+    graficoBattito: { fermo: "fermo", rema: "remi", riposa: "riposi", bpm: "battiti al minuto" },
+    conta30: { polso: "polso", secondi: "30 secondi", per2: "× 2" },
+    battitoNotte: { giorno: "giorno", notte: "notte", sempre: "batte sempre" },
+    freno: { dentro: "dentro", fuori: "fuori, più piano", cuore: "il cuore rallenta un po'" }
   },
 
   livello1: {
-    nome: "L'isola",
+    nome: "Hayy e l'isola",
 
     /* prologo: poche parole, molte immagini */
     prologo: [
@@ -154,7 +179,7 @@ window.TESTI = {
       fuoco: { icona: "fuoco", titolo: "Il fuoco", libro: ["Un fulmine incendia le canne.", "Hayy porta il fuoco nella grotta."], gioco: "Proteggi la fiamma dal vento.",
         domanda: { testo: "C'è vento forte. Come proteggi meglio una fiammella?", opzioni: ["la chiudi in una scatola senza buchi", "le metti le mani intorno, ma lasci passare un po' d'aria", "ci soffi sopra per farla crescere"], giusta: 1, aiuto: "Il vento forte la spegne. Ma senza aria si spegne lo stesso." } },
       calore: { icona: "termometro", titolo: "Il calore della vita", libro: ["Hayy nota una cosa:", "gli animali vivi sono caldi."], gioco: "Guarda il calore delle cose.",
-        domanda: { testo: "Una capra dorme all'ombra. Accanto c'è un sasso, all'ombra anche lui. Hayy li tocca: che cosa sente?", opzioni: ["sono uguali: stanno nello stesso posto", "la capra è più calda", "il sasso è più caldo: è più duro"], giusta: 1, aiuto: "Il sasso prende calore solo dal sole. E la capra?" } },
+        domanda: { testo: "Capra e sasso, all'ombra. Hayy li tocca: chi è più caldo?", opzioni: ["uguali", "la capra", "il sasso"], giusta: 1, aiuto: "Il sasso prende calore solo dal sole. E la capra?" } },
       misura: { icona: "battito", titolo: "Il tuo cuore", libro: ["Hayy misura e confronta tutto."], gioco: "Ora conta il tuo battito." },
       alba: { icona: "barca", titolo: "Absal", libro: ["Anni dopo arriva Absal.", "Insegna a Hayy a parlare."], gioco: "Impara le parole con Absal.",
         domanda: { testo: "Absal vuole insegnare a Hayy la parola «fuoco». Hayy non sa leggere. Qual è il modo più rapido?", opzioni: ["scriverla sulla sabbia", "spiegarla con altre parole", "indicare il fuoco e dire la parola"], giusta: 2, aiuto: "Hayy non conosce ancora nessuna parola." } }
@@ -307,7 +332,7 @@ window.TESTI = {
           { schema: "riflesso", testo: "Occhio, cervello, mano:\ncirca *200 ms*.", attesa: 3.4 },
           { schema: "tempi", testo: "Il tempo più lungo?\nQuello del *cervello* che decide.", attesa: 3 }
         ],
-        domanda: { testo: "Un amico è distratto e prende il cocco 100 ms dopo di te. Dove ha perso quel tempo?", opzioni: ["nei nervi: si sono accorciati", "nel cervello: ci ha messo di più a capire e decidere", "nella mano: è più lenta"], giusta: 1, aiuto: "Guarda la barra: quale pezzo è il più lungo?" }
+        domanda: { testo: "Un amico distratto prende il cocco 100 ms dopo di te. Dove perde tempo?", opzioni: ["nei nervi", "nel cervello che decide", "nella mano"], giusta: 1, aiuto: "Guarda la barra: quale pezzo è il più lungo?" }
       },
       ripeti: {
         titolo: "Come lavora uno scienziato",
@@ -350,7 +375,7 @@ window.TESTI = {
           { schema: "fuocoAria", testo: "Il fuoco brucia la legna con l'*ossigeno*.", attesa: 3.2, fino: 1 },
           { schema: "fuocoAria", testo: "Le cellule fanno lo stesso, piano:\nossigeno + zuccheri = *energia*.", fino: 3 }
         ],
-        domanda: { testo: "Dopo una corsa respiri a bocca aperta. Perché il corpo vuole tanta aria?", opzioni: ["per raffreddare i polmoni", "i muscoli usano più ossigeno per avere energia", "per far uscire il sudore"], giusta: 1, aiuto: "Che cosa serve al fuoco, e ai muscoli, per bruciare?" }
+        domanda: { testo: "Dopo una corsa respiri forte. Perché il corpo vuole tanta aria?", opzioni: ["per raffreddare i polmoni", "i muscoli vogliono più ossigeno", "per far uscire il sudore"], giusta: 1, aiuto: "Che cosa serve al fuoco, e ai muscoli, per bruciare?" }
       }
     },
 
@@ -358,7 +383,7 @@ window.TESTI = {
     pagine: {
       parti: { titolo: "Ogni parte ha un compito", testo: "Cuore, polmoni, cervello: ognuno fa il suo lavoro.", icona: "puzzle", roadmap: "B1.1" },
       insieme: { titolo: "Cuore e polmoni, un solo giro", testo: "I polmoni caricano l'ossigeno, il cuore lo porta ai muscoli.", icona: "ingranaggi", roadmap: "B1.2" },
-      veloci: { titolo: "Neuroni e riflessi", testo: "Nei neuroni corre un segnale elettrico, fino a 100 m al secondo. La maggior parte del tempo di una reazione serve al cervello.", icona: "fulmine", roadmap: "B1.3" },
+      veloci: { titolo: "Neuroni e riflessi", testo: "Nei neuroni il segnale corre velocissimo. Il tempo di una reazione serve quasi tutto al cervello.", icona: "fulmine", roadmap: "B1.3" },
       ripeti: { titolo: "Misura più volte", testo: "Ogni misura varia un po': si ripete e si fa la media.", icona: "ripeti", roadmap: "B1.6" },
       cuore: { titolo: "Il cuore non si ferma", testo: "Batte tutta la vita, anche quando dormi.", icona: "cuore", roadmap: "R1.1" },
       lenti: { titolo: "Ormoni: messaggi lenti", testo: "Gli ormoni, come l'adrenalina, viaggiano nel sangue e durano minuti.", icona: "sangue", roadmap: "B1.4" },

@@ -21,7 +21,7 @@ L'icona sul telefono apre sempre la versione pubblicata su GitHub: ogni modifica
 
 **Senza internet, dal computer:** *Code → Download ZIP*, scompatta e apri `index.html` con un browser.
 
-**Disponibile ora:** il livello 1, *L'isola* (storia di Hayy ibn Yaqzan). Gli altri livelli sono progettati e documentati.
+**Disponibile ora:** il livello 1, *Hayy e l'isola* (storia di Hayy ibn Yaqzan), e il livello 2, *Ulisse e i venti* (l'otre dei venti, dall'Odissea): si sceglie dalla mappa dopo «Gioca». Gli altri livelli sono progettati e documentati.
 
 ---
 
@@ -36,7 +36,7 @@ L'icona sul telefono apre sempre la versione pubblicata su GitHub: ogni modifica
 | Livello | Storia | Da dove viene | Cosa insegna sul corpo | Quale diritto | Stato |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Hayy ibn Yaqzan | Andalusia | Com'è fatto il corpo e come si studia | Ragionare e imparare | **Giocabile** |
-| 2 | L'otre dei venti | Grecia | Il respiro guida il cuore | Riposare | Progettato |
+| 2 | L'otre dei venti | Grecia | Il respiro guida il cuore | Riposare, tornare a casa | **Giocabile** |
 | 3 | Sinuhe | Egitto | La paura è un allarme, a volte falso | Essere accolti | Progettato |
 | 4 | Le persone di mais | Maya | Siamo fatti di ciò che mangiamo | Il cibo | Progettato |
 | 5 | Māui e il sole | Polinesia | Luce e buio danno il ritmo al corpo | Orari ragionevoli e riposo | Progettato |
@@ -59,7 +59,7 @@ relax/
 ├── index.html                    ← il gioco
 ├── css/  js/  assets/            ← codice, testi e immagini del gioco
 ├── manifest.webmanifest, sw.js   ← installazione sul telefono e uso offline
-├── strumenti/                    ← test automatico del livello 1
+├── strumenti/                    ← collaudo automatico (gioca, fotografa, misura) e altri strumenti
 └── documentazione/
     ├── README.md                 indice della documentazione
     ├── sviluppo.md               come è fatto il codice, come aggiungere disegni e lingue
@@ -118,7 +118,8 @@ Le presentazioni sono private finché non vengono condivise dal proprietario.
 - **Livello 1 giocabile, versione 5** (punti, serie, stelle, "Indovina!", effetti), con: poco testo, grafica disegnata dal codice con ora del giorno, luci e notte, nove attività diverse (imitare gli animali, corsa con il corpo trasparente, riflessi, il cuore della gazzella, il fuoco nel vento, la vista del calore, la misura del battito, l'arrivo di Absal)
 
 **Da fare**
-- [ ] Livello 2 (il respiro, con Ulisse): da costruire prima della sessione 1
+- [x] Livello 2 (il respiro, con Ulisse): 10 capitoli, respiro come comando, 3 prove sul mare
+- [x] Collaudo automatico con pagella livello 2 contro livello 1 (`strumenti/collaudo.py`)
 - [ ] Livello 3 (Sinuhe) come semilavorato, con le decisioni sì/no per il ragazzo
 - [ ] Scegliere con il ragazzo i nomi dei livelli
 - [ ] Sostituire i disegni provvisori con le scansioni del ragazzo

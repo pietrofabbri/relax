@@ -38,6 +38,8 @@
       andalus: [-3.6, 37.2],       /* Granada e Guadix, dove visse Ibn Tufayl */
       isolaHayy: [79, -4],         /* l'isola del racconto: immaginaria, "vicino all'India, sotto l'equatore" */
       itaca: [20.7, 38.4],
+      troia: [26.24, 39.96],
+      eolie: [14.95, 38.5],
       egitto: [31.2, 30],
       mesoamerica: null
     },

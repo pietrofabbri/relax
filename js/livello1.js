@@ -93,6 +93,7 @@
   function attivita(def) {
     return new Promise(function (r) {
       def.fine = function (v) { M.attivita(null); r(v); };
+      if (!def.nome) def.nome = progressi.tappa || "";
       M.attivita(def);
     });
   }
@@ -121,6 +122,7 @@
   }
 
   function scopri(k, x, y) {
+    if (window.Metriche) window.Metriche.toccato(k.replace(/[0-9]+$/, ""));
     if (mondo.scoperte[k]) return;
     mondo.scoperte[k] = true;
     /* la prima volta, dalle cose nascoste esce un seme di luce: esplorare conviene */
@@ -179,6 +181,7 @@
       Su.ding(Math.floor(Math.random() * 8));
       M.emetti("stella", wx, wy, 16, { vx: 500, vy: 200, dispersione: 120 });
       M.onda(wx, wy, { r: 90, colore: [255, 250, 210], vita: 0.5 });
+      if (window.Metriche) window.Metriche.toccato("cielo");
     }
   }
 

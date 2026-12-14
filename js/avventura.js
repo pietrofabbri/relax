@@ -13,11 +13,13 @@
 
   var M = window.Mondo, A = window.Arte, S = window.Spettacolo;
   var SUOLO = 790;
+  function eroe() { return window.EroeAvventura || window.Livello1Hayy; }
+  function Mt(n) { if (window.Metriche) window.Metriche.azione(n); }
   var G = 3000, VMAX = 470, ACC = 3200, FRENO = 3800, SALTO = 1220, SALTO2 = 1080, MOLLA = 1800;
   var LARGO = 26, ALTO = 180;
 
   var st = null;         /* stato della prova */
-  var tasti = { sx: false, dx: false, salta: false, colpo: false };
+  var tasti = { sx: false, dx: false, salta: false, colpo: false, respira: false };
   var comandi, hud, preparato = false;
 
   /* ---------- comandi a schermo e tastiera ---------- */
@@ -49,8 +51,8 @@
       b.addEventListener("lostpointercapture", su);
       b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     }
-    lega("cmd-sx", "sx"); lega("cmd-dx", "dx"); lega("cmd-salta", "salta"); lega("cmd-colpo", "colpo");
-    var mappa = { ArrowLeft: "sx", KeyA: "sx", ArrowRight: "dx", KeyD: "dx", ArrowUp: "salta", Space: "salta", KeyW: "salta", KeyX: "colpo", KeyJ: "colpo", Enter: "colpo" };
+    lega("cmd-sx", "sx"); lega("cmd-dx", "dx"); lega("cmd-salta", "salta"); lega("cmd-colpo", "colpo"); lega("cmd-respira", "respira");
+    var mappa = { ArrowLeft: "sx", KeyA: "sx", ArrowRight: "dx", KeyD: "dx", ArrowUp: "salta", Space: "salta", KeyW: "salta", KeyX: "colpo", KeyJ: "colpo", Enter: "colpo", KeyR: "respira", ShiftLeft: "respira" };
     window.addEventListener("keydown", function (e) {
       var k = mappa[e.code];
       if (!k || !st) return;
@@ -70,9 +72,15 @@
     if (st.fermo) return;
     if (k === "salta") st.bufferSalto = 0.14;
     if (k === "colpo") colpisci();
+    if (k === "respira" && st.corpo.indexOf("respiro") >= 0) { Mt("respira"); st.respiro.t = 0; }
   }
   function rilasciato(k) {
     if (k === "salta" && st && st.p.vy < -380) st.p.vy *= 0.5;   /* salto corto se si lascia presto */
+    if (k === "respira" && st && st.respiro.t > 1.2) {
+      /* un'espirazione lunga: premio piccolo, il cuore rallenta */
+      S.premio(10, st.p.x, st.p.y - 300, window.TESTI.avventura.respiroBuono, { colore: "#9cf0ff", dim: 44, scintille: 10 });
+      M.onda(st.p.x, st.p.y - 140, { r: 200, colore: [160, 230, 255], vita: 0.8 });
+    }
   }
 
   /* ---------- costruzione della prova ---------- */
@@ -111,6 +119,9 @@
       piumeObj: d.piume ? { x: d.piume[0], y: d.piume[1], preso: false } : null,
       fuochi: (d.fuochi || []).map(function (x) { return { x: x, acceso: false }; }),
       fine: d.fine,
+      raffiche: (d.raffiche || []).map(function (q) { q.t = q.ritardo || 0; q.stato = "calma"; return q; }),
+      ondate: (d.ondate || []).map(function (q) { q.t = q.ritardo || 0; q.x = null; return q; }),
+      respiro: { t: 0, anelli: 0 }, panico: 0, lampoT: d.lampi ? d.lampi * 0.6 : 0,
       razzi: [],
       contatori: { semi: 0, frammenti: 0, cadute: 0, colpiti: 0 },
       avvisi: {}
@@ -137,8 +148,8 @@
   }
 
   function boxNemico(n) {
-    var w = n.tipo === "vespa" ? 40 : n.tipo === "riccio" ? 52 : 50;
-    var h = n.tipo === "vespa" ? 34 : n.tipo === "riccio" ? 56 : 42;
+    var w = n.tipo === "vespa" || n.tipo === "gabbiano" ? 40 : n.tipo === "riccio" ? 52 : n.tipo === "medusa" ? 44 : 50;
+    var h = n.tipo === "vespa" || n.tipo === "gabbiano" ? 34 : n.tipo === "riccio" ? 56 : n.tipo === "medusa" ? 40 : 42;
     return { x1: n.x - w, x2: n.x + w, y1: n.y - h * 2, y2: n.y };
   }
 
@@ -151,6 +162,7 @@
     p.aTerra = false; p.su = null; p.coyote = 0;
     st.fiato = Math.max(0, st.fiato - 0.035);
     window.Suoni.salto();
+    Mt(doppio ? "doppio-salto" : "salto");
     if (doppio) {
       M.emetti("foglia", p.x, p.y - 40, 14, { dispersione: 340, vy: 120, colori: [[250, 250, 255], [210, 220, 240]] });
       M.onda(p.x, p.y - 60, { r: 110, colore: [230, 240, 255], vita: 0.4 });
@@ -160,9 +172,10 @@
   }
 
   function colpisci() {
-    var p = st.p, h = window.Livello1Hayy;
+    var p = st.p, h = eroe();
     if (!st.bastone || p.ricarica > 0) return;
     p.colpo = 0.28; p.ricarica = 0.42;
+    Mt("bastone");
     window.Suoni.whoosh();
     var zona = { x1: p.x + (h.verso > 0 ? 0 : -150), x2: p.x + (h.verso > 0 ? 150 : 0), y1: p.y - 200, y2: p.y + 10 };
     st.nemici.forEach(function (n) {
@@ -191,6 +204,7 @@
   }
 
   function sconfiggi(n, come) {
+    Mt("sconfiggi-" + come);
     n.vivo = false;
     n.morte = 0;
     var serie = S.serie();
@@ -253,6 +267,7 @@
   function perdi() {
     st.fermo = true;
     st.sconfitte = (st.sconfitte || 0) + 1;
+    if (window.Metriche) window.Metriche.sconfitta();
     var T = window.TESTI.avventura;
     M.rallenta(0.3, 1.2);
     M.zoom(1.3, 1.4, { x: st.p.x, y: st.p.y - 100 });
@@ -315,7 +330,8 @@
     b.style.width = Math.round(st.fiato * 100) + "%";
     b.parentNode.classList.toggle("poco", st.fiato < 0.25);
     var c = document.getElementById("avv-calma"), k = document.getElementById("avv-caldo");
-    c.classList.toggle("nascosto", st.corpo.indexOf("calma") < 0);
+    c.classList.toggle("nascosto", st.corpo.indexOf("calma") < 0 && st.corpo.indexOf("respiro") < 0);
+    document.getElementById("cmd-respira").classList.toggle("nascosto", st.corpo.indexOf("respiro") < 0);
     k.classList.toggle("nascosto", st.corpo.indexOf("calore") < 0);
     document.getElementById("avv-calma-barra").style.width = Math.round((1 - st.agit) * 100) + "%";
     c.querySelector(".avv-fiato-tubo").classList.toggle("poco", st.agit > 0.6);
@@ -329,7 +345,7 @@
   function aggiorna(dt, tempo) {
     if (!st) return;
     st.t += dt;
-    var p = st.p, h = window.Livello1Hayy;
+    var p = st.p, h = eroe();
 
     /* piattaforme che si muovono o crollano */
     st.piatt.forEach(function (q) {
@@ -338,6 +354,11 @@
         var w = (st.t + q.ph) * Math.PI * 2 / (q.periodo || 4);
         q.dx = Math.sin(w) * (q.ampX || 0);
         q.dy = Math.sin(w) * (q.ampY || 0);
+      }
+      if (q.tipo === "zattera") {
+        q.affonda = (q.affonda || 0) + (((st.p.su === q) ? 26 : 0) - (q.affonda || 0)) * Math.min(1, dt * 5);
+        q.dy = Math.sin((st.t + q.ph) * 2.2) * 12 + q.affonda;
+        q.dx = Math.sin((st.t + q.ph) * 0.9) * (q.ampX || 20);
       }
       if (q.tipo === "crolla") {
         if (q.stato === "trema") { q.t += dt; q.dx = Math.sin(st.t * 60) * 3; if (q.t > (st.def.crolla || 0.9)) { q.stato = "cade"; q.vy = 0; window.Suoni.tonfo(); } }
@@ -349,7 +370,8 @@
 
     if (!st.fermo) {
       /* corsa */
-      var dir = (tasti.dx ? 1 : 0) - (tasti.sx ? 1 : 0);
+      var respira = tasti.respira && st.corpo.indexOf("respiro") >= 0 && p.aTerra;
+      var dir = respira ? 0 : (tasti.dx ? 1 : 0) - (tasti.sx ? 1 : 0);
       var vmax = VMAX * (st.affanno ? 0.55 : 1);
       if (dir) { p.vx += dir * ACC * dt; if (Math.abs(p.vx) > vmax) p.vx = Math.sign(p.vx) * Math.max(vmax, Math.abs(p.vx) - FRENO * dt); h.verso = dir; }
       else { var fr = FRENO * dt * (p.aTerra ? 1 : 0.35); p.vx = Math.abs(p.vx) <= fr ? 0 : p.vx - Math.sign(p.vx) * fr; }
@@ -438,7 +460,7 @@
       m.t = Math.max(0, m.t - dt);
       if (p.vy > 0 && Math.abs(p.x - m.x) < 60 && yPrima <= m.y - 30 && p.y >= m.y - 30) {
         p.y = m.y - 30; p.vy = -MOLLA; p.aTerra = false; p.su = null; p.doppio = false; m.t = 0.4;
-        window.Suoni.salto(); window.Suoni.ding(6);
+        window.Suoni.salto(); window.Suoni.ding(6); Mt("molla");
         M.emetti("foglia", m.x, m.y - 30, 16, { dispersione: 400, vy: -300 });
         M.onda(m.x, m.y - 30, { r: 150, colore: [190, 255, 160], vita: 0.4 });
       }
@@ -466,20 +488,34 @@
         n.x = n.x0 + Math.sin(n.t * (n.vel || 1.3)) * (n.ampX || 160);
         n.y = n.y0 + Math.sin(n.t * 2.6) * (n.ampY || 40);
         n.verso = Math.cos(n.t * (n.vel || 1.3)) > 0 ? 1 : -1;
-      } else {
+      } else if (n.tipo !== "gabbiano" && n.tipo !== "medusa") {
         var v = (n.tipo === "riccio" ? 70 : 120) * (n.vel || 1);
         n.x += n.verso * v * dt;
         if (n.x < n.da) { n.x = n.da; n.verso = 1; }
         if (n.x > n.a) { n.x = n.a; n.verso = -1; }
       }
+      if (n.tipo === "gabbiano") {
+        /* vola avanti e indietro; quando Ulisse è sotto, si tuffa */
+        n.x += n.verso * 160 * (n.vel || 1) * dt;
+        if (n.x < n.da) { n.x = n.da; n.verso = 1; }
+        if (n.x > n.a) { n.x = n.a; n.verso = -1; }
+        n.tuffo = n.tuffo || 0;
+        if (n.tuffo <= 0 && Math.abs(n.x - p.x) < 160 && (n.attesa || 0) <= 0) { n.tuffo = 1.3; n.attesa = 3; }
+        n.attesa = (n.attesa || 0) - dt;
+        if (n.tuffo > 0) { n.tuffo -= dt; n.y = n.y0 + Math.sin((1.3 - n.tuffo) / 1.3 * Math.PI) * 230; } else n.y = n.y0 + Math.sin(n.t * 3) * 14;
+      }
+      if (n.tipo === "medusa") {
+        /* sale e scende dall'acqua, nelle buche */
+        n.y = n.y0 - (Math.sin(n.t * (n.vel || 1) * 1.6) * 0.5 + 0.5) * 300;
+      }
       if (st.fermo || p.invul > 0.9) return;
       var b = boxNemico(n), c = corpo();
       if (!tocca(b, c)) return;
       var daSopra = p.vy > 120 && yPrima <= b.y1 + 26;
-      if (daSopra && n.tipo !== "riccio") {
+      if (daSopra && n.tipo !== "riccio" && n.tipo !== "medusa") {
         sconfiggi(n, "salto");
         p.vy = tasti.salta ? -1150 : -820; p.aTerra = false; p.su = null; p.doppio = false;
-      } else if (daSopra && n.tipo === "riccio") {
+      } else if (daSopra && (n.tipo === "riccio" || n.tipo === "medusa")) {
         ferisci(n.x);
         if (!st.avvisi.riccio) { st.avvisi.riccio = 1; M.scritta(window.TESTI.avventura.riccio, n.x, n.y - 260, { dim: 46, colore: "#ffb0a0", vita: 2.4 }); }
       } else {
@@ -543,25 +579,78 @@
       }
     });
     if (st.piumeObj && preso(st.piumeObj, 50)) {
-      st.piumeObj.preso = true; st.piume = true;
+      st.piumeObj.preso = true; st.piume = true; Mt("piume");
       M.rallenta(0.35, 0.8);
       M.zoom(1.2, 1.2, { x: p.x, y: p.y - 120 });
       M.lampo([255, 255, 255], 0.6);
       M.emetti("foglia", p.x, p.y - 100, 40, { dispersione: 700, colori: [[250, 250, 255], [200, 210, 230]] });
-      S.premio(40, p.x, p.y - 330, window.TESTI.avventura.piume, { colore: "#ffffff", dim: 70, scintille: 30 });
+      S.premio(40, p.x, p.y - 330, st.def.testoPiume || window.TESTI.avventura.piume, { colore: "#ffffff", dim: 70, scintille: 30 });
       window.Suoni.scoperta();
     }
 
     /* fuochi: punti da cui si riparte */
     st.fuochi.forEach(function (f) {
       if (!f.acceso && p.x > f.x - 20) {
-        f.acceso = true; st.salvataggio = f.x;
+        f.acceso = true; st.salvataggio = f.x; Mt("accendi-fuoco");
         window.Suoni.fiammata();
         M.emetti("brace", f.x, SUOLO - 60, 30, { vy: -500, dispersione: 300 });
-        M.scritta(window.TESTI.avventura.salvato, f.x, SUOLO - 300, { dim: 46, colore: "#ffb070", vita: 1.6 });
+        M.scritta(st.def.testoSalvato || window.TESTI.avventura.salvato, f.x, SUOLO - 300, { dim: 46, colore: "#ffb070", vita: 1.6 });
         if (st.cuori < st.cuoriMax) { st.cuori++; aggiornaHud(); }
       }
     });
+
+    /* raffiche di vento: spingono di lato (avviso prima, con le righe del vento) */
+    st.raffiche.forEach(function (q) {
+      q.t += dt;
+      var ciclo = q.t % q.periodo;
+      q.stato = ciclo < q.periodo - q.durata - 0.9 ? "calma" : ciclo < q.periodo - q.durata ? "avviso" : "soffia";
+      if (q.stato === "avviso" && !q.avvisato) { q.avvisato = true; if (p.x > q.da - 300 && p.x < q.a + 300) M.scritta(window.TESTI.avventura.raffica, p.x + 140, p.y - 330, { dim: 48, colore: "#cfe6ff", vita: 1 }); }
+      if (q.stato === "calma") q.avvisato = false;
+      if (q.stato === "soffia" && !st.fermo && p.x > q.da && p.x < q.a) {
+        var k = tasti.respira && st.corpo.indexOf("respiro") >= 0 ? 0.35 : 1;   /* chi si ferma a respirare resta più saldo */
+        p.vx += q.forza * dt * k * (p.aTerra ? 1 : 0.6);
+        if (Math.random() < dt * 30) M.emetti("foglia", p.x - Math.sign(q.forza) * 500, p.y - 60 - Math.random() * 260, 1, { vx: q.forza * 0.5, dispersione: 40, colori: [[230, 240, 255]] });
+      }
+    });
+    /* ondate: un'onda attraversa il tratto; se prende Ulisse a terra lo spinge indietro e toglie fiato */
+    st.ondate.forEach(function (q) {
+      q.t += dt;
+      if (q.x === null && q.t >= q.periodo) { q.t = 0; q.x = q.a; q.colpito = false; window.Suoni.whoosh(); }
+      if (q.x !== null) {
+        q.x -= (q.vel || 520) * dt;
+        if (!q.colpito && !st.fermo && Math.abs(q.x - p.x) < 50 && p.y > SUOLO - 90) {
+          q.colpito = true; p.vx = -560; p.vy = -420; p.aTerra = false; p.su = null; st.fiato = Math.max(0, st.fiato - 0.3);
+          agita(0.25); window.Suoni.tonfo(); M.emetti("goccia", p.x, p.y - 80, 30, { vy: -500, dispersione: 500 }); S.rompi();
+        }
+        if (q.x < q.da) q.x = null;
+      }
+    });
+    /* lampi: fanno paura (l'agitazione sale) */
+    if (st.def.lampi && !st.fermo) {
+      st.lampoT -= dt;
+      if (st.lampoT <= 0) {
+        st.lampoT = st.def.lampi * (0.7 + Math.random() * 0.6);
+        M.lampo([235, 240, 255], 0.9); M.scuoti(16, 0.5); window.Suoni.tuono();
+        agita(0.32);
+      }
+    }
+    /* respiro: fermi, espirando piano, l'agitazione scende in fretta e il fiato torna */
+    if (st.corpo.indexOf("respiro") >= 0) {
+      var resp = tasti.respira && p.aTerra && !st.fermo;
+      if (resp) {
+        st.respiro.t += dt;
+        st.agit = Math.max(0, st.agit - dt * 0.6);
+        st.fiato = Math.min(1, st.fiato + dt * 0.45);
+        if (Math.random() < dt * 10) M.emetti("foglia", p.x + 40 * eroe().verso, p.y - 160, 1, { vx: 120 * eroe().verso, vy: -20, dispersione: 20, colori: [[200, 235, 255]] });
+      }
+      /* troppo agitati troppo a lungo: si perde un cuore */
+      if (st.agit > 0.92) st.panico += dt; else st.panico = Math.max(0, st.panico - dt);
+      if (st.panico > 2.6) {
+        st.panico = 0; st.agit = 0.6;
+        M.scritta(window.TESTI.avventura.panico, p.x, p.y - 330, { dim: 52, colore: "#ffb0c0", vita: 2.4 });
+        ferisci(p.x);
+      }
+    }
 
     /* calma: l'agitazione scende piano; molto più in fretta se ci si ferma a respirare */
     if (st.corpo.indexOf("calma") >= 0) {
@@ -574,7 +663,7 @@
       if (vicinoFuoco) st.caldo = Math.min(1, st.caldo + dt * 0.5);
       else st.caldo = Math.max(0, st.caldo - dt * (st.def.freddo || 0.035) * (Math.abs(p.vx) > 280 ? 0.5 : 1));
       st.brividi = st.caldo < 0.3 ? 1 : 0;
-      if (st.caldo < 0.3 && !st.avvisi.freddo) { st.avvisi.freddo = 1; M.scritta(window.TESTI.avventura.freddo, p.x, p.y - 320, { dim: 54, colore: "#a8d8ff", vita: 2.6 }); }
+      if (st.caldo < 0.3 && !st.avvisi.freddo) { st.avvisi.freddo = 1; M.scritta(st.def.testoFreddo || window.TESTI.avventura.freddo, p.x, p.y - 320, { dim: 54, colore: "#a8d8ff", vita: 2.6 }); }
       if (st.caldo <= 0) { st.caldo = 0.45; ferisci(p.x); }
     }
 
@@ -615,6 +704,19 @@
   /* ---------- disegno ---------- */
 
   function lastra(ctx, pal, x, y, w, h, tipo, tempo) {
+    if (tipo === "zattera") {
+      /* zattera: tronchi legati, che galleggiano */
+      for (var t = 0; t < Math.ceil(w / 34); t++) {
+        var tx = x + t * 34;
+        ctx.fillStyle = A.rgba(A.mescola(pal.terra, [110, 72, 42], 0.5 + (t % 2) * 0.1));
+        ctx.beginPath(); ctx.ellipse(tx + 17, y + 14, 17, 16, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = "#e8dcc0"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(x + 18, y + 2); ctx.lineTo(x + 18, y + 28); ctx.moveTo(x + w - 18, y + 2); ctx.lineTo(x + w - 18, y + 28); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x - 20, y + 30 + Math.sin(tempo * 3) * 3); ctx.quadraticCurveTo(x + w / 2, y + 40, x + w + 20, y + 30 - Math.sin(tempo * 3) * 3); ctx.stroke();
+      return;
+    }
     var base = tipo === "tronco" ? A.mescola(pal.terra, [90, 60, 40], 0.45) : tipo === "foglia" ? A.mescola(pal.medio, [120, 170, 90], 0.3) : A.mescola(pal.terra, [120, 110, 100], 0.35);
     ctx.fillStyle = A.rgba(base);
     ctx.beginPath();
@@ -675,13 +777,14 @@
     /* piattaforme */
     st.piatt.forEach(function (q) {
       if (q.stato === "via" || !vis(q.x + q.dx, q.w + 200)) return;
-      lastra(ctx, pal, q.x + q.dx, sopra(q), q.w, q.h, q.tipo === "crolla" ? "tronco" : q.tipo === "mobile" ? "foglia" : q.tipo, tempo);
+      lastra(ctx, pal, q.x + q.dx, sopra(q), q.w, q.h, q.tipo === "crolla" ? "tronco" : q.tipo === "mobile" ? "foglia" : q.tipo === "zattera" ? "zattera" : q.tipo, tempo);
     });
 
     /* molle */
     st.molle.forEach(function (m) {
       if (!vis(m.x)) return;
       var sch = m.t > 0 ? 1 - m.t * 1.2 : 1;
+      if (st.def.molleStile === "otre") { window.ArteMare.otre(ctx, m.x, m.y + 6, 0.62, tempo, { gonfio: sch }); return; }
       ctx.fillStyle = A.rgba(A.mescola(pal.medio, [120, 190, 90], 0.4));
       ctx.beginPath();
       ctx.ellipse(m.x, m.y - 18 * sch, 64, 22 * sch, 0, 0, Math.PI * 2);
@@ -693,16 +796,39 @@
     /* fuochi spenti (la fiamma è nello strato a colori) */
     st.fuochi.forEach(function (f) {
       if (!vis(f.x)) return;
+      if (st.def.fuochiStile === "lanterna") { window.ArteMare.lanterna(ctx, f.x, SUOLO, false, tempo); return; }
       ctx.fillStyle = A.rgba(A.mescola(pal.terra, [60, 40, 30], 0.5));
       for (var i = -1; i <= 1; i++) { ctx.save(); ctx.translate(f.x + i * 14, SUOLO - 10); ctx.rotate(i * 0.5); ctx.fillRect(-6, -40, 12, 44); ctx.restore(); }
     });
+
+    /* ondate che attraversano il tratto */
+    st.ondate.forEach(function (q) {
+      if (q.x === null || !vis(q.x)) return;
+      var g = ctx.createLinearGradient(0, SUOLO - 150, 0, SUOLO + 10);
+      g.addColorStop(0, A.rgba(A.mescola(pal.mareBasso, [255, 255, 255], 0.4)));
+      g.addColorStop(1, A.rgba(pal.mareAlto, 0.9));
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(q.x - 40, SUOLO + 6);
+      ctx.quadraticCurveTo(q.x - 50, SUOLO - 140, q.x + 30, SUOLO - 150);
+      ctx.quadraticCurveTo(q.x + 10, SUOLO - 110, q.x + 40, SUOLO - 100);
+      ctx.quadraticCurveTo(q.x + 140, SUOLO - 40, q.x + 260, SUOLO + 6);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    /* nave al traguardo */
+    if (st.def.traguardo === "nave" && vis(st.fine + 400, 900)) {
+      window.ArteMare.nave(ctx, pal, st.fine + 520, SUOLO - 40, tempo, { vela: 0.3 });
+      window.ArteMare.scafo(ctx, pal, st.fine + 520, SUOLO - 40, tempo, { remi: false });
+    }
 
     /* cerva al traguardo */
     var cerva = window.Livello1Cerva;
     if (st.def.traguardo === "cerva" && cerva && vis(st.fine + 140)) { cerva.x = st.fine + 160; cerva.y = SUOLO; cerva.verso = -1; cerva.stato = "ferma"; A.cerva(ctx, pal, cerva, tempo); }
 
     /* Hayy */
-    var h = window.Livello1Hayy;
+    var h = eroe();
     if (!st.lampeggia) { h.strato = "corpo"; A.persona(ctx, pal, h, tempo); }
     if (st.p.colpo > 0) {
       var f = 1 - st.p.colpo / 0.28;
@@ -775,7 +901,7 @@
     }
 
     /* piume addosso: due ali leggere quando si può fare il doppio salto */
-    var h = window.Livello1Hayy;
+    var h = eroe();
     if (st.piume && !st.lampeggia) {
       var batti = st.p.aTerra ? 0.2 : Math.sin(tempo * 18) * 0.5;
       ctx.save(); ctx.translate(st.p.x - 10 * h.verso, st.p.y - 150); ctx.scale(h.verso, 1);
@@ -791,9 +917,41 @@
       A.fiamma(ctx, st.fine + 160, SUOLO - 30, 2.2, tempo, 7);
     }
 
+    /* raffiche: righe del vento (deboli all'avviso, forti quando soffia) */
+    st.raffiche.forEach(function (q) {
+      if (q.stato === "calma" || q.a < camX - 200 || q.da > camX + vw + 200) return;
+      var f = q.stato === "avviso" ? 0.3 : 0.85, dir = Math.sign(q.forza);
+      ctx.strokeStyle = "rgba(225,238,255," + f.toFixed(2) + ")"; ctx.lineWidth = 4; ctx.lineCap = "round";
+      for (var i = 0; i < 12; i++) {
+        var y = SUOLO - 60 - (i * 47) % 420;
+        var x = Math.max(q.da, camX) + (((tempo * 1100 * dir + i * 233) % (vw + 300)) + vw + 300) % (vw + 300) - 150;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + dir * 70, y - 10, x + dir * 150, y); ctx.stroke();
+      }
+    });
+    /* pioggia */
+    if (st.def.pioggia) {
+      ctx.strokeStyle = "rgba(200,220,255,0.4)"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (var ip = 0; ip < 120; ip++) {
+        var px = camX + ((ip * 137.5 - tempo * 300) % (vw + 200) + vw + 200) % (vw + 200) - 100;
+        var py = ((ip * 89.3 + tempo * 1500) % 1100) - 80;
+        ctx.moveTo(px, py); ctx.lineTo(px - 16, py + 44);
+      }
+      ctx.stroke();
+    }
+    /* respiro: anelli azzurri che si allargano piano */
+    if (tasti.respira && st.corpo.indexOf("respiro") >= 0 && st.p.aTerra) {
+      for (var ra = 0; ra < 3; ra++) {
+        var fr = ((st.respiro.t * 0.5 + ra / 3) % 1);
+        ctx.strokeStyle = "rgba(160,230,255," + (0.7 * (1 - fr)).toFixed(2) + ")"; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(st.p.x, st.p.y - 110, 60 + fr * 160, 0, 7); ctx.stroke();
+      }
+    }
+
     /* fiamme dei fuochi accesi */
     st.fuochi.forEach(function (f) {
       if (!vis(f.x)) return;
+      if (st.def.fuochiStile === "lanterna") { if (f.acceso) window.ArteMare.lanterna(ctx, f.x, SUOLO, true, tempo); else { ctx.strokeStyle = "rgba(255,200,120," + (0.4 + Math.sin(tempo * 4) * 0.3).toFixed(2) + ")"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(f.x, SUOLO - 130, 50, 0, 7); ctx.stroke(); } return; }
       if (f.acceso) A.fiamma(ctx, f.x, SUOLO - 30, 1.1, tempo, f.x);
       else {
         ctx.strokeStyle = "rgba(255,200,120," + (0.4 + Math.sin(tempo * 4) * 0.3).toFixed(2) + ")"; ctx.lineWidth = 3;
@@ -804,6 +962,14 @@
     /* spine (rovi bassi) */
     st.spine.forEach(function (sp) {
       if (!vis(sp[0]) && !vis(sp[1])) return;
+      if (st.def.spineStile === "ricci") {
+        for (var xr = sp[0] + 20; xr < sp[1]; xr += 44) {
+          ctx.strokeStyle = "#1d1520"; ctx.lineWidth = 3;
+          for (var a = 0; a < 12; a++) { var an = Math.PI + a * Math.PI / 11; ctx.beginPath(); ctx.moveTo(xr, SUOLO - 8); ctx.lineTo(xr + Math.cos(an) * 30, SUOLO - 8 + Math.sin(an) * 30); ctx.stroke(); }
+          ctx.fillStyle = "#3a2440"; ctx.beginPath(); ctx.ellipse(xr, SUOLO - 6, 18, 14, 0, Math.PI, 0); ctx.fill();
+        }
+        return;
+      }
       ctx.fillStyle = "#6a3a5a"; ctx.strokeStyle = "#2a1020"; ctx.lineWidth = 3;
       for (var x = sp[0]; x < sp[1]; x += 28) {
         ctx.beginPath(); ctx.moveTo(x, SUOLO + 4); ctx.lineTo(x + 14, SUOLO - 34); ctx.lineTo(x + 28, SUOLO + 4); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -813,6 +979,18 @@
     /* rovi da abbattere col bastone */
     st.rovi.forEach(function (r) {
       if (!r.vivo || !vis(r.x)) return;
+      if (st.def.roviStile === "reti") {
+        /* reti da pesca appese: si tagliano col remo */
+        ctx.strokeStyle = "#c8b48a"; ctx.lineWidth = 3;
+        A.capsula(ctx, r.x - r.w / 2, SUOLO, r.x - r.w / 2, SUOLO - r.h - 20, 6, "#6a4a30");
+        A.capsula(ctx, r.x + r.w / 2, SUOLO, r.x + r.w / 2, SUOLO - r.h - 20, 6, "#6a4a30");
+        ctx.beginPath();
+        for (var gx = 0; gx <= 6; gx++) { var xx = r.x - r.w / 2 + gx * r.w / 6; ctx.moveTo(xx, SUOLO - r.h); ctx.lineTo(xx + Math.sin(tempo * 2 + gx) * 4, SUOLO); }
+        for (var gy = 0; gy <= 6; gy++) { var yy = SUOLO - r.h + gy * r.h / 6; ctx.moveTo(r.x - r.w / 2, yy); ctx.quadraticCurveTo(r.x, yy + 8, r.x + r.w / 2, yy); }
+        ctx.stroke();
+        ctx.fillStyle = "#e86a3a"; for (var gg = 0; gg < 3; gg++) { ctx.beginPath(); ctx.arc(r.x - r.w / 3 + gg * r.w / 3, SUOLO - r.h, 9, 0, 7); ctx.fill(); }
+        return;
+      }
       ctx.strokeStyle = "#4a2a40"; ctx.lineWidth = 7; ctx.lineCap = "round";
       for (var i = 0; i < 7; i++) {
         ctx.beginPath();
@@ -849,6 +1027,10 @@
       ctx.beginPath(); ctx.moveTo(-12, -52); ctx.lineTo(-14, -72); ctx.moveTo(12, -52); ctx.lineTo(14, -72); ctx.stroke();
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-14, -76, 8, 0, 7); ctx.arc(14, -76, 8, 0, 7); ctx.fill();
       ctx.fillStyle = I; ctx.beginPath(); ctx.arc(-13 + n.verso * 3, -76, 4, 0, 7); ctx.arc(15 + n.verso * 3, -76, 4, 0, 7); ctx.fill();
+    } else if (n.tipo === "gabbiano") {
+      window.ArteMare.gabbiano(ctx, 0, -40, 1.1, tempo, n.verso);
+    } else if (n.tipo === "medusa") {
+      window.ArteMare.medusa(ctx, 0, -30, 0.9, tempo);
     } else if (n.tipo === "vespa") {
       var ali = Math.sin(tempo * 50) * 0.6;
       ctx.scale(n.verso, 1);
@@ -879,13 +1061,48 @@
     var l = st.fuochi.filter(function (f) { return f.acceso; }).map(function (f) { return { x: f.x, y: SUOLO - 60, r: 380, colore: [255, 180, 90] }; });
     l.push({ x: st.p.x, y: st.p.y - 100, r: 420, colore: [255, 220, 160] });
     if (st.def.traguardo === "fuoco") l.push({ x: st.fine + 160, y: SUOLO - 80, r: 600, colore: [255, 170, 80] });
+    if (st.def.fuochiStile === "lanterna") st.fuochi.forEach(function (f) { if (f.acceso) l.push({ x: f.x, y: SUOLO - 130, r: 320, colore: [255, 200, 110] }); });
     return l;
+  }
+
+  /* fondo di mare: acqua fino all'orizzonte e, dove non ci sono buche, scogli o il ponte di legno */
+  function fondoMare(ctx, pal, tempo, camX, vw, def) {
+    window.ArteMare.mareVicino(ctx, pal, camX, vw, tempo, def.pioggia ? 0.8 : 0.2);
+    var x0 = camX - 60, x1 = camX + vw + 60;
+    var buche = (st ? st.buche : def.buche) || [];
+    var tratti = [], da = x0;
+    buche.slice().sort(function (a, b) { return a[0] - b[0]; }).forEach(function (b) { if (b[1] > x0 && b[0] < x1) { if (b[0] > da) tratti.push([da, b[0]]); da = Math.max(da, b[1]); } });
+    if (da < x1) tratti.push([da, x1]);
+    var roccia = def.terreno === "ponte" ? A.mescola([120, 80, 48], pal.bordo, 0.15) : A.mescola(pal.terra, [96, 92, 104], 0.5);
+    tratti.forEach(function (t) {
+      var g = ctx.createLinearGradient(0, SUOLO - 10, 0, 1010);
+      g.addColorStop(0, A.rgba(A.mescola(roccia, [255, 255, 255], 0.1)));
+      g.addColorStop(1, A.rgba(A.mescola(roccia, [10, 14, 24], 0.6)));
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(t[0], 1010);
+      ctx.lineTo(t[0], SUOLO + 4);
+      for (var x = Math.ceil(t[0] / 40) * 40; x < t[1]; x += 40) ctx.lineTo(x, SUOLO + (def.terreno === "ponte" ? 0 : 3 * Math.sin(x * 0.07)));
+      ctx.lineTo(t[1], SUOLO + 4);
+      ctx.lineTo(t[1], 1010);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = A.rgba(A.mescola(roccia, [0, 0, 0], 0.45), 0.7);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (def.terreno === "ponte") { for (var y = SUOLO + 40; y < 1000; y += 46) { ctx.moveTo(t[0], y); ctx.lineTo(t[1], y); } }
+      else { for (var xr = Math.ceil(t[0] / 90) * 90; xr < t[1]; xr += 90) { ctx.moveTo(xr, SUOLO + 20); ctx.lineTo(xr + 26, SUOLO + 90 + (xr % 7) * 8); } }
+      ctx.stroke();
+      /* alghe e schiuma sul bordo */
+      ctx.strokeStyle = "rgba(255,255,255,0.5)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(t[0], SUOLO + 2); ctx.lineTo(t[0] + 30, SUOLO + 2); ctx.moveTo(t[1] - 30, SUOLO + 2); ctx.lineTo(t[1], SUOLO + 2); ctx.stroke();
+    });
   }
 
   /* ---------- inizio e fine ---------- */
 
   function posizionaHayy() {
-    var h = window.Livello1Hayy;
+    var h = eroe();
     h.x = st.p.x; h.y = SUOLO; h.salto = 0; h.vy = 0; h.verso = 1; h.inCorsa = true; h.posa = "fermo";
     h.equip = h.equip || {};
     M.camera.segui = h;
@@ -895,10 +1112,10 @@
     comandi.classList.add("nascosto");
     hud.classList.add("nascosto");
     document.body.classList.remove("in-prova");
-    var h = window.Livello1Hayy;
+    var h = eroe();
     h.inCorsa = false; h.y = SUOLO; h.posa = "fermo";
     st = null;
-    tasti.sx = tasti.dx = tasti.salta = tasti.colpo = false;
+    tasti.sx = tasti.dx = tasti.salta = tasti.colpo = tasti.respira = false;
   }
 
   window.Avventura = {
@@ -920,6 +1137,8 @@
     scena: function (def) {
       return {
         larghezza: def.larghezza,
+        sfondo: def.sfondo,
+        disegnaFondo: def.sfondo === "mare" ? function (ctx, pal, tempo, camX, vw) { fondoMare(ctx, pal, tempo, camX, vw, def); } : null,
         spiaggiaDa: def.larghezza + 2000,
         disegna: disegna,
         disegnaColore: disegnaColore,

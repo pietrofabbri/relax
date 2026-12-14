@@ -129,6 +129,7 @@
     hex: hex,
     casuale: casuale,
     ombra: ombra,
+    capsula: capsula,
 
     /* in coordinate dello schermo (già scalate): larghezza vista vw, altezza 1000 */
     cielo: function (ctx, p, vw, tempo) {

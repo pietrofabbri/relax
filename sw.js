@@ -1,10 +1,11 @@
 /* Service worker: conserva i file del gioco per giocare anche senza connessione. */
-var VERSIONE = "respira-v10";
+var VERSIONE = "respira-v11";
 var FILE = [
   "./",
   "index.html",
   "css/stile.css",
   "js/testi-it.js",
+  "js/testi-livello2.js",
   "js/impostazioni.js",
   "js/voce.js",
   "js/suoni.js",
@@ -16,6 +17,7 @@ var FILE = [
   "js/storia.js",
   "js/didascalia.js",
   "js/arte.js",
+  "js/arte-mare.js",
   "js/fondale.js",
   "js/app.js",
   "js/quaderno.js",
@@ -24,7 +26,10 @@ var FILE = [
   "js/avventura.js",
   "js/livelli/avventure-1.js",
   "js/livello1.js",
+  "js/livelli/avventure-2.js",
+  "js/livello2.js",
   "js/main.js",
+  "js/metriche.js",
   "manifest.webmanifest",
   "assets/icone/icona.svg",
   "assets/icone/icona-192.png",

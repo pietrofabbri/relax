@@ -175,17 +175,20 @@
     contorno = false;
     F.disegna(ctx, p, ora.valore, camera.x, vw, scena.larghezza);
     contorno = inchiostro;
-    if (!F.sostituisce("giungla")) A.giungla(ctx, p, camera.x, vw, tempo);
+    if (!F.sostituisce("giungla") && scena.sfondo !== "mare") A.giungla(ctx, p, camera.x, vw, tempo);
+    if (scena.disegnaLontano) scena.disegnaLontano(ctx, p, tempo, camera.x, vw);
 
     /* mondo vicino */
     trasforma(ctx, true);
-    A.terreno(ctx, p, camera.x, vw, tempo, scena.larghezza, scena.spiaggiaDa);
+    if (scena.sfondo === "mare") { if (scena.disegnaFondo) scena.disegnaFondo(ctx, p, tempo, camera.x, vw); }
+    else A.terreno(ctx, p, camera.x, vw, tempo, scena.larghezza, scena.spiaggiaDa);
     if (scena.disegna) scena.disegna(ctx, p, tempo, camera.x, vw);
     if (attivita && attivita.disegnaMondo) attivita.disegnaMondo(ctx, p, tempo);
+    if (scena.disegnaDavanti) scena.disegnaDavanti(ctx, p, tempo, camera.x, vw);
 
     /* primo piano */
     trasforma(ctx, false, 1.4);
-    A.primoPiano(ctx, p, camera.x, vw, tempo, scena.larghezza);
+    if (scena.sfondo !== "mare") A.primoPiano(ctx, p, camera.x, vw, tempo, scena.larghezza);
     contorno = false;
 
     /* buio con le fonti di luce */
@@ -481,6 +484,8 @@
     tocchi.giu = true;
     try { canvas.setPointerCapture(e.pointerId); } catch (x) { /* niente */ }
     var c = coordinate(e);
+    tocchi.t0 = performance.now(); tocchi.x0 = c.sx; tocchi.y0 = c.sy; tocchi.via = 0; tocchi.att = attivita;
+    if (window.Metriche && attivita && attivita.gesto) window.Metriche.gesto(attivita.gesto, attivita.nome || "");
     onda(c.sx, c.sy, { r: 70, vita: 0.45, colore: [255, 255, 255], spessore: 6 });
     /* le cose del paesaggio rispondono sempre al tocco (solo effetti: non cambiano l'attività) */
     if (scena && scena.tocca) scena.tocca(c.wx, c.wy);
@@ -489,12 +494,20 @@
   function muovi(e) {
     if (!tocchi.giu) return;
     var c = coordinate(e);
+    tocchi.via = Math.max(tocchi.via || 0, Math.hypot(c.sx - tocchi.x0, c.sy - tocchi.y0));
     if (attivita && attivita.muovi) attivita.muovi(c.wx, c.wy, c.sx, c.sy);
   }
   function su(e) {
     if (!tocchi.giu) return;
     tocchi.giu = false;
     var c = coordinate(e);
+    /* per il collaudo: che gesto era? (tocco, tieni premuto, trascina) */
+    var att = tocchi.att || attivita;
+    if (window.Metriche && att && !att.gesto) {
+      var lungo = performance.now() - tocchi.t0;
+      window.Metriche.gesto(att.gesto || (tocchi.via > 40 ? "trascina" : lungo > 450 ? "tieni" : "tocca"), att.nome || "");
+    }
+    tocchi.att = null;
     if (attivita && attivita.su) attivita.su(c.wx, c.wy, c.sx, c.sy);
   }
 
@@ -542,6 +555,9 @@
     },
     inchiostro: function () { return inchiostro; },
     emetti: emetti,
+    quanteParticelle: function () { return particelle.length; },
+    /* per il collaudo: tocca il paesaggio in un punto del mondo, senza passare dall'attività */
+    sonda: function (wx, wy) { if (scena && scena.tocca) scena.tocca(wx, wy); },
 
     /* --- effetti --- */
     scuoti: function (forza, durata) {

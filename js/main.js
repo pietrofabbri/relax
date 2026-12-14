@@ -9,8 +9,7 @@
 
   function schermataIniziale() {
     suTitolo = true;
-    var progressi = window.Salvataggio.progressi("livello1");
-    var giaIniziato = !!progressi.tappa;
+    var giaIniziato = LIVELLI.some(function (l) { return !!window.Salvataggio.progressi("livello" + l.n).tappa; });
 
     P.apri("");
     var el = P.elementi();
@@ -46,15 +45,55 @@
       }));
     }
     var b = P.bottone(giaIniziato ? G.continua : G.inizia, "principale grande-gioca", function () {
-      document.getElementById("pannello").classList.remove("titolo");
-      suTitolo = false;
       window.App.schermoIntero();
-      P.chiudi();
-      document.getElementById("barra").classList.remove("nascosto");
-      window.Livello1.inizia();
+      scegliLivello();
     });
     el.azioni.appendChild(b);
     b.focus();
+  }
+
+  /* I livelli: ogni livello è una storia di un'altra cultura */
+  var LIVELLI = [
+    { n: 1, icona: "fuoco" },
+    { n: 2, icona: "barca" }
+  ];
+  var livelloAttivo = 1;
+
+  function avviaLivello(n) {
+    var L = window["Livello" + n];
+    if (!L) return;
+    document.getElementById("pannello").classList.remove("titolo");
+    suTitolo = false;
+    P.chiudi();
+    document.getElementById("barra").classList.remove("nascosto");
+    if (n !== livelloAttivo) { L.carica(); livelloAttivo = n; }
+    L.inizia();
+  }
+
+  /* la mappa dei livelli: due isole, si sceglie toccando */
+  function scegliLivello() {
+    var disponibili = LIVELLI.filter(function (l) { return window["Livello" + l.n]; });
+    if (disponibili.length < 2) return avviaLivello(1);
+    P.apri("");
+    document.getElementById("pannello").classList.add("titolo");
+    var el = P.elementi();
+    var I = window.Icone;
+    var mappa = document.createElement("div");
+    mappa.className = "mappa-livelli";
+    disponibili.forEach(function (l) {
+      var T = window.TESTI["livello" + l.n];
+      var pr = window.Salvataggio.progressi("livello" + l.n);
+      var b = document.createElement("button");
+      b.className = "isola-livello" + (pr.completato ? " fatto" : "") + (pr.tappa && !pr.completato ? " in-corso" : "");
+      b.id = "scegli-livello-" + l.n;
+      b.innerHTML = '<span class="il-numero">' + l.n + '</span><span class="il-icona">' + I.svg(l.icona) + '</span>' +
+        '<span class="il-nome">' + T.nome + '</span>' +
+        '<span class="il-stato">' + (pr.completato ? "★ " + (pr.stelle || 0) : pr.tappa ? G.continua : G.nuovo) + "</span>";
+      b.addEventListener("click", function () { window.Suoni.sblocca(); avviaLivello(l.n); });
+      mappa.appendChild(b);
+    });
+    el.testo.appendChild(mappa);
+    el.azioni.appendChild(P.bottone(G.indietro, "secondario", function () { schermataIniziale(); }));
   }
 
   /* Su iPhone non c'è un pulsante di installazione: si mostrano i due tocchi da fare in Safari */
@@ -168,7 +207,7 @@
     window.App.registra();
 
     /* Per i test automatici */
-    window.RESPIRA = { storia: window.Storia, livello: window.Livello1, mondo: window.Mondo, battito: window.Battito, quaderno: window.Quaderno, didascalia: window.Didascalia };
+    window.RESPIRA = { avvia: avviaLivello, storia: window.Storia, livello: window.Livello1, mondo: window.Mondo, battito: window.Battito, quaderno: window.Quaderno, didascalia: window.Didascalia };
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avvia);

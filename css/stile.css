@@ -124,7 +124,7 @@ body.movimento-ridotto #battito .cuore { animation: none; }
   pointer-events: none;
 }
 #avviso-quaderno.visibile { transform: translateX(0); }
-.avviso-titolo { font-weight: bold; font-size: 0.85em; }
+.avviso-titolo { font-weight: bold; font-size: max(13px, 0.85em); }
 .avviso-titolo::before { content: "✦ "; color: var(--accento); }
 .avviso-testo { font-size: 0.75em; margin-top: 3px; line-height: 1.35; color: #4c4339; }
 
@@ -395,7 +395,7 @@ body.movimento-ridotto #indovina .etichetta-indovina, body.movimento-ridotto #pu
 @keyframes lettera { from { transform: translateY(-80px) scale(0.3); opacity: 0; } }
 @keyframes ondeggia { 50% { transform: translateY(-6px) rotate(-2deg); } }
 .sottotitolo { font-family: var(--gioco); font-weight: 700; font-style: normal !important; color: #fff !important; font-size: 1.05em; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-#pannello-testo .avviso-titolo { color: rgba(255,255,255,0.7) !important; font-size: 0.62em; }
+#pannello-testo .avviso-titolo { color: rgba(255,255,255,0.7) !important; font-size: max(13px, 0.62em); }
 .giro-icone { position: relative; height: 54px; display: flex; justify-content: center; gap: 18px; }
 .giro-icone span { width: 46px; height: 46px; display: block; animation: galleggia 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * 0.25s); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4)); }
 @keyframes galleggia { 50% { transform: translateY(-10px) rotate(8deg); } }
@@ -559,8 +559,8 @@ body.movimento-ridotto #indovina .etichetta-indovina, body.movimento-ridotto #pu
 .nodo.dopo .icona { opacity: 0.3; filter: grayscale(1); }
 .nodo.fatto .tondo-nodo { background: rgba(47,178,122,0.35); border-color: #2fb27a; }
 .nodo.attuale .tondo-nodo { width: 9vh; height: 9vh; background: #fff3d1; border-color: #ffd86b; box-shadow: 0 0 0 6px rgba(255,216,107,0.35), 0 0 30px rgba(255,216,107,0.7); animation: richiamo 1.2s ease-in-out infinite; }
-.nodo .num { font: 800 0.55em var(--gioco); opacity: 0.7; margin-top: 2px; }
-.sei-qui { position: absolute; top: -3.4vh; white-space: nowrap; font: 900 0.6em var(--gioco); text-transform: uppercase; letter-spacing: 0.08em; background: #e5484d; color: #fff; padding: 2px 8px; border-radius: 8px; }
+.nodo .num { font: 800 max(12px, 0.55em) var(--gioco); opacity: 0.7; margin-top: 2px; }
+.sei-qui { position: absolute; top: -3.4vh; white-space: nowrap; font: 900 max(12px, 0.6em) var(--gioco); text-transform: uppercase; letter-spacing: 0.08em; background: #e5484d; color: #fff; padding: 2px 8px; border-radius: 8px; }
 .sei-qui::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: #e5484d; }
 .tratto { width: 2.6vw; height: 4px; background: rgba(255,255,255,0.25); border-radius: 2px; margin-bottom: 14px; }
 .tratto.fatto { background: #2fb27a; }
@@ -609,7 +609,7 @@ body.movimento-ridotto #indovina .etichetta-indovina, body.movimento-ridotto #pu
   background: radial-gradient(circle, rgba(255,216,107,0.35), rgba(10,12,30,0.8) 60%);
   animation: appare 0.25s ease-out;
 }
-#carta-nuova .carta { width: 30vh; min-width: 160px; font-size: 1.3em; animation: gira-carta 0.9s cubic-bezier(.2,1.4,.4,1) backwards; z-index: 1; }
+#carta-nuova .carta { width: clamp(170px, 46vh, 300px); max-height: calc(100vh - 74px); overflow: hidden; font-size: 1.15em; animation: gira-carta 0.9s cubic-bezier(.2,1.4,.4,1) backwards; z-index: 1; }
 @keyframes gira-carta { 0% { transform: rotateY(540deg) scale(0.2); opacity: 0; } 100% { transform: none; opacity: 1; } }
 #carta-nuova .raggi { width: 90vh; height: 90vh; }
 .nastro-nuova { font: 900 1.3em var(--gioco); color: #fff; background: #e5484d; padding: 4px 26px; border-radius: 12px; transform: rotate(-4deg); box-shadow: 0 5px 0 #8a1f22; animation: entra-icona 0.5s cubic-bezier(.2,1.8,.4,1) 0.4s backwards; z-index: 2; }
@@ -774,6 +774,8 @@ body.stile-inchiostro #mondo { filter: grayscale(1) brightness(1.4) contrast(1.0
 .cmd svg { width: 54%; height: 54%; display: block; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
 .cmd.salta { width: 19vh; height: 19vh; max-width: 136px; max-height: 136px; background: rgba(232, 115, 90, 0.62); }
 .cmd.colpo { background: rgba(122, 90, 176, 0.6); }
+.cmd.respira { background: rgba(70, 160, 200, 0.62); }
+.cmd.respira.premuto { background: rgba(150, 225, 255, 0.85); }
 .cmd.premuto { transform: translateY(4px) scale(0.94); background: rgba(255, 217, 138, 0.75); box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
 .cmd.invito { animation: invito-cmd 1s infinite; }
 @keyframes invito-cmd { 0%, 100% { box-shadow: 0 6px 0 rgba(0,0,0,.28), 0 0 0 0 rgba(255,217,138,.9); } 50% { box-shadow: 0 6px 0 rgba(0,0,0,.28), 0 0 0 16px rgba(255,217,138,0); } }
@@ -872,3 +874,21 @@ body.stile-inchiostro #mondo { filter: grayscale(1) brightness(1.4) contrast(1.0
 }
 /* durante le prove restano solo i comandi e le misure del corpo */
 body.in-prova #battito, body.in-prova #barra, body.in-prova #inventario { display: none !important; }
+
+/* --- mappa dei livelli --- */
+.mappa-livelli { display: flex; gap: 4vw; justify-content: center; align-items: stretch; flex-wrap: wrap; margin: 0.4em 0; }
+.isola-livello {
+  font: 700 1em var(--gioco); color: #fff; cursor: pointer; border: 3px solid rgba(255,255,255,0.75); border-radius: 26px;
+  background: radial-gradient(ellipse at 50% 80%, rgba(255,200,120,0.35), rgba(20,40,70,0.55));
+  width: min(40vw, 260px); padding: 0.5em 0.6em 0.7em; display: flex; flex-direction: column; align-items: center; gap: 0.15em;
+  box-shadow: 0 8px 0 rgba(0,0,0,0.25); animation: isola-galleggia 3.2s ease-in-out infinite;
+}
+.isola-livello:nth-child(2) { animation-delay: -1.6s; background: radial-gradient(ellipse at 50% 80%, rgba(120,200,255,0.4), rgba(20,40,70,0.55)); }
+.isola-livello:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0,0,0,0.25); }
+.il-numero { font-size: 1.1em; width: 1.7em; height: 1.7em; line-height: 1.7em; border-radius: 50%; background: var(--accento, #f0a030); color: #222; font-weight: bold; }
+.il-icona svg { width: 3.2em; height: 3.2em; }
+.il-nome { font-size: 1.15em; }
+.il-stato { font-size: 0.9em; opacity: 0.9; font-style: italic; }
+.isola-livello.fatto .il-stato { color: #ffe27a; font-style: normal; font-weight: bold; }
+@keyframes isola-galleggia { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+body.movimento-ridotto .isola-livello { animation: none; }

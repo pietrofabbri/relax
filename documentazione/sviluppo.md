@@ -19,7 +19,8 @@ Torna a: [documentazione](README.md) · [presentazione del progetto](../README.m
 | --- | --- |
 | `index.html` | La pagina: carica gli script in ordine |
 | `css/stile.css` | Lo stile "carta e inchiostro" |
-| `js/testi-it.js` | **Tutti i testi** in italiano |
+| `js/testi-it.js` | **Tutti i testi** in italiano (livello 1 e parti comuni) |
+| `js/testi-livello2.js` | I testi del livello 2 (Ulisse e i venti) |
 | `js/impostazioni.js` | Impostazioni e salvataggio |
 | `js/voce.js` | Lettura ad alta voce (facoltativa) |
 | `js/suoni.js` | Battito, suono di scoperta, tonfo |
@@ -37,12 +38,18 @@ Torna a: [documentazione](README.md) · [presentazione del progetto](../README.m
 | `js/icone.js` | Le icone a colori (cuore, fuoco, gazzella, termometro…): simboli al posto delle frasi |
 | `js/didascalia.js` | La riga di testo in basso e la frase fissa in alto ("cosa devo fare") |
 | `js/livello1.js` | Il livello 1: oggetti, tappe, scene |
+| `js/livello2.js` | Il livello 2: Eolo, l'otre, il respiro, il timone, il polso, il cuore che dorme, la tempesta |
+| `js/arte-mare.js` | Disegni del livello 2: nave, mare vicino, isola di Eolo, venti, otre, delfini, gabbiani, meduse, Itaca |
+| `js/livelli/avventure-2.js` | Le tre prove platform del livello 2 (porto, scogli, tempesta) |
+| `js/metriche.js` | Misure per il collaudo automatico (azioni, effetti, premi, fotogrammi): restano nella pagina |
 | `js/main.js` | Avvio, schermata iniziale, impostazioni |
 | `sw.js`, `manifest.webmanifest` | Installazione sul telefono e uso offline quando il gioco è online |
 | `strumenti/prepara_fondale.py` | Dalla scansione o foto dei fogli al fondale (PNG con la carta trasparente) |
 | `strumenti/guida_striscia.py` | Crea la **guida da stampare** per la striscia del fondale (`documentazione/fondali/livello1-guida.pdf`) |
 | `strumenti/qr.py` | Crea il codice QR del gioco (`assets/qr-gioco.png`) |
 | `strumenti/test_livello1.py` | Gioca il livello 1 dall'inizio alla fine e segnala errori |
+| `strumenti/collaudo.py` | **Collaudo**: gioca i livelli da soli, fotografa, misura e confronta il livello 2 con il livello 1 |
+| `strumenti/bot2.py` | Il giocatore automatico del livello 2 (usato da `collaudo.py`) |
 
 ## Il fondale: il disegno del ragazzo
 
@@ -143,10 +150,30 @@ Copia la struttura di `js/livello1.js`:
 
 Ogni livello salva la tappa raggiunta, così si può riprendere dopo aver chiuso il gioco.
 
+## Il livello 2 e le novità del motore
+
+- **Mappa dei livelli** sulla schermata iniziale (`main.js`): due isole da toccare; ogni livello salva i suoi progressi.
+- **Sfondo "mare"** (`mondo.js`): una scena con `sfondo: "mare"` non disegna giungla, terreno e primo piano; disegna da sé il lontano (`disegnaLontano`), il fondo (`disegnaFondo`) e l'acqua davanti (`disegnaDavanti`).
+- **Prove platform** (`avventura.js`): l'eroe può essere un altro personaggio (`window.EroeAvventura`); nuovi elementi: zattere che galleggiano e affondano un po', raffiche di vento con avviso, ondate da saltare, gabbiani che si tuffano, meduse (non ci si salta sopra), otri come molle, reti da tagliare, ricci di mare, lanterne, lampi che spaventano, pioggia.
+- **Il respiro come comando**: nelle prove c'è un tasto in più; tenendolo premuto si espira piano, la calma torna e le raffiche spostano meno; troppa agitazione troppo a lungo fa perdere un cuore. Nei minigiochi del livello 2 il respiro si guida tenendo premuto (aria dentro) e lasciando (aria fuori): i primi respiri misurano il ritmo di chi gioca, poi il cerchio guida un ritmo un po' più lento con l'aria che esce più piano. Dopo 5 secondi di aria trattenuta il gioco dice di lasciare: non si chiede mai di trattenere il fiato a lungo.
+
+## Il collaudo automatico
+
+`python3 strumenti/collaudo.py` (livelli 1 e 2; `2` per uno solo; `--rapido` senza gli altri schermi). Per ogni livello:
+
+1. un giocatore automatico gioca dall'inizio alla fine su un telefono simulato (844×390): risponde alle domande (tre volte sbaglia apposta), tocca, trascina, tiene premuto, salta, respira, guida, conta il polso;
+2. a ogni tappa tocca tutto il paesaggio (una griglia di punti) per contare quante cose rispondono;
+3. fotografa ogni schermata nuova e monta un **mosaico** (`collaudo/livelloN/mosaico.jpg`);
+4. misura 26 voci: parole per schermata e nelle frasi di gioco, testo fuori dallo schermo, tagliato o sotto i 12 px, **parole difficili usate prima di spiegarle**, tipi di azioni, minigiochi diversi, cose del paesaggio che reagiscono, elementi e nemici delle prove, barre del corpo, domande, parole nuove, carte, premi, effetti, particelle, movimento dell'immagine, fotogrammi al secondo, errori JavaScript;
+5. scrive `collaudo/rapporto.md` e `collaudo/rapporto.html` con la **pagella** "livello 2 contro livello 1" voce per voce.
+
+Senza `--rapido` mostra anche tutte le schermate di testo su altri tre schermi (667×375, 740×360, 915×412) e ne controlla l'impaginazione.
+
 ## Come provare il gioco
 
 - **A mano:** apri `index.html` in un browser. Per simulare un telefono, usa gli strumenti per sviluppatori del browser (modalità dispositivo, in orizzontale).
-- **Test automatico:** `python3 strumenti/test_livello1.py`. Richiede Python con Playwright e Chrome. Il test gioca tutto il livello da solo (tocca, trascina, salta, tiene premuto, scrive il battito), fallisce se compare un errore o se una tappa resta ferma, e salva una schermata per tappa in `/tmp/foto_test`.
+- **Collaudo completo:** `python3 strumenti/collaudo.py` (vedi sopra).
+- **Test automatico del solo livello 1:** `python3 strumenti/test_livello1.py`. Richiede Python con Playwright e Chrome. Il test gioca tutto il livello da solo (tocca, trascina, salta, tiene premuto, scrive il battito), fallisce se compare un errore o se una tappa resta ferma, e salva una schermata per tappa in `/tmp/foto_test`.
 
 ## Regole per chi scrive codice qui
 

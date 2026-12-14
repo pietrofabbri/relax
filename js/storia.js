@@ -97,6 +97,17 @@
         rotta: [C.luoghi.andalus, [8, 37.8], [25, 33.2], [32.5, 32], [33.6, 27.5], [39, 17.5], [44, 12.2], [60, 8], [79, -4]]
       });
     }
+    if (nome === "cartina-grecia") {
+      return C.svg({ vista: [4, 47, 34, 17], punti: [{ luogo: C.luoghi.itaca, nome: "Grecia", grande: true, colore: "#4a90e2" }] });
+    }
+    if (nome === "cartina-rotta") {
+      return C.svg({
+        vista: [4, 47, 34, 17],
+        punti: [{ luogo: C.luoghi.troia, nome: "Troia" }, { luogo: C.luoghi.itaca, nome: "Itaca", colore: "#2e9e5a", isola: true, grande: true, dy: 50 }],
+        rotta: [C.luoghi.troia, [25, 38.6], [23, 36.2], [19, 36.6], [15.6, 37.4], [14.95, 38.5], [18, 38.9], [20.5, 38.4]]
+      });
+    }
+    if (nome === "nave-venti") return '<div class="coppia">' + I.svg("vento", "gigante") + I.svg("barca", "gigante") + I.svg("onda", "gigante") + "</div>";
     if (nome === "gazzella-bimbo") return '<div class="coppia">' + I.svg("gazzella", "gigante") + I.svg("cuore", "piccola battente") + I.svg("bimbo", "gigante") + "</div>";
     return '<div class="coppia">' + I.svg(nome, "gigante") + "</div>";
   }

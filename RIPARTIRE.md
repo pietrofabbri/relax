@@ -34,6 +34,19 @@ Aggiornato al 19 novembre 2026.
 
 ## 3. Dove siamo arrivati
 
+### Gioco: mappa dei livelli (versione 11)
+Sulla schermata iniziale, dopo «Gioca», si sceglie l'isola: **livello 1** (Hayy) o **livello 2** (Ulisse). Ognuno salva i suoi progressi.
+
+### Livello 2: Ulisse e i venti (versione 11)
+- 10 capitoli dall'*Odissea* (libro X): Eolo, l'otre, il porto, la vela, il timone, il polso, il sonno, la tempesta, il rifiuto, il ritorno.
+- **Meccanica nuova: il respiro** (tieni premuto = aria dentro, lascia = aria fuori), con ritmo che si adatta a chi gioca; nelle prove un tasto «respira».
+- **Minigiochi:** persone di fiducia da toccare, venti da trascinare nell'otre (Zefiro no), nodo da tenere premuto, vela da gonfiare respirando, timone visto dall'alto con stanchezza e tasto RIPOSA (art. 24), polso contato toccando a ogni battito, ritmo del cuore che dorme, nave da tenere dritta nella tempesta, venti da calmare espirando piano fino a Itaca (art. 13).
+- **Tre prove platform sul mare:** il porto, gli scogli, la tempesta (zattere, raffiche, ondate, gabbiani, meduse, otri-molla, reti, lanterne, lampi, pioggia, freddo).
+- Scheda completa: `documentazione/livelli/02-mare-dei-venti-ulisse.md`, sezione 11.
+
+### Collaudo automatico
+`python3 strumenti/collaudo.py` gioca i livelli da solo, fotografa, misura 26 voci e scrive la pagella «livello 2 contro livello 1» in `collaudo/rapporto.md` (dettagli in `documentazione/sviluppo.md`). Correzioni al livello 1 trovate dal collaudo: carta «Neuroni e riflessi» che usciva dallo schermo, numeri del filo della storia a 10 px, avviso iniziale troppo piccolo.
+
 ### Gioco (livello 1, versione 7)
 - 9 capitoli. Ognuno alterna: **capitolo** (due righe della storia + domanda di ragionamento con aiuto), **prova**, **schema** animato del corpo, **domanda**, **carta** dell'album.
 - **Tre prove platform** (stile Super Mario), graduali: *il bosco* (facile, 5 cuori), *la scogliera* (media, 4 cuori), *la notte dei fuochi* (più difficile, con aiuti). Si può perdere e si riprova la prova.
@@ -82,12 +95,14 @@ Martedì sera esce la nuova versione → a casa si prova sul telefono e si diseg
 
 ### Git
 - Commit in italiano; in coda ai messaggi le righe di attribuzione richieste dall'ambiente.
-- Pubblicazione: `git push origin main` (GitHub Pages si aggiorna da solo). Dopo modifiche al gioco, alzare `VERSIONE` in `sw.js` (ora `respira-v10`).
+- Pubblicazione: `git push origin main` (GitHub Pages si aggiorna da solo). Dopo modifiche al gioco, alzare `VERSIONE` in `sw.js` (ora `respira-v11`).
 
 ## 5. Come lavorare (comandi)
 
 ```sh
 sh strumenti/prepara_ambiente.sh          # una volta: collega i percorsi usati dagli script
+python3 strumenti/collaudo.py              # gioca e misura i livelli 1 e 2 (~20 min, più gli altri schermi); rapporto in collaudo/
+python3 strumenti/collaudo.py 2 --rapido   # solo il livello 2, solo il telefono principale (~10 min)
 python3 strumenti/test_livello1.py         # gioca tutto il livello 1 da solo (~10 min); foto in /tmp/foto_test
 python3 strumenti/test_avventure.py        # prova le tre prove platform
 python3 strumenti/test_mobile.py           # schermate su 667x375, 844x390, 375x667
@@ -101,4 +116,4 @@ Servono Python 3 con Playwright e Google Chrome in `/usr/bin/google-chrome`.
 - **Testi DUDU** nel PDF: confronto parola per parola con il sito del Senato consigliato prima della distribuzione.
 - **Caratteri dei PDF**: generati con Lora e un carattere senza grazie di sistema (EB Garamond e Public Sans non scaricabili nell'ambiente); per i caratteri esatti esportare dagli artifact.
 - **Roadmap disciplinare**: bozza da rivedere con un docente di scienze.
-- **Livelli 2-7**: progettati sulla carta, da realizzare; proseguire con prove platform graduali e controllo del corpo/emozioni sempre più ricco.
+- **Livelli 3-7**: progettati sulla carta, da realizzare (il livello 2 è fatto); proseguire con prove platform graduali e controllo del corpo/emozioni sempre più ricco.
