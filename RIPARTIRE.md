@@ -44,6 +44,9 @@ Sulla schermata iniziale, dopo «Gioca», si sceglie l'isola: **livello 1** (Hay
 - **Tre prove platform sul mare:** il porto, gli scogli, la tempesta (zattere, raffiche, ondate, gabbiani, meduse, otri-molla, reti, lanterne, lampi, pioggia, freddo).
 - Scheda completa: `documentazione/livelli/02-mare-dei-venti-ulisse.md`, sezione 11.
 
+### Piano per la svolta (14 dicembre 2026)
+Indagine su grafica, gioco, testing, portabilità, innovazione e divertimento, con piano in 7 passi: `documentazione/piano-svolta.md`.
+
 ### Collaudo automatico
 `python3 strumenti/collaudo.py` gioca i livelli da solo, fotografa, misura 26 voci e scrive la pagella «livello 2 contro livello 1» in `collaudo/rapporto.md` (dettagli in `documentazione/sviluppo.md`). Correzioni al livello 1 trovate dal collaudo: carta «Neuroni e riflessi» che usciva dallo schermo, numeri del filo della storia a 10 px, avviso iniziale troppo piccolo.
 
