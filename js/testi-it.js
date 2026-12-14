@@ -50,7 +50,15 @@ window.TESTI = {
     scegliFoto: "Scegli le foto",
     togliFoto: "Togli",
     disegnoNota: "Fotografa i fogli dall'alto, con buona luce. Più fogli? Sceglili da sinistra a destra. Le foto restano su questo telefono.",
-    preparo: "Preparo il disegno…"
+    preparo: "Preparo il disegno…",
+    codice: "Codice di salvataggio",
+    copiaCodice: "Copia il mio codice",
+    usaCodice: "Usa un codice",
+    codiceNota: "Serve per continuare su un altro telefono o nell'app installata. Contiene solo i progressi del gioco.",
+    copiato: "Copiato! Incollalo dove vuoi continuare.",
+    incolla: "Incolla qui il codice, poi tocca di nuovo «Usa un codice».",
+    codiceOk: "Fatto! Il gioco riparte da dove eri.",
+    codiceNo: "Questo codice non funziona. Controlla di averlo copiato tutto."
   },
 
   quaderno: {

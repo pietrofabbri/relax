@@ -749,6 +749,9 @@ body.movimento-ridotto .bottone.grande-gioca, body.movimento-ridotto .giro-icone
   background: radial-gradient(ellipse at 50% 45%, #f6ecd4, #e2cfa6);
 }
 body.stile-inchiostro #velo-carta { display: block; }
+body:not(.stile-inchiostro) #vignetta { display: none; }
+#vignetta { position: fixed; inset: 0; pointer-events: none; opacity: 0.35;
+  background: radial-gradient(ellipse at 50% 55%, rgba(10,8,20,0) 45%, rgba(10,8,20,1) 130%); }
 body.stile-inchiostro #mondo { filter: grayscale(1) brightness(1.4) contrast(1.05); }
 .dl-aiuto { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 12px; border-radius: 12px; background: #fff3c4; color: #2b2622; font: 700 0.85em/1.25 var(--gioco); }
 .dl-aiuto .icona { width: 28px; height: 28px; flex: none; }
@@ -892,3 +895,5 @@ body.in-prova #battito, body.in-prova #barra, body.in-prova #inventario { displa
 .isola-livello.fatto .il-stato { color: #ffe27a; font-style: normal; font-weight: bold; }
 @keyframes isola-galleggia { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 body.movimento-ridotto .isola-livello { animation: none; }
+
+.codice-salvataggio { width: 100%; font: 12px/1.3 monospace; border-radius: 10px; padding: 6px; margin-top: 6px; word-break: break-all; }

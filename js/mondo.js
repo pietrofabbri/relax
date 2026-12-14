@@ -17,6 +17,13 @@
    *    così l'occhio va subito a ciò che conta.
    */
   var canvas, ctx, dpr = 1, scala = 1, vw = 1000;
+  /*
+   * Qualità automatica: se il telefono fatica (meno di 40 fotogrammi al secondo), si disegna a una risoluzione
+   * più bassa e con meno particelle; se torna fluido, si risale. Così il gioco resta giocabile sui telefoni economici.
+   */
+  var qualita = 1, misuraQ = { t: 0, n: 0, buoni: 0 };
+  try { qualita = Math.max(0.4, Math.min(1, parseFloat(localStorage.getItem("respira.qualita")) || 1)); } catch (e) { /* niente */ }
+  var velo = null, veloChiave = "";
   var cw = null, telaColore = null, cc = null;
   var inchiostro = false, contorno = false;
   var buio = null, bctx = null, carta = null;
@@ -61,7 +68,8 @@
       });
       particelle[particelle.length - 1].max = particelle[particelle.length - 1].vita;
     }
-    if (particelle.length > 500) particelle.splice(0, particelle.length - 500);
+    var maxP = Math.round(500 * (0.4 + 0.6 * qualita));
+    if (particelle.length > maxP) particelle.splice(0, particelle.length - maxP);
   }
 
   function aggiornaParticelle(dt) {
@@ -120,13 +128,15 @@
   /* ---------- disegno ---------- */
 
   function ridimensiona() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 2) * qualita;
+    veloChiave = "";
     canvas.width = Math.round(window.innerWidth * dpr);
     canvas.height = Math.round(window.innerHeight * dpr);
     scala = canvas.height / ALTEZZA;
     vw = canvas.width / scala;
-    buio.width = canvas.width;
-    buio.height = canvas.height;
+    /* il buio è morbido: basta disegnarlo a un quarto della risoluzione */
+    buio.width = Math.ceil(canvas.width / 4);
+    buio.height = Math.ceil(canvas.height / 4);
     telaColore.width = canvas.width;
     telaColore.height = canvas.height;
     var ruota = document.getElementById("ruota");
@@ -155,7 +165,11 @@
     c.setTransform(scala * z, 0, 0, scala * z, ox, oy);
   }
 
+  var tempi = null;   /* per il collaudo: Mondo.tempi(true) misura quanto costa ogni parte del disegno */
+  function segna(nome, t0) { if (tempi) { var t = performance.now(); tempi[nome] = (tempi[nome] || 0) + t - t0; return t; } return 0; }
+
   function disegna() {
+    var t0 = tempi ? performance.now() : 0;
     var p = A.tavolozza(ora.valore);
     var W = canvas.width, H = canvas.height;
     var F = window.Fondale;
@@ -178,6 +192,7 @@
     if (!F.sostituisce("giungla") && scena.sfondo !== "mare") A.giungla(ctx, p, camera.x, vw, tempo);
     if (scena.disegnaLontano) scena.disegnaLontano(ctx, p, tempo, camera.x, vw);
 
+    t0 = segna("lontano", t0);
     /* mondo vicino */
     trasforma(ctx, true);
     if (scena.sfondo === "mare") { if (scena.disegnaFondo) scena.disegnaFondo(ctx, p, tempo, camera.x, vw); }
@@ -186,22 +201,26 @@
     if (attivita && attivita.disegnaMondo) attivita.disegnaMondo(ctx, p, tempo);
     if (scena.disegnaDavanti) scena.disegnaDavanti(ctx, p, tempo, camera.x, vw);
 
+    t0 = segna("vicino", t0);
     /* primo piano */
     trasforma(ctx, false, 1.4);
     if (scena.sfondo !== "mare") A.primoPiano(ctx, p, camera.x, vw, tempo, scena.larghezza);
     contorno = false;
 
+    t0 = segna("primoPiano", t0);
     /* buio con le fonti di luce */
     var forzaBuio = Math.min(0.88, p.notte * 0.82 + (scena.buio ? scena.buio() : 0));
     var luci = scena.luci ? scena.luci() : [];
     if (forzaBuio > 0.02) {
       bctx.setTransform(1, 0, 0, 1, 0, 0);
       bctx.globalCompositeOperation = "source-over";
-      bctx.clearRect(0, 0, W, H);
+      bctx.clearRect(0, 0, buio.width, buio.height);
       bctx.fillStyle = "rgba(4,6,18," + forzaBuio.toFixed(3) + ")";
-      bctx.fillRect(0, 0, W, H);
+      bctx.fillRect(0, 0, buio.width, buio.height);
       bctx.globalCompositeOperation = "destination-out";
       trasforma(bctx, true);
+      var mb = bctx.getTransform();
+      bctx.setTransform(mb.a / 4, 0, 0, mb.d / 4, mb.e / 4, mb.f / 4);
       luci.forEach(function (l) {
         var trem = 1 + Math.sin(tempo * 11 + l.x) * 0.04 + Math.sin(tempo * 17) * 0.03;
         var g = bctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * trem);
@@ -212,18 +231,37 @@
         bctx.fillRect(l.x - l.r * 1.1, l.y - l.r * 1.1, l.r * 2.2, l.r * 2.2);
       });
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(buio, 0, 0);
+      ctx.drawImage(buio, 0, 0, W, H);
     }
 
-    /* grana della carta e vignetta */
+    /* grana della carta e vignetta: preparate una volta (per dimensione e livello di agitazione), poi copiate */
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalAlpha = inchiostro ? 0.9 : 0.5;
-    ctx.fillStyle = ctx.createPattern(carta, "repeat");
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalAlpha = 1;
-    var agit = window.Battito.agitazione();
-    A.vignetta(ctx, W, H, 0.35 + agit * 0.4);
+    var agit = Math.round(window.Battito.agitazione() * 5) / 5;
+    if (inchiostro) {
+      /* nello stile a inchiostro la carta e la vignetta sono strati fissi sopra la tela (CSS): costano quasi nulla */
+      if (veloChiave !== "css:" + agit) {
+        veloChiave = "css:" + agit;
+        var vd = document.getElementById("velo-carta");
+        if (vd && !vd.dataset.grana) { vd.style.backgroundImage = "url(" + carta.toDataURL() + "), radial-gradient(ellipse at 50% 45%, #f6ecd4, #e2cfa6)"; vd.dataset.grana = "1"; }
+        var vg = document.getElementById("vignetta");
+        if (vg) vg.style.opacity = (0.35 + agit * 0.4).toFixed(2);
+      }
+    }
+    var chiave = W + "x" + H + ":" + agit + ":" + inchiostro;
+    if (!inchiostro && chiave !== veloChiave) {
+      velo = velo || document.createElement("canvas");
+      velo.width = W; velo.height = H;
+      var vc = velo.getContext("2d");
+      vc.globalAlpha = inchiostro ? 0.9 : 0.5;
+      vc.fillStyle = vc.createPattern(carta, "repeat");
+      vc.fillRect(0, 0, W, H);
+      vc.globalAlpha = 1;
+      A.vignetta(vc, W, H, 0.35 + agit * 0.4);
+      veloChiave = chiave;
+    }
+    if (!inchiostro) ctx.drawImage(velo, 0, 0);
 
+    t0 = segna("buioVelo", t0);
     /* ===== tela del COLORE ===== */
     ctx = cc;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -295,6 +333,8 @@
       attivita.disegnaSchermo(ctx, vw, ALTEZZA, p, tempo);
     }
     disegnaSipario();
+    segna("colore", t0);
+    if (tempi) tempi.frame = (tempi.frame || 0) + 1;
   }
 
   /*
@@ -440,7 +480,24 @@
     }
   }
 
+  function regolaQualita(dt) {
+    misuraQ.t += dt; misuraQ.n++;
+    if (misuraQ.t < 2) return;
+    var fps = misuraQ.n / misuraQ.t;
+    misuraQ.t = 0; misuraQ.n = 0;
+    var prima = qualita;
+    if (fps < 40 && qualita > 0.4) qualita = Math.max(0.4, qualita - (fps < 25 ? 0.3 : 0.15));
+    else if (fps > 56) { misuraQ.buoni++; if (misuraQ.buoni >= 3 && qualita < 1) { qualita = Math.min(1, qualita + 0.1); misuraQ.buoni = 0; } }
+    else misuraQ.buoni = 0;
+    if (qualita !== prima) {
+      ridimensiona();
+      try { localStorage.setItem("respira.qualita", qualita.toFixed(2)); } catch (e) { /* niente */ }
+    }
+  }
+
   function ciclo(adesso) {
+    var dtReale = (adesso - (ultimo || adesso)) / 1000;
+    if (dtReale > 0 && dtReale < 1) regolaQualita(dtReale);
     var dtVero = Math.min(0.05, (adesso - (ultimo || adesso)) / 1000);
     ultimo = adesso;
     aggiornaEffetti(dtVero);
@@ -556,6 +613,8 @@
     inchiostro: function () { return inchiostro; },
     emetti: emetti,
     quanteParticelle: function () { return particelle.length; },
+    qualita: function () { return qualita; },
+    tempi: function (avvia) { if (avvia) tempi = {}; return tempi; },
     /* per il collaudo: tocca il paesaggio in un punto del mondo, senza passare dall'attività */
     sonda: function (wx, wy) { if (scena && scena.tocca) scena.tocca(wx, wy); },
 

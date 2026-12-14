@@ -30,6 +30,21 @@
   };
 
   var DB = "respira", NEGOZIO = "fondali";
+  /* il fondale già ridimensionato all'altezza in pixel dello schermo: copiarlo costa poco */
+  var cacheScala = { src: null, alt: 0, tela: null };
+  function scalata(img, h, ctx) {
+    var t = ctx.getTransform ? ctx.getTransform() : { d: 1 };
+    var alt = Math.max(1, Math.round(h * t.d));
+    if (alt >= img.height) return img;
+    if (cacheScala.src !== img || cacheScala.alt !== alt || cacheScala.v !== img._v) {
+      var c = cacheScala.tela || document.createElement("canvas");
+      c.height = alt; c.width = Math.max(1, Math.round(img.width * alt / img.height));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      cacheScala = { src: img, alt: alt, tela: c, v: img._v };
+    }
+    return cacheScala.tela;
+  }
+
   var stato = { img: null, cfg: null, chiave: null, cache: null, oraCache: -9, origine: null };
 
   /* ---------- archivio sul telefono (IndexedDB), con try/catch ovunque ---------- */
@@ -187,6 +202,7 @@
       g.fillStyle = "rgba(14,20,52," + (p.notte * 0.5).toFixed(3) + ")";
       g.fillRect(0, 0, c.width, c.height);
     }
+    c._v = (c._v || 0) + 1;
     stato.cache = c;
     stato.oraCache = ora;
     return c;
@@ -221,13 +237,15 @@
       /* striscia lunga quanto il livello (o di più): si allarga esattamente al livello e scorre con il mondo,
          così ciò che è disegnato a metà striscia sta a metà livello (vedi la guida da stampare) */
       if (w > larghezza) { h = h * larghezza / w; w = larghezza; alto = basso - h; }
-      var img = tinta(p, ora);
+      var img = scalata(tinta(p, ora), h, ctx);
       if (w >= vw * 1.05) {
         /* fondale lungo (più fogli affiancati): scorre in modo che all'inizio del livello
            si veda il bordo sinistro e alla fine quello destro */
         var corsa = Math.max(1, larghezza - vw);
         var x = -(w - vw) * Math.max(0, Math.min(1, camX / corsa));
-        ctx.drawImage(img, x, alto, w, h);
+        /* si copia solo il pezzo che si vede: molto più leggero sui telefoni */
+        var k = img.width / w, sx = Math.max(0, -x * k), sw = Math.min(img.width - sx, (vw + 2) * k);
+        if (sw > 0) ctx.drawImage(img, sx, 0, sw, img.height, x + sx / k, alto, sw / k, h);
       } else {
         /* fondale corto (un foglio solo): si ripete a specchio, così i bordi combaciano sempre */
         var inizio = -((camX * 0.25) % (2 * w));

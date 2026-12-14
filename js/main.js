@@ -59,7 +59,21 @@
   ];
   var livelloAttivo = 1;
 
+  /* lo schermo resta acceso mentre si gioca (si legge, si respira senza toccare) */
+  var luce = null;
+  function schermoAcceso() {
+    try {
+      if (!navigator.wakeLock || luce) return;
+      navigator.wakeLock.request("screen").then(function (l) {
+        luce = l;
+        l.addEventListener("release", function () { luce = null; });
+      }, function () { /* non disponibile */ });
+    } catch (e) { /* niente */ }
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && !suTitolo) schermoAcceso(); });
+
   function avviaLivello(n) {
+    schermoAcceso();
     var L = window["Livello" + n];
     if (!L) return;
     document.getElementById("pannello").classList.remove("titolo");
@@ -169,6 +183,34 @@
       riquadro.appendChild(nota);
       riquadro.appendChild(file);
       el.testo.appendChild(riquadro);
+
+      /* codice di salvataggio */
+      var rc = document.createElement("div");
+      rc.className = "riquadro-disegno";
+      rc.appendChild(P.paragrafo(I.codice, "titoletto"));
+      var area = document.createElement("textarea");
+      area.className = "codice-salvataggio nascosto";
+      area.rows = 2;
+      area.setAttribute("aria-label", I.codice);
+      var rb = document.createElement("div");
+      rb.className = "riga-bottoni";
+      rb.appendChild(P.bottone(I.copiaCodice, "secondario", function () {
+        area.value = window.Salvataggio.esporta();
+        area.readOnly = true;
+        area.classList.remove("nascosto");
+        area.select();
+        try { navigator.clipboard.writeText(area.value).then(function () { nc.textContent = I.copiato; }, function () {}); } catch (e) { /* niente */ }
+      }));
+      rb.appendChild(P.bottone(I.usaCodice, "secondario", function () {
+        if (area.classList.contains("nascosto") || area.readOnly) { area.value = ""; area.readOnly = false; area.classList.remove("nascosto"); area.focus(); nc.textContent = I.incolla; return; }
+        if (window.Salvataggio.importa(area.value)) { nc.textContent = I.codiceOk; setTimeout(function () { location.reload(); }, 900); }
+        else nc.textContent = I.codiceNo;
+      }));
+      var nc = P.paragrafo(I.codiceNota, "piccolo");
+      rc.appendChild(rb);
+      rc.appendChild(area);
+      rc.appendChild(nc);
+      el.testo.appendChild(rc);
 
       var b = P.bottone(G.chiudi, "principale", function () { P.chiudi(); r(); });
       el.azioni.appendChild(b);

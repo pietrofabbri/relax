@@ -804,7 +804,7 @@ async def prestazioni(browser, n, rallenta=4):
             await pg.keyboard.down("ArrowRight")
         else:
             await pg.evaluate("([n, t]) => { Pannello.chiudi(); const p = Salvataggio.progressi('livello' + n); p.tappa = t; window['Livello' + n].carica(); 0 }", [n, t])
-        await pg.wait_for_timeout(1500)
+        await pg.wait_for_timeout(5000)   # il tempo di adattare la qualità (un giocatore vero passa prima dai capitoli)
         f0 = await pg.evaluate("Metriche.campioni.length")
         await pg.wait_for_timeout(6000)
         camp = await pg.evaluate("Metriche.campioni")

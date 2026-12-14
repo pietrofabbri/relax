@@ -47,6 +47,23 @@
     },
     salvaProgressi: salva,
     azzera: function () { stato.progressi = {}; salva(); },
+    /* codice di salvataggio: i soli progressi del gioco (nessun dato personale), per passare
+       da Safari all'app installata o da un telefono all'altro */
+    esporta: function () {
+      var dati = JSON.stringify({ v: 1, progressi: stato.progressi, quaderno: stato.quaderno || null });
+      return "RESPIRA-" + btoa(unescape(encodeURIComponent(dati)));
+    },
+    importa: function (codice) {
+      try {
+        var testo = String(codice || "").trim().replace(/^RESPIRA-/, "");
+        var dati = JSON.parse(decodeURIComponent(escape(atob(testo))));
+        if (!dati || typeof dati.progressi !== "object") return false;
+        stato.progressi = dati.progressi;
+        if (dati.quaderno) stato.quaderno = dati.quaderno;
+        salva();
+        return true;
+      } catch (e) { return false; }
+    },
     applica: applica
   };
 })();
