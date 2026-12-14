@@ -122,7 +122,7 @@ window.TESTI = {
     intro: {
       porto: "C'è un tasto nuovo, *respira*.\nTienilo premuto quando sei agitato.",
       scogli: "Salta le *ondate*.\nSulle meduse non si salta.",
-      tempesta: "Se i *lampi* ti spaventano, *respira*.\nFa freddo, stai vicino alle lanterne.",
+      tempesta: "Hai paura dei *lampi*? *Respira*.\nStai vicino alle lanterne.",
       bosco: "Trova i *3 pezzi di carta*!",
       scogliera: "Se ti colpiscono ti agiti.\nFermati e *respira*.",
       notte: "Di notte fa freddo.\nResta vicino ai *fuochi*."
