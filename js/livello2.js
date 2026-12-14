@@ -397,11 +397,12 @@
    * o: { respiri, calibra, obiettivo, durante(dt, fase, frazione), respiro(qualita, dentro, fuori) -> true per finire }
    */
   function respira(o) {
-    var st = { fase: "pronto", t: 0, dentro: 0, n: 0, misure: [], fermo: 0 };
+    var st = { fase: "pronto", t: 0, dentro: 0, n: 0, misure: [], fermo: 0, silenzio: 0, forte: 0, mic: false };
+    var SF = window.Soffio;
     var meta = progressi.ritmo || { dentro: 2.4, fuori: 3.6 };
     var calibra = o.calibra === undefined ? (progressi.ritmo ? 0 : 2) : o.calibra;
     mondo.respiro = st;
-    Did.obiettivo(o.obiettivo || OB.respira);
+    Did.obiettivo(o.obiettivo || (SF && SF.attivo() ? OB.respiraMic : OB.respira));
     return attivita({
       gesto: "respiro",
       giu: function () {
@@ -418,6 +419,23 @@
       },
       aggiorna: function (dt) {
         st.t += dt;
+        /* con il microfono: il soffio vero decide quando l'aria esce */
+        if (SF && SF.attivo()) {
+          if (SF.soffia()) {
+            if (st.fase !== "fuori" || !st.mic) {
+              st.dentro = st.fase === "dentro" ? st.t : Math.min(5, Math.max(0.8, st.t));
+              st.fase = "fuori"; st.t = 0; st.mic = true; st.silenzio = 0; st.forte = 0;
+            }
+            st.silenzio = 0;
+            if (SF.troppoForte()) {
+              st.forte += dt;
+              if (st.forte > 0.5 && !st.avvisoForte) { st.avvisoForte = true; M.scritta(D.piuPiano, ulisse.x, SUOLO - 420, { dim: 50, colore: "#ffe08a", vita: 1.4 }); }
+            }
+          } else if (st.fase === "fuori" && st.mic) {
+            st.silenzio += dt;
+            if (st.silenzio > 0.45) { st.t -= st.silenzio; valuta(this); st.t = st.silenzio; return; }
+          }
+        }
         if (st.fase === "dentro" && st.t > 5) {
           /* mai trattenere a lungo */
           M.scritta(D.lascia, ulisse.x, SUOLO - 420, { dim: 52, colore: "#ffe08a", vita: 1.8 });
@@ -462,17 +480,30 @@
         ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 5; ctx.stroke();
         ctx.fillStyle = "#1d1815"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.font = "900 34px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
-        var scritta = st.fase === "dentro" ? (calibrato && st.t >= meta.dentro ? "LASCIA" : "DENTRO") : st.fase === "fuori" ? "FUORI…" : "TIENI";
+        var conMic = SF && SF.attivo();
+        var scritta = st.fase === "dentro" ? (calibrato && st.t >= meta.dentro ? (conMic ? "SOFFIA" : "LASCIA") : "ANNUSA") : st.fase === "fuori" ? "PIANO…" : (conMic ? "SOFFIA" : "TIENI");
         ctx.fillText(scritta, cx, cy);
         ctx.font = "800 26px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
         ctx.fillStyle = "#fff";
         ctx.fillText((Math.min(st.n, o.respiri)) + " / " + o.respiri, cx, cy - max - 44);
+        if (conMic) {
+          /* quanto si sta soffiando: verde = leggero (giusto), giallo = forte */
+          var iv = SF.intensita();
+          ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(cx - max - 70, cy - 120, 26, 240);
+          ctx.fillStyle = iv > 1 ? "#ffd27a" : "#7ff0b0";
+          ctx.fillRect(cx - max - 70, cy + 120 - 240 * Math.min(1, iv / 1.5), 26, 240 * Math.min(1, iv / 1.5));
+          ctx.font = "800 22px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
+          ctx.fillStyle = "#fff";
+          ctx.fillText("🎤", cx - max - 57, cy - 140);
+        }
         ctx.restore();
       }
     });
 
     function valuta(att) {
       var fuori = st.t, dentro = st.dentro, q;
+      var troppoForte = st.mic && st.forte > fuori * 0.35;
+      st.mic = false; st.avvisoForte = false;
       st.n++;
       Mt("respiro-completo");
       if (st.n <= calibra) {
@@ -486,7 +517,7 @@
           window.Salvataggio.salvaProgressi();
           Did.mostra(D.oraPiano, { tocca: false, durata: 2.4 });
         }
-      } else if (fuori >= meta.fuori * 0.8 && fuori > dentro * 1.1 && !st.forzato) q = "lento";
+      } else if (fuori >= meta.fuori * 0.8 && fuori > dentro * 1.1 && !st.forzato && !troppoForte) q = "lento";
       else if (fuori > dentro && !st.forzato) q = "bene";
       else q = "veloce";
       st.forzato = false;
@@ -494,6 +525,65 @@
       var basta = o.respiro(q, dentro, fuori);
       if (basta || (st.n >= o.respiri && !o.continua)) { st.finito = true; mondo.respiro = null; Did.obiettivo(null); att.fine(); }
     }
+  }
+
+  /*
+   * Il microfono, se il ragazzo lo vuole: si chiede una volta (con una frase chiara), poi si misura
+   * il silenzio della stanza e un soffio leggero di prova. Se dice di no, o il telefono non può, si usa il dito.
+   */
+  function preparaSoffio() {
+    var SF = window.Soffio, imp = window.Salvataggio.impostazioni();
+    if (!SF || !SF.disponibile() || imp.microfono === false) return Promise.resolve(false);
+    var chiedi = imp.microfono === true ? Promise.resolve(true) : new Promise(function (r) {
+      P.apri(D.micTitolo);
+      var el = P.elementi();
+      D.micTesto.split("\n").forEach(function (riga) { el.testo.appendChild(P.paragrafo(riga, "centrato")); });
+      el.azioni.appendChild(P.bottone(D.micNo, "secondario", function () { P.chiudi(); window.Salvataggio.imposta("microfono", false); r(false); }));
+      el.azioni.appendChild(P.bottone(D.micSi, "principale", function () { P.chiudi(); r(true); }));
+    });
+    return chiedi.then(function (si) {
+      if (!si) return false;
+      return SF.accendi().then(function (ok) {
+        if (!ok) { window.Salvataggio.imposta("microfono", false); return Did.mostra(D.micNegato, { tocca: false, durata: 2.4 }).then(function () { return false; }); }
+        window.Salvataggio.imposta("microfono", true);
+        Mt("microfono");
+        return calibraSoffio();
+      });
+    });
+  }
+
+  function calibraSoffio() {
+    var fase = "silenzio";
+    var finito = false;
+    var lavoro = window.Soffio.calibra(function (f) { fase = f; });
+    var schermo = {
+      nome: "calibra",
+      disegnaSchermo: function (ctx, vw, h, p, tempo) {
+        ctx.save();
+        ctx.fillStyle = "rgba(10,16,30,0.6)"; ctx.fillRect(0, 0, vw, h);
+        ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = "900 54px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
+        ctx.fillText(fase === "silenzio" ? D.micSilenzio : fase === "soffia" ? D.micProva : D.micPronto, vw / 2, h / 2 - 80);
+        var iv = window.Soffio.intensita();
+        ctx.fillStyle = "rgba(255,255,255,0.2)"; ctx.fillRect(vw / 2 - 300, h / 2 + 20, 600, 40);
+        ctx.fillStyle = fase === "soffia" ? "#7ff0b0" : "#9cd8ff"; ctx.fillRect(vw / 2 - 300, h / 2 + 20, 600 * Math.min(1, iv), 40);
+        if (fase === "soffia") {
+          /* una candela lontana che si piega con il soffio */
+          var piega = Math.min(1, iv) * 0.9;
+          ctx.save(); ctx.translate(vw / 2, h / 2 + 230);
+          ctx.fillStyle = "#f4ecd8"; ctx.fillRect(-18, 0, 36, 110);
+          ctx.rotate(piega); ctx.fillStyle = "#ffb347";
+          ctx.beginPath(); ctx.ellipse(0, -30, 16, 34 - piega * 10, 0, 0, 7); ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+    };
+    attivita(schermo);
+    lavoro.then(function () { finito = true; if (schermo.fine) schermo.fine(); });
+    return lavoro.then(function (r) {
+      return Did.mostra(r.buona ? D.micOk : D.micDebole, { tocca: false, durata: 2 }).then(function () { return true; });
+    });
   }
 
   /* ================= PROVE PLATFORM ================= */
@@ -760,6 +850,8 @@
     M.camera.segui = ulisse;
     return Did.mostra(D.lettura, { icona: "vento" }).then(function () {
       return Did.mostra(D.mai, { tocca: false, durata: 2.4 });
+    }).then(function () {
+      return preparaSoffio();
     }).then(function () {
       if (!progressi.ritmo) Did.mostra(D.comeSempre, { tocca: false, durata: 2.4 });
       var buoni = 0;
@@ -1313,7 +1405,7 @@
     nave.x = Math.max(nave.x, 2700);
     mondo.tempesta = 0.4; mondo.itaca = 0.15;
     ulisse.cuoreMeta = 112;
-    return pagina("freno").then(function () {
+    return pagina("freno").then(preparaSoffio).then(function () {
       return Did.mostra(D.altraStrada, { tocca: false, durata: 2.2 });
     }).then(function () {
       var cx = M.camera.x, vw = M.vista();

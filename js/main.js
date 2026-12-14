@@ -139,6 +139,7 @@
         ["voce", I.voce, !window.Voce.disponibile],
         ["suoni", I.suoni],
         ["vibrazione", I.vibrazione, !navigator.vibrate],
+        ["microfono", I.microfono, !(window.Soffio && window.Soffio.disponibile())],
         ["movimentoRidotto", I.movimentoRidotto],
         ["mondoAColori", I.mondoAColori]
       ].forEach(function (op) {

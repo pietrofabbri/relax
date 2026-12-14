@@ -9,6 +9,7 @@ var FILE = [
   "js/impostazioni.js",
   "js/voce.js",
   "js/suoni.js",
+  "js/soffio.js",
   "js/battito.js",
   "js/pannello.js",
   "js/icone.js",

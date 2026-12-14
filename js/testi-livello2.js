@@ -123,6 +123,7 @@ window.TESTI.livello2 = {
     venti: "Venti nell'otre. Zefiro no!",
     lega: "Tieni premuto sul nodo",
     respira: "Tieni: aria dentro. Lascia: fuori",
+    respiraMic: "Annusa, poi soffia piano",
     timone: "Trascina. Stanco? RIPOSA",
     polso: "Tocca a ogni battito",
     ritmo: "Tocca quando il cerchio arriva",
@@ -143,10 +144,10 @@ window.TESTI.livello2 = {
     aNave: "L'otre va sulla nave.",
     corri: "Presto, alla nave!",
     lettura: "Vento come respiro:\nidea del gioco, non del libro.",
-    comeSempre: "Prima respira come sempre.",
+    comeSempre: "Annusa un fiore, poi spegni una candela.",
     oraPiano: "Segui il cerchio. Fuori piano.",
     lascia: "Lascia andare l'aria!",
-    mai: "Mai trattenere il fiato a lungo.",
+    mai: "Mai trattenere il fiato a lungo.\nLento e leggero, non più forte del solito.",
     lento: "LENTO!", bene: "BENE!", veloce: "VELOCE…",
     salpati: "Mare aperto!",
     giorno: "Giorno", riposa: "RIPOSA", euriloco: "Euriloco guida un po'.",
@@ -179,7 +180,15 @@ window.TESTI.livello2 = {
     calmaVento: "Fuori piano: un vento si calma.",
     calmato: "VENTO CALMO!", scappato: "TROPPO VELOCE!",
     casa: "ITACA!", arrivati: "A casa, finalmente.",
-    tocca: "Tocca!"
+    tocca: "Tocca!",
+    micTitolo: "Respirare davvero?",
+    micTesto: "Il telefono può sentire il tuo soffio leggero.\nNon registra niente e non manda niente.\nSe preferisci, usi il dito.",
+    micSi: "Sì, col soffio", micNo: "No, col dito",
+    micNegato: "Niente microfono: usiamo il dito.",
+    micSilenzio: "Silenzio…", micProva: "Soffia piano: spegni una candela lontana", micPronto: "Pronto!",
+    micOk: "Ti sento! Soffia piano, a lungo.", micDebole: "Ti sento poco: avvicinati un po'.",
+    piuPiano: "PIÙ PIANO!",
+    leggero: "Lento e leggero: non più forte del solito."
   },
 
   /* spiegazioni a schede (con domanda che fa ragionare) */

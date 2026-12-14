@@ -43,6 +43,7 @@ window.TESTI = {
     testoGrande: "Testo grande",
     voce: "Lettura ad alta voce",
     vibrazione: "Vibrazione col battito",
+    microfono: "Soffio col microfono (non registra niente)",
     suoni: "Suoni",
     movimentoRidotto: "Meno movimento",
     mondoAColori: "Mondo a colori (invece che a inchiostro)",

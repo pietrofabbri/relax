@@ -13,6 +13,20 @@
 
   var M = window.Mondo, A = window.Arte, S = window.Spettacolo;
   var SUOLO = 790;
+  /* si respira con il tasto oppure soffiando piano nel microfono (se il ragazzo l'ha scelto) */
+  var soffioPrima = false;
+  function respiraOra() {
+    var sf = window.Soffio && window.Soffio.soffia();
+    if (sf && !soffioPrima && st && st.corpo.indexOf("respiro") >= 0) { Mt("respira-soffio"); st.respiro.t = 0; }
+    if (!sf && soffioPrima && st && st.respiro.t > 1.2 && !tasti.respira) premioRespiro();
+    soffioPrima = sf;
+    return tasti.respira || sf;
+  }
+  function premioRespiro() {
+    /* un'espirazione lunga: premio piccolo, il cuore rallenta */
+    S.premio(10, st.p.x, st.p.y - 300, window.TESTI.avventura.respiroBuono, { colore: "#9cf0ff", dim: 44, scintille: 10 });
+    M.onda(st.p.x, st.p.y - 140, { r: 200, colore: [160, 230, 255], vita: 0.8 });
+  }
   function eroe() { return window.EroeAvventura || window.Livello1Hayy; }
   function Mt(n) { if (window.Metriche) window.Metriche.azione(n); }
   var G = 3000, VMAX = 470, ACC = 3200, FRENO = 3800, SALTO = 1220, SALTO2 = 1080, MOLLA = 1800;
@@ -76,11 +90,7 @@
   }
   function rilasciato(k) {
     if (k === "salta" && st && st.p.vy < -380) st.p.vy *= 0.5;   /* salto corto se si lascia presto */
-    if (k === "respira" && st && st.respiro.t > 1.2) {
-      /* un'espirazione lunga: premio piccolo, il cuore rallenta */
-      S.premio(10, st.p.x, st.p.y - 300, window.TESTI.avventura.respiroBuono, { colore: "#9cf0ff", dim: 44, scintille: 10 });
-      M.onda(st.p.x, st.p.y - 140, { r: 200, colore: [160, 230, 255], vita: 0.8 });
-    }
+    if (k === "respira" && st && st.respiro.t > 1.2) premioRespiro();
   }
 
   /* ---------- costruzione della prova ---------- */
@@ -370,7 +380,7 @@
 
     if (!st.fermo) {
       /* corsa */
-      var respira = tasti.respira && st.corpo.indexOf("respiro") >= 0 && p.aTerra;
+      var respira = respiraOra() && st.corpo.indexOf("respiro") >= 0 && p.aTerra;
       var dir = respira ? 0 : (tasti.dx ? 1 : 0) - (tasti.sx ? 1 : 0);
       var vmax = VMAX * (st.affanno ? 0.55 : 1);
       if (dir) { p.vx += dir * ACC * dt; if (Math.abs(p.vx) > vmax) p.vx = Math.sign(p.vx) * Math.max(vmax, Math.abs(p.vx) - FRENO * dt); h.verso = dir; }
@@ -607,7 +617,7 @@
       if (q.stato === "avviso" && !q.avvisato) { q.avvisato = true; if (p.x > q.da - 300 && p.x < q.a + 300) M.scritta(window.TESTI.avventura.raffica, p.x + 140, p.y - 330, { dim: 48, colore: "#cfe6ff", vita: 1 }); }
       if (q.stato === "calma") q.avvisato = false;
       if (q.stato === "soffia" && !st.fermo && p.x > q.da && p.x < q.a) {
-        var k = tasti.respira && st.corpo.indexOf("respiro") >= 0 ? 0.35 : 1;   /* chi si ferma a respirare resta più saldo */
+        var k = respiraOra() && st.corpo.indexOf("respiro") >= 0 ? 0.35 : 1;   /* chi si ferma a respirare resta più saldo */
         p.vx += q.forza * dt * k * (p.aTerra ? 1 : 0.6);
         if (Math.random() < dt * 30) M.emetti("foglia", p.x - Math.sign(q.forza) * 500, p.y - 60 - Math.random() * 260, 1, { vx: q.forza * 0.5, dispersione: 40, colori: [[230, 240, 255]] });
       }
@@ -636,7 +646,7 @@
     }
     /* respiro: fermi, espirando piano, l'agitazione scende in fretta e il fiato torna */
     if (st.corpo.indexOf("respiro") >= 0) {
-      var resp = tasti.respira && p.aTerra && !st.fermo;
+      var resp = respiraOra() && p.aTerra && !st.fermo;
       if (resp) {
         st.respiro.t += dt;
         st.agit = Math.max(0, st.agit - dt * 0.6);
@@ -940,7 +950,7 @@
       ctx.stroke();
     }
     /* respiro: anelli azzurri che si allargano piano */
-    if (tasti.respira && st.corpo.indexOf("respiro") >= 0 && st.p.aTerra) {
+    if (respiraOra() && st.corpo.indexOf("respiro") >= 0 && st.p.aTerra) {
       for (var ra = 0; ra < 3; ra++) {
         var fr = ((st.respiro.t * 0.5 + ra / 3) % 1);
         ctx.strokeStyle = "rgba(160,230,255," + (0.7 * (1 - fr)).toFixed(2) + ")"; ctx.lineWidth = 5;
