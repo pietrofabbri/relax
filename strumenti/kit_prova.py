@@ -103,7 +103,7 @@ passi = [
     ("Dopo (7 min)", "Faccina DOPO e le stesse 6 domande DOPO (pagina 5), poi la tabella «Lo rifaresti?» (pagina 6). Risposte giuste: 1 no; 2 il sangue; 3 il cervello che decide; 4 l'adrenalina resta nel sangue; 5 va più piano; 6 30 secondi × 2. Poi chiedere, guardando insieme il gioco: «Cosa ti è piaciuto di più? Cosa cambieresti?». Ai più piccoli è difficile «pensare ad alta voce» mentre giocano: meglio chiedere dopo."),
     ("Sicurezza", "Se il ragazzo dice che gli gira la testa: fermarsi, respirare normalmente, segnarlo. Non insistere mai sul trattenere il respiro."),
     ("Privacy", "Niente nomi sui fogli, solo il codice R1, R2... Niente foto o video. I fogli restano a scuola."),
-    ("Dopo tutti i ragazzi", "Contare: mediana delle faccine prima e dopo; quanti «sì» nella tabella per ogni minigioco; risposte giuste prima e dopo; i 5 problemi visti più spesso. Correggere e riprovare con altri ragazzi."),
+    ("Dopo tutti i ragazzi", "Ricopiare i fogli in risultati.csv (una riga per ragazzo: 1 giusta, 0 sbagliata, vuoto se «non lo so») e lanciare strumenti/analizza_prova.py: dice se dopo il gioco si risponde meglio. Per dirlo servono almeno 12 ragazzi; con 5-8 si vede soprattutto come giocano. Segnare anche i 5 problemi visti più spesso, correggere e riprovare con altri ragazzi."),
 ]
 for t, d in passi:
     y = testo(c, M, y, t, 12, True)

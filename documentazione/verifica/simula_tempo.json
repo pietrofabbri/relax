@@ -1,0 +1,496 @@
+{
+ "regole": {
+  "orme_tot": 5.0,
+  "orme_vita": 3.4,
+  "orme_calo": 0.3,
+  "orme_piu": 1.6,
+  "orme_max_piu": 5.8,
+  "orme_max": 3.6,
+  "orme_ritorno": 0.4,
+  "cocchi_g_piu": 850.0,
+  "cocchi_g": 1500.0,
+  "cocchi_alt": 470.0,
+  "cocchi_passo": 30.0,
+  "cocchi_attesa": 1.2,
+  "cocchi_attesa_caso": 2.0,
+  "soglie": [
+   300.0,
+   400.0,
+   600.0
+  ],
+  "ritmo_bpm": 54.0,
+  "ritmo_colpi": 14.0,
+  "ritmo_giusto_piu": 0.2,
+  "ritmo_giusto": 0.13,
+  "ritmo_quasi_piu": 0.4,
+  "ritmo_quasi": 0.28,
+  "ritmo_ultimo_visto": 13.0,
+  "ritmo_fine_dopo": 0.5
+ },
+ "ragazzi": {
+  "6 anni": {
+   "rt": [
+    430,
+    80,
+    170
+   ],
+   "presto": 0.12,
+   "distratto": 0.12,
+   "cerca": 420,
+   "ritmo": [
+    -10,
+    130
+   ]
+  },
+  "8 anni": {
+   "rt": [
+    380,
+    65,
+    120
+   ],
+   "presto": 0.08,
+   "distratto": 0.08,
+   "cerca": 360,
+   "ritmo": [
+    -20,
+    100
+   ]
+  },
+  "10 anni": {
+   "rt": [
+    330,
+    50,
+    80
+   ],
+   "presto": 0.05,
+   "distratto": 0.05,
+   "cerca": 320,
+   "ritmo": [
+    -25,
+    80
+   ]
+  },
+  "12 anni": {
+   "rt": [
+    300,
+    45,
+    60
+   ],
+   "presto": 0.04,
+   "distratto": 0.04,
+   "cerca": 290,
+   "ritmo": [
+    -30,
+    65
+   ]
+  },
+  "adulto": {
+   "rt": [
+    260,
+    35,
+    40
+   ],
+   "presto": 0.03,
+   "distratto": 0.03,
+   "cerca": 260,
+   "ritmo": [
+    -35,
+    50
+   ]
+  },
+  "10 anni con difficoltà": {
+   "rt": [
+    400,
+    80,
+    160
+   ],
+   "presto": 0.1,
+   "distratto": 0.15,
+   "cerca": 450,
+   "ritmo": [
+    -10,
+    140
+   ]
+  }
+ },
+ "criteri": {
+  "orme_svanite_media": 1.0,
+  "cocchi_caduti_quota": 0.1,
+  "cocchi_lento_quota": 0.3,
+  "ritmo_fuori_quota": 0.25,
+  "ritmo_ignorati": 0
+ },
+ "modello": {
+  "6 anni|normale": {
+   "orme_svanite_media": 0.49933333333333335,
+   "orme_svanite_90": 1,
+   "cocchi_caduti_quota": 0.18677148278666306,
+   "cocchi_presto_media": 0.49666666666666665,
+   "cocchi_tempo_mediano": 537.2211702290958,
+   "cocchi_lento_quota": 0.31466666666666665,
+   "ritmo_perfetto_quota": 0.67948230884178,
+   "ritmo_fuori_quota": 0.03249499784717473,
+   "ritmo_ignorati_media": 0.0
+  },
+  "6 anni|piu": {
+   "orme_svanite_media": 0.167,
+   "orme_svanite_90": 1,
+   "cocchi_caduti_quota": 0.08897661706650471,
+   "cocchi_presto_media": 0.463,
+   "cocchi_tempo_mediano": 555.3096393513813,
+   "cocchi_lento_quota": 0.3851111111111111,
+   "ritmo_perfetto_quota": 0.8749462283964675,
+   "ritmo_fuori_quota": 0.0025557326855436624,
+   "ritmo_ignorati_media": 0.0
+  },
+  "8 anni|normale": {
+   "orme_svanite_media": 0.32,
+   "orme_svanite_90": 1,
+   "cocchi_caduti_quota": 0.07435976550447393,
+   "cocchi_presto_media": 0.2753333333333333,
+   "cocchi_tempo_mediano": 472.6292753300663,
+   "cocchi_lento_quota": 0.1511111111111111,
+   "ritmo_perfetto_quota": 0.8005849112719342,
+   "ritmo_fuori_quota": 0.006567859621294736,
+   "ritmo_ignorati_media": 0.0
+  },
+  "8 anni|piu": {
+   "orme_svanite_media": 0.087,
+   "orme_svanite_90": 0,
+   "cocchi_caduti_quota": 0.041737649063032366,
+   "cocchi_presto_media": 0.283,
+   "cocchi_tempo_mediano": 474.30822747405307,
+   "cocchi_lento_quota": 0.17866666666666667,
+   "ritmo_perfetto_quota": 0.9504481020828679,
+   "ritmo_fuori_quota": 9.930240063553536e-05,
+   "ritmo_ignorati_media": 0.0
+  },
+  "10 anni|normale": {
+   "orme_svanite_media": 0.19266666666666668,
+   "orme_svanite_90": 1,
+   "cocchi_caduti_quota": 0.030903413373532897,
+   "cocchi_presto_media": 0.16933333333333334,
+   "cocchi_tempo_mediano": 396.2152235784689,
+   "cocchi_lento_quota": 0.039,
+   "ritmo_perfetto_quota": 0.8787206011515566,
+   "ritmo_fuori_quota": 0.0007075241534107543,
+   "ritmo_ignorati_media": 0.0
+  },
+  "10 anni|piu": {
+   "orme_svanite_media": 0.049,
+   "orme_svanite_90": 0,
+   "cocchi_caduti_quota": 0.024390243902439025,
+   "cocchi_presto_media": 0.16566666666666666,
+   "cocchi_tempo_mediano": 394.3457616148894,
+   "cocchi_lento_quota": 0.041,
+   "ritmo_perfetto_quota": 0.9824587120101632,
+   "ritmo_fuori_quota": 0.0,
+   "ritmo_ignorati_media": 0.0
+  },
+  "12 anni|normale": {
+   "orme_svanite_media": 0.15,
+   "orme_svanite_90": 1,
+   "cocchi_caduti_quota": 0.019501034971129753,
+   "cocchi_presto_media": 0.128,
+   "cocchi_tempo_mediano": 348.8728522164373,
+   "cocchi_lento_quota": 0.010333333333333333,
+   "ritmo_perfetto_quota": 0.9332441634241245,
+   "ritmo_fuori_quota": 0.00012159533073929961,
+   "ritmo_ignorati_media": 0.0
+  },
+  "12 anni|piu": {
+   "orme_svanite_media": 0.03233333333333333,
+   "orme_svanite_90": 0,
+   "cocchi_caduti_quota": 0.0199281280627246,
+   "cocchi_presto_media": 0.126,
+   "cocchi_tempo_mediano": 349.93325458635275,
+   "cocchi_lento_quota": 0.009444444444444445,
+   "ritmo_perfetto_quota": 0.9954627068471879,
+   "ritmo_fuori_quota": 0.0,
+   "ritmo_ignorati_media": 0.0
+  },
+  "adulto|normale": {
+   "orme_svanite_media": 0.10633333333333334,
+   "orme_svanite_90": 1,
+   "cocchi_caduti_quota": 0.016178399650196764,
+   "cocchi_presto_media": 0.09566666666666666,
+   "cocchi_tempo_mediano": 294.7162874589257,
+   "cocchi_lento_quota": 0.00011111111111111112,
+   "ritmo_perfetto_quota": 0.9715715425339039,
+   "ritmo_fuori_quota": 2.4173858389537555e-05,
+   "ritmo_ignorati_media": 0.0
+  },
+  "adulto|piu": {
+   "orme_svanite_media": 0.018666666666666668,
+   "orme_svanite_90": 0,
+   "cocchi_caduti_quota": 0.013374260030695024,
+   "cocchi_presto_media": 0.082,
+   "cocchi_tempo_mediano": 294.00257886735005,
+   "cocchi_lento_quota": 0.00022222222222222223,
+   "ritmo_perfetto_quota": 0.9995409519207538,
+   "ritmo_fuori_quota": 0.0,
+   "ritmo_ignorati_media": 0.0
+  },
+  "10 anni con difficoltà|normale": {
+   "orme_svanite_media": 0.644,
+   "orme_svanite_90": 2,
+   "cocchi_caduti_quota": 0.16589434661723818,
+   "cocchi_presto_media": 0.407,
+   "cocchi_tempo_mediano": 511.359599267924,
+   "cocchi_lento_quota": 0.24544444444444444,
+   "ritmo_perfetto_quota": 0.6432878124194795,
+   "ritmo_fuori_quota": 0.04604483380572018,
+   "ritmo_ignorati_media": 0.0013333333333333333
+  },
+  "10 anni con difficoltà|piu": {
+   "orme_svanite_media": 0.172,
+   "orme_svanite_90": 1,
+   "cocchi_caduti_quota": 0.09136799596163554,
+   "cocchi_presto_media": 0.36833333333333335,
+   "cocchi_tempo_mediano": 518.3265019417227,
+   "cocchi_lento_quota": 0.3058888888888889,
+   "ritmo_perfetto_quota": 0.8437853397758815,
+   "ritmo_fuori_quota": 0.004729104554333299,
+   "ritmo_ignorati_media": 0.0016666666666666668
+  }
+ },
+ "gioco_vero": [
+  {
+   "gioco": "orme",
+   "inizio": 8192.599999999627,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 0,
+   "tocchi": 5,
+   "perfetto": 0,
+   "bene": 0,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "6 anni",
+   "piu_tempo": false,
+   "errori_js": []
+  },
+  {
+   "gioco": "orme",
+   "inizio": 8098.299999999814,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 0,
+   "tocchi": 5,
+   "perfetto": 0,
+   "bene": 0,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "6 anni",
+   "piu_tempo": true,
+   "errori_js": []
+  },
+  {
+   "gioco": "orme",
+   "inizio": 8142.600000000559,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 0,
+   "tocchi": 5,
+   "perfetto": 0,
+   "bene": 0,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "10 anni",
+   "piu_tempo": false,
+   "errori_js": []
+  },
+  {
+   "gioco": "orme",
+   "inizio": 8035.699999999255,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 0,
+   "tocchi": 5,
+   "perfetto": 0,
+   "bene": 0,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "10 anni con difficoltà",
+   "piu_tempo": true,
+   "errori_js": []
+  },
+  {
+   "gioco": "cocchi",
+   "inizio": 12097.200000000186,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 6,
+   "tocchi": 6,
+   "perfetto": 0,
+   "bene": 0,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "6 anni",
+   "piu_tempo": false,
+   "errori_js": [],
+   "tempi_gioco": [
+    428,
+    611,
+    627
+   ]
+  },
+  {
+   "gioco": "cocchi",
+   "inizio": 12352.5,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 3,
+   "tocchi": 3,
+   "perfetto": 0,
+   "bene": 0,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "6 anni",
+   "piu_tempo": true,
+   "errori_js": [],
+   "tempi_gioco": [
+    515,
+    461,
+    444
+   ]
+  },
+  {
+   "gioco": "cocchi",
+   "inizio": 12222.299999999814,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 4,
+   "tocchi": 4,
+   "perfetto": 0,
+   "bene": 0,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "10 anni",
+   "piu_tempo": false,
+   "errori_js": [],
+   "tempi_gioco": [
+    411,
+    381,
+    512
+   ]
+  },
+  {
+   "gioco": "cocchi",
+   "inizio": 12079.799999999814,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 3,
+   "tocchi": 3,
+   "perfetto": 0,
+   "bene": 0,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "10 anni con difficoltà",
+   "piu_tempo": true,
+   "errori_js": [],
+   "tempi_gioco": [
+    446,
+    594,
+    599
+   ]
+  },
+  {
+   "gioco": "ritmo",
+   "inizio": 10365.799999999814,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 0,
+   "tocchi": 14,
+   "perfetto": 10,
+   "bene": 4,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "6 anni",
+   "piu_tempo": false,
+   "errori_js": []
+  },
+  {
+   "gioco": "ritmo",
+   "inizio": 10403,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 0,
+   "tocchi": 13,
+   "perfetto": 10,
+   "bene": 3,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "6 anni",
+   "piu_tempo": true,
+   "errori_js": []
+  },
+  {
+   "gioco": "ritmo",
+   "inizio": 10399.700000000186,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 0,
+   "tocchi": 14,
+   "perfetto": 12,
+   "bene": 2,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "10 anni",
+   "piu_tempo": false,
+   "errori_js": []
+  },
+  {
+   "gioco": "ritmo",
+   "inizio": 10419.400000000373,
+   "finito": true,
+   "svanite": 0,
+   "presto": 0,
+   "caduti": 0,
+   "prese": 0,
+   "tocchi": 12,
+   "perfetto": 9,
+   "bene": 3,
+   "fuori": 0,
+   "ignorati": 0,
+   "visto": true,
+   "ragazzo": "10 anni con difficoltà",
+   "piu_tempo": true,
+   "errori_js": []
+  }
+ ],
+ "problemi": []
+}

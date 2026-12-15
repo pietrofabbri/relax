@@ -13,7 +13,9 @@
     var q = new URLSearchParams(window.location.search);
     if (q.get("livello")) {
       modoProva = { livello: parseInt(q.get("livello"), 10) || 1, tappa: q.get("tappa") || "", prova: q.get("prova") || "",
-        sfida: q.get("sfida") === "1", solo: q.get("tutto") !== "1" };
+        sfida: q.get("sfida") === "1", solo: q.get("tutto") !== "1",
+        /* per i programmi di prova: salta le corse a piattaforme dentro una tappa */
+        salta: q.get("salta") === "1" };
     }
   } catch (e) { /* niente */ }
 

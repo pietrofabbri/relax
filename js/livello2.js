@@ -1425,7 +1425,7 @@
     var periodo = 60 / 54, colpi = 14;
     /* con «più tempo» il battito resta vero (54 al minuto), ma la finestra per toccare è più larga */
     var giusto = piuTempo() ? 0.2 : 0.13, quasi = piuTempo() ? 0.4 : 0.28;
-    var st = { t: -1.2, k: 0, punti: 0, giudizi: [], ultimo: -1 };
+    var st = { t: -1.2, k: -1, punti: 0, giudizi: [], ultimo: -1 };
     mondo.ritmo = st;
     mondo.noTocchi = true;
     Did.obiettivo(OB.ritmo);
@@ -1445,15 +1445,16 @@
       },
       aggiorna: function (dt) {
         st.t += dt;
+        /* i battiti che si vedono sono gli stessi che contano: da 0 a colpi - 1 */
         var i = Math.floor(st.t / periodo);
-        if (i > st.k && i <= colpi) {
+        if (i > st.k && i < colpi) {
           st.k = i;
           /* intanto i compagni si avvicinano all'otre, un passo per battito */
           compagni.forEach(function (c) { c.offset += (60 - c.offset) * 0.08; });
           M.onda(M.camera.x + M.vista() / 2, 330, { r: 130, colore: [255, 120, 140], vita: 0.6, spessore: 5 });
           if (B.visibile()) B.vai(56);
         }
-        if (st.t > colpi * periodo + 0.5) this.fine();
+        if (st.t > (colpi - 1) * periodo + 0.5) this.fine();
       },
       disegnaSchermo: function (ctx, vw, h, p, tempo) {
         var cx = vw / 2, cy = 330;
@@ -1472,7 +1473,7 @@
         ctx.restore();
         ctx.save();
         ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = "800 34px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
-        ctx.fillText("54 bpm · " + Math.min(colpi, Math.max(0, st.k)) + " / " + colpi, cx, cy + 300);
+        ctx.fillText("54 bpm · " + Math.min(colpi, st.k + 1) + " / " + colpi, cx, cy + 300);
         /* i primi battiti: la parola ORA quando è il momento */
         if (st.k < 4 && vicinoBattito < 0.1 && st.t > 0) {
           ctx.font = "900 64px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.fillStyle = "#ffd65a";

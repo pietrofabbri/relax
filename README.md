@@ -124,7 +124,8 @@ Le presentazioni sono private finché non vengono condivise dal proprietario.
 - [x] Collaudo automatico con pagella livello 2 contro livello 1 (`strumenti/collaudo.py`)
 - [x] La svolta (versione 12): soffio col microfono, qualità automatica, obiettivi, sfida di classe, stile per cultura, inclinazione, polso con la fotocamera ([piano](documentazione/piano-svolta.md))
 - [x] Migliorie dalla verifica (versione 17): perché dopo ogni risposta, ripasso nel livello 2, opzione «più tempo», risposte giuste al primo colpo
-- [ ] Prova con 5-8 ragazzi con il [kit da stampare](documentazione/prova-ragazzi/) (6 domande prima e dopo)
+- [x] Simulatori delle migliorie (domande, giochi veloci per età, prova in classe): [verifica](documentazione/verifica/)
+- [ ] Prova con almeno 12 ragazzi con il [kit da stampare](documentazione/prova-ragazzi/) (6 domande prima e dopo, analisi con `strumenti/analizza_prova.py`)
 - [ ] Livello 3 (Sinuhe) come semilavorato, con le decisioni sì/no per il ragazzo
 - [ ] Scegliere con il ragazzo i nomi dei livelli
 - [ ] Sostituire i disegni provvisori con le scansioni del ragazzo

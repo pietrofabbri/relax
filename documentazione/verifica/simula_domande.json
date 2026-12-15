@@ -1,0 +1,82 @@
+{
+ "quando": "2026-12-15 08:34",
+ "problemi": [],
+ "ordine": {
+  "estrazioni": 3700,
+  "domande": 37,
+  "posizioni": [
+   1225,
+   1242,
+   1233
+  ],
+  "chi_quadro": 0.12,
+  "soglia_1%": 9.21,
+  "ok": true
+ },
+ "ragazzi": [
+  {
+   "ragazzo": "tira a indovinare",
+   "telefono": "667x375",
+   "domande": 37,
+   "giuste_al_primo_colpo": 10,
+   "conteggi": {
+    "livello1": {
+     "gioco": {
+      "giuste": 5,
+      "fatte": 16,
+      "tutte": 16
+     },
+     "registro": {
+      "giuste": 5,
+      "fatte": 16
+     }
+    },
+    "livello2": {
+     "gioco": {
+      "giuste": 5,
+      "fatte": 21,
+      "tutte": 21
+     },
+     "registro": {
+      "giuste": 5,
+      "fatte": 21
+     }
+    }
+   },
+   "errori_js": [],
+   "problemi": []
+  },
+  {
+   "ragazzo": "sa",
+   "telefono": "844x390",
+   "domande": 37,
+   "giuste_al_primo_colpo": 37,
+   "conteggi": {
+    "livello1": {
+     "gioco": {
+      "giuste": 16,
+      "fatte": 16,
+      "tutte": 16
+     },
+     "registro": {
+      "giuste": 16,
+      "fatte": 16
+     }
+    },
+    "livello2": {
+     "gioco": {
+      "giuste": 21,
+      "fatte": 21,
+      "tutte": 21
+     },
+     "registro": {
+      "giuste": 21,
+      "fatte": 21
+     }
+    }
+   },
+   "errori_js": [],
+   "problemi": []
+  }
+ ]
+}

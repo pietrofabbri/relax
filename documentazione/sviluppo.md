@@ -59,6 +59,10 @@ Torna a: [documentazione](README.md) · [presentazione del progetto](../README.m
 | `strumenti/analisi_didattica.py` | Leggibilità (Gulpease) per capitolo, parole e schermate, posizione della risposta giusta, concetti per capitolo → `documentazione/verifica/analisi.md` (usa `collaudo/risultati.json`) |
 | `strumenti/accessibilita.py` | Sul gioco vero, su due telefoni piccoli: misura dei bottoni, testo più piccolo, contrasto WCAG → `documentazione/verifica/accessibilita.json` |
 | `strumenti/linguaggio.py` | Cerca esclamazioni, maiuscole urlate, parole enfatiche, superlativi, formule da testo generato, frasi lunghe → `documentazione/verifica/linguaggio.md` |
+| `strumenti/simula_domande.py` | Due ragazzi simulati (uno sa, uno tira a indovinare) rispondono a tutte le domande nell'interfaccia vera: ordine casuale (chi quadro su 3700 estrazioni), perché, aiuto, ripasso, conteggio finale → `documentazione/verifica/simula_domande.md` |
+| `strumenti/simula_tempo.py` | Ragazzi da 6 anni ad adulti, e con difficoltà, nei giochi veloci (orme, cocchi, ritmo), con e senza «più tempo»: modello con le regole lette dal codice, più le stesse partite nel gioco vero → `documentazione/verifica/simula_tempo.md`. `--modello` per il solo modello |
+| `strumenti/analizza_prova.py` | Analizza i risultati del kit della prova (`risultati.csv`): risposte giuste prima e dopo, test del segno per domanda, Wilcoxon sul totale |
+| `strumenti/simula_classe.py` | Classi simulate per controllare `analizza_prova.py`: conti su un esempio noto, falsi allarmi, quanti ragazzi servono → `documentazione/verifica/simula_classe.md` |
 
 ## Il fondale: il disegno del ragazzo
 
@@ -190,7 +194,7 @@ Senza `--rapido` mostra anche tutte le schermate di testo su altri tre schermi (
 
 ## Provare un pezzo alla volta (versione 13)
 
-`prova.html` apre il gioco con dei parametri: `index.html?livello=2&tappa=timone` gioca solo il capitolo del timone; `&prova=tempesta` solo la prova a piattaforme; `&sfida=1` la sfida di classe; `&tutto=1` continua fino alla fine del livello; senza `tappa` si parte dal prologo. In questa modalità `Salvataggio` usa una memoria a parte (`respira.prova`) che riparte da zero a ogni apertura e tiene solo le impostazioni vere. I livelli hanno `inizia({ solo: true })` e `provaSola(nome)`.
+`prova.html` apre il gioco con dei parametri: `index.html?livello=2&tappa=timone` gioca solo il capitolo del timone; `&prova=tempesta` solo la prova a piattaforme; `&sfida=1` la sfida di classe; `&tutto=1` continua fino alla fine del livello; `&salta=1` salta le prove a piattaforme dentro una tappa (lo usano i simulatori); senza `tappa` si parte dal prologo. In questa modalità `Salvataggio` usa una memoria a parte (`respira.prova`) che riparte da zero a ogni apertura e tiene solo le impostazioni vere. I livelli hanno `inizia({ solo: true })` e `provaSola(nome)`.
 
 ## Capire subito cosa fare (versione 14)
 

@@ -589,6 +589,8 @@
    * I tre pezzi di carta aprono la carta d'oro: un premio vero, che si può anche mancare.
    */
   function prova(nome, oro, xDopo) {
+    var mp = window.Salvataggio.modoProva();
+    if (mp && mp.salta) { if (xDopo) hayy.x = xDopo; return Promise.resolve(); }
     var def = window.AVVENTURE1[nome], TA = window.TESTI.avventura;
     def.nome = nome;
     var prima = { x: xDopo || hayy.x, cx: cerva.x, cv: cerva.visibile, ora: M.oraAttuale() };
@@ -928,8 +930,9 @@
             cocco.stato = "preso";
             M.emetti("stella", cocco.x, cocco.y, 24, { dispersione: 360 });
             M.onda(cocco.x, cocco.y, { r: 180, colore: [255, 240, 160], vita: 0.5, spessore: 14 });
-            var voto = ms < 260 ? [100, D.fulmine2, "#9cf0ff"] : ms < 340 ? [80, D.ottimo, "#ffd27a"] : ms < 460 ? [50, D.bene, "#ffe9a8"] : [20, D.lento, "#ffffff"];
-            if (ms < 260) { M.lampo([255, 250, 200], 0.5); M.scuoti(12, 0.25); M.rallenta(0.3, 0.35); }
+            /* giudizi pensati per i ragazzi: fino a 600 ms è normale (gli adulti stanno intorno a 250-300) */
+            var voto = ms < 300 ? [100, D.fulmine2, "#9cf0ff"] : ms < 400 ? [80, D.ottimo, "#ffd27a"] : ms < 600 ? [50, D.bene, "#ffe9a8"] : [20, D.lento, "#ffffff"];
+            if (ms < 300) { M.lampo([255, 250, 200], 0.5); M.scuoti(12, 0.25); M.rallenta(0.3, 0.35); }
             S.premio(voto[0], cocco.x, cocco.y - 120, voto[1], { colore: voto[2], nota: tempi.length * 2 });
             M.scritta(ms + " ms", cocco.x, cocco.y + 10, { colore: "#ffffff", dim: 42, vita: 1.6, sale: 20 });
             if (tempi.length >= 3) { risultati = { t: 0 }; Did.obiettivo(null); }
@@ -1110,7 +1113,7 @@
        * finché fanno fumo, poi scintille, poi prendono fuoco.
        */
       window.Suoni.vento();
-      M.zoom(1.12, 3.4, { x: mondo.canneX, y: SUOLO - 200 });
+      M.zoom(1.08, 1.4, { x: mondo.canneX, y: SUOLO - 200 });  /* breve: uno zoom lungo pesa sui telefoni lenti */
       M.emetti("foglia", mondo.canneX - 500, SUOLO - 260, 30, { vx: 420, dispersione: 160, colori: [[214, 196, 140]] });
       return attendi(900);
     }).then(function () {

@@ -1,6 +1,6 @@
 # Respira: verifica scientifica, didattica e narrativa
 
-15 dicembre 2026 · copia del documento su claude.ai, aggiornata alla versione 17 del gioco
+15 dicembre 2026 · copia del documento su claude.ai, aggiornata alla versione 18 del gioco
 
 ## In breve
 
@@ -198,6 +198,47 @@ Le correzioni di scienza, storia e linguaggio sono già nel gioco (versione 16).
 | 6 | Contare le risposte giuste al primo colpo | Si vede se si va avanti per tentativi | Fatto: alla fine del livello, «Domande giuste al primo colpo: X su Y» |
 | 7 | Lettura ad alta voce di tutti i testi | Aiuta chi legge con fatica | Da provare su più telefoni |
 | 8 | Prova su telefoni veri, anche vecchi | Il collaudo automatico non basta | Da fare |
+
+## Simulazioni delle migliorie
+
+Ogni miglioria è stata provata con un programma che simula ragazzi che giocano. Le simulazioni hanno trovato tre problemi, ora corretti (versione 18). I programmi sono in `strumenti/` e si possono rilanciare dopo ogni modifica.
+
+### Domande (`simula_domande.py`)
+
+Due ragazzi simulati rispondono a tutte le 37 domande nell'interfaccia vera: uno sa le risposte, l'altro tira a indovinare.
+
+- **Ordine casuale:** su 3700 estrazioni la risposta giusta è stata in prima, seconda e terza posizione 1225, 1242 e 1233 volte. È quello che ci si aspetta dal caso.
+- **Perché, aiuto e ripasso:** il perché compare sempre, con il suo testo; il gioco aspetta il tocco su Avanti; l'aiuto dopo un errore sparisce quando arriva il perché; il ripasso arriva prima della domanda del capitolo. Tutto resta dentro lo schermo anche su un telefono piccolo (667×375).
+- **Problema trovato e corretto:** il conteggio finale delle risposte giuste al primo colpo non contava le 4 domande di ripasso. Ora le conta: chi tira a indovinare ne indovina 10 su 37 al primo colpo, e il gioco dice esattamente lo stesso.
+
+### Giochi veloci per età (`simula_tempo.py`)
+
+Ragazzi simulati di 6, 8, 10 e 12 anni, adulti, e ragazzi di 10 anni con difficoltà di coordinazione o di attenzione giocano 3000 partite ciascuno a orme, cocchi e ritmo, con e senza «più tempo». Le regole dei giochi sono lette dal codice. I tempi di reazione dei ragazzi sono stime: calano molto fino a 9-10 anni ([PMC8443039](https://pmc.ncbi.nlm.nih.gov/articles/PMC8443039)), e a 8 anni sono circa il doppio di quelli di un adulto ([PMC8416250](https://pmc.ncbi.nlm.nih.gov/articles/PMC8416250)). Poi gli stessi ragazzi giocano nel gioco vero, per controllare che il modello lo descriva bene.
+
+| Ragazzo | Cocchi a terra, normale | Cocchi a terra, più tempo | Orme svanite per partita, normale | Orme svanite, più tempo |
+| --- | --- | --- | --- | --- |
+| 6 anni | 19% | 9% | 0,5 | 0,17 |
+| 8 anni | 7% | 4% | 0,32 | 0,09 |
+| 10 anni | 3% | 2% | 0,20 | 0,05 |
+| 10 anni con difficoltà | 16% | 9% | 0,67 | 0,18 |
+
+«Più tempo» funziona: con l'opzione tutti restano sotto il 10% di cocchi persi. Senza, i più piccoli e chi ha difficoltà ne perdono quasi uno su cinque.
+
+Problemi trovati e corretti:
+
+- **Il ritmo mostrava 15 battiti ma ne contava 14.** Chi toccava a tempo sull'ultimo non riceveva risposta. Ora i battiti che si vedono sono gli stessi che contano.
+- **I giudizi dei cocchi erano pensati per gli adulti.** «Un po' lento» toccava al 55% delle prese dei ragazzi di 8 anni e al 75% di quelli di 6, anche se per la loro età è normale. Ora le soglie sono 300, 400 e 600 ms, l'ultimo giudizio è «Con calma», e il gioco spiega: «Alla tua età di solito si sta tra 300 e 600 ms. Crescendo si diventa più veloci.» A 8 anni «con calma» ora tocca al 15% delle prese.
+
+### Prova in classe (`analizza_prova.py` e `simula_classe.py`)
+
+Un nuovo programma legge i risultati del kit, ricopiati in un foglio `risultati.csv`, e dice se dopo il gioco si risponde meglio. Per provarlo sono state simulate migliaia di classi.
+
+- I conti sono giusti su un esempio scritto a mano.
+- Se il gioco non insegna niente, il programma dice «miglioramento chiaro» al massimo 2 volte su 100.
+- Se il gioco insegna davvero, il programma se ne accorge 2 volte su 10 con 6 ragazzi, 9 volte su 10 con 12 ragazzi e quasi sempre con 24.
+- Per il punteggio totale il test di Wilcoxon si accorge di un effetto vero più spesso del test del segno (89% contro 75% con 12 ragazzi), con gli stessi falsi allarmi: il programma ora usa Wilcoxon.
+
+Conseguenza per la prova: 5-8 ragazzi bastano per vedere come giocano e che cosa non capiscono. Per dire se si impara servono almeno 12 ragazzi, meglio una classe intera.
 
 ## Fonti
 

@@ -52,7 +52,10 @@
     var tutte = [], R = {};
     try { R = window.Salvataggio.progressi("risposte"); } catch (e) { R = {}; }
     [T.capitoli || {}, T.spiegazioni || {}].forEach(function (g) {
-      Object.keys(g).forEach(function (k) { if (g[k] && g[k].domanda) tutte.push(g[k].domanda.testo); });
+      Object.keys(g).forEach(function (k) {
+        if (g[k] && g[k].ripasso) tutte.push(g[k].ripasso.testo);
+        if (g[k] && g[k].domanda) tutte.push(g[k].domanda.testo);
+      });
     });
     var fatte = tutte.filter(function (t) { return t in R; });
     return { giuste: fatte.filter(function (t) { return R[t]; }).length, fatte: fatte.length, tutte: tutte.length };
@@ -174,6 +177,8 @@
   window.Storia = {
     formatta: formatta,
     conteggio: conteggio,
+    /* per i programmi di prova (strumenti/simula_domande.py): la domanda da sola, fuori dal capitolo */
+    provaDomanda: function (dove, d) { return domanda(dove, d); },
     tempoLettura: tempoLettura,
 
     /* prepara il libro del livello: capitoli e ordine */
