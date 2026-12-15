@@ -40,6 +40,7 @@
     voce: false,
     vibrazione: true,
     suoni: true,
+    musica: true,
     movimentoRidotto: false
   };
   stato.progressi = stato.progressi || {};

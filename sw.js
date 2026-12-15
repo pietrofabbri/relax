@@ -1,9 +1,14 @@
 /* Service worker: conserva i file del gioco per giocare anche senza connessione. */
-var VERSIONE = "respira-v18";
+var VERSIONE = "respira-v19";
+/* i file della voce non cambiano con le versioni del gioco: stanno in una cache a parte e non si riscaricano */
+var VOCE = "respira-voce";
 var FILE = [
   "./",
   "index.html",
   "prova.html",
+  "registra.html",
+  "voce/indice.json",
+  "voce/indice.js",
   "css/stile.css",
   "js/testi-it.js",
   "js/testi-livello2.js",
@@ -48,7 +53,7 @@ self.addEventListener("install", function (e) {
 
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (chiavi) {
-    return Promise.all(chiavi.filter(function (k) { return k !== VERSIONE; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(chiavi.filter(function (k) { return k !== VERSIONE && k !== VOCE; }).map(function (k) { return caches.delete(k); }));
   }));
   self.clients.claim();
 });
@@ -56,6 +61,15 @@ self.addEventListener("activate", function (e) {
 /* Prima la rete (così gli aggiornamenti arrivano subito), poi la copia salvata se si è offline. */
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
+  /* un file della voce: il nome è l'impronta del testo, quindi se c'è già è quello giusto */
+  if (/\/voce\/[^/]+\/[0-9a-f]{8}\.\w+$/.test(new URL(e.request.url).pathname)) {
+    e.respondWith(caches.open(VOCE).then(function (c) {
+      return c.match(e.request).then(function (salvato) {
+        return salvato || fetch(e.request).then(function (r) { if (r.ok) c.put(e.request, r.clone()); return r; });
+      });
+    }));
+    return;
+  }
   e.respondWith(
     fetch(e.request).then(function (r) {
       var copia = r.clone();

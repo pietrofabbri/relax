@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4ecd8">
+  <title>Respira · Registra le vostre voci</title>
+  <link rel="icon" href="assets/icone/icona.svg" type="image/svg+xml">
+  <!--
+    Registratore delle voci: ragazzi o insegnanti leggono le frasi del gioco e la loro voce
+    prende il posto di quella del gioco.
+    - Le registrazioni restano su questo telefono (IndexedDB «respira-voci»): non vengono inviate a nessuno.
+    - Il microfono è acceso solo mentre si registra.
+    - Dopo ogni registrazione il silenzio all'inizio e alla fine viene tagliato e il volume viene uguagliato.
+    - «Salva in un file» e «Carica da un file» servono a passare le voci agli altri telefoni della classe.
+    L'elenco delle frasi viene dai file dei testi, come in strumenti/voce_testi.py: le chiavi sono le stesse.
+  -->
+  <style>
+    :root { --carta: #f4ecd8; --inchiostro: #2a2420; --rosso: #b8442c; --blu: #2c3e74; --verde: #2f6b3a; --linea: rgba(42,36,32,.18); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--carta); color: var(--inchiostro);
+      font: 16px/1.45 "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+      padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 40px max(14px, env(safe-area-inset-left));
+    }
+    header, .barra, main { max-width: 1000px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 26px; }
+    header p { margin: 0 0 10px; color: #5d534b; }
+    .barra { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+    .barra label { display: flex; gap: 6px; align-items: center; }
+    select, button { font: inherit; }
+    select { padding: 8px 10px; border-radius: 10px; border: 2px solid var(--inchiostro); background: #fffaf0; }
+    button { min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--inchiostro); background: #fffaf0; color: var(--inchiostro); font-weight: 700; cursor: pointer; }
+    button.primo { background: var(--blu); color: #fff; border-color: var(--blu); }
+    button.rec { background: var(--rosso); color: #fff; border-color: var(--rosso); }
+    button:disabled { opacity: .45; cursor: default; }
+    .conto { margin-left: auto; font-weight: 700; color: var(--blu); }
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    li { background: #fffaf0; border: 2px solid var(--linea); border-radius: 14px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; }
+    li.mia { border-color: var(--verde); }
+    li .testo { font-size: 17px; }
+    li .stato { font-size: 13px; color: #6b6158; }
+    li.mia .stato { color: var(--verde); font-weight: 700; }
+    li .azioni { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    li .azioni button { min-width: 44px; }
+    /* la modalità in fila: una frase grande alla volta */
+    #fila { position: fixed; inset: 0; background: var(--carta); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; z-index: 10; }
+    #fila.aperta { display: flex; }
+    #fila .grande { font-size: clamp(22px, 5vw, 40px); font-weight: 700; max-width: 900px; }
+    #fila .dove { color: #6b6158; }
+    #tieni { width: min(80vw, 340px); min-height: 90px; font-size: 22px; border-radius: 999px; background: var(--rosso); color: #fff; border-color: var(--rosso); touch-action: none; user-select: none; -webkit-user-select: none; }
+    #tieni.attivo { background: #7a1f10; transform: scale(.97); }
+    .livello { height: 10px; width: min(80vw, 340px); background: var(--linea); border-radius: 99px; overflow: hidden; }
+    .livello i { display: block; height: 100%; width: 0; background: var(--verde); transition: width .06s; }
+    .nota { font-size: 14px; color: #6b6158; max-width: 640px; }
+    a { color: var(--blu); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Registra le vostre voci</h1>
+    <p>Leggete le frasi del gioco: la vostra voce prenderà il posto di quella del gioco. Le registrazioni restano su questo telefono e non vengono inviate a nessuno. Per passarle agli altri telefoni usate «Salva in un file» e «Carica da un file». <a href="index.html">Torna al gioco</a></p>
+  </header>
+  <div class="barra">
+    <label>Parte <select id="parte"></select></label>
+    <label><input type="checkbox" id="mancanti"> solo quelle senza la vostra voce</label>
+    <button class="primo" id="in-fila">Registra in fila</button>
+    <button id="esporta">Salva in un file</button>
+    <button id="importa">Carica da un file</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <span class="conto" id="conto"></span>
+  </div>
+  <main><ol id="lista"></ol></main>
+
+  <div id="fila" role="dialog" aria-modal="true">
+    <div class="dove" id="fila-dove"></div>
+    <div class="grande" id="fila-testo"></div>
+    <div class="livello"><i id="fila-livello"></i></div>
+    <button id="tieni">Tieni premuto e leggi</button>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center">
+      <button id="fila-ascolta">Ascolta</button>
+      <button id="fila-prima">◀ Prima</button>
+      <button id="fila-dopo">Dopo ▶</button>
+      <button id="fila-chiudi">Fine</button>
+    </div>
+    <p class="nota">Leggete con calma, a voce normale, con il telefono a un palmo dalla bocca. Se sbagliate, tenete premuto di nuovo: la registrazione nuova prende il posto di quella vecchia.</p>
+  </div>
+
+  <script src="js/testi-it.js"></script>
+  <script src="js/testi-livello2.js"></script>
+  <script src="js/impostazioni.js"></script>
+  <script src="js/voce.js"></script>
+  <script src="js/suoni.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var V = window.Voce;
+
+    /* ------------------------------------------------------------ l'elenco delle frasi (come strumenti/voce_testi.py) */
+    var SALTA = /^(schemi|impostazioni)\.|\.(roadmap|schema|icona|id|stile|colore|suono)$|^avventura\.comandi$/;
+    var frasi = [], viste = {};
+    function metti(testo, da) {
+      var t = V.pulisci(testo);
+      if (!/[A-Za-zÀ-ù0-9]/.test(t)) return;
+      var k = V.chiave(t);
+      if (viste[k]) return;
+      viste[k] = true;
+      var parte = /^livello1\./.test(da) ? "Livello 1 · Hayy" : /^livello2\./.test(da) ? "Livello 2 · Ulisse" : "Tutto il gioco";
+      frasi.push({ k: k, testo: t, parte: parte });
+    }
+    (function giro(o, via) {
+      if (typeof o === "string") {
+        if (SALTA.test(via)) return;
+        if (/\{\w+\}/.test(o)) {
+          V.pulisci(o).split(/(\{\w+\})/).forEach(function (p) { p = p.trim(); if (p && !/^\{\w+\}$/.test(p)) metti(p, via); });
+        } else metti(o, via);
+      } else if (o && typeof o === "object") {
+        Object.keys(o).forEach(function (k) { giro(o[k], via ? via + "." + k : k); });
+      }
+    })(window.TESTI, "");
+    for (var n = 0; n <= 250; n++) metti(String(n), "numeri");
+    frasi.forEach(function (f) { if (/^\d+$/.test(f.testo)) f.parte = "Numeri"; });
+
+    var PARTI = ["Livello 1 · Hayy", "Livello 2 · Ulisse", "Tutto il gioco", "Numeri"];
+    var sel = document.getElementById("parte");
+    PARTI.forEach(function (p) { var o = document.createElement("option"); o.textContent = p; sel.appendChild(o); });
+
+    /* ------------------------------------------------------------ registrazioni */
+    var mie = {};
+    function ricarica() {
+      return V.registrazioni.tutte().then(function (tutte) {
+        mie = {};
+        tutte.forEach(function (r) { mie[r.k] = r; });
+        disegna();
+      });
+    }
+
+    function visibili() {
+      var solo = document.getElementById("mancanti").checked;
+      return frasi.filter(function (f) { return f.parte === sel.value && (!solo || !mie[f.k]); });
+    }
+
+    function disegna() {
+      var ol = document.getElementById("lista");
+      ol.innerHTML = "";
+      var vis = visibili();
+      vis.forEach(function (f) {
+        var li = document.createElement("li");
+        if (mie[f.k]) li.className = "mia";
+        li.innerHTML = '<div><div class="testo"></div><div class="stato"></div></div><div class="azioni"></div>';
+        li.querySelector(".testo").textContent = f.testo;
+        li.querySelector(".stato").textContent = mie[f.k] ? "Con la vostra voce" : "Con la voce del gioco";
+        var az = li.querySelector(".azioni");
+        az.appendChild(bottone("Ascolta", function () { V.leggi(f.testo); }));
+        az.appendChild(bottone("Registra", function () { apriFila(frasi.indexOf(f)); }, "rec"));
+        if (mie[f.k]) az.appendChild(bottone("Cancella", function () { V.registrazioni.cancella(f.k).then(ricarica); }));
+        ol.appendChild(li);
+      });
+      var tot = frasi.filter(function (f) { return f.parte === sel.value; }), fatte = tot.filter(function (f) { return mie[f.k]; });
+      document.getElementById("conto").textContent = fatte.length + " su " + tot.length + " con la vostra voce";
+    }
+    function bottone(t, fai, classe) {
+      var b = document.createElement("button");
+      b.textContent = t; if (classe) b.className = classe;
+      b.addEventListener("click", fai);
+      return b;
+    }
+    sel.addEventListener("change", disegna);
+    document.getElementById("mancanti").addEventListener("change", disegna);
+
+    /* ------------------------------------------------------------ microfono */
+    var flusso = null, reg = null, pezzi = [], analisi = null, animazione = 0;
+
+    function scegliFormato() {
+      var tipi = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus", "audio/webm"];
+      for (var i = 0; i < tipi.length; i++) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(tipi[i])) return tipi[i];
+      return "";
+    }
+
+    function inizia() {
+      if (reg) return Promise.resolve();
+      V.zitto();
+      return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) {
+        flusso = s; pezzi = [];
+        var tipo = scegliFormato();
+        reg = tipo ? new MediaRecorder(s, { mimeType: tipo }) : new MediaRecorder(s);
+        reg.ondataavailable = function (e) { if (e.data && e.data.size) pezzi.push(e.data); };
+        reg.start();
+        /* la barra verde mostra che il microfono sente */
+        var c = window.Suoni.contesto();
+        if (c) {
+          window.Suoni.sblocca();
+          var src = c.createMediaStreamSource(s); analisi = c.createAnalyser(); analisi.fftSize = 512; src.connect(analisi);
+          var dati = new Float32Array(analisi.fftSize);
+          (function giro() {
+            if (!analisi) return;
+            analisi.getFloatTimeDomainData(dati);
+            var m = 0; for (var i = 0; i < dati.length; i++) m = Math.max(m, Math.abs(dati[i]));
+            document.getElementById("fila-livello").style.width = Math.min(100, m * 140) + "%";
+            animazione = requestAnimationFrame(giro);
+          })();
+        }
+      });
+    }
+
+    function ferma() {
+      return new Promise(function (ok) {
+        if (!reg) { ok(null); return; }
+        var r = reg; reg = null;
+        r.onstop = function () {
+          flusso.getTracks().forEach(function (t) { t.stop(); });   // il microfono si spegne subito
+          flusso = null; analisi = null; cancelAnimationFrame(animazione);
+          document.getElementById("fila-livello").style.width = "0";
+          ok(new Blob(pezzi, { type: r.mimeType || "audio/webm" }));
+        };
+        r.stop();
+      });
+    }
+
+    /* taglia il silenzio e uguaglia il volume: si salva il file com'è, più inizio, fine e guadagno */
+    function analizza(blob) {
+      return blob.arrayBuffer().then(function (ab) {
+        var c = window.Suoni.contesto();
+        return new Promise(function (ok, no) { var p = c.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
+      }).then(function (b) {
+        var d = b.getChannelData(0), sr = b.sampleRate, fin = Math.floor(sr * 0.02), forza = [], picco = 0;
+        for (var i = 0; i < d.length; i += fin) {
+          var s = 0; for (var j = i; j < Math.min(d.length, i + fin); j++) { s += d[j] * d[j]; picco = Math.max(picco, Math.abs(d[j])); }
+          forza.push(Math.sqrt(s / fin));
+        }
+        var max = Math.max.apply(null, forza.concat([1e-6])), soglia = max * 0.08;
+        var a = 0, z = forza.length - 1;
+        while (a < z && forza[a] < soglia) a++;
+        while (z > a && forza[z] < soglia) z--;
+        var inizio = Math.max(0, a * 0.02 - 0.12), fine = Math.min(b.duration, (z + 1) * 0.02 + 0.18);
+        /* guadagno: il picco arriva a circa -3 dB, senza esagerare con le voci molto basse */
+        var guadagno = Math.min(6, 0.7 / Math.max(picco, 1e-4));
+        return { inizio: inizio, fine: fine, guadagno: guadagno, durata: fine - inizio, picco: picco };
+      });
+    }
+
+    /* ------------------------------------------------------------ in fila */
+    var lista = [], pos = 0;
+    function apriFila(indiceGlobale) {
+      lista = visibili();
+      if (indiceGlobale !== undefined) {
+        lista = frasi.filter(function (f) { return f.parte === frasi[indiceGlobale].parte; });
+        pos = lista.indexOf(frasi[indiceGlobale]);
+      } else pos = 0;
+      if (!lista.length) return;
+      document.getElementById("fila").classList.add("aperta");
+      mostraFila();
+    }
+    function mostraFila() {
+      var f = lista[pos];
+      document.getElementById("fila-testo").textContent = f.testo;
+      document.getElementById("fila-dove").textContent = f.parte + " · " + (pos + 1) + " / " + lista.length + (mie[f.k] ? " · già registrata" : "");
+    }
+    var tieni = document.getElementById("tieni");
+    tieni.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      try { tieni.setPointerCapture(e.pointerId); } catch (x) { /* niente */ }
+      tieni.classList.add("attivo"); tieni.textContent = "Sto ascoltando… lascia per finire";
+      inizia().catch(function () {
+        tieni.classList.remove("attivo"); tieni.textContent = "Il microfono non è disponibile";
+      });
+    });
+    function lascia() {
+      if (!tieni.classList.contains("attivo")) return;
+      tieni.classList.remove("attivo"); tieni.textContent = "Tieni premuto e leggi";
+      var f = lista[pos];
+      ferma().then(function (blob) {
+        if (!blob || blob.size < 500) return;
+        return analizza(blob).then(function (a) {
+          if (a.durata < 0.25 || a.picco < 0.01) { document.getElementById("fila-dove").textContent = "Non si sente niente: riprova un po' più vicino."; return; }
+          return V.registrazioni.salva({ k: f.k, testo: f.testo, blob: blob, inizio: a.inizio, fine: a.fine, guadagno: a.guadagno, data: Date.now() })
+            .then(ricarica).then(function () {
+              V.leggi(f.testo).then(function () { if (pos < lista.length - 1 && document.getElementById("fila").classList.contains("aperta")) { pos++; mostraFila(); } });
+            });
+        });
+      });
+    }
+    tieni.addEventListener("pointerup", lascia);
+    tieni.addEventListener("pointercancel", lascia);
+    document.getElementById("fila-ascolta").addEventListener("click", function () { V.leggi(lista[pos].testo); });
+    document.getElementById("fila-prima").addEventListener("click", function () { if (pos > 0) { pos--; mostraFila(); } });
+    document.getElementById("fila-dopo").addEventListener("click", function () { if (pos < lista.length - 1) { pos++; mostraFila(); } });
+    document.getElementById("fila-chiudi").addEventListener("click", function () { V.zitto(); document.getElementById("fila").classList.remove("aperta"); disegna(); });
+    document.getElementById("in-fila").addEventListener("click", function () { apriFila(); });
+
+    /* ------------------------------------------------------------ salvare e caricare */
+    function aBase64(blob) {
+      return new Promise(function (ok) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(",")[1]); }; r.readAsDataURL(blob); });
+    }
+    document.getElementById("esporta").addEventListener("click", function () {
+      V.registrazioni.tutte().then(function (tutte) {
+        return Promise.all(tutte.map(function (r) {
+          return aBase64(r.blob).then(function (b64) { return { k: r.k, testo: r.testo, tipo: r.blob.type, dati: b64, inizio: r.inizio, fine: r.fine, guadagno: r.guadagno }; });
+        }));
+      }).then(function (voci) {
+        var file = new Blob([JSON.stringify({ respira: "voci", versione: 1, voci: voci })], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(file); a.download = "respira-voci.json";
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+    });
+    document.getElementById("importa").addEventListener("click", function () { document.getElementById("file").click(); });
+    document.getElementById("file").addEventListener("change", function (e) {
+      var f = e.target.files[0];
+      if (!f) return;
+      f.text().then(function (t) {
+        var j = JSON.parse(t);
+        if (!j || j.respira !== "voci" || !Array.isArray(j.voci)) throw new Error("file non valido");
+        return j.voci.reduce(function (pr, v) {
+          return pr.then(function () {
+            var bin = atob(v.dati), u = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+            return V.registrazioni.salva({ k: v.k, testo: v.testo, blob: new Blob([u], { type: v.tipo }), inizio: v.inizio, fine: v.fine, guadagno: v.guadagno, data: Date.now() });
+          });
+        }, Promise.resolve()).then(function () { return j.voci.length; });
+      }).then(function (n) {
+        document.getElementById("conto").textContent = "Caricate " + n + " voci";
+        return ricarica();
+      }).catch(function () { document.getElementById("conto").textContent = "Questo file non contiene voci di Respira"; });
+      e.target.value = "";
+    });
+
+    ricarica();
+  })();
+  </script>
+</body>
+</html>

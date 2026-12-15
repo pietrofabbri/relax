@@ -104,11 +104,12 @@
                 var vai = document.createElement("button");
                 vai.className = "bottone principale vai-avanti";
                 vai.textContent = window.TESTI.gioco.avanti;
-                vai.addEventListener("click", function (ev) { ev.stopPropagation(); fatto(); });
+                vai.addEventListener("click", function (ev) { ev.stopPropagation(); window.Voce.zitto(); fatto(); });
                 var vecchio = box.querySelector(".dl-aiuto");
                 if (vecchio) vecchio.remove();
                 box.appendChild(p);
                 box.appendChild(vai);
+                window.Voce.seAttiva([window.TESTI.gioco.perche, d.perche]);
               }, errori ? 400 : 900);
             } else {
               setTimeout(fatto, errori ? 700 : 1500);
@@ -125,11 +126,14 @@
               if (!a) { a = document.createElement("div"); a.className = "dl-aiuto"; box.appendChild(a); }
               a.innerHTML = window.Icone.svg("cervello") + "<span>" + formatta(d.aiuto) + "</span>";
               a.classList.remove("rileggi"); void a.offsetWidth; a.classList.add("rileggi");
+              window.Voce.seAttiva(d.aiuto);
             }
           }
         });
         scelte.appendChild(b);
       });
+      /* la domanda e le risposte, nell'ordine in cui si vedono; dopo il testo che si sta già ascoltando */
+      window.Voce.seAttiva([d.testo].concat(ordine.map(function (i) { return d.opzioni[i]; })), { dopo: true });
     });
   }
 
@@ -199,13 +203,14 @@
             '<button class="salta-racconto">' + G().salta + " ▸▸</button>" +
             '<div class="tocca-racconto">' + G().tocchi + " ▸</div>";
           box.classList.remove("nascosto");
+          window.Voce.seAttiva(s.testo);
           box.querySelector(".salta-racconto").addEventListener("click", function (e) { e.stopPropagation(); chiudi(); });
           window.Suoni.whoosh();
           pronto = false;
           attesaLettura(box, tempoLettura(s.testo)).then(function () { pronto = true; });
         }
         var pronto = false;
-        function chiudi() { box.classList.add("nascosto"); box.onclick = null; fatto(); }
+        function chiudi() { window.Voce.zitto(); box.classList.add("nascosto"); box.onclick = null; fatto(); }
         box.onclick = function () {
           if (!pronto) return;
           window.Suoni.sblocca();
@@ -239,9 +244,12 @@
         striscia(corrente.capitoli, corrente.ordine, nome);
       box.classList.remove("nascosto");
       window.Suoni.whoosh();
+      /* la voce legge il titolo, le righe del libro e che cosa si fa nel gioco */
+      window.Voce.seAttiva([c.titolo].concat(c.libro, [c.gioco]));
       var fondo = box.querySelector(".cap-fondo");
       return new Promise(function (fatto) {
         function esci() {
+          window.Voce.zitto();
           window.Suoni.pop();
           box.classList.add("esce");
           setTimeout(function () { box.classList.add("nascosto"); box.classList.remove("esce"); fatto(); }, 280);
@@ -278,7 +286,7 @@
           if (s.parola) {
             /* parola nuova: prima di usarla, la si vede con un disegno */
             var PN = window.TESTI.paroleNuove, pn = PN[s.parola];
-            s = { schema: s.parola, testo: pn.frase, attesa: 3.6 };
+            s = { schema: s.parola, testo: pn.frase, attesa: 3.6, parola: pn.parola };
             testa = '<div class="sp-testa sp-parola"><span class="pn-nastro">' + PN.nastro + '</span><span class="pn-parola">' + formatta(pn.parola) + "</span></div>";
             window.Suoni.scoperta();
           } else {
@@ -290,6 +298,7 @@
             '<div class="puntini">' + sp.schede.map(function (_, k) { return '<i class="' + (k === i ? "on" : k < i ? "fatto" : "") + '"></i>'; }).join("") + "</div>" +
             '<div class="tocca-racconto">' + G().tocchi + " ▸</div>";
           box.classList.remove("nascosto");
+          window.Voce.seAttiva(s.parola ? [s.parola, s.testo] : s.testo);
           pronto = false;
           /* si aspetta lo schema che si disegna e la frase da leggere */
           attesaLettura(box, Math.max(tempoLettura(s.testo), s.attesa || 2.4)).then(function () { pronto = true; });
@@ -304,6 +313,7 @@
           frase.innerHTML = "";
           box.querySelector(".sp-schema").classList.add("piccolo");
           domanda(frase, sp.domanda).then(function () {
+            window.Voce.zitto();
             box.classList.add("nascosto");
             fatto();
           });

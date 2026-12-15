@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var box, testo, freccia, cattura, suggerimento;
+  var box, testo, freccia, cattura, suggerimento, ascolta, fraseOra = "";
   var attesa = null;
 
   function chiudi() {
@@ -19,6 +19,14 @@
       freccia = document.getElementById("didascalia-freccia");
       cattura = document.getElementById("cattura");
       suggerimento = document.getElementById("suggerimento");
+      /* l'altoparlante legge la frase anche con la lettura automatica spenta; non manda avanti */
+      ascolta = document.getElementById("didascalia-ascolta");
+      if (ascolta) {
+        ascolta.innerHTML = window.Icone.svg("altoparlante");
+        ascolta.setAttribute("aria-label", window.TESTI.gioco.ascolta);
+        ascolta.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+        ascolta.addEventListener("click", function (e) { e.stopPropagation(); window.Suoni.sblocca(); window.Voce.leggi(fraseOra); });
+      }
       cattura.addEventListener("pointerdown", function (e) {
         e.preventDefault();
         window.Suoni.sblocca();
@@ -40,7 +48,8 @@
         box.classList.add("visibile");
         var tocca = o.tocca !== false;
         freccia.classList.toggle("nascosto", !tocca);
-        if (window.Salvataggio.impostazioni().voce) window.Voce.leggi(frase.replace(/\*/g, ""));
+        fraseOra = frase;
+        window.Voce.seAttiva(frase);
         attesa = risolvi;
         if (tocca) {
           cattura.classList.remove("nascosto");

@@ -1,0 +1,174 @@
+{
+ "effetti": {
+  "ding": {
+   "picco_db": -19.99540179847863,
+   "rms_db": -32.981044369909526,
+   "durata": 0.7136734693877551,
+   "nan": 0
+  },
+  "pop": {
+   "picco_db": -18.6659629918959,
+   "rms_db": -35.38863712241136,
+   "durata": 0.8570748299319728,
+   "nan": 0
+  },
+  "salto": {
+   "picco_db": -22.294498560981864,
+   "rms_db": -35.124264164390155,
+   "durata": 0.6656689342403628,
+   "nan": 0
+  },
+  "ops": {
+   "picco_db": -15.632355674608432,
+   "rms_db": -31.802683781910623,
+   "durata": 0.966281179138322,
+   "nan": 0
+  },
+  "tuono": {
+   "picco_db": -4.4364284704434125,
+   "rms_db": -23.28472081775327,
+   "durata": 1.6299319727891157,
+   "nan": 0
+  },
+  "fiammata": {
+   "picco_db": -10.430035901349896,
+   "rms_db": -32.9298239870241,
+   "durata": 1.531360544217687,
+   "nan": 0
+  },
+  "whoosh": {
+   "picco_db": -23.811577810400983,
+   "rms_db": -38.56504125808437,
+   "durata": 0.6008390022675737,
+   "nan": 0
+  },
+  "razzo": {
+   "picco_db": -19.00753693727349,
+   "rms_db": -34.17956237505975,
+   "durata": 0.9146485260770975,
+   "nan": 0
+  },
+  "scoppio": {
+   "picco_db": -12.928301449001143,
+   "rms_db": -33.85023625294788,
+   "durata": 1.1873015873015873,
+   "nan": 0
+  },
+  "fanfara": {
+   "picco_db": -5.956062189102126,
+   "rms_db": -22.240603529631187,
+   "durata": 1.8085260770975056,
+   "nan": 0
+  },
+  "stella": {
+   "picco_db": -18.523625570528324,
+   "rms_db": -30.92909932840937,
+   "durata": 0.8611791383219954,
+   "nan": 0
+  },
+  "battito": {
+   "picco_db": -6.466651646303775,
+   "rms_db": -25.33493734789806,
+   "durata": 1.1697052154195011,
+   "nan": 0
+  },
+  "scoperta": {
+   "picco_db": -5.747497068257975,
+   "rms_db": -23.395057742402155,
+   "durata": 1.6684580498866213,
+   "nan": 0
+  },
+  "vento": {
+   "picco_db": -14.353783832995266,
+   "rms_db": -32.412828095368496,
+   "durata": 1.6385260770975056,
+   "nan": 0
+  },
+  "tonfo": {
+   "picco_db": -17.142120754589946,
+   "rms_db": -31.68093101502229,
+   "durata": 0.8971428571428571,
+   "nan": 0
+  },
+  "musica-greca": {
+   "picco_db": -12.76991410394433,
+   "rms_db": -29.746584511752495,
+   "durata": 11.592154195011338,
+   "nan": 0
+  },
+  "musica-andalusa": {
+   "picco_db": -9.4394582275659,
+   "rms_db": -30.500901938286184,
+   "durata": 11.563537414965987,
+   "nan": 0
+  },
+  "musica-abbassata": {
+   "picco_db": -20.539054363343542,
+   "rms_db": -37.79146066207516,
+   "durata": 11.577324263038548,
+   "nan": 0
+  },
+  "_calo_musica_db": 8.044876150322665
+ },
+ "voce": {
+  "chiavi_diverse": 0,
+  "fonti": {
+   "gioco": 787,
+   "pezzi": 5
+  },
+  "suona": {
+   "massimo": 0.2287510484457016,
+   "abbassa": 0.3499999940395355,
+   "dopo": 0,
+   "abbassaDopo": 0.9943915605545044,
+   "parlando": false
+  },
+  "registrazione": {
+   "prima": "gioco",
+   "dopo": "mia",
+   "tornata": "gioco"
+  },
+  "gioco": {
+   "testi_visti": 25,
+   "letture": 16,
+   "tipi": [
+    "aiuto",
+    "capitolo",
+    "didascalia",
+    "domanda",
+    "libro",
+    "parola nuova",
+    "perché",
+    "prologo",
+    "risposta",
+    "spiegazione"
+   ],
+   "non_letti": []
+  }
+ },
+ "registratore": {
+  "frasi_livello1": 298,
+  "salvate": [
+   [
+    "Hayy e l'isola",
+    0.38,
+    2.1599773242630387,
+    0.669512645490381,
+    27142
+   ]
+  ],
+  "file_voci": 1,
+  "caricate": 1,
+  "verdi": 1
+ },
+ "chiavetta": {
+  "fonte": "gioco",
+  "suonati": [
+   "8fd02a8a.m4a",
+   "8de5cd8c.m4a",
+   "f95601d1.m4a"
+  ],
+  "durata": 3.7776000000000933
+ },
+ "problemi": []
+}

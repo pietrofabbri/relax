@@ -81,6 +81,8 @@
   function preparaLivello(n) {
     schermoAcceso();
     window.Suoni.musica(n === 2 ? "greca" : "andalusa");
+    /* tutti e due i livelli sono sul mare: un'isola e una nave */
+    window.Suoni.ambiente("mare");
     var L = window["Livello" + n];
     if (!L) return null;
     document.getElementById("pannello").classList.remove("titolo");
@@ -200,8 +202,9 @@
       var el = P.elementi();
       [
         ["testoGrande", I.testoGrande],
-        ["voce", I.voce, !window.Voce.disponibile],
+        ["voce", I.voce],
         ["suoni", I.suoni],
+        ["musica", I.musica],
         ["vibrazione", I.vibrazione, !navigator.vibrate],
         ["microfono", I.microfono, !(window.Soffio && window.Soffio.disponibile())],
         ["movimentoRidotto", I.movimentoRidotto],
@@ -213,12 +216,24 @@
         etichetta.className = "opzione";
         var c = document.createElement("input");
         c.type = "checkbox";
-        c.checked = !!valori[op[0]];
-        c.addEventListener("change", function () { window.Salvataggio.imposta(op[0], c.checked); });
+        /* «musica» è nuova: chi aveva già salvato le impostazioni la trova accesa */
+        c.checked = op[0] === "musica" ? valori.musica !== false : !!valori[op[0]];
+        c.addEventListener("change", function () {
+          window.Salvataggio.imposta(op[0], c.checked);
+          if (op[0] === "suoni" || op[0] === "musica") window.Suoni.aggiorna();
+          if (op[0] === "voce") { if (c.checked) { window.Suoni.sblocca(); window.Voce.leggi(I.voceProva); } else window.Voce.zitto(); }
+        });
         etichetta.appendChild(c);
         etichetta.appendChild(document.createTextNode(op[1]));
         el.testo.appendChild(etichetta);
       });
+      /* le vostre voci: un registratore a parte */
+      var rv = document.createElement("div");
+      rv.className = "riquadro-disegno";
+      rv.appendChild(P.paragrafo(I.registra, "titoletto"));
+      rv.appendChild(P.paragrafo(I.registraNota, "piccolo"));
+      rv.appendChild(P.bottone(I.registra, "secondario", function () { window.location.href = "registra.html"; }));
+      el.testo.appendChild(rv);
       /* il disegno del ragazzo come fondale, da una foto del telefono */
       var riquadro = document.createElement("div");
       riquadro.className = "riquadro-disegno";

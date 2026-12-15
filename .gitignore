@@ -8,3 +8,6 @@ testi/hayy/hayy2.html
 # collaudo: nella repository solo rapporto, misure e mosaici (le singole foto si rigenerano)
 collaudo/**/*.png
 collaudo/risultati.json
+
+# modelli delle voci (grandi; si scaricano a parte, vedi strumenti/voci.py)
+strumenti/modelli/

@@ -46,7 +46,7 @@
   }
 
   function leggiSeServe(contenuto) {
-    if (window.Salvataggio.impostazioni().voce) window.Voce.leggi(contenuto);
+    window.Voce.seAttiva(contenuto);
   }
 
   function aggiungiAscolta(contenuto) {
