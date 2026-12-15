@@ -32,7 +32,7 @@ window.TESTI = {
     nelGioco: "Nel gioco",
     capitolo: "Capitolo",
     storia: "La storia",
-    primoColpo: "Giusta al primo colpo",
+    primoColpo: "Giusta al primo colpo", perche: "Perché:", domandeFinale: "Domande giuste al primo colpo: {g} su {n}.", domandeRileggi: "Le carte del quaderno aiutano a ripassare.",
     scoperta: "scoperte",
     nuovo: "Nuovo",
     sfidaClasse: "Sfida di classe",
@@ -62,6 +62,7 @@ window.TESTI = {
     microfono: "Soffio col microfono (non registra niente)",
     suoni: "Suoni",
     movimentoRidotto: "Meno movimento",
+    piuTempo: "Più tempo nei giochi veloci",
     mondoAColori: "Mondo a colori (invece che a inchiostro)",
     disegno: "Il tuo disegno come fondale",
     scegliFoto: "Scegli le foto",
@@ -199,22 +200,22 @@ window.TESTI = {
     /* i capitoli della storia: uno per tappa. libro = cosa succede nel libro; gioco = cosa fai tu */
     capitoli: {
       segui: { icona: "gazzella", titolo: "La gazzella", libro: ["Una gazzella trova Hayy", "e lo allatta."], gioco: "Segui le sue orme sulla sabbia.",
-        domanda: { testo: "Hayy cresce senza persone intorno. Che cosa NON potrà mai scoprire da solo, solo guardando?", opzioni: ["che il fuoco scotta", "come si chiama la gazzella nella lingua degli uomini", "che l'acqua toglie la sete"], giusta: 1, aiuto: "Le cose si scoprono provando. Ma i nomi chi li inventa?" } },
+        domanda: { testo: "Hayy cresce senza persone intorno. Che cosa NON potrà mai scoprire da solo, solo guardando?", perche: "Come funzionano le cose si scopre provando. I nomi invece li inventano le persone, e si imparano da qualcuno.", opzioni: ["che il fuoco scotta", "come si chiama la gazzella nella lingua degli uomini", "che l'acqua toglie la sete"], giusta: 1, aiuto: "Le cose si scoprono provando. Ma i nomi chi li inventa?" } },
       animali: { icona: "foglia", titolo: "Hayy è diverso", libro: ["Hayy non ha corna, né pelo, né guscio.", "Allora copia gli animali."], gioco: "Copia gli animali.",
-        domanda: { testo: "Gli animali nascono con corna, pelo o guscio. Hayy no. Allora qual è il suo punto di forza?", opzioni: ["con le mani e la testa costruisce quello che gli manca", "è più veloce di tutti gli animali", "da grande gli crescerà il pelo"], giusta: 0, aiuto: "Hayy non ha corna, piume e guscio. Come se li è procurati?" } },
+        domanda: { testo: "Gli animali nascono con corna, pelo o guscio. Hayy no. Allora qual è il suo punto di forza?", perche: "Hayy osserva gli animali e copia quello che gli serve: un bastone come corna, foglie come piume.", opzioni: ["con le mani e la testa costruisce quello che gli manca", "è più veloce di tutti gli animali", "da grande gli crescerà il pelo"], giusta: 0, aiuto: "Hayy non ha corna, piume e guscio. Come se li è procurati?" } },
       corsa: { icona: "corsa", titolo: "Forte e veloce", libro: ["Hayy diventa grande e forte.", "Corre con le gazzelle."], gioco: "Corri nel bosco.",
-        domanda: { testo: "Hayy corre in salita con un sasso pesante in mano. Rispetto alla corsa senza sasso, il fiato finisce…", opzioni: ["prima, perché gambe e braccia fanno più fatica", "dopo, perché il sasso dà la spinta", "uguale, si corre allo stesso modo"], giusta: 0, aiuto: "Più fatica fanno i muscoli, più aria chiedono." } },
+        domanda: { testo: "Hayy corre in salita con un sasso pesante in mano. Rispetto alla corsa senza sasso, il fiato finisce…", perche: "I muscoli che lavorano di più usano più ossigeno. Allora il respiro deve andare più in fretta.", opzioni: ["prima, perché gambe e braccia fanno più fatica", "dopo, perché il sasso dà la spinta", "uguale, si corre allo stesso modo"], giusta: 0, aiuto: "Più fatica fanno i muscoli, più aria chiedono." } },
       cocchi: { icona: "cocco", titolo: "Il cibo dell'isola", libro: ["Hayy mangia i frutti dell'isola."], gioco: "Prendi i cocchi al volo.",
-        domanda: { testo: "Un frutto è rosso e lucido, ma nessun animale lo mangia mai. Che cosa conviene pensare?", opzioni: ["è il più buono e lo lasciano a Hayy", "forse fa male, meglio non rischiare", "gli animali non vedono il rosso"], giusta: 1, aiuto: "Gli animali dell'isola sanno che cosa si mangia da molto prima di Hayy." } },
+        domanda: { testo: "Un frutto è rosso e lucido, ma nessun animale lo mangia mai. Che cosa conviene pensare?", perche: "Guardare che cosa fanno gli altri è un modo sicuro di imparare. Assaggiare a caso può far male.", opzioni: ["è il più buono e lo lasciano a Hayy", "forse fa male, meglio non rischiare", "gli animali non vedono il rosso"], giusta: 1, aiuto: "Gli animali dell'isola sanno che cosa si mangia da molto prima di Hayy." } },
       cerva: { icona: "cuore", titolo: "La gazzella muore", libro: ["La gazzella, vecchia, si ferma.", "Hayy vuole capire perché."], gioco: "Ascolta il suo cuore.",
-        domanda: { testo: "La gazzella è ferma. Fuori non ha ferite. Che cosa ha smesso di funzionare, secondo te?", opzioni: ["qualcosa dentro, come il cuore o il respiro", "il pelo", "le corna"], giusta: 0, aiuto: "Quando la gazzella correva, che cosa sentivi battere?" } },
+        domanda: { testo: "La gazzella è ferma. Fuori non ha ferite. Che cosa ha smesso di funzionare, secondo te?", perche: "Fuori non c'è niente di rotto. Quindi qualcosa si è fermato dentro: il cuore o il respiro.", opzioni: ["qualcosa dentro, come il cuore o il respiro", "il pelo", "le corna"], giusta: 0, aiuto: "Quando la gazzella correva, che cosa sentivi battere?" } },
       fuoco: { icona: "fuoco", titolo: "Il fuoco", libro: ["Il vento sfrega le canne secche", "e prendono fuoco. Hayy lo porta nella grotta."], gioco: "Proteggi la fiamma dal vento.",
-        domanda: { testo: "C'è vento forte. Come proteggi meglio una fiammella?", opzioni: ["la chiudi in una scatola senza buchi", "le metti le mani intorno, ma lasci passare un po' d'aria", "ci soffi sopra per farla crescere"], giusta: 1, aiuto: "Il vento forte la spegne. Ma senza aria si spegne lo stesso." } },
+        domanda: { testo: "C'è vento forte. Come proteggi meglio una fiammella?", perche: "Il fuoco ha bisogno di ossigeno, che è nell'aria. Le mani fermano il vento, ma un po' d'aria deve passare.", opzioni: ["la chiudi in una scatola senza buchi", "le metti le mani intorno, ma lasci passare un po' d'aria", "ci soffi sopra per farla crescere"], giusta: 1, aiuto: "Il vento forte la spegne. Ma senza aria si spegne lo stesso." } },
       calore: { icona: "termometro", titolo: "Il calore della vita", libro: ["Hayy nota una cosa:", "gli animali vivi sono caldi."], gioco: "Guarda il calore delle cose.",
-        domanda: { testo: "Una capra e un sasso sono all'ombra. Hayy li tocca. Chi è più caldo?", opzioni: ["uguali", "la capra", "il sasso"], giusta: 1, aiuto: "Il sasso prende calore solo dal sole. E la capra?" } },
+        domanda: { testo: "Una capra e un sasso sono all'ombra. Hayy li tocca. Chi è più caldo?", perche: "La capra fa calore da sola, dentro il corpo. Il sasso all'ombra no.", opzioni: ["uguali", "la capra", "il sasso"], giusta: 1, aiuto: "Il sasso prende calore solo dal sole. E la capra?" } },
       misura: { icona: "battito", titolo: "Il tuo cuore", libro: ["Hayy misura e confronta tutto."], gioco: "Ora conta il tuo battito." },
       alba: { icona: "barca", titolo: "Absal", libro: ["Anni dopo arriva Absal.", "Insegna a Hayy a parlare."], gioco: "Impara le parole con Absal.",
-        domanda: { testo: "Absal vuole insegnare a Hayy la parola «fuoco». Hayy non sa leggere. Qual è il modo più rapido?", opzioni: ["scriverla sulla sabbia", "spiegarla con altre parole", "indicare il fuoco e dire la parola"], giusta: 2, aiuto: "Hayy non conosce ancora nessuna parola." } }
+        domanda: { testo: "Absal vuole insegnare a Hayy la parola «fuoco». Hayy non sa leggere. Qual è il modo più rapido?", perche: "Una parola nuova si impara prima collegandola alla cosa vera. Leggere viene dopo.", opzioni: ["scriverla sulla sabbia", "spiegarla con altre parole", "indicare il fuoco e dire la parola"], giusta: 2, aiuto: "Hayy non conosce ancora nessuna parola." } }
     },
 
     /* obiettivi: la riga fissa in alto */
@@ -345,7 +346,7 @@ window.TESTI = {
           { schema: "corpo", testo: "Il corpo ha tanti *organi*.\nOgnuno fa un lavoro.", attesa: 3.6 },
           { schema: "corpo", testo: "Guarda lo schema. Chi fa che cosa?" }
         ],
-        domanda: { testo: "I polmoni di una persona prendono poca aria. Quale altro organo dovrà lavorare di più?", opzioni: ["lo stomaco", "il cuore, che fa girare il sangue più in fretta", "nessuno"], giusta: 1, aiuto: "Chi porta in giro per il corpo ciò che entra nei polmoni?" }
+        domanda: { testo: "I polmoni di una persona prendono poca aria. Quale altro organo dovrà lavorare di più?", perche: "Il sangue porta in giro quello che entra nei polmoni. Se ne entra poco, il cuore lo fa girare più in fretta.", opzioni: ["lo stomaco", "il cuore, che fa girare il sangue più in fretta", "nessuno"], giusta: 1, aiuto: "Chi porta in giro per il corpo ciò che entra nei polmoni?" }
       },
       insieme: {
         titolo: "Quando corri",
@@ -357,7 +358,7 @@ window.TESTI = {
           { schema: "catena", testo: "Quando corri i muscoli vogliono più ossigeno.\nPolmoni e cuore *accelerano insieme*.", attesa: 3.4, fino: 3 },
           { schema: "catena", testo: "I muscoli si scaldano. La pelle *suda*." }
         ],
-        domanda: { testo: "I polmoni vanno veloci. Il cuore invece resta lento. Che cosa succede ai muscoli?", opzioni: ["hanno poco ossigeno: il sangue non lo porta", "hanno tanto ossigeno", "niente, il cuore non c'entra"], giusta: 0, aiuto: "Chi trasporta l'ossigeno dai polmoni ai muscoli?" }
+        domanda: { testo: "I polmoni vanno veloci. Il cuore invece resta lento. Che cosa succede ai muscoli?", perche: "L'ossigeno entra nei polmoni, ma è il sangue a portarlo. Se il cuore va piano, ai muscoli ne arriva poco.", opzioni: ["hanno poco ossigeno: il sangue non lo porta", "hanno tanto ossigeno", "niente, il cuore non c'entra"], giusta: 0, aiuto: "Chi trasporta l'ossigeno dai polmoni ai muscoli?" }
       },
       veloci: {
         titolo: "Come viaggiano i messaggi nei nervi",
@@ -365,11 +366,10 @@ window.TESTI = {
           { parola: "cellula" },
           { schema: "neurone", testo: "I nervi sono fatti di cellule lunghe\nche si chiamano *neuroni*.", attesa: 3.2, fino: 2 },
           { schema: "neurone", testo: "Dentro corre un *segnale elettrico*,\nfino a 100 metri al secondo.", fino: 3 },
-          { schema: "neurone", testo: "Il piccolo spazio tra due neuroni\nsi chiama *sinapsi*." },
           { schema: "riflesso", testo: "Dall'occhio al cervello alla mano\nci vogliono circa *200-300 ms*.", attesa: 3.4 },
           { schema: "tempi", testo: "Il tempo più lungo è quello\ndel *cervello* che decide.", attesa: 3 }
         ],
-        domanda: { testo: "Un amico distratto prende il cocco 100 ms dopo di te. Dove perde tempo?", opzioni: ["nei nervi", "nel cervello che decide", "nella mano"], giusta: 1, aiuto: "Guarda la barra: quale pezzo è il più lungo?" }
+        domanda: { testo: "Un amico distratto prende il cocco 100 ms dopo di te. Dove perde tempo?", perche: "Il segnale nei nervi è molto veloce. Quasi tutto il tempo serve al cervello per capire e decidere.", opzioni: ["nei nervi", "nel cervello che decide", "nella mano"], giusta: 1, aiuto: "Guarda la barra: quale pezzo è il più lungo?" }
       },
       ripeti: {
         titolo: "Come lavora uno scienziato",
@@ -377,7 +377,7 @@ window.TESTI = {
           { schema: "media", testo: "Tre prove danno tre tempi diversi.\nOgni misura cambia un po'.", attesa: 2.8 },
           { schema: "media", testo: "Si misura più volte e si fa la *media*." }
         ],
-        domanda: { testo: "Tre prove danno 300, 200 e 250 ms. Ne fai una quarta. Che cosa è più probabile?", opzioni: ["esattamente 250", "un tempo vicino a 250, un po' più o un po' meno", "0 ms"], giusta: 1, aiuto: "Le tre misure erano tutte uguali?" }
+        domanda: { testo: "Con i cocchi tre prove danno 300, 200 e 250 ms. Ne fai una quarta. Che cosa è più probabile?", perche: "Ogni misura cambia un po'. Per questo si fanno più prove e si guarda la media.", opzioni: ["esattamente 250", "un tempo vicino a 250, un po' più o un po' meno", "0 ms"], giusta: 1, aiuto: "Le tre misure erano tutte uguali?" }
       },
       cuore: {
         titolo: "Il cuore",
@@ -385,7 +385,7 @@ window.TESTI = {
           { schema: "cuoreGiorno", testo: "Il cuore è un *muscolo*.\nOgni stretta è un *battito*.", attesa: 2.8, fino: 1 },
           { schema: "cuoreGiorno", testo: "Più di *100.000 battiti* al giorno.\nAnche quando dormi." }
         ],
-        domanda: { testo: "Hai 10 anni. Più o meno quante volte ha già battuto il tuo cuore?", opzioni: ["circa 3 milioni", "più di 350 milioni", "circa 35.000"], giusta: 1, aiuto: "100.000 al giorno. Un anno ha 365 giorni. Poi per 10…" }
+        domanda: { testo: "Hai 10 anni. Più o meno quante volte ha già battuto il tuo cuore?", perche: "Più di 100.000 battiti al giorno, per 365 giorni, per 10 anni: fanno più di 350 milioni.", opzioni: ["circa 3 milioni", "più di 350 milioni", "circa 35.000"], giusta: 1, aiuto: "Più di 100.000 al giorno. Un anno ha 365 giorni. Poi per 10…" }
       },
       lenti: {
         titolo: "Due strade per i messaggi",
@@ -394,7 +394,7 @@ window.TESTI = {
           { schema: "dueStrade", testo: "Gli *ormoni* sono messaggi lenti nel *sangue*.\nCon la paura arriva l'*adrenalina*." },
           { schema: "dueStrade", testo: "Gli ormoni restano per minuti.\nPer questo la paura non passa subito." }
         ],
-        domanda: { testo: "Hai litigato con un amico. Lui è andato via, ma tu sei ancora agitato. Perché?", opzioni: ["l'adrenalina è ancora nel sangue", "i nervi sono rotti", "il cuore si è stancato"], giusta: 0, aiuto: "Quale strada dei messaggi dura più a lungo?" }
+        domanda: { testo: "Hai litigato con un amico. Lui è andato via, ma tu sei ancora agitato. Perché?", perche: "I nervi smettono in fretta. L'adrenalina invece resta nel sangue per qualche minuto.", opzioni: ["l'adrenalina è ancora nel sangue", "i nervi sono rotti", "il cuore si è stancato"], giusta: 0, aiuto: "Quale strada dei messaggi dura più a lungo?" }
       },
       equilibrio: {
         titolo: "La temperatura del corpo",
@@ -404,7 +404,7 @@ window.TESTI = {
           { schema: "termostato", testo: "Quando hai caldo *sudi*,\ne il sudore evaporando ti rinfresca.", fino: 2 },
           { schema: "termostato", testo: "Quando hai freddo *tremi*,\ne i muscoli si scaldano." }
         ],
-        domanda: { testo: "Esci dal mare bagnato e c'è vento. Hai freddo anche se è estate. Perché?", opzioni: ["l'acqua sulla pelle evapora e porta via calore", "il mare è salato", "il vento è sempre gelido"], giusta: 0, aiuto: "Pensa al panno bagnato al sole." }
+        domanda: { testo: "Esci dal mare bagnato e c'è vento. Hai freddo anche se è estate. Perché?", perche: "Per evaporare, l'acqua prende calore dalla pelle. Il vento la fa evaporare più in fretta.", opzioni: ["l'acqua sulla pelle evapora e porta via calore", "il mare è salato", "il vento è sempre gelido"], giusta: 0, aiuto: "Pensa al panno bagnato al sole." }
       },
       fuocoAria: {
         titolo: "Il fuoco e il corpo",
@@ -412,7 +412,7 @@ window.TESTI = {
           { schema: "fuocoAria", testo: "Il fuoco brucia la legna con l'*ossigeno*.", attesa: 3.2, fino: 1 },
           { schema: "fuocoAria", testo: "Le cellule fanno lo stesso, ma piano.\nCon ossigeno e zuccheri fanno *energia*.", fino: 3 }
         ],
-        domanda: { testo: "Dopo una corsa respiri forte. Perché il corpo vuole tanta aria?", opzioni: ["per raffreddare i polmoni", "i muscoli vogliono più ossigeno", "per far uscire il sudore"], giusta: 1, aiuto: "Che cosa serve al fuoco, e ai muscoli, per bruciare?" }
+        domanda: { testo: "Dopo una corsa respiri forte. Perché il corpo vuole tanta aria?", perche: "I muscoli usano ossigeno per lavorare, come il fuoco per bruciare. Più lavorano, più ne chiedono.", opzioni: ["per raffreddare i polmoni", "i muscoli vogliono più ossigeno", "per far uscire il sudore"], giusta: 1, aiuto: "Che cosa serve al fuoco, e ai muscoli, per bruciare?" }
       }
     },
 

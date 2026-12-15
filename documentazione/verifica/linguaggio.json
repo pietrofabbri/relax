@@ -1,10 +1,11 @@
 {
  "conteggi": {
   "esclamazioni": 1,
-  "stringhe": 887,
+  "stringhe": 948,
   "puntini": 11,
   "enfasi": 5,
   "maiuscole": 1,
+  "frase lunga": 2,
   "formula «parola": 12,
   "superlativo": 1
  },
@@ -47,6 +48,14 @@
    "testo": "Hayy cresce senza persone intorno. Che cosa NON potrà mai scoprire da solo, solo guardando?",
    "note": [
     "maiuscole: NON"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello1.capitoli.animali.domanda.perche",
+   "testo": "Hayy osserva gli animali e copia quello che gli serve: un bastone come corna, foglie come piume.",
+   "note": [
+    "frase lunga (17 parole)"
    ]
   },
   {
@@ -100,7 +109,7 @@
   {
    "gruppo": "testi",
    "chiave": "livello1.spiegazioni.cuore.domanda.aiuto",
-   "testo": "100.000 al giorno. Un anno ha 365 giorni. Poi per 10…",
+   "testo": "Più di 100.000 al giorno. Un anno ha 365 giorni. Poi per 10…",
    "note": [
     "puntini"
    ]
@@ -151,6 +160,14 @@
    "testo": "Ulisse è stanchissimo",
    "note": [
     "superlativo: stanchissimo"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello2.capitoli.piano.domanda.perche",
+   "testo": "Il respiro lento rallenta il cuore solo di poco, e in modo diverso da persona a persona. È normale.",
+   "note": [
+    "frase lunga (17 parole)"
    ]
   },
   {

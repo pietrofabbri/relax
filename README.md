@@ -123,7 +123,8 @@ Le presentazioni sono private finché non vengono condivise dal proprietario.
 - [x] Livello 2 (il respiro, con Ulisse): 10 capitoli, respiro come comando, 3 prove sul mare
 - [x] Collaudo automatico con pagella livello 2 contro livello 1 (`strumenti/collaudo.py`)
 - [x] La svolta (versione 12): soffio col microfono, qualità automatica, obiettivi, sfida di classe, stile per cultura, inclinazione, polso con la fotocamera ([piano](documentazione/piano-svolta.md))
-- [ ] Prova con 5-8 ragazzi con il [kit da stampare](documentazione/prova-ragazzi/)
+- [x] Migliorie dalla verifica (versione 17): perché dopo ogni risposta, ripasso nel livello 2, opzione «più tempo», risposte giuste al primo colpo
+- [ ] Prova con 5-8 ragazzi con il [kit da stampare](documentazione/prova-ragazzi/) (6 domande prima e dopo)
 - [ ] Livello 3 (Sinuhe) come semilavorato, con le decisioni sì/no per il ragazzo
 - [ ] Scegliere con il ragazzo i nomi dei livelli
 - [ ] Sostituire i disegni provvisori con le scansioni del ragazzo

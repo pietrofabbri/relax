@@ -86,7 +86,7 @@ LETTURA = """([sel, n]) => {
   const risposta = !!box.querySelector('.dl-scelta.giusta');
   if (titolo && scelte.length && !risposta) {
     const tutte = [], L = TESTI['livello' + n];
-    Object.values(L.capitoli).forEach(c => c.domanda && tutte.push(c.domanda));
+    Object.values(L.capitoli).forEach(c => { c.domanda && tutte.push(c.domanda); c.ripasso && tutte.push(c.ripasso); });
     Object.values(L.spiegazioni || {}).forEach(c => c.domanda && tutte.push(c.domanda));
     const d = tutte.find(q => titolo.textContent === q.testo.replace(/\\*/g, ''));
     if (d) {
@@ -539,6 +539,9 @@ def misura(r):
         basso = x["testo"].lower()
         for p in PAROLE_DIFFICILI:
             if p in PAROLE_NOTE or p not in basso:
+                continue
+            # le domande di ripasso riprendono apposta le parole spiegate nel livello prima
+            if "ripasso." in basso:
                 continue
             if x["id"] in ("parola-nuova", "spiegazione", "racconto", "carta-nuova") and any(p in e for e in x.get("evid", [])):
                 introdotte.add(p)

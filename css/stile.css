@@ -780,6 +780,18 @@ body:not(.stile-inchiostro) #vignetta { display: none; }
 body.stile-inchiostro #mondo { filter: grayscale(1) brightness(1.4) contrast(1.05); }
 .dl-aiuto { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 12px; border-radius: 12px; background: #fff3c4; color: #2b2622; font: 700 0.85em/1.25 var(--gioco); }
 .dl-aiuto .icona { width: 28px; height: 28px; flex: none; }
+.dl-perche { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: #e3f3df; color: #1f3a1c; font: 700 0.9em/1.3 var(--gioco); animation: scivola 0.35s ease-out backwards; }
+.dl-perche .icona { width: 28px; height: 28px; flex: none; }
+.dl-perche + .vai-avanti { margin-top: 8px; }
+/* con il perché sullo schermo, lo schema e il filo lasciano spazio: il bottone Avanti deve restare visibile */
+#spiegazione:has(.dl-perche) .sp-schema { display: none; }
+@media (max-height: 430px) {
+  #capitolo:has(.dl-perche) .filo { display: none; }
+  .dl-perche { font-size: 0.8em; padding: 6px 10px; }
+  .dl-perche + .vai-avanti { margin-top: 4px; min-height: 40px; }
+}
+.riga-domande { display: flex; align-items: center; gap: 8px; justify-content: center; margin: 1vh 0; font: 700 0.95em/1.3 var(--gioco); }
+.riga-domande .icona { width: 28px; height: 28px; flex: none; }
 #spiegazione .puntini { top: 2.6vh; bottom: auto; left: 4vw; }
 
 /* =====================================================================

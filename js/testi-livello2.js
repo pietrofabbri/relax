@@ -21,7 +21,7 @@ window.TESTI.livello2 = {
       libro: ["Un'isola galleggia sul mare.", "Il re *Eolo* comanda i venti."],
       gioco: "Tocca chi è libero e guarda Ulisse.",
       domanda: {
-        testo: "Per un mese Ulisse racconta a Eolo il suo viaggio. Come si sente dopo?",
+        testo: "Per un mese Ulisse racconta a Eolo il suo viaggio. Come si sente dopo?", perche: "Raccontare a qualcuno che ascolta aiuta molte persone a sentirsi meglio. Il libro non lo dice: è una nostra ipotesi.",
         opzioni: ["più tranquillo, perché si è confidato", "più agitato di prima", "uguale, parlare non serve"],
         giusta: 0, aiuto: "Che cosa ti aiuta, quando hai paura?"
       }
@@ -31,7 +31,7 @@ window.TESTI.livello2 = {
       libro: ["Eolo chiude i venti contrari in un *otre*,", "un sacco di pelle legato con un filo d'argento."],
       gioco: "Guarda le frecce e chiudi nell'otre i venti che non vanno verso Itaca.",
       domanda: {
-        testo: "Fuori dall'otre resta solo *Zefiro*. Perché lui?",
+        testo: "Fuori dall'otre resta solo *Zefiro*. Perché lui?", perche: "Zefiro è il vento che soffia da ovest, verso Itaca. Gli altri venti avrebbero portato la nave altrove.",
         opzioni: ["soffia verso Itaca", "è il più forte", "non c'era posto"],
         giusta: 0, aiuto: "Dove deve andare Ulisse?"
       }
@@ -41,7 +41,7 @@ window.TESTI.livello2 = {
       libro: ["I compagni caricano la nave.", "Ulisse corre a bordo con l'otre."],
       gioco: "Corri sugli scogli fino alla nave.",
       domanda: {
-        testo: "Una raffica ti spinge. Cosa ti tiene fermo?",
+        testo: "Una raffica ti spinge. Cosa ti tiene fermo?", perche: "Fermarsi e appoggiarsi bene dà più equilibrio. Anche quando sei agitato, fermarti aiuta.",
         opzioni: ["fermarti con i piedi ben piantati", "saltare in alto", "correre controvento"],
         giusta: 0, aiuto: "Chi è fermo e ben appoggiato si sposta di meno."
       }
@@ -51,7 +51,7 @@ window.TESTI.livello2 = {
       libro: ["Zefiro gonfia la vela.", "La nave parte verso Itaca."],
       gioco: "Tieni premuto per prendere aria, lascia per soffiare nella vela.",
       domanda: {
-        testo: "Quale soffio tiene la vela gonfia più a lungo?",
+        testo: "Quale soffio tiene la vela gonfia più a lungo?", perche: "Un soffio lungo e lento spinge piano ma dura di più. È anche il respiro che aiuta a calmarsi.",
         opzioni: ["lungo e lento", "corto e veloce", "nessuno, trattengo l'aria"],
         giusta: 0, aiuto: "Pensa a una candela. Con quale soffio la fiamma resta piegata più a lungo?"
       }
@@ -60,8 +60,9 @@ window.TESTI.livello2 = {
       icona: "timone", titolo: "Nove giorni al timone",
       libro: ["Per nove giorni Ulisse guida la nave.", "Non lascia mai il *timone* a nessuno."],
       gioco: "Guida la nave tra gli scogli. Se sei stanco, riposa.",
+      ripasso: { testo: "*Ripasso.* Come viaggiano i messaggi nei nervi?", opzioni: ["come segnali elettrici, molto veloci", "con il sangue, piano piano", "con l'aria che respiri"], giusta: 0, aiuto: "Ricordi i cocchi? Il segnale dall'occhio alla mano era molto veloce.", perche: "I nervi sono fatti di neuroni, cellule lunghe. Dentro corre un segnale elettrico, fino a 100 metri al secondo." },
       domanda: {
-        testo: "Ulisse dorme poco da tanti giorni. Come sono i suoi riflessi?",
+        testo: "Ulisse dorme poco da tanti giorni. Come sono i suoi riflessi?", perche: "Quando si dorme poco, il cervello decide più piano. Per questo stanchi si reagisce più lentamente.",
         opzioni: ["più lenti", "più veloci", "uguali"],
         giusta: 0, aiuto: "Ricordi i cocchi? Il tempo più lungo era quello del cervello che decide."
       }
@@ -70,8 +71,9 @@ window.TESTI.livello2 = {
       icona: "battito", titolo: "Il battito del timoniere",
       libro: ["Ulisse è stanchissimo", "e il cuore gli batte forte."],
       gioco: "Conta il tuo battito toccando a ogni colpo.",
+      ripasso: { testo: "*Ripasso.* Che cosa porta il sangue ai muscoli?", opzioni: ["l'ossigeno preso dai polmoni", "l'aria fredda", "i messaggi del cervello"], giusta: 0, aiuto: "Ricordi la corsa di Hayy? Che cosa chiedevano i muscoli?", perche: "Il cuore spinge il sangue. Il sangue porta ai muscoli l'ossigeno preso dai polmoni." },
       domanda: {
-        testo: "40 battiti in 30 secondi. Quanti in un minuto?",
+        testo: "40 battiti in 30 secondi. Quanti in un minuto?", perche: "Un minuto sono due volte 30 secondi. Quindi 40 per 2 fa 80.",
         opzioni: ["80", "40", "120"],
         giusta: 0, aiuto: "Un minuto è fatto di due volte 30 secondi."
       }
@@ -80,8 +82,9 @@ window.TESTI.livello2 = {
       icona: "luna", titolo: "Itaca in vista",
       libro: ["Si vedono i fuochi di Itaca.", "Ma Ulisse, sfinito, si addormenta."],
       gioco: "Batti il tempo del cuore che dorme.",
+      ripasso: { testo: "*Ripasso.* Di che cosa è fatto il corpo?", opzioni: ["di cellule, unite come mattoncini", "di aria e acqua", "solo di ossa e sangue"], giusta: 0, aiuto: "Ricordi la parola nuova del livello 1, con i mattoncini?", perche: "Il corpo è fatto di cellule molto piccole. Anche di notte usano ossigeno, ma meno." },
       domanda: {
-        testo: "Quando dormi il cuore batte lo stesso. Perché?",
+        testo: "Quando dormi il cuore batte lo stesso. Perché?", perche: "Il cuore è comandato da una parte del cervello che lavora da sola. Non devi pensarci.",
         opzioni: ["va da solo, senza pensarci", "perché sogni", "non batte di notte"],
         giusta: 0, aiuto: "Hai mai deciso tu di far battere il cuore?"
       }
@@ -91,7 +94,7 @@ window.TESTI.livello2 = {
       libro: ["I compagni pensano che nell'otre ci sia oro.", "Lo aprono ed escono tutti i venti."],
       gioco: "Tieni dritta la nave premendo, o inclinando il telefono.",
       domanda: {
-        testo: "Aprono l'otre di nascosto. Che cosa è mancato?",
+        testo: "Aprono l'otre di nascosto. Che cosa è mancato?", perche: "Avevano un dubbio, ma non hanno chiesto. Chiedere avrebbe evitato il disastro.",
         opzioni: ["chiedere a Ulisse", "la forza", "il cibo"],
         giusta: 0, aiuto: "Avevano un dubbio. A chi potevano chiedere?"
       }
@@ -100,8 +103,9 @@ window.TESTI.livello2 = {
       icona: "corona", titolo: "Di nuovo da Eolo",
       libro: ["La tempesta li riporta da Eolo.", "Questa volta Eolo dice di no."],
       gioco: "Torna alla nave tra gli scogli.",
+      ripasso: { testo: "*Ripasso.* Dopo uno spavento il cuore corre ancora per un po'. Perché?", opzioni: ["l'adrenalina resta nel sangue", "le gambe sono stanche", "ha mangiato troppo"], giusta: 0, aiuto: "Ricordi le due strade dei messaggi? Quale dura più a lungo?", perche: "L'adrenalina resta nel sangue per qualche minuto. Per questo la calma torna piano." },
       domanda: {
-        testo: "Ulisse ha perso tutto. Che cosa fa per primo?",
+        testo: "Ulisse ha perso tutto. Che cosa fa per primo?", perche: "Con il cuore agitato si pensa male. Prima ci si calma, poi si decide.",
         opzioni: ["si calma, poi pensa", "grida coi compagni", "rinuncia a tornare"],
         giusta: 0, aiuto: "Con il cuore agitato si pensa bene o male?"
       }
@@ -111,7 +115,7 @@ window.TESTI.livello2 = {
       libro: ["Nel libro Ulisse arriva a Itaca", "solo dopo tanti anni."],
       gioco: "Qui invece calmi i venti con il respiro.",
       domanda: {
-        testo: "Respiri piano e il battito scende poco. Perché?",
+        testo: "Respiri piano e il battito scende poco. Perché?", perche: "Il respiro lento rallenta il cuore solo di poco, e in modo diverso da persona a persona. È normale.",
         opzioni: ["è normale, l'effetto è piccolo", "ho sbagliato tutto", "il respiro non c'entra"],
         giusta: 0, aiuto: "Il respiro rallenta il cuore solo un po'."
       }
@@ -221,7 +225,7 @@ window.TESTI.livello2 = {
         { schema: "fiducia", testo: "Stare con una *persona di fiducia*\naiuta la paura a scendere.", attesa: 3 }
       ],
       domanda: {
-        testo: "Un amico trema prima di una gara. Come lo aiuti?",
+        testo: "Un amico trema prima di una gara. Come lo aiuti?", perche: "Avere vicino una persona di fiducia aiuta la paura a scendere. È quello che ha fatto Eolo.",
         opzioni: ["gli sto vicino", "gli dico «fifone»", "lo lascio solo"],
         giusta: 0, aiuto: "Che cosa ha fatto Eolo con Ulisse?"
       }
@@ -236,7 +240,7 @@ window.TESTI.livello2 = {
         { schema: "scambio", testo: "Quando *espiri* esce l'anidride carbonica,\nma anche ossigeno che il corpo non ha usato.", attesa: 3.6 }
       ],
       domanda: {
-        testo: "Nel soccorso si soffia aria in bocca. Perché aiuta?",
+        testo: "Nel soccorso si soffia aria in bocca. Perché aiuta?", perche: "L'aria che espiri ha ancora molto ossigeno. Per questo può aiutare chi non respira.",
         opzioni: ["c'è ancora ossigeno", "c'è solo anidride carbonica", "scalda e basta"],
         giusta: 0, aiuto: "Guarda lo schema. Che cosa c'è ancora nell'aria che esce?"
       }
@@ -248,7 +252,7 @@ window.TESTI.livello2 = {
         { schema: "comando", testo: "Il *battito* non lo comandi direttamente.\nCambia con il movimento e le emozioni.", attesa: 3.4 }
       ],
       domanda: {
-        testo: "Devi parlare in classe e il cuore corre. Che fai?",
+        testo: "Devi parlare in classe e il cuore corre. Che fai?", perche: "Il cuore non lo comandi. Il respiro sì, e respirare lento aiuta il cuore a rallentare un po'.",
         opzioni: ["respiro e butto fuori l'aria piano", "ordino al cuore di fermarsi", "trattengo il fiato"],
         giusta: 0, aiuto: "Delle due cose, quale riesci a comandare?"
       }
@@ -261,7 +265,7 @@ window.TESTI.livello2 = {
         { schema: "graficoBattito", testo: "*Scende* quando riposi.", attesa: 2.6 }
       ],
       domanda: {
-        testo: "Il battito di Ulisse fa 70, poi 130, poi 90. Che cosa ha fatto?",
+        testo: "Il battito di Ulisse fa 70, poi 130, poi 90. Che cosa ha fatto?", perche: "Lo sforzo fa salire il battito. Quando ci si riposa, scende piano piano.",
         opzioni: ["era fermo, poi ha remato, poi ha riposato", "ha sempre dormito", "remato sempre di più"],
         giusta: 0, aiuto: "Che cosa fa salire il battito? Che cosa lo fa scendere?"
       }
@@ -273,7 +277,7 @@ window.TESTI.livello2 = {
         { schema: "conta30", testo: "Conta per *30 secondi*, poi moltiplica per 2.", attesa: 2.8 }
       ],
       domanda: {
-        testo: "Perché non contare 10 secondi, poi fare per 6?",
+        testo: "Perché non contare 10 secondi, poi fare per 6?", perche: "Se sbagli di un battito su 10 secondi, moltiplicando per 6 sbagli di 6. Su 30 secondi sbagli solo di 2.",
         opzioni: ["anche l'errore diventa 6 volte più grande", "10 secondi sono troppi", "in 10 secondi non batte"],
         giusta: 0, aiuto: "Se sbagli di un battito, poi moltiplichi anche l'errore."
       }
@@ -285,7 +289,7 @@ window.TESTI.livello2 = {
         { schema: "battitoNotte", testo: "Di notte batte più *piano*\nperché il corpo riposa.", attesa: 2.8 }
       ],
       domanda: {
-        testo: "Di notte il cuore rallenta. Perché può?",
+        testo: "Di notte il cuore rallenta. Perché può?", perche: "Di notte i muscoli sono fermi e usano poco ossigeno. Il cuore può andare più piano.",
         opzioni: ["i muscoli fermi vogliono meno ossigeno", "c'è meno aria", "il cuore dorme"],
         giusta: 0, aiuto: "Per chi lavora il cuore? Per i muscoli che si muovono…"
       }
@@ -298,7 +302,7 @@ window.TESTI.livello2 = {
         { schema: "freno", testo: "Non trattenere mai il fiato a lungo.\nSe gira la testa, fermati.", attesa: 3 }
       ],
       domanda: {
-        testo: "Dopo un litigio, quale respiro ti calma?",
+        testo: "Dopo un litigio, quale respiro ti calma?", perche: "Quando butti fuori l'aria il cuore rallenta un po'. Respirare lento lo aiuta.",
         opzioni: ["aria dentro piano e fuori più piano", "veloce e veloce", "trattengo l'aria"],
         giusta: 0, aiuto: "Che cosa fa da freno, l'aria che entra o quella che esce piano?"
       }

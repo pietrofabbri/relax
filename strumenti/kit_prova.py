@@ -98,9 +98,9 @@ c.showPage()
 # 2. istruzioni per chi osserva
 y = titolo(c, "Istruzioni per chi osserva", "Da leggere prima della prova (circa 25 minuti per ragazzo)")
 passi = [
-    ("Prima (3 min)", "Spiegare: «Stiamo provando un gioco, non stiamo provando te. Se qualcosa non va, è colpa del gioco.» Far fare la faccina PRIMA e le 3 domande PRIMA (pagina 4)."),
+    ("Prima (3 min)", "Spiegare: «Stiamo provando un gioco, non stiamo provando te. Se qualcosa non va, è colpa del gioco.» Far fare la faccina PRIMA e le 6 domande PRIMA (pagina 4)."),
     ("Durante (15 min)", "Dare il telefono già acceso sulla schermata iniziale, con l'audio. Non aiutare e non suggerire: se il ragazzo chiede, dire «Prova tu, cosa faresti?». Aiutare solo se è bloccato da più di 1 minuto, e segnarlo. Scrivere sul foglio di osservazione (pagina 3) dove esita, rilegge, ride, sbuffa, si arrende."),
-    ("Dopo (7 min)", "Faccina DOPO, tabella «Lo rifaresti?» (pagina 5), le stesse 3 domande DOPO. Poi chiedere, guardando insieme il gioco: «Cosa ti è piaciuto di più? Cosa cambieresti?». Ai più piccoli è difficile «pensare ad alta voce» mentre giocano: meglio chiedere dopo."),
+    ("Dopo (7 min)", "Faccina DOPO e le stesse 6 domande DOPO (pagina 5), poi la tabella «Lo rifaresti?» (pagina 6). Risposte giuste: 1 no; 2 il sangue; 3 il cervello che decide; 4 l'adrenalina resta nel sangue; 5 va più piano; 6 30 secondi × 2. Poi chiedere, guardando insieme il gioco: «Cosa ti è piaciuto di più? Cosa cambieresti?». Ai più piccoli è difficile «pensare ad alta voce» mentre giocano: meglio chiedere dopo."),
     ("Sicurezza", "Se il ragazzo dice che gli gira la testa: fermarsi, respirare normalmente, segnarlo. Non insistere mai sul trattenere il respiro."),
     ("Privacy", "Niente nomi sui fogli, solo il codice R1, R2... Niente foto o video. I fogli restano a scuola."),
     ("Dopo tutti i ragazzi", "Contare: mediana delle faccine prima e dopo; quanti «sì» nella tabella per ogni minigioco; risposte giuste prima e dopo; i 5 problemi visti più spesso. Correggere e riprovare con altri ragazzi."),
@@ -120,27 +120,31 @@ testo(c, M, y, "Tipo: E = esita (più di 5 secondi fermo)   L = rilegge   R = ri
 c.showPage()
 
 # 4. faccine e domande prima / dopo
-y = titolo(c, "Faccine e domande", "Codice ragazzo: R___")
-for quando in ["PRIMA di giocare", "DOPO aver giocato"]:
-    y = testo(c, M, y, quando + ": quanto pensi che sia (o sia stato) divertente? Fai un cerchio.", 12, True) - 10
-    nomi = ["Bruttissimo", "Brutto", "Così così", "Bello", "Bellissimo"]
+# 5 domande, una per ogni idea principale dei due livelli; le stesse prima e dopo
+# (risposte giuste, per chi osserva: no; il sangue; il cervello che decide; l'adrenalina resta nel sangue; va più piano; 30 × 2)
+domande = [
+    ("Il battito del cuore si può comandare come il respiro?", "sì / no / non lo so"),
+    ("Chi porta l'ossigeno dai polmoni ai muscoli?", "il sangue / i nervi / l'aria / non lo so"),
+    ("Quando prendi al volo una cosa che cade, che cosa usa più tempo?", "i nervi / il cervello che decide / la mano / non lo so"),
+    ("Dopo uno spavento il cuore corre ancora per un po'. Perché?", "______________________________________"),
+    ("Quando respiri piano, il cuore di solito…", "va più veloce / va più piano / non cambia"),
+    ("Per contare il battito: quanti secondi conti, e poi per quanto moltiplichi?", "____ secondi  × ____"),
+]
+nomi = ["Bruttissimo", "Brutto", "Così così", "Bello", "Bellissimo"]
+for quando, frase in [("PRIMA", "PRIMA di giocare: quanto pensi che sarà divertente? Fai un cerchio."),
+                      ("DOPO", "DOPO aver giocato: quanto è stato divertente? Fai un cerchio.")]:
+    y = titolo(c, "Faccine e domande " + quando, "Codice ragazzo: R___")
+    y = testo(c, M, y, frase, 12, True) - 10
     for i in range(5):
         x = M + 45 + i * 100
         faccina(c, x, y - 25, 24, i)
         c.setFont("S", 9); c.drawCentredString(x, y - 65, nomi[i])
-    y -= 95
-domande = [
-    ("Il battito del cuore si può comandare come il respiro?", "sì / no / non lo so"),
-    ("Quando respiri piano, il cuore di solito…", "va più veloce / va più piano / non cambia"),
-    ("Per contare il battito: quanti secondi conti, e poi per quanto moltiplichi?", "____ secondi  × ____"),
-]
-for quando in ["PRIMA", "DOPO"]:
-    y = testo(c, M, y, "Domande " + quando, 12, True) - 4
+    y -= 100
+    y = testo(c, M, y, "Domande " + quando + " (se non sai, scrivi «non lo so»: va bene)", 12, True) - 6
     for i, (d, r) in enumerate(domande):
-        y = testo(c, M + 10, y, "%d. %s" % (i + 1, d), 10.5, larg=W - 2 * M - 10)
-        y = testo(c, M + 30, y, r, 10.5) - 4
-    y -= 8
-c.showPage()
+        y = testo(c, M + 10, y, "%d. %s" % (i + 1, d), 11, larg=W - 2 * M - 10)
+        y = testo(c, M + 30, y, r, 11) - 10
+    c.showPage()
 
 # 5. lo rifaresti?
 for n in (1, 2):

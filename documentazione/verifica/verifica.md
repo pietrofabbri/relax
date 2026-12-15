@@ -1,10 +1,10 @@
 # Respira: verifica scientifica, didattica e narrativa
 
-15 dicembre 2026 · copia del documento su claude.ai, versione 16 del gioco
+15 dicembre 2026 · copia del documento su claude.ai, aggiornata alla versione 17 del gioco
 
 ## In breve
 
-Il gioco tiene. La scienza è corretta quasi ovunque, le storie seguono i libri e i testi sono facili da leggere. La verifica ha trovato un errore nella storia, sei punti di scienza da correggere, domande che si indovinavano dalla posizione e un linguaggio troppo urlato. Tutto questo è già corretto nella versione 16. Il punto debole che resta è l'apprendimento: il gioco spiega bene, ma controlla poco che cosa resta, e nessun ragazzo l'ha ancora provato.
+Il gioco tiene. La scienza è corretta quasi ovunque, le storie seguono i libri e i testi sono facili da leggere. La verifica ha trovato un errore nella storia, sei punti di scienza da correggere, domande che si indovinavano dalla posizione e un linguaggio troppo urlato: tutto corretto nella versione 16. Nella versione 17 il gioco controlla meglio che cosa resta: spiega il perché dopo ogni risposta, ripassa nel livello 2 i concetti del livello 1 e conta le risposte giuste al primo colpo. Resta da sapere se i ragazzi imparano davvero: nessuno l'ha ancora provato.
 
 | Domanda | Risposta breve |
 | --- | --- |
@@ -17,9 +17,11 @@ Il gioco tiene. La scienza è corretta quasi ovunque, le storie seguono i libri 
 
 Le tre cose più utili da fare adesso:
 
-1. Provare il gioco con una classe, con domande prima e dopo.
-2. Aggiungere una riga di spiegazione dopo ogni risposta giusta.
-3. Alleggerire il capitolo dei cocchi e ripassare nel livello 2 i concetti del livello 1.
+1. Provare il gioco con una classe, con le 6 domande prima e dopo del kit.
+2. Provarlo su telefoni veri, anche vecchi, con la lettura ad alta voce.
+3. Guardare con i ragazzi se le spiegazioni dopo le risposte si leggono o si saltano.
+
+Nella versione 17 sono già fatte: spiegazione dopo ogni risposta, ripasso del livello 1 nel livello 2, capitolo dei cocchi più leggero, opzione «più tempo», conteggio delle risposte giuste al primo colpo.
 
 ## Come è stata fatta la verifica
 
@@ -186,16 +188,16 @@ Le correzioni di scienza, storia e linguaggio sono già nel gioco (versione 16).
 
 ### Da fare, in ordine di importanza
 
-| # | Che cosa | Perché | Fatica |
+| # | Che cosa | Perché | Stato |
 | --- | --- | --- | --- |
-| 1 | Prova con una classe, con il kit e 5 domande prima e dopo | È l'unico modo per sapere se si impara | 2 ore di scuola |
-| 2 | Una riga di spiegazione anche dopo la risposta giusta | Fissa il concetto, non solo l'errore | 1 riga per ognuna delle 33 domande |
-| 3 | Alleggerire il capitolo dei cocchi (circa 8 concetti nuovi) | È il punto più carico di tutto il gioco | Spostare sinapsi e media nel quaderno |
-| 4 | Domande di ripasso del livello 1 dentro il livello 2 | Cuore, nervi e ormoni non tornano mai | 3 o 4 domande nuove |
-| 5 | Opzione «più tempo» per orme, cocchi e ritmo | Chi è più lento non deve restare indietro | Media: va rallentato solo il gioco, non la guida del respiro |
-| 6 | Contare le risposte giuste al primo colpo e mostrarle alla fine | Si vede se si va avanti per tentativi | Piccola |
-| 7 | Lettura ad alta voce di tutti i testi | Aiuta chi legge con fatica | Esiste già l'opzione voce: va provata su più telefoni |
-| 8 | Prova su telefoni veri, anche vecchi | Il collaudo automatico simula un telefono lento, ma non è la stessa cosa | Un pomeriggio |
+| 1 | Prova con una classe, con il kit e domande prima e dopo | È l'unico modo per sapere se si impara | Da fare. Il kit ora ha 6 domande, una per ogni idea principale, con le risposte per chi osserva |
+| 2 | Una riga di spiegazione anche dopo la risposta giusta | Fissa il concetto, non solo l'errore | Fatto (versione 17): ogni domanda ha il suo «Perché», e si va avanti con il dito |
+| 3 | Alleggerire il capitolo dei cocchi | Era il punto più carico del gioco | Fatto: la sinapsi resta solo nella carta del quaderno; la media si spiega prima di misurare il battito |
+| 4 | Ripasso del livello 1 dentro il livello 2 | Cuore, nervi e ormoni non tornavano mai | Fatto: 4 domande di ripasso, all'inizio di 4 capitoli (nervi, sangue, cellule, adrenalina) |
+| 5 | Opzione «più tempo» | Chi è più lento non deve restare indietro | Fatto: nelle impostazioni. Le orme restano più a lungo, i cocchi cadono più piano, il ritmo del cuore lascia più margine. La guida del respiro non cambia |
+| 6 | Contare le risposte giuste al primo colpo | Si vede se si va avanti per tentativi | Fatto: alla fine del livello, «Domande giuste al primo colpo: X su Y» |
+| 7 | Lettura ad alta voce di tutti i testi | Aiuta chi legge con fatica | Da provare su più telefoni |
+| 8 | Prova su telefoni veri, anche vecchi | Il collaudo automatico non basta | Da fare |
 
 ## Fonti
 

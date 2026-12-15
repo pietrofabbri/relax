@@ -89,6 +89,9 @@
     });
   }
 
+  /* impostazione «più tempo»: i giochi di velocità lasciano più margine (la guida del respiro non cambia) */
+  function piuTempo() { try { return !!window.Salvataggio.impostazioni().piuTempo; } catch (e) { return false; } }
+
   /* Imposta l'attività corrente e risolve quando l'attività chiama fine(). */
   function attivita(def) {
     return new Promise(function (r) {
@@ -684,7 +687,7 @@
       var TOT = 5, fatte = 0, orma = null;
       var x0 = hayy.x, passo = (700 - x0) / TOT;
       function nuova() {
-        var vita = 3.4 - fatte * 0.3;
+        var vita = (3.4 - fatte * 0.3) * (piuTempo() ? 1.6 : 1);
         orma = { x: x0 + passo * (fatte + 1) + (Math.random() - 0.5) * 40, y: SUOLO + 5 + Math.random() * 35, t: 0, vita: vita, verso: fatte % 2 };
         mondo.orma = orma;
       }
@@ -712,7 +715,7 @@
           if (orma.t > orma.vita) {
             /* svanita: ne torna una nello stesso punto, un po' più lenta */
             M.scritta(D.svanita, orma.x, orma.y - 120, { colore: "#ffffff", dim: 44, vita: 1 });
-            orma.t = 0; orma.vita = Math.min(3.6, orma.vita + 0.4);
+            orma.t = 0; orma.vita = Math.min(piuTempo() ? 5.8 : 3.6, orma.vita + 0.4);
           }
         },
         guida: function () { return orma && !orma.presa ? { x: orma.x, y: orma.y } : null; },
@@ -945,7 +948,7 @@
               stato = "cade";
             }
           } else if (stato === "cade") {
-            cocco.vy += 1500 * dt;
+            cocco.vy += (piuTempo() ? 850 : 1500) * dt;
             cocco.y += cocco.vy * dt;
             if (cocco.y >= SUOLO - 6) {
               cocco.y = SUOLO - 6;
@@ -995,9 +998,8 @@
       var media = Math.round(tempi.reduce(function (a, b) { return a + b; }, 0) / tempi.length);
       return Did.mostra(D.cocchiRisultato.replace("{media}", media));
     }).then(function () {
+      /* la media si spiega più avanti, prima di misurare il battito: qui i concetti nuovi sono già tanti */
       return pagina("veloci");
-    }).then(function () {
-      return pagina("ripeti");
     });
   }
 
@@ -1320,7 +1322,10 @@
   function tappaMisura() {
     salvaTappa("misura");
     var Mi = T.misura;
-    return P.scegli("", [D.misura], [Mi.dopo, Mi.via]).then(function (scelta) {
+    /* prima di misurare: ogni misura cambia un po', si ripete e si fa la media */
+    return pagina("ripeti").then(function () {
+      return P.scegli("", [D.misura], [Mi.dopo, Mi.via]);
+    }).then(function (scelta) {
       if (scelta === 0) return null;
       return contoAllaRovescia().then(chiediNumero);
     }).then(function (n) {
@@ -1476,6 +1481,14 @@
     }, Promise.resolve()).then(function () { mondo.parola = null; Did.obiettivo(null); });
   }
 
+  /* quante domande giuste al primo colpo: una riga semplice, senza voto */
+  function rigaDomande() {
+    var c = window.Storia.conteggio(T), G = window.TESTI.gioco;
+    if (!c.fatte) return "";
+    return '<p class="riga-domande">' + window.Icone.svg("cervello") + "<span>" +
+      G.domandeFinale.replace("{g}", c.giuste).replace("{n}", c.fatte) + (c.giuste < c.fatte ? " " + G.domandeRileggi : "") + "</span></p>";
+  }
+
   function finale() {
     var F = T.finale;
     return new Promise(function (r) {
@@ -1492,7 +1505,7 @@
         '<div class="premio-finale"><b>' + r.punti + "</b><span>" + F.punti + "</span></div>" +
         '<div class="premio-finale">' + I.svg("stella") + "<b>" + r.stelle + "/" + r.max + "</b><span>" + F.stelle + "</span></div>" +
         '<div class="premio-finale">' + I.svg("puzzle") + "<b>" + Q.numero() + "/" + Q.totale() + "</b><span>" + F.carte + "</span></div>" +
-        "</div>" +
+        "</div>" + rigaDomande() +
         '<div class="diritto-finale">' + I.svg("scuola") + "<div><p class=\"grande\">" + Fm(F.diritto) + '</p><p class="piccolo">' + Fm(F.fonte) + "</p></div></div>" +
         '<p class="domanda-finale">' + Fm(F.domanda) + "</p>" +
         '<div class="prossimo-finale">' + I.svg("barca") + "<span>" + Fm(F.prossimo) + "</span></div>";

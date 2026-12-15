@@ -1418,8 +1418,13 @@
     });
   }
 
+  /* impostazione «più tempo»: i giochi di velocità lasciano più margine (la guida del respiro non cambia) */
+  function piuTempo() { try { return !!window.Salvataggio.impostazioni().piuTempo; } catch (e) { return false; } }
+
   function giocaRitmo() {
     var periodo = 60 / 54, colpi = 14;
+    /* con «più tempo» il battito resta vero (54 al minuto), ma la finestra per toccare è più larga */
+    var giusto = piuTempo() ? 0.2 : 0.13, quasi = piuTempo() ? 0.4 : 0.28;
     var st = { t: -1.2, k: 0, punti: 0, giudizi: [], ultimo: -1 };
     mondo.ritmo = st;
     mondo.noTocchi = true;
@@ -1434,8 +1439,8 @@
         var d = Math.abs(st.t - i * periodo);
         st.ultimo = i;
         var x = M.camera.x + M.vista() / 2;
-        if (d < 0.13) { st.punti++; S.serie(); S.premio(30, x, 300, D.perfetto, { serie: true, colore: "#ffb0c0" }); M.onda(x, 330, { r: 220, colore: [255, 160, 180], vita: 0.6 }); window.Suoni.battito(0.7); }
-        else if (d < 0.28) { S.premio(15, x, 300, D.bene2, { colore: "#ffd27a" }); window.Suoni.battito(0.4); M.onda(x, 330, { r: 160, colore: [255, 220, 140], vita: 0.5 }); }
+        if (d < giusto) { st.punti++; S.serie(); S.premio(30, x, 300, D.perfetto, { serie: true, colore: "#ffb0c0" }); M.onda(x, 330, { r: 220, colore: [255, 160, 180], vita: 0.6 }); window.Suoni.battito(0.7); }
+        else if (d < quasi) { S.premio(15, x, 300, D.bene2, { colore: "#ffd27a" }); window.Suoni.battito(0.4); M.onda(x, 330, { r: 160, colore: [255, 220, 140], vita: 0.5 }); }
         else { S.rompi(); M.scritta(D.fuoriTempo, x, 300, { dim: 44, colore: "#aab" }); }
       },
       aggiorna: function (dt) {
@@ -1730,6 +1735,14 @@
     });
   }
 
+  /* quante domande giuste al primo colpo: una riga semplice, senza voto */
+  function rigaDomande() {
+    var c = window.Storia.conteggio(T), G = window.TESTI.gioco;
+    if (!c.fatte) return "";
+    return '<p class="riga-domande">' + window.Icone.svg("cervello") + "<span>" +
+      G.domandeFinale.replace("{g}", c.giuste).replace("{n}", c.fatte) + (c.giuste < c.fatte ? " " + G.domandeRileggi : "") + "</span></p>";
+  }
+
   function finale() {
     var F = T.finale;
     return new Promise(function (fatto) {
@@ -1746,7 +1759,7 @@
         '<div class="premio-finale"><b>' + r.punti + "</b><span>" + F.punti + "</span></div>" +
         '<div class="premio-finale">' + I.svg("stella") + "<b>" + r.stelle + "/" + r.max + "</b><span>" + F.stelle + "</span></div>" +
         '<div class="premio-finale">' + I.svg("puzzle") + "<b>" + Q.numero() + "/" + Q.totale() + "</b><span>" + F.carte + "</span></div>" +
-        "</div>" +
+        "</div>" + rigaDomande() +
         '<div class="diritto-finale">' + I.svg("luna") + "<div><p class=\"grande\">" + Fm(F.diritto) + '</p><p class="piccolo">' + Fm(F.fonte) + "</p></div></div>" +
         '<div class="diritto-finale">' + I.svg("casa") + "<div><p class=\"grande\">" + Fm(F.diritto2) + '</p><p class="piccolo">' + Fm(F.fonte2) + "</p></div></div>" +
         '<p class="domanda-finale">' + Fm(F.domanda) + "</p>";

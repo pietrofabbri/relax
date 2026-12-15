@@ -205,6 +205,7 @@
         ["vibrazione", I.vibrazione, !navigator.vibrate],
         ["microfono", I.microfono, !(window.Soffio && window.Soffio.disponibile())],
         ["movimentoRidotto", I.movimentoRidotto],
+        ["piuTempo", I.piuTempo],
         ["mondoAColori", I.mondoAColori]
       ].forEach(function (op) {
         if (op[2]) return;

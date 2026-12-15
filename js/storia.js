@@ -37,6 +37,27 @@
    * Se si sbaglia, la frase che contiene la risposta si illumina, e si riprova.
    * dove: elemento in cui mettere la domanda; righe: elementi delle frasi (per illuminarle)
    */
+  /*
+   * Si ricorda se ogni domanda ha avuto la risposta giusta al primo colpo (l'ultima volta che è stata fatta).
+   * Alla fine del livello si mostra il conteggio: dice se si è capito o si è andati per tentativi.
+   */
+  function segna(testo, alPrimo) {
+    try {
+      var R = window.Salvataggio.progressi("risposte");
+      R[testo] = alPrimo;
+      window.Salvataggio.salvaProgressi();
+    } catch (e) { /* senza memoria si gioca lo stesso */ }
+  }
+  function conteggio(T) {
+    var tutte = [], R = {};
+    try { R = window.Salvataggio.progressi("risposte"); } catch (e) { R = {}; }
+    [T.capitoli || {}, T.spiegazioni || {}].forEach(function (g) {
+      Object.keys(g).forEach(function (k) { if (g[k] && g[k].domanda) tutte.push(g[k].domanda.testo); });
+    });
+    var fatte = tutte.filter(function (t) { return t in R; });
+    return { giuste: fatte.filter(function (t) { return R[t]; }).length, fatte: fatte.length, tutte: tutte.length };
+  }
+
   function domanda(dove, d, righe) {
     var I = window.Icone;
     var box = document.createElement("div");
@@ -70,7 +91,25 @@
               bollo.innerHTML = window.Icone.svg("stella") + "<span>" + (window.TESTI.gioco.primoColpo || "") + "</span><b>+60</b>";
               box.appendChild(bollo);
             }
-            setTimeout(fatto, errori ? 700 : 1500);
+            segna(d.testo, !errori);
+            /* il perché, anche quando la risposta è giusta: così il concetto resta */
+            if (d.perche) {
+              setTimeout(function () {
+                var p = document.createElement("div");
+                p.className = "dl-perche";
+                p.innerHTML = window.Icone.svg("cervello") + "<span><b>" + (window.TESTI.gioco.perche || "") + "</b> " + formatta(d.perche) + "</span>";
+                var vai = document.createElement("button");
+                vai.className = "bottone principale vai-avanti";
+                vai.textContent = window.TESTI.gioco.avanti;
+                vai.addEventListener("click", function (ev) { ev.stopPropagation(); fatto(); });
+                var vecchio = box.querySelector(".dl-aiuto");
+                if (vecchio) vecchio.remove();
+                box.appendChild(p);
+                box.appendChild(vai);
+              }, errori ? 400 : 900);
+            } else {
+              setTimeout(fatto, errori ? 700 : 1500);
+            }
           } else {
             b.classList.add("sbagliata");
             b.disabled = true;
@@ -134,6 +173,7 @@
 
   window.Storia = {
     formatta: formatta,
+    conteggio: conteggio,
     tempoLettura: tempoLettura,
 
     /* prepara il libro del livello: capitoli e ordine */
@@ -203,7 +243,11 @@
         }
         setTimeout(function () {
           if (c.domanda) {
-            domanda(fondo, c.domanda, box.querySelectorAll(".cap-libro li")).then(esci);
+            /* prima, se c'è, una domanda di ripasso del livello prima: quello che si è capito torna a distanza di tempo */
+            var prima = c.ripasso ? domanda(fondo, c.ripasso).then(function () {
+              fondo.querySelectorAll(".domanda-lettura").forEach(function (x) { x.remove(); });
+            }) : Promise.resolve();
+            prima.then(function () { return domanda(fondo, c.domanda, box.querySelectorAll(".cap-libro li")); }).then(esci);
           } else {
             var b = document.createElement("button");
             b.className = "bottone principale vai-avanti";

@@ -14,27 +14,27 @@
   "parole nuove spiegate": 5,
   "carte dell'album": 11,
   "carte d'oro": 3,
-  "parole per schermata (media)": 19.5,
-  "parole per schermata (massimo)": 57,
-  "parole nelle frasi di gioco (media)": 5.2,
-  "schermate con più di 25 parole": 32,
+  "parole per schermata (media)": 22.5,
+  "parole per schermata (massimo)": 65,
+  "parole nelle frasi di gioco (media)": 5.4,
+  "schermate con più di 25 parole": 39,
   "problemi di impaginazione": 0,
-  "parole difficili non spiegate prima": 0,
-  "premi guadagnati": 97,
-  "effetti speciali (scritte, onde, lampi, scosse...)": 2176,
+  "parole difficili non spiegate prima": 1,
+  "premi guadagnati": 98,
+  "effetti speciali (scritte, onde, lampi, scosse...)": 2303,
   "particelle sullo schermo (picco)": 650,
-  "movimento dell'immagine (media)": 6.1,
-  "fotogrammi al secondo (mediana)": 51,
-  "fotogrammi al secondo (minimo)": 36,
-  "fotogrammi su telefono lento (minimo tra le scene)": 31,
+  "movimento dell'immagine (media)": 6.0,
+  "fotogrammi al secondo (mediana)": 52,
+  "fotogrammi al secondo (minimo)": 30,
+  "fotogrammi su telefono lento (minimo tra le scene)": 34,
   "_dettagli": {
    "azioni": {
     "tocca-paesaggio": 361,
     "orme": 5,
     "tocca": 31,
     "trascina": 3,
-    "bastone": 10,
-    "salto": 9,
+    "bastone": 11,
+    "salto": 10,
     "tieni": 1,
     "accendi-fuoco": 5,
     "piume": 1,
@@ -94,60 +94,62 @@
     "calma",
     "calore"
    ],
-   "violazioni": [],
+   "violazioni": [
+    "ossigen (in capitolo, tappa animali)"
+   ],
    "problemi": [],
    "effetti": {
-    "premio": 97,
-    "emetti": 1565,
+    "premio": 98,
+    "emetti": 1684,
     "onda": 304,
-    "scritta": 205,
-    "coriandoli": 29,
-    "scuoti": 54,
+    "scritta": 208,
+    "coriandoli": 30,
+    "scuoti": 55,
     "zoom": 11,
-    "rallenta": 4,
-    "lampo": 4
+    "rallenta": 5,
+    "lampo": 6
    },
    "errori": [],
    "tappe": [
     [
      "segui",
-     25
+     26
     ],
     [
      "animali",
-     43
+     44
     ],
     [
      "corsa",
-     78
+     81
     ],
     [
      "cocchi",
-     139
+     143
     ],
     [
      "cerva",
-     223
+     214
     ],
     [
      "fuoco",
-     294
+     286
     ],
     [
      "calore",
-     328
+     321
     ],
     [
      "misura",
-     380
+     375
     ],
     [
      "alba",
-     424
+     434
     ],
     [
      "fine",
-     435
+     445
     ]
    ]
   }
@@ -160,34 +162,34 @@
   "elementi delle prove": 22,
   "tipi di nemici": 4,
   "barre del corpo da gestire": 4,
-  "tipi di azioni del giocatore": 17,
+  "tipi di azioni del giocatore": 16,
   "minigiochi diversi (attività x gesto)": 10,
   "cose del paesaggio che reagiscono": 12,
   "domande di ragionamento": 17,
   "parole nuove spiegate": 6,
   "carte dell'album": 12,
   "carte d'oro": 3,
-  "parole per schermata (media)": 18.1,
-  "parole per schermata (massimo)": 42,
-  "parole nelle frasi di gioco (media)": 4.7,
-  "schermate con più di 25 parole": 21,
+  "parole per schermata (media)": 22.2,
+  "parole per schermata (massimo)": 57,
+  "parole nelle frasi di gioco (media)": 5.0,
+  "schermate con più di 25 parole": 36,
   "problemi di impaginazione": 0,
   "parole difficili non spiegate prima": 0,
-  "premi guadagnati": 113,
-  "effetti speciali (scritte, onde, lampi, scosse...)": 2853,
+  "premi guadagnati": 121,
+  "effetti speciali (scritte, onde, lampi, scosse...)": 2874,
   "particelle sullo schermo (picco)": 631,
-  "movimento dell'immagine (media)": 10.0,
-  "fotogrammi al secondo (mediana)": 54.0,
-  "fotogrammi al secondo (minimo)": 37,
-  "fotogrammi su telefono lento (minimo tra le scene)": 49,
+  "movimento dell'immagine (media)": 9.8,
+  "fotogrammi al secondo (mediana)": 54,
+  "fotogrammi al secondo (minimo)": 34,
+  "fotogrammi su telefono lento (minimo tra le scene)": 42,
   "_dettagli": {
    "azioni": {
     "tocca-paesaggio": 303,
     "tocca": 4,
     "trascina": 7,
     "gira": 1,
-    "bastone": 9,
-    "salto": 7,
+    "bastone": 10,
+    "salto": 9,
     "respiro": 20,
     "respiro-completo": 17,
     "timone": 5,
@@ -197,8 +199,7 @@
     "equilibrio": 1,
     "accendi-fuoco": 8,
     "piume": 1,
-    "doppio-salto": 2,
-    "sconfiggi-bastone": 1
+    "doppio-salto": 2
    },
    "gesti": {
     "eolo|tocca": 4,
@@ -213,8 +214,8 @@
     "piano|respiro": 8
    },
    "toccate": {
-    "cielo": 114,
-    "gabbiano": 4,
+    "cielo": 112,
+    "gabbiano": 6,
     "palazzo": 24,
     "famiglia": 7,
     "eolo": 3,
@@ -265,61 +266,61 @@
    "violazioni": [],
    "problemi": [],
    "effetti": {
-    "premio": 113,
-    "scritta": 251,
-    "emetti": 2198,
+    "premio": 121,
+    "scritta": 261,
+    "emetti": 2199,
     "coriandoli": 32,
-    "onda": 303,
-    "scuoti": 51,
+    "onda": 315,
+    "scuoti": 48,
     "lampo": 11,
-    "rallenta": 4,
+    "rallenta": 5,
     "zoom": 3
    },
    "errori": [],
    "tappe": [
     [
      "eolo",
-     26
+     27
     ],
     [
      "otre",
-     60
+     62
     ],
     [
      "porto",
-     121
+     126
     ],
     [
      "respiro",
-     144
+     149
     ],
     [
      "timone",
-     224
+     230
     ],
     [
      "battito",
-     290
+     299
     ],
     [
      "sonno",
-     363
+     374
     ],
     [
      "tempesta",
-     408
+     419
     ],
     [
      "rifiuto",
-     461
+     474
     ],
     [
      "piano",
-     512
+     526
     ],
     [
      "fine",
-     589
+     604
     ]
    ]
   }
