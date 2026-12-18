@@ -1,10 +1,10 @@
 # La voce del gioco
 
-Prodotto da `strumenti/voci.py` il 2026-12-15 20:08. Voce: it_IT-paola-medium.
+Prodotto da `strumenti/voci.py` il 2026-12-18 15:00. Voce: kokoro-if_sara.
 
 - Frasi: 1968 (mancano 0).
-- Durata totale: 53 minuti. Peso: 19.0 MB (i file si scaricano solo quando servono).
-- Velocità tipica: 14.1 caratteri al secondo.
+- Durata totale: 66 minuti. Peso: 28.8 MB (i file si scaricano solo quando servono).
+- Velocità tipica: 11.2 caratteri al secondo.
 
 ## Da ascoltare
 
@@ -14,21 +14,21 @@ Nessuna.
 
 ## Pronuncia dei nomi
 
-| Nome | Come lo scrive per la voce | Fonemi |
+| Nome | Come lo scrive per la voce | Fonemi usati |
 | --- | --- | --- |
 | Hayy | Hài | hˈaj |
-| Ibn Tufayl | Ibn Tufayl | ˈibn tʊfˈail |
-| al-Andalus | al Àndalus | al ˈandalʊs |
+| Ibn Tufayl | Ibn Tufayl | ˈibn tufˈail |
+| al-Andalus | al Àndalus | al ˈandalus |
 | Absal | Absal | ˈabsal |
 | Eolo | Eolo | ˈɛolo |
 | Zefiro | Zefiro | dzˈɛfiro |
-| Euriloco | Euriloco | eʊrˈiloko |
+| Euriloco | Euriloco | eurˈiloko |
 | Itaca | Itaca | ˈitaka |
-| Ulisse | Ulisse | ʊlˈisse |
+| Ulisse | Ulisse | ulˈisse |
 | Odissea | Odissea | odissˈɛa |
 | ossigeno | ossigeno | ossˈidʒeno |
-| anidride carbonica | anidride carbonica | anidɾˈɪde kaɾbˈɔnika |
-| neuroni | neuroni | neʊrˈonɪ |
-| sinapsi | sinapsi | sinˈapsɪ |
+| anidride carbonica | anidride carbonica | anidɾˈide kaɾbˈɔnika |
+| neuroni | neuroni | neurˈoni |
+| sinapsi | sinapsi | sinˈapsi |
 | adrenalina | adrenalina | adɾenalˈina |
 | millesimo | millesimo | millˈɛzimo |

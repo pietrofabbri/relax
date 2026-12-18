@@ -64,7 +64,9 @@ Torna a: [documentazione](README.md) · [presentazione del progetto](../README.m
 | `strumenti/analizza_prova.py` | Analizza i risultati del kit della prova (`risultati.csv`): risposte giuste prima e dopo, test del segno per domanda, Wilcoxon sul totale |
 | `strumenti/simula_classe.py` | Classi simulate per controllare `analizza_prova.py`: conti su un esempio noto, falsi allarmi, quanti ragazzi servono → `documentazione/verifica/simula_classe.md` |
 | `strumenti/voce_testi.py` | Le frasi da dire: chiave (uguale a `js/voce.js`), numeri in lettere, pronunce → `voce/frasi.json` |
-| `strumenti/voci.py` | Genera la voce del gioco con Piper: un file `.m4a` per frase, volume uguagliato, `voce/indice.json`. `--prova` fa suoni finti per collaudare. Vedi [audio](audio.md) |
+| `strumenti/voci.py` | Genera la voce del gioco con Kokoro (`--voce`) o Piper: un file `.m4a` per frase, volume uguagliato, `voce/indice.json`. `--prova` fa suoni finti per collaudare. Vedi [audio](audio.md) |
+| `strumenti/fonemi.py` | Dal testo ai fonemi senza accento: dizionario di pronuncia (gruut) per le parole che ha, espeak-ng senza vocali ridotte per le altre; misure «suoni non italiani» e «accordo con il dizionario» |
+| `strumenti/prova_voci.py` | Banco di prova: confronta voci e impostazioni sulle stesse 60 frasi (suoni non italiani, dizionario, parole capite, qualità DNSMOS) e prepara frasi d'esempio → `documentazione/verifica/prova_voci.md` |
 | `strumenti/ascolta_voce.py` | Fa trascrivere ogni frase a un riconoscitore vocale (Vosk) e segnala quelle capite peggio → `documentazione/verifica/ascolto_voce.md` |
 | `strumenti/collaudo_audio.py` | Nel browser: volume e picchi di ogni effetto e della musica, abbassamento sotto la voce, chiavi, copertura della voce, letture nel gioco, registratore con microfono finto → `documentazione/verifica/audio.md` |
 

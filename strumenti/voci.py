@@ -78,15 +78,18 @@ def rifinisci(x, sr):
 def codifica(x, sr, destinazione):
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-",
-                    "-ar", str(FREQ_USCITA), "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", destinazione],
+                    "-ar", str(FREQ_USCITA), "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", destinazione],
                    input=pcm, check=True)
 
 
 class Piper:
-    def __init__(self, modello, lento):
+    def __init__(self, modello, lento, modo="lessico", rumore=0.6, rumore_durate=0.75):
+        """modo: come si passa dal testo ai fonemi (strumenti/fonemi.py). rumore: variabilità della voce
+        (più basso = più pulita e regolare, troppo basso = piatta); rumore_durate: variabilità del ritmo."""
         from piper import PiperVoice, SynthesisConfig
         self.voce = PiperVoice.load(modello)
-        self.cfg = SynthesisConfig(length_scale=lento, noise_scale=0.6, noise_w_scale=0.75)
+        self.modo = modo
+        self.cfg = SynthesisConfig(length_scale=lento, noise_scale=rumore, noise_w_scale=rumore_durate)
         self.nome = os.path.basename(modello).replace(".onnx", "")
         self.sr = self.voce.config.sample_rate
         carta = modello + ".json"
@@ -94,20 +97,69 @@ class Piper:
 
     def di(self, testo):
         """Fonemi (espeak-ng), correzioni del lessico fonetico, poi la voce; una pausa breve tra le frasi."""
+        import unicodedata
+        import fonemi as FN
         pezzi = []
-        for frase in self.voce.phonemize(testo):
-            if not frase:
+        for f in FN.fonemi(testo, self.modo):
+            if not f.strip():
                 continue
-            f = "".join(frase)
             for da, a in FONEMI.items():
                 f = f.replace(da, a)
-            audio = self.voce.phoneme_ids_to_audio(self.voce.phonemes_to_ids(list(f)), self.cfg)
+            audio = self.voce.phoneme_ids_to_audio(self.voce.phonemes_to_ids(list(unicodedata.normalize("NFD", f.strip()))), self.cfg)
             if isinstance(audio, tuple):
                 audio = audio[0]
             audio = np.asarray(audio, dtype=np.float32)
             m = np.abs(audio).max()
             if m > 1e-6:
                 audio = audio / m * 0.9
+            if pezzi:
+                pezzi.append(np.zeros(int(self.sr * 0.22), np.float32))
+            pezzi.append(audio)
+        return np.concatenate(pezzi) if pezzi else np.zeros(int(self.sr * 0.2), np.float32)
+
+
+class Kokoro:
+    """
+    Kokoro-82M (https://github.com/hexgrad/kokoro, licenza Apache 2.0), modello ONNX quantizzato q8,
+    eseguito direttamente con onnxruntime. Voci italiane: «if_sara» e «im_nicola» (file .bin del pacchetto
+    npm kokoro-js: 510 vettori di stile da 256 numeri). I fonemi sono quelli di strumenti/fonemi.py, con le
+    affricate scritte come un solo simbolo, come fa misaki (la libreria di Kokoro) per l'italiano.
+    """
+    sr = 24000
+    AFFRICATE = [("dʒ", "ʤ"), ("tʃ", "ʧ"), ("dz", "ʣ"), ("ts", "ʦ")]
+
+    def __init__(self, modello, voce, lento, modo="lessico"):
+        import onnxruntime as ort
+        so = ort.SessionOptions()
+        so.intra_op_num_threads = 2
+        self.sess = ort.InferenceSession(modello, so, providers=["CPUExecutionProvider"])
+        self.ingressi = {i.name: i for i in self.sess.get_inputs()}
+        self.vocab = json.load(open(os.path.join(QUI, "kokoro_vocab.json")))["vocab"]
+        self.stili = np.fromfile(voce, dtype=np.float32).reshape(-1, 1, 256)
+        self.velocita = 1.0 / lento
+        self.modo = modo
+        self.nome = "kokoro-" + os.path.basename(voce).replace(".bin", "")
+        self.info = {"dataset": "Kokoro-82M, voce " + os.path.basename(voce).replace(".bin", "")}
+
+    def token(self, f):
+        for a, b in self.AFFRICATE:
+            f = f.replace(a, b)
+        return [self.vocab[c] for c in f if c in self.vocab]
+
+    def di(self, testo):
+        import fonemi as FN
+        pezzi = []
+        for f in FN.fonemi(testo, self.modo):
+            t = self.token(f.strip())[:510]
+            if not t:
+                continue
+            nome_id = "input_ids" if "input_ids" in self.ingressi else "tokens"
+            audio = self.sess.run(None, {
+                nome_id: np.array([[0, *t, 0]], dtype=np.int64),
+                "style": self.stili[len(t) - 1].astype(np.float32),
+                "speed": np.array([self.velocita], dtype=np.float32),
+            })[0]
+            audio = np.asarray(audio, dtype=np.float32).ravel()
             if pezzi:
                 pezzi.append(np.zeros(int(self.sr * 0.22), np.float32))
             pezzi.append(audio)
@@ -137,15 +189,22 @@ def lavora(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--modello")
+    ap.add_argument("--modello", help="voce Piper (.onnx) oppure modello Kokoro (.onnx, con --voce)")
+    ap.add_argument("--voce", help="Kokoro: file della voce (.bin), per esempio strumenti/modelli/if_sara.bin")
+    ap.add_argument("--modo", default="lessico", help="fonemi: espeak, pulito, lessico (strumenti/fonemi.py)")
     ap.add_argument("--prova", action="store_true")
-    ap.add_argument("--lento", type=float, default=1.2)
+    ap.add_argument("--lento", type=float, default=1.1)
     ap.add_argument("--solo", type=int, default=0)
     ap.add_argument("--uscita", default=os.path.join(RADICE, "voce"))
     a = ap.parse_args()
     if not a.prova and not a.modello:
         ap.error("serve --modello (una voce Piper) oppure --prova")
-    motore = Prova() if a.prova else Piper(a.modello, a.lento)
+    if a.prova:
+        motore = Prova()
+    elif a.voce:
+        motore = Kokoro(a.modello, a.voce, a.lento, a.modo)
+    else:
+        motore = Piper(a.modello, a.lento, a.modo, 0.4, 0.6)
 
     frasi = VT.frasi()
     cartella = os.path.join(a.uscita, motore.nome)
@@ -153,7 +212,7 @@ def main():
     vecchio_p = os.path.join(a.uscita, "indice.json")
     vecchio = json.load(open(vecchio_p)) if os.path.exists(vecchio_p) else {}
     # se cambiano la velocità o le correzioni dei fonemi, si rifà tutto
-    firma = hashlib.md5((json.dumps(FONEMI, sort_keys=True) + str(a.lento)).encode()).hexdigest()[:8]
+    firma = hashlib.md5((json.dumps(FONEMI, sort_keys=True) + str(a.lento) + a.modo).encode()).hexdigest()[:8]
     stessa = vecchio.get("cartella") == motore.nome and (vecchio.get("voce") or {}).get("firma") == firma
     fatte = vecchio.get("frasi", {}) if stessa else {}
     # i testi detti l'ultima volta stanno accanto ai file (il gioco non li scarica)
@@ -171,7 +230,7 @@ def main():
     with cf.ThreadPoolExecutor(max_workers=2) as ex:
         for i, (k, dur) in enumerate(ex.map(lavora, [(motore, k, v["voce"], cartella) for k, v in da_fare])):
             nuove[k] = dur
-            if i % 100 == 0:
+            if i % 200 == 0:
                 print("  %d/%d  %.0f s" % (i, len(da_fare), time.time() - inizio))
     durate = {k: (nuove.get(k) if k in nuove else fatte.get(k, [0])[0]) for k in frasi if k in nuove or k in fatte}
     # i file di frasi che non ci sono più si tolgono
@@ -181,7 +240,7 @@ def main():
     licenza = (motore.info.get("dataset") or motore.info.get("language", {}).get("name_english")) if motore.info else None
     indice = {
         "cartella": motore.nome, "estensione": ".m4a",
-        "voce": {"nome": motore.nome, "motore": "Piper" if not a.prova else "prova", "lento": a.lento, "firma": firma, "dati": licenza},
+        "voce": {"nome": motore.nome, "motore": "prova" if a.prova else ("Kokoro" if a.voce else "Piper"), "fonemi": a.modo, "lento": a.lento, "firma": firma, "dati": licenza},
         "frasi": {k: [durate[k]] for k in sorted(durate)},
     }
     with open(os.path.join(cartella, "testi.json"), "w", encoding="utf-8") as f:
@@ -219,15 +278,12 @@ def controlla(frasi, durate, cartella, motore):
         righe.append("- veloce (%.1f car/s): %s" % (vel[k], frasi[k]["testo"][:90]))
     if not lente and not veloci:
         righe.append("Nessuna.")
-    righe += ["", "## Pronuncia dei nomi", "", "| Nome | Come lo scrive per la voce | Fonemi |", "| --- | --- | --- |"]
+    righe += ["", "## Pronuncia dei nomi", "", "| Nome | Come lo scrive per la voce | Fonemi usati |", "| --- | --- | --- |"]
     try:
-        import piper_tts
-        from piper_tts import espeakbridge
-        espeakbridge.initialize(os.path.join(os.path.dirname(piper_tts.__file__), "espeak-ng-data"))
-        espeakbridge.set_voice("it")
+        import fonemi as FN
         for n in VT.NOMI:
             v = VT.per_la_voce(n)
-            righe.append("| %s | %s | %s |" % (n, v, " ".join(p[0] for p in espeakbridge.get_phonemes(v))))
+            righe.append("| %s | %s | %s |" % (n, v, " ".join(FN.fonemi(v, getattr(motore, "modo", "espeak")))))
     except Exception as e:  # noqa: BLE001
         righe.append("(fonemi non disponibili: %s)" % e)
     os.makedirs(os.path.join(RADICE, "documentazione", "verifica"), exist_ok=True)

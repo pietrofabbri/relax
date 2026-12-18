@@ -60,7 +60,7 @@ relax/
 ├── README.md                     ← questa presentazione
 ├── index.html                    ← il gioco
 ├── registra.html                 ← registratore: ragazzi e insegnanti danno la loro voce al gioco
-├── voce/                         ← la voce del gioco: un file audio per frase (voce neurale Piper «Paola»)
+├── voce/                         ← la voce del gioco: un file audio per frase (voce neurale Kokoro «Sara»)
 ├── css/  js/  assets/            ← codice, testi e immagini del gioco
 ├── manifest.webmanifest, sw.js   ← installazione sul telefono e uso offline
 ├── strumenti/                    ← collaudo automatico (gioca, fotografa, misura) e altri strumenti
@@ -128,6 +128,7 @@ Le presentazioni sono private finché non vengono condivise dal proprietario.
 - [x] Migliorie dalla verifica (versione 17): perché dopo ogni risposta, ripasso nel livello 2, opzione «più tempo», risposte giuste al primo colpo
 - [x] Simulatori delle migliorie (domande, giochi veloci per età, prova in classe): [verifica](documentazione/verifica/)
 - [x] Audio rifatto (versione 19): voce neurale per tutte le frasi, registratore delle vostre voci, mixer, musica e mare ([audio](documentazione/audio.md))
+- [x] Voce senza accento e più pulita (versione 20): pronuncia dal dizionario, voce Kokoro «Sara»; parole capite da un riconoscitore dal 82% al 91% ([confronto](documentazione/verifica/prova_voci.md))
 - [ ] Prova con almeno 12 ragazzi con il [kit da stampare](documentazione/prova-ragazzi/) (6 domande prima e dopo, analisi con `strumenti/analizza_prova.py`)
 - [ ] Livello 3 (Sinuhe) come semilavorato, con le decisioni sì/no per il ragazzo
 - [ ] Scegliere con il ragazzo i nomi dei livelli

@@ -1,0 +1,80 @@
+{
+ "versioni": [
+  {
+   "versione": "Piper Paola, dizionario e voce più ferma",
+   "motore": "piper",
+   "voce": "paola",
+   "modo": "lessico",
+   "rumore": 0.4,
+   "rumore_durate": 0.6,
+   "codifica": "aac64",
+   "non_italiani": 0,
+   "accordo": 1.0,
+   "parole_capite": 0.8756302521008403,
+   "sig_mos": 3.5862606191565503,
+   "bak_mos": 4.083535878219126,
+   "ovrl_mos": 3.32535411743774,
+   "p808_mos": 3.6986433108647665,
+   "secondi": 116
+  },
+  {
+   "versione": "Kokoro Sara, fonemi di espeak",
+   "motore": "kokoro",
+   "voce": "if_sara",
+   "modo": "espeak",
+   "rumore": 0,
+   "rumore_durate": 0,
+   "codifica": "aac64",
+   "non_italiani": 164,
+   "accordo": 0.8412017167381974,
+   "parole_capite": 0.9512605042016806,
+   "sig_mos": 3.651168342995207,
+   "bak_mos": 4.173340825047496,
+   "ovrl_mos": 3.428099075279254,
+   "p808_mos": 3.8966909130414327,
+   "secondi": 385
+  },
+  {
+   "versione": "Kokoro Sara, dizionario",
+   "motore": "kokoro",
+   "voce": "if_sara",
+   "modo": "lessico",
+   "rumore": 0,
+   "rumore_durate": 0,
+   "codifica": "aac64",
+   "non_italiani": 0,
+   "accordo": 1.0,
+   "parole_capite": 0.9546218487394958,
+   "sig_mos": 3.650528379017003,
+   "bak_mos": 4.168804924299982,
+   "ovrl_mos": 3.423788253529821,
+   "p808_mos": 3.9020184954007466,
+   "secondi": 380
+  },
+  {
+   "versione": "Kokoro Nicola, dizionario",
+   "motore": "kokoro",
+   "voce": "im_nicola",
+   "modo": "lessico",
+   "rumore": 0,
+   "rumore_durate": 0,
+   "codifica": "aac64",
+   "non_italiani": 0,
+   "accordo": 1.0,
+   "parole_capite": 0.9495798319327731,
+   "sig_mos": 3.6162255960458696,
+   "bak_mos": 4.122469173643074,
+   "ovrl_mos": 3.3848297549322632,
+   "p808_mos": 4.1418230732282,
+   "secondi": 395
+  }
+ ],
+ "esempi": [
+  "Hayy cresce sull'isola. Una gazzella lo trova e lo allatta.",
+  "Quando hai paura, il cuore corre e il respiro si fa veloce.",
+  "Respira piano: dentro con il naso, fuori con la bocca, lento e leggero.",
+  "Ulisse tiene il timone per nove giorni. Poi vede i fuochi di Itaca.",
+  "Il sangue porta l'ossigeno ai muscoli. Ogni battito lo spinge un po' più lontano.",
+  "Eolo chiude tutti i venti in un otre. Fuori resta solo Zefiro."
+ ]
+}

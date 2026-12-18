@@ -11,7 +11,7 @@ Il gioco ha tre parti audio: la **voce** che legge i testi, gli **effetti** (pre
 Per ogni frase il gioco (`js/voce.js`) cerca, in quest'ordine:
 
 1. **la vostra voce**, se l'avete registrata con `registra.html`;
-2. **la voce del gioco**: un file audio per frase, in `voce/it_IT-paola-medium/`;
+2. **la voce del gioco**: un file audio per frase, in `voce/kokoro-if_sara/`;
 3. per le frasi con un numero dentro («72 battiti al minuto»), **i pezzi**: la parte fissa e il numero, uno dopo l'altro (ci sono tutti i numeri da 0 a 1200);
 4. se manca qualcosa, **la voce del telefono**, scegliendo la migliore italiana che c'è (prima quelle «naturali» o «migliorate», mai quelle compatte).
 
@@ -29,28 +29,45 @@ Anche con la lettura spenta, l'**altoparlante** accanto a ogni didascalia la leg
 
 ### Come è fatta la voce del gioco
 
-- **Motore:** [Piper](https://github.com/rhasspy/piper) (licenza MIT), una sintesi vocale neurale che funziona senza internet.
-- **Voce:** «Paola» (`it_IT-paola-medium`). La sua autrice ha registrato la propria voce leggendo più di mille frasi e ha pubblicato il modello con licenza CC0 ([discussione](https://huggingface.co/rhasspy/piper-voices/discussions/14), [modello](https://huggingface.co/paolapersico1/Piper-TTS-Italian)). Il file del modello usato ha la stessa impronta SHA-256 di quello del catalogo ufficiale delle voci Piper (`6fc918b5…`).
-- **Velocità:** un po' più lenta del normale (`--lento 1.2`, circa 14 caratteri al secondo), pensata per ragazzi.
-- **Pronuncia:** prima della voce, `strumenti/voce_testi.py` scrive i numeri in lettere («100.000» → «centomila», «200-300 ms» → «tra duecento e trecento millisecondi») e corregge le parole che il fonetizzatore sbaglia: «Hayy» si legge «Hài», con l'h aspirata, perché scritto «Hai» si confonderebbe con il verbo; in «gazzella» la z è sonora, come in «azzurro» (correzione sui fonemi in `strumenti/voci.py`).
-- **File:** AAC (`.m4a`, mono, 40 kbit/s), che si sente su tutti i telefoni, iPhone compresi. In tutto circa 2000 file, 53 minuti, 19 MB. Ogni file si scarica la prima volta che serve e poi resta nel telefono (una cache a parte, che non si svuota quando esce una versione nuova del gioco).
+- **Motore:** [Kokoro-82M](https://github.com/hexgrad/kokoro) (licenza Apache 2.0), una sintesi vocale neurale che funziona senza internet. Si usa il modello ONNX quantizzato (q8, 92 MB), eseguito direttamente con onnxruntime.
+- **Voce:** «Sara» (`if_sara`), una delle due voci italiane di Kokoro. L'altra è «Nicola» (`im_nicola`, maschile).
+- **Da dove vengono i file:** il modello dal pacchetto npm `kokoro-q8-shards`, che è il `model_quantized.onnx` di onnx-community diviso in 6 pezzi; le voci dal pacchetto npm `kokoro-js` del progetto Kokoro. Le impronte SHA-256 coincidono con quelle dei file originali (`fbae9257…` il modello, `409b6924…` Sara).
+- **Pronuncia:** `strumenti/fonemi.py`. Per ogni parola che sta nel dizionario di pronuncia italiano di [gruut](https://github.com/rhasspy/gruut) (circa 29.500 parole, licenza MIT) si usano il suo accento e le sue vocali aperte e chiuse (bène/sóle, nòtte/bócca). Per le altre parole si usa espeak-ng, ma senza le vocali ridotte [ɪ] [ʊ] che fanno sentire un accento del Sud («paˈʊra» diventa «paˈura»). Articoli e preposizioni restano senza accento. Prima di questa correzione la voce aveva 164 suoni non italiani su 60 frasi e solo l'84% delle parole pronunciate come nel dizionario; ora 0 e 100%.
+- **Numeri e nomi:** `strumenti/voce_testi.py` scrive i numeri in lettere («100.000» → «centomila», «200-300 ms» → «tra duecento e trecento millisecondi»). «Hayy» si legge «Hài», con l'h aspirata (scritto «Hai» si confonderebbe con il verbo).
+- **Velocità:** un po' più lenta del normale (`--lento 1.1`), pensata per ragazzi.
+- **File:** AAC (`.m4a`, mono, 48 kbit/s), che si sente su tutti i telefoni, iPhone compresi. Ogni file si scarica la prima volta che serve e poi resta nel telefono (una cache a parte, che non si svuota quando esce una versione nuova del gioco).
+
+### Perché Kokoro e non più Piper
+
+La prima voce era Piper «Paola». Si sentiva «un po' sporca, con un leggero accento napoletano». Il banco di prova `strumenti/prova_voci.py` ha confrontato le versioni sulle stesse 60 frasi del gioco ([risultati](verifica/prova_voci.md)):
+
+| Voce | Suoni non italiani | Pronuncia come il dizionario | Parole capite | Pulizia (DNSMOS) |
+| --- | --- | --- | --- | --- |
+| Piper Paola, com'era | 164 | 84% | 87% | 3,55 |
+| Piper Paola, pronuncia corretta | 0 | 100% | 88% | 3,59 |
+| Kokoro Sara, pronuncia corretta | 0 | 100% | 95% | 3,65 |
+| Kokoro Nicola, pronuncia corretta | 0 | 100% | 95% | 3,62 |
+
+L'accento veniva dai fonemi di espeak-ng, ed è stato corretto per qualsiasi voce. Lo «sporco» invece veniva dal modello di Piper: non cambiava né con meno variabilità della voce, né senza compressione dei file, né con filtri (passa-basso, riduzione del rumore, equalizzazione). Con Kokoro il riconoscitore vocale capisce il 95% delle parole invece dell'87%.
 
 ### Rifare la voce
 
 Dopo aver cambiato dei testi:
 
 ```bash
-pip install piper-tts num2words
-python3 strumenti/voci.py --modello strumenti/modelli/it_IT-paola-medium.onnx
+pip install piper-tts num2words gruut gruut-lang-it onnxruntime
+python3 strumenti/voci.py --modello strumenti/modelli/kokoro-v1.0-q8.onnx --voce strumenti/modelli/if_sara.bin
 python3 strumenti/ascolta_voce.py        # controllo con il riconoscitore vocale
 python3 strumenti/collaudo_audio.py      # collaudo nel browser
 ```
 
-Il generatore rifà solo le frasi nuove o cambiate (tutte, se cambiano velocità o correzioni dei fonemi) e toglie i file delle frasi che non ci sono più. I modelli delle voci non stanno nel repository: si scaricano dal [catalogo delle voci Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/it/it_IT) e si mettono in `strumenti/modelli/`.
+Il generatore rifà solo le frasi nuove o cambiate (tutte, se cambiano velocità o correzioni dei fonemi) e toglie i file delle frasi che non ci sono più. I modelli non stanno nel repository: vanno in `strumenti/modelli/`. Kokoro: unire i 6 pezzi del pacchetto npm `kokoro-q8-shards` in `kokoro-v1.0-q8.onnx` (`npm pack kokoro-q8-shards`, poi `cat kokoro-q8.part{0..5}.bin`), e copiare `voices/if_sara.bin` dal pacchetto npm `kokoro-js`. La generazione richiede circa un'ora e mezza su un computer con 2 core. Piper (`--modello it_IT-paola-medium.onnx` senza `--voce`) funziona ancora.
 
 ### Come si controlla senza ascoltare 2000 frasi
 
-`strumenti/ascolta_voce.py` fa trascrivere ogni frase da un riconoscitore vocale libero ([Vosk](https://alphacephei.com/vosk/), modello italiano piccolo, licenza Apache 2.0) e confronta la trascrizione con il testo. Il riconoscitore è piccolo e sbaglia anche con voci vere: serve a trovare le frasi **molto peggiori** delle altre. Così sono stati trovati i due errori di pronuncia corretti sopra. Risultati: [ascolto della voce](verifica/ascolto_voce.md).
+`strumenti/ascolta_voce.py` fa trascrivere ogni frase da un riconoscitore vocale libero ([Vosk](https://alphacephei.com/vosk/), modello italiano piccolo, licenza Apache 2.0) e confronta la trascrizione con il testo. Il riconoscitore è piccolo e sbaglia anche con voci vere: serve a trovare le frasi **molto peggiori** delle altre. Così sono stati trovati «Hayy» letto come il verbo e la z di «gazzella».
+
+`strumenti/prova_voci.py` confronta più voci o impostazioni sulle stesse frasi con quattro misure: suoni non italiani, accordo con il dizionario, parole capite, qualità DNSMOS (un modello di Microsoft che stima il giudizio di un ascoltatore, pacchetto `speechmos`). Prepara anche le frasi d'esempio da ascoltare. Risultati: [ascolto della voce](verifica/ascolto_voce.md).
 
 ## Le vostre voci (`registra.html`)
 

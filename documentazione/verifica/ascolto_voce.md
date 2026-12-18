@@ -1,10 +1,10 @@
 # La voce del gioco, ascoltata da un riconoscitore vocale
 
-Prodotto da `strumenti/ascolta_voce.py` il 2026-12-15 20:10 in 137 s. Voce: it_IT-paola-medium.
+Prodotto da `strumenti/ascolta_voce.py` il 2026-12-18 15:03 in 153 s. Voce: kokoro-if_sara.
 
 - Frasi ascoltate: 818 (i numeri a campione, uno ogni 25).
-- Parole capite: 82% (errore sulle parole 17.8%).
-- Frasi con più di metà delle parole non capite: 33.
+- Parole capite: 91% (errore sulle parole 8.7%).
+- Frasi con più di metà delle parole non capite: 19.
 
 Il riconoscitore usato è piccolo e sbaglia anche con voci umane: contano soprattutto le frasi molto peggiori delle altre.
 
@@ -12,33 +12,33 @@ Il riconoscitore usato è piccolo e sbaglia anche con voci umane: contano soprat
 
 | Errore | Doveva dire | Ha capito |
 | --- | --- | --- |
-| 167% | rinuncia a tornare | chi non c'è tonnare |
-| 133% | Finito. Vuoi rifarlo? | tinnito voi di farlo |
-| 100% | trattengo l'aria | sta tengo all'aria |
-| 100% | Eolo chiude i venti contrari in un otre, | e lo chiede eventi contare in un note |
-| 100% | Carta d'oro: il porto | chat adoro i potuto |
-| 100% | Ulisse e i venti | ulisse eventi |
-| 100% | Carta d'oro: la scogliera | fatta adoro la squilli era |
-| 100% | Anche gli eroi riposano. | antieroi di possano |
-| 86% | Tocca tre volte per mettere tre fiori | top cat e volte permettere te fiori |
-| 80% | Carta d'oro: gli scogli | chat adoro i scogli |
-| 80% | Il re Eolo comanda i venti. | il e euro comanda eventi |
-| 80% | Il medico Ibn Tufayl scrive una storia. | il medico e tu fai scriva una storia |
-| 75% | Corre con le gazzelle. | corre collega hazel |
-| 71% | Il numero sembra strano. Riprova con calma. | i numerosi bastano si prova con calma |
-| 71% | Ripasso. Come viaggiano i messaggi nei nervi? | ti passo come viaggiano in messaggi ne devi |
-| 71% | Le carte del quaderno aiutano a ripassare. | le chat de quaderno aiuta noti passare |
-| 67% | A ogni battito | a un dibattito |
-| 67% | grida coi compagni | vita quei compagni |
-| 67% | Lascia e soffia | lascia sofia |
-| 67% | Rimetti il dito. | chi mette il dito |
-| 67% | Il porto di Eolo | il patto diavolo |
-| 67% | Riprova la prova | ci prova la prova |
-| 67% | e lo allatta. | e la latta |
-| 67% | Eolo ha un dono. | è uno un dono |
-| 60% | Carta d'oro: la tempesta | chat adoro la tempesta |
-| 60% | Carta d'oro: il bosco | chat adoro il bosco |
-| 60% | Questa volta Eolo dice di no. | questa volta è o lo dice di no |
-| 60% | Carta d'oro: i fuochi | chat adoro i fuochi |
-| 60% | La vela e il respiro | la vela espira |
-| 60% | solo di ossa e sangue | solo dio sa il sangue |
+| 100% | Portalo alla grotta. | portello allegro te |
+| 100% | Tocca l'orma | giochi a norma |
+| 100% | Riprova la prova | i ritrova alla prova |
+| 100% | e lo allatta. | lo al latte |
+| 83% | Eolo chiude i venti contrari in un otre, | è uno dei venti contrari inoltre |
+| 80% | Tocca appena cade un cocco | ciò che ha appena cade un occhio |
+| 80% | Il medico Ibn Tufayl scrive una storia. | il medico e tu fai il scrive una storia |
+| 75% | Si è spento. Riaccendilo. | si è spento riaccendi l'ho |
+| 75% | Troppa paura. Respira piano | tratta paure e respira piano |
+| 75% | Absal insegna a Hài le parole. | abs all'insegna hai le parole |
+| 67% | Rimetti il dito. | e rimetti il dito a |
+| 67% | scalda e basta | riscalda e balze |
+| 67% | Finito. Vuoi rifarlo? | è finito a vuoi rifarlo |
+| 67% | La fotocamera conta | la fotocamera con te |
+| 67% | Anni dopo arriva Absal. | anni dopo arriva ad sal |
+| 67% | Ulisse e i venti | lista dei venti |
+| 67% | Eolo ha un dono. | ehi è un dono |
+| 67% | Sì, col soffio | musical soffio |
+| 60% | Che cosa c'è nell'otre? | che cosa c'è nel look tre |
+| 50% | Ahi. Sul riccio non si salta | l'hai sul riccio non si sa alta |
+| 50% | Con le piume d'aquila salti due volte | con le piume da qui la salti di volte |
+| 50% | era fermo, poi ha remato, poi ha riposato | era raffermo poi armato poi a riposato |
+| 50% | Impara le parole con Absal. | impara le parole con ad sal |
+| 43% | Hài non ha corna, né pelo, né guscio. | non acorn e pelo ne guscio |
+| 41% | L'anidride carbonica è un gas di scarto. Il corpo la produce e la butta fuori re | l'anidride carbonica e un gusti scarto il corpo l'app radius e la buttafuori res |
+| 40% | Carta d'oro: gli scogli | carta adoro gli scogli |
+| 40% | gli animali vivi sono caldi. | animali vivi sono calde |
+| 40% | Il respiro lo guidi tu | è il respiro alla guidi tu |
+| 40% | Carta d'oro: la tempesta | carta adoro la tempesta |
+| 40% | Carta d'oro: il bosco | carta adoro il bosco |

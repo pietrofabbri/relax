@@ -1,31 +1,31 @@
 # Collaudo dell'audio
 
-Prodotto da `strumenti/collaudo_audio.py` il 2026-12-15 20:37.
+Prodotto da `strumenti/collaudo_audio.py` il 2026-12-18 15:05.
 
 ## Effetti e musica
 
 | Suono | Picco (dB) | Intensità (dB) | Durata (s) |
 | --- | --- | --- | --- |
-| ding | -20.0 | -33.0 | 0.71 |
-| pop | -18.7 | -35.4 | 0.86 |
-| salto | -22.3 | -35.1 | 0.67 |
-| ops | -15.6 | -31.8 | 0.97 |
-| tuono | -4.4 | -23.3 | 1.63 |
-| fiammata | -10.4 | -32.9 | 1.53 |
-| whoosh | -23.8 | -38.6 | 0.60 |
-| razzo | -19.0 | -34.2 | 0.91 |
-| scoppio | -12.9 | -33.9 | 1.19 |
-| fanfara | -6.0 | -22.2 | 1.81 |
-| stella | -18.5 | -30.9 | 0.86 |
-| battito | -6.5 | -25.3 | 1.17 |
-| scoperta | -5.7 | -23.4 | 1.67 |
-| vento | -14.4 | -32.4 | 1.64 |
-| tonfo | -17.1 | -31.7 | 0.90 |
-| musica-greca | -12.8 | -29.7 | 11.59 |
-| musica-andalusa | -9.4 | -30.5 | 11.56 |
-| musica-abbassata | -20.5 | -37.8 | 11.58 |
+| ding | -19.9 | -34.2 | 0.69 |
+| pop | -18.7 | -35.4 | 0.79 |
+| salto | -22.3 | -34.9 | 0.78 |
+| ops | -15.7 | -31.8 | 0.90 |
+| tuono | -6.2 | -23.3 | 1.68 |
+| fiammata | -10.3 | -32.9 | 1.55 |
+| whoosh | -22.4 | -38.4 | 0.64 |
+| razzo | -19.9 | -34.2 | 0.91 |
+| scoppio | -12.5 | -33.2 | 1.25 |
+| fanfara | -6.0 | -22.2 | 1.85 |
+| stella | -18.6 | -31.3 | 0.92 |
+| battito | -6.8 | -25.0 | 1.21 |
+| scoperta | -5.7 | -23.3 | 1.65 |
+| vento | -13.5 | -32.5 | 1.67 |
+| tonfo | -16.8 | -31.5 | 0.92 |
+| musica-greca | -12.8 | -29.8 | 11.68 |
+| musica-andalusa | -9.5 | -30.7 | 11.50 |
+| musica-abbassata | -20.6 | -37.6 | 11.56 |
 
-Quando parla la voce, la musica scende di 8.0 dB.
+Quando parla la voce, la musica scende di 7.8 dB.
 
 ## Voce
 
