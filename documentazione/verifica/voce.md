@@ -1,10 +1,10 @@
 # La voce del gioco
 
-Prodotto da `strumenti/voci.py` il 2026-12-19 17:06. Voce: it_IT-paola-medium.
+Prodotto da `strumenti/voci.py` il 2026-12-20 00:35. Voce: kokoro-im_nicola.
 
 - Frasi: 1973 (mancano 0).
-- Durata totale: 52 minuti. Peso: 22.2 MB (i file si scaricano solo quando servono).
-- Velocità tipica: 14.2 caratteri al secondo.
+- Durata totale: 66 minuti. Peso: 27.7 MB (i file si scaricano solo quando servono).
+- Velocità tipica: 11.4 caratteri al secondo.
 
 ## Da ascoltare
 

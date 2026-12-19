@@ -1,5 +1,5 @@
 {
- "predefinita": "it_IT-paola-medium",
+ "predefinita": "kokoro-im_nicola",
  "voci": [
   {
    "cartella": "kokoro-if_sara",
@@ -11,6 +11,12 @@
    "cartella": "it_IT-paola-medium",
    "nome": "Paola",
    "descrizione": "Italiana madrelingua, pronuncia corretta",
+   "prova": "Ciao. Leggo io le frasi del gioco."
+  },
+  {
+   "cartella": "kokoro-im_nicola",
+   "nome": "Nicola",
+   "descrizione": "Voce maschile, chiara, pronuncia corretta",
    "prova": "Ciao. Leggo io le frasi del gioco."
   }
  ]
