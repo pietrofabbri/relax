@@ -439,6 +439,11 @@
 "testo": "1127",
 "voce": "millecentoventisette"
 },
+"0e2c0661": {
+"da": "prova della voce",
+"testo": "Ciao. Leggo io le frasi del gioco.",
+"voce": "Ciao. Leggo io le frasi del gioco."
+},
 "0e3ded77": {
 "da": "livello1.capitoli.alba.domanda.perche",
 "testo": "Una parola nuova si impara prima collegandola alla cosa vera. Leggere viene dopo.",
@@ -3384,6 +3389,11 @@
 "testo": "966",
 "voce": "novecentosessantasei"
 },
+"4bce5028": {
+"da": "gioco.voceGioco",
+"testo": "Voce del gioco",
+"voce": "Voce del gioco"
+},
 "4bd23da3": {
 "da": "numero",
 "testo": "934",
@@ -4389,6 +4399,11 @@
 "testo": "lo lascio solo",
 "voce": "lo lascio solo"
 },
+"75044361": {
+"da": "gioco.voceTogli",
+"testo": "Spegni la voce",
+"voce": "Spegni la voce"
+},
 "752460ab": {
 "da": "livello2.d.piuPiano",
 "testo": "Più piano",
@@ -5318,6 +5333,11 @@
 "da": "numero",
 "testo": "1188",
 "voce": "millecentottantotto"
+},
+"8946ed18": {
+"da": "gioco.voceMetti",
+"testo": "Accendi la voce",
+"voce": "Accendi la voce"
 },
 "897a02dc": {
 "da": "livello2.d.leggero",
@@ -8158,6 +8178,11 @@
 "da": "numero",
 "testo": "551",
 "voce": "cinquecentocinquantuno"
+},
+"c8cdd1a2": {
+"da": "gioco.voceAccesa",
+"testo": "Voce accesa. Leggo io le frasi del gioco.",
+"voce": "Voce accesa. Leggo io le frasi del gioco."
 },
 "c8cf30d3": {
 "da": "numero",

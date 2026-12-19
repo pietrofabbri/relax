@@ -3,8 +3,9 @@
  *
  * Per ogni frase cerca, in quest'ordine:
  *   1. una registrazione fatta da voi con registra.html (resta sul telefono, in IndexedDB);
- *   2. il file audio della voce del gioco (voce/indice.json + voce/<cartella>/<chiave>.m4a),
- *      generato prima con una voce neurale (strumenti/voci.py);
+ *   2. il file audio della voce del gioco scelta nelle impostazioni (voce/voci.json elenca le voci;
+ *      voce/<cartella>/indice.json le frasi di ognuna; voce/<cartella>/<chiave>.m4a i file),
+ *      generati prima con una voce neurale (strumenti/voci.py);
  *   3. per le frasi con un numero dentro («72 battiti al minuto»): i pezzi fissi e il numero, uno dopo l'altro;
  *   4. se manca qualcosa, la sintesi vocale del telefono, scegliendo la voce italiana migliore che c'è.
  *
@@ -42,16 +43,37 @@
 
   /* ------------------------------------------------------------- dove sono i file */
 
-  function prendiIndice() {
-    if (caricaIndice) return caricaIndice;
-    var p = LOCALE ? new Promise(function (ok) {
+  /* un file .json, oppure da chiavetta lo stesso contenuto come script (che mette i dati in window[globale]) */
+  function carica(percorso, globale, chiaveGlobale) {
+    if (!LOCALE) return fetch(percorso).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return new Promise(function (ok) {
       var s = document.createElement("script");
-      s.src = "voce/indice.js";
-      s.onload = function () { ok(window.RESPIRA_VOCE || null); };
+      s.src = percorso.replace(/\.json$/, ".js");
+      s.onload = function () { var g = window[globale]; ok(g ? (chiaveGlobale ? g[chiaveGlobale] : g) || null : null); };
       s.onerror = function () { ok(null); };
       document.head.appendChild(s);
-    }) : fetch("voce/indice.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    caricaIndice = p.then(function (j) { indice = j && j.frasi ? j : { frasi: {} }; return indice; });
+    });
+  }
+
+  var elenco = null;
+  function prendiElenco() {
+    if (elenco) return elenco;
+    elenco = carica("voce/voci.json", "RESPIRA_VOCI_ELENCO").then(function (e) { return e && e.voci ? e : { predefinita: null, voci: [] }; });
+    return elenco;
+  }
+
+  /* la voce scelta nelle impostazioni, se c'è ancora; altrimenti la predefinita */
+  function cartellaScelta(e) {
+    var scelta = window.Salvataggio.impostazioni().voceGioco;
+    return e.voci.some(function (v) { return v.cartella === scelta; }) ? scelta : e.predefinita;
+  }
+
+  function prendiIndice() {
+    if (caricaIndice) return caricaIndice;
+    caricaIndice = prendiElenco().then(function (e) {
+      var c = cartellaScelta(e);
+      return c ? carica("voce/" + c + "/indice.json", "RESPIRA_VOCI", c) : null;
+    }).then(function (j) { indice = j && j.frasi ? j : { frasi: {} }; return indice; });
     return caricaIndice;
   }
 
@@ -113,15 +135,15 @@
     }
     var f = indice && indice.frasi[k];
     if (!f) return null;
-    var url = "voce/" + indice.cartella + "/" + k + indice.estensione;
+    var url = "voce/" + indice.cartella + "/" + k + indice.estensione, kv = indice.cartella + ":" + k;
     if (LOCALE) return Promise.resolve({ url: url });
-    if (!buffer[k]) {
-      buffer[k] = fetch(url)
+    if (!buffer[kv]) {
+      buffer[kv] = fetch(url)
         .then(function (r) { if (!r.ok) throw new Error("manca " + k); return r.arrayBuffer(); })
         .then(decodifica)
-        .catch(function (e) { delete buffer[k]; throw e; });
+        .catch(function (e) { delete buffer[kv]; throw e; });
     }
-    return buffer[k].then(function (b) { return { b: b, inizio: 0, fine: 0, guadagno: 1 }; });
+    return buffer[kv].then(function (b) { return { b: b, inizio: 0, fine: 0, guadagno: 1 }; });
   }
 
   /* ------------------------------------------------------------- frasi con numeri */
@@ -326,6 +348,12 @@
       });
     },
     vocePiuBella: function () { var v = vocePiuBella(); return v ? v.name : null; },
+    /* le voci del gioco tra cui scegliere: { predefinita, voci: [{ cartella, nome, descrizione, prova }] } */
+    elenco: prendiElenco,
+    /* la voce in uso adesso (cartella) */
+    inUso: function () { return prendiElenco().then(cartellaScelta); },
+    /* dopo aver cambiato voce nelle impostazioni: si ricarica l'indice della voce nuova */
+    cambia: function () { zitto(); caricaIndice = null; indice = null; return prendiIndice(); },
     /* le vostre registrazioni, usate da registra.html */
     registrazioni: {
       tutte: function () { return transazione("readonly", function (s) { return s.getAll(); }).then(function (x) { return x || []; }); },

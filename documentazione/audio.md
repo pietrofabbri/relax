@@ -11,13 +11,24 @@ Il gioco ha tre parti audio: la **voce** che legge i testi, gli **effetti** (pre
 Per ogni frase il gioco (`js/voce.js`) cerca, in quest'ordine:
 
 1. **la vostra voce**, se l'avete registrata con `registra.html`;
-2. **la voce del gioco**: un file audio per frase, in `voce/kokoro-if_sara/`;
+2. **la voce del gioco** scelta nelle impostazioni: un file audio per frase, in `voce/<voce>/` (l'elenco delle voci è in `voce/voci.json`);
 3. per le frasi con un numero dentro («72 battiti al minuto»), **i pezzi**: la parte fissa e il numero, uno dopo l'altro (ci sono tutti i numeri da 0 a 1200);
 4. se manca qualcosa, **la voce del telefono**, scegliendo la migliore italiana che c'è (prima quelle «naturali» o «migliorate», mai quelle compatte).
 
 Ogni frase si riconosce dalla sua **chiave**: un'impronta (FNV-1a a 32 bit) del testo senza formattazione. La stessa funzione è in `js/voce.js` e in `strumenti/voce_testi.py`, e il collaudo controlla che diano lo stesso risultato per tutte le frasi.
 
 Mentre la voce parla, musica ed effetti si abbassano di circa 7 dB. Un tocco per andare avanti ferma la voce.
+
+### Il pulsante della voce e le due voci
+
+In alto a destra c'è sempre un **pulsante con l'altoparlante**: giallo quando la voce è accesa, barrato quando è spenta. Resta sopra a tutto, anche sopra pannelli, schede dei capitoli e prove, e spegnendolo la voce tace subito. È la stessa cosa di «Lettura ad alta voce» nelle impostazioni.
+
+Nelle impostazioni, in «Voce del gioco», si sceglie tra due voci (toccandole si sentono):
+
+- **Paola** (predefinita): voce Piper di una parlante italiana madrelingua, con la pronuncia corretta dal dizionario. Nessun accento straniero; un po' meno pulita.
+- **Sara**: voce Kokoro, più pulita e più facile da capire per un riconoscitore vocale, ma con un leggero accento inglese (i modelli Kokoro sono addestrati soprattutto in inglese).
+
+Si scarica solo la voce scelta.
 
 **Da una chiavetta** (il gioco aperto come file, senza server) il browser non lascia leggere i file con `fetch`: l'indice si carica come script (`voce/indice.js`, scritto dal generatore insieme a `indice.json`) e le frasi si suonano con l'elemento `<audio>`. Funziona allo stesso modo; la voce passa fuori dal mixer, ma la musica si abbassa lo stesso.
 
@@ -37,7 +48,7 @@ Anche con la lettura spenta, l'**altoparlante** accanto a ogni didascalia la leg
 - **Velocità:** un po' più lenta del normale (`--lento 1.1`), pensata per ragazzi.
 - **File:** AAC (`.m4a`, mono, 48 kbit/s), che si sente su tutti i telefoni, iPhone compresi. Ogni file si scarica la prima volta che serve e poi resta nel telefono (una cache a parte, che non si svuota quando esce una versione nuova del gioco).
 
-### Perché Kokoro e non più Piper
+### Il confronto tra le voci
 
 La prima voce era Piper «Paola». Si sentiva «un po' sporca, con un leggero accento napoletano». Il banco di prova `strumenti/prova_voci.py` ha confrontato le versioni sulle stesse 60 frasi del gioco ([risultati](verifica/prova_voci.md)):
 
@@ -48,7 +59,7 @@ La prima voce era Piper «Paola». Si sentiva «un po' sporca, con un leggero ac
 | Kokoro Sara, pronuncia corretta | 0 | 100% | 95% | 3,65 |
 | Kokoro Nicola, pronuncia corretta | 0 | 100% | 95% | 3,62 |
 
-L'accento veniva dai fonemi di espeak-ng, ed è stato corretto per qualsiasi voce. Lo «sporco» invece veniva dal modello di Piper: non cambiava né con meno variabilità della voce, né senza compressione dei file, né con filtri (passa-basso, riduzione del rumore, equalizzazione). Con Kokoro il riconoscitore vocale capisce il 95% delle parole invece dell'87%.
+L'accento veniva dai fonemi di espeak-ng, ed è stato corretto per qualsiasi voce. Lo «sporco» invece veniva dal modello di Piper: non cambiava né con meno variabilità della voce, né senza compressione dei file, né con filtri (passa-basso, riduzione del rumore, equalizzazione). Con Kokoro il riconoscitore vocale capisce il 95% delle parole invece dell'87%. Ascoltata, però, la voce Kokoro ha un leggero accento inglese: per questo il gioco ha tutte e due le voci, e la predefinita è Paola, con la pronuncia corretta.
 
 ### Rifare la voce
 
@@ -56,12 +67,13 @@ Dopo aver cambiato dei testi:
 
 ```bash
 pip install piper-tts num2words gruut gruut-lang-it onnxruntime
-python3 strumenti/voci.py --modello strumenti/modelli/kokoro-v1.0-q8.onnx --voce strumenti/modelli/if_sara.bin
+python3 strumenti/voci.py --modello strumenti/modelli/it_IT-paola-medium.onnx --lento 1.2 --nome Paola --predefinita
+python3 strumenti/voci.py --modello strumenti/modelli/kokoro-v1.0-q8.onnx --voce strumenti/modelli/if_sara.bin --nome Sara
 python3 strumenti/ascolta_voce.py        # controllo con il riconoscitore vocale
 python3 strumenti/collaudo_audio.py      # collaudo nel browser
 ```
 
-Il generatore rifà solo le frasi nuove o cambiate (tutte, se cambiano velocità o correzioni dei fonemi) e toglie i file delle frasi che non ci sono più. I modelli non stanno nel repository: vanno in `strumenti/modelli/`. Kokoro: unire i 6 pezzi del pacchetto npm `kokoro-q8-shards` in `kokoro-v1.0-q8.onnx` (`npm pack kokoro-q8-shards`, poi `cat kokoro-q8.part{0..5}.bin`), e copiare `voices/if_sara.bin` dal pacchetto npm `kokoro-js`. La generazione richiede circa un'ora e mezza su un computer con 2 core. Piper (`--modello it_IT-paola-medium.onnx` senza `--voce`) funziona ancora.
+Il generatore rifà solo le frasi nuove o cambiate (tutte, se cambiano velocità o correzioni dei fonemi) e toglie i file delle frasi che non ci sono più. I modelli non stanno nel repository: vanno in `strumenti/modelli/`. Kokoro: unire i 6 pezzi del pacchetto npm `kokoro-q8-shards` in `kokoro-v1.0-q8.onnx` (`npm pack kokoro-q8-shards`, poi `cat kokoro-q8.part{0..5}.bin`), e copiare `voices/if_sara.bin` dal pacchetto npm `kokoro-js`. Su un computer con 2 core Paola richiede 2 minuti, Sara circa un'ora e mezza. Piper Paola si scarica dal [catalogo delle voci Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/it/it_IT/paola/medium).
 
 ### Come si controlla senza ascoltare 2000 frasi
 

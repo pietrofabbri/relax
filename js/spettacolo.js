@@ -163,6 +163,8 @@
       titolo.textContent = domanda;
       scelte.innerHTML = "";
       box.classList.remove("nascosto");
+      /* la domanda e le due risposte, se la lettura ad alta voce è accesa */
+      window.Voce.seAttiva([domanda].concat(opzioni.map(function (op) { return op.testo; })));
       return new Promise(function (fatto) {
         opzioni.forEach(function (op, i) {
           var b = document.createElement("button");
@@ -173,6 +175,7 @@
           b.addEventListener("click", function (e) {
             e.stopPropagation();
             window.Suoni.sblocca();
+            window.Voce.zitto();
             var giusto = i === giusta;
             scelte.querySelectorAll(".scelta").forEach(function (x, k) {
               x.disabled = true;

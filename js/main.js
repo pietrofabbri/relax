@@ -216,16 +216,40 @@
         etichetta.className = "opzione";
         var c = document.createElement("input");
         c.type = "checkbox";
+        c.setAttribute("data-op", op[0]);
         /* «musica» è nuova: chi aveva già salvato le impostazioni la trova accesa */
         c.checked = op[0] === "musica" ? valori.musica !== false : !!valori[op[0]];
         c.addEventListener("change", function () {
           window.Salvataggio.imposta(op[0], c.checked);
           if (op[0] === "suoni" || op[0] === "musica") window.Suoni.aggiorna();
-          if (op[0] === "voce") { if (c.checked) { window.Suoni.sblocca(); window.Voce.leggi(I.voceProva); } else window.Voce.zitto(); }
+          if (op[0] === "voce") { if (c.checked) { window.Suoni.sblocca(); window.Voce.leggi(window.TESTI.gioco.voceAccesa); } else window.Voce.zitto(); aggiornaVoce(); }
         });
         etichetta.appendChild(c);
         etichetta.appendChild(document.createTextNode(op[1]));
         el.testo.appendChild(etichetta);
+      });
+      /* quale voce legge il gioco: si sente subito toccandola */
+      var sv = document.createElement("div");
+      sv.className = "riquadro-disegno scelta-voci";
+      sv.appendChild(P.paragrafo(window.TESTI.gioco.voceGioco, "titoletto"));
+      var righe = document.createElement("div");
+      righe.className = "righe-voci";
+      sv.appendChild(righe);
+      el.testo.appendChild(sv);
+      /* l'elenco delle voci è caricato all'avvio (vociDelGioco): i pulsanti si costruiscono subito */
+      var e = vociDelGioco || { voci: [] }, sc = window.Salvataggio.impostazioni().voceGioco;
+      var ora = e.voci.some(function (v) { return v.cartella === sc; }) ? sc : e.predefinita;
+      if (e.voci.length < 2) sv.remove();
+      /* la voce predefinita per prima */
+      e.voci.slice().sort(function (a, b) { return (b.cartella === e.predefinita) - (a.cartella === e.predefinita); }).forEach(function (v) {
+        var bv = P.bottone(v.nome, "secondario", function () {
+          window.Salvataggio.imposta("voceGioco", v.cartella);
+          righe.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === bv ? "true" : "false"); });
+          window.Voce.cambia().then(function () { window.Voce.leggi(v.prova); });
+        });
+        bv.setAttribute("aria-pressed", v.cartella === ora ? "true" : "false");
+        if (v.descrizione) { var d = document.createElement("small"); d.textContent = v.descrizione; bv.appendChild(d); }
+        righe.appendChild(bv);
       });
       /* le vostre voci: un registratore a parte */
       var rv = document.createElement("div");
@@ -299,6 +323,23 @@
     });
   }
 
+  /* il pulsante della voce, in alto a destra: accende e spegne la lettura ad alta voce, in ogni momento */
+  var ICONA_VOCE = {
+    accesa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    spenta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+  var vociDelGioco = null;
+
+  function aggiornaVoce() {
+    var b = document.getElementById("btn-voce"), on = !!window.Salvataggio.impostazioni().voce, G = window.TESTI.gioco;
+    if (!b) return;
+    b.innerHTML = on ? ICONA_VOCE.accesa : ICONA_VOCE.spenta;
+    b.classList.toggle("accesa", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", on ? G.voceTogli : G.voceMetti);
+    b.title = on ? G.voceTogli : G.voceMetti;
+  }
+
   function avvia() {
     window.Salvataggio.applica();
     window.Battito.prepara();
@@ -321,6 +362,21 @@
     document.getElementById("btn-impostazioni").addEventListener("click", function () {
       if (!P.aperto()) impostazioni();
     });
+    var bv = document.getElementById("btn-voce");
+    /* non deve far avanzare il gioco né contare come tocco nella scena */
+    bv.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    bv.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var on = !window.Salvataggio.impostazioni().voce;
+      window.Salvataggio.imposta("voce", on);
+      if (on) { window.Suoni.sblocca(); window.Voce.leggi(window.TESTI.gioco.voceAccesa); } else window.Voce.zitto();
+      aggiornaVoce();
+      /* se è aperto il pannello delle impostazioni, la casella segue */
+      var c = document.querySelector('#pannello input[data-op="voce"]');
+      if (c) c.checked = on;
+    });
+    aggiornaVoce();
+    window.Voce.elenco().then(function (e) { vociDelGioco = e; });
 
     var mp = window.Salvataggio.modoProva();
     if (mp) pannelloProva(mp); else schermataIniziale();

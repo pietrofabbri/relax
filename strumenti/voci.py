@@ -10,7 +10,9 @@ Che cosa fa, per ogni frase di voce/frasi.json (preparato da strumenti/voce_test
   2. toglie il silenzio all'inizio e alla fine, lascia 60 ms di respiro, sfuma i bordi;
   3. uguaglia il volume (stessa intensità media per tutte le frasi, picco sotto -1 dB);
   4. codifica in AAC (.m4a, mono, 40 kbit/s): si sente su tutti i telefoni, anche iPhone;
-  5. scrive voce/indice.json, che il gioco legge (js/voce.js).
+  5. scrive voce/<cartella>/indice.json (le frasi di quella voce) e aggiorna voce/voci.json,
+     l'elenco delle voci tra cui si sceglie nelle impostazioni del gioco (js/voce.js).
+     Per ogni file .json c'è anche un .js uguale: serve quando il gioco si apre da una chiavetta.
 Rifà solo le frasi nuove o cambiate. Alla fine controlla le frasi strane (troppo lente, troppo veloci,
 troppo silenziose) e scrive documentazione/verifica/voce.md.
 
@@ -196,6 +198,9 @@ def main():
     ap.add_argument("--lento", type=float, default=1.1)
     ap.add_argument("--solo", type=int, default=0)
     ap.add_argument("--uscita", default=os.path.join(RADICE, "voce"))
+    ap.add_argument("--nome", help="nome della voce nelle impostazioni, per esempio «Paola»")
+    ap.add_argument("--descrizione", default="", help="una riga che la descrive, per le impostazioni")
+    ap.add_argument("--predefinita", action="store_true", help="la voce che il gioco usa se non se ne sceglie un'altra")
     a = ap.parse_args()
     if not a.prova and not a.modello:
         ap.error("serve --modello (una voce Piper) oppure --prova")
@@ -209,8 +214,12 @@ def main():
     frasi = VT.frasi()
     cartella = os.path.join(a.uscita, motore.nome)
     os.makedirs(cartella, exist_ok=True)
-    vecchio_p = os.path.join(a.uscita, "indice.json")
+    vecchio_p = os.path.join(cartella, "indice.json")
     vecchio = json.load(open(vecchio_p)) if os.path.exists(vecchio_p) else {}
+    # la versione 20 teneva un solo indice in voce/indice.json
+    unico = os.path.join(a.uscita, "indice.json")
+    if not vecchio and os.path.exists(unico):
+        vecchio = json.load(open(unico))
     # se cambiano la velocità o le correzioni dei fonemi, si rifà tutto
     firma = hashlib.md5((json.dumps(FONEMI, sort_keys=True) + str(a.lento) + a.modo).encode()).hexdigest()[:8]
     stessa = vecchio.get("cartella") == motore.nome and (vecchio.get("voce") or {}).get("firma") == firma
@@ -248,8 +257,24 @@ def main():
     with open(vecchio_p, "w", encoding="utf-8") as f:
         json.dump(indice, f, ensure_ascii=False, separators=(",", ":"))
     # lo stesso indice come script: serve quando il gioco si apre da una chiavetta (file://), dove fetch non funziona
-    with open(os.path.join(a.uscita, "indice.js"), "w", encoding="utf-8") as f:
-        f.write("window.RESPIRA_VOCE = " + json.dumps(indice, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    with open(os.path.join(cartella, "indice.js"), "w", encoding="utf-8") as f:
+        f.write("window.RESPIRA_VOCI = window.RESPIRA_VOCI || {};\nwindow.RESPIRA_VOCI[%s] = %s;\n" % (
+            json.dumps(motore.nome), json.dumps(indice, ensure_ascii=False, separators=(",", ":"))))
+    # l'elenco delle voci
+    pe = os.path.join(a.uscita, "voci.json")
+    elenco = json.load(open(pe)) if os.path.exists(pe) else {"predefinita": None, "voci": []}
+    voce = {"cartella": motore.nome, "nome": a.nome or motore.nome, "descrizione": a.descrizione,
+            "prova": "Ciao. Leggo io le frasi del gioco."}
+    elenco["voci"] = [v for v in elenco["voci"] if v["cartella"] != motore.nome] + [voce]
+    if a.predefinita or not elenco.get("predefinita"):
+        elenco["predefinita"] = motore.nome
+    with open(pe, "w", encoding="utf-8") as f:
+        json.dump(elenco, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(a.uscita, "voci.js"), "w", encoding="utf-8") as f:
+        f.write("window.RESPIRA_VOCI_ELENCO = " + json.dumps(elenco, ensure_ascii=False) + ";\n")
+    for vecchio_unico in ("indice.json", "indice.js"):
+        if os.path.exists(os.path.join(a.uscita, vecchio_unico)):
+            os.remove(os.path.join(a.uscita, vecchio_unico))
     controlla(frasi, durate, cartella, motore)
 
 

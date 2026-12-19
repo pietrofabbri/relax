@@ -1,0 +1,17 @@
+{
+ "predefinita": "it_IT-paola-medium",
+ "voci": [
+  {
+   "cartella": "kokoro-if_sara",
+   "nome": "Sara",
+   "descrizione": "Più pulita, con un leggero accento inglese",
+   "prova": "Ciao. Leggo io le frasi del gioco."
+  },
+  {
+   "cartella": "it_IT-paola-medium",
+   "nome": "Paola",
+   "descrizione": "Italiana madrelingua, pronuncia corretta",
+   "prova": "Ciao. Leggo io le frasi del gioco."
+  }
+ ]
+}

@@ -119,6 +119,7 @@ def frasi():
         else:
             metti(t["testo"], t["chiave"])
             # le righe di una frase su più righe si mostrano anche da sole (per esempio nel libro dei capitoli)
+    metti("Ciao. Leggo io le frasi del gioco.", "prova della voce")
     for n in NUMERI_RANGE:
         metti(str(n), "numero")
     return out

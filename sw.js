@@ -1,5 +1,5 @@
 /* Service worker: conserva i file del gioco per giocare anche senza connessione. */
-var VERSIONE = "respira-v20";
+var VERSIONE = "respira-v21";
 /* i file della voce non cambiano con le versioni del gioco: stanno in una cache a parte e non si riscaricano */
 var VOCE = "respira-voce";
 var FILE = [
@@ -7,8 +7,8 @@ var FILE = [
   "index.html",
   "prova.html",
   "registra.html",
-  "voce/indice.json",
-  "voce/indice.js",
+  "voce/voci.json",
+  "voce/voci.js",
   "css/stile.css",
   "js/testi-it.js",
   "js/testi-livello2.js",

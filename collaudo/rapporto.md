@@ -1,10 +1,10 @@
 # Collaudo automatico di Respira
 
-Data: 2026-12-15 20:57
+Data: 2026-12-19 17:41
 
 ## Pagella: livello 2 contro livello 1
 
-Esito: **ci sono voci da migliorare**
+Esito: **il livello 2 supera o eguaglia il livello 1 su ogni voce**
 
 | Voce | Livello 1 | Livello 2 | Esito |
 | --- | --- | --- | --- |
@@ -15,30 +15,30 @@ Esito: **ci sono voci da migliorare**
 | elementi delle prove | 19 | 22 | ok |
 | tipi di nemici | 3 | 4 | ok |
 | barre del corpo da gestire | 3 | 4 | ok |
-| tipi di azioni del giocatore | 11 | 17 | ok |
+| tipi di azioni del giocatore | 11 | 16 | ok |
 | minigiochi diversi (attività x gesto) | 9 | 10 | ok |
 | cose del paesaggio che reagiscono | 10 | 12 | ok |
 | domande di ragionamento | 16 | 17 | ok |
 | parole nuove spiegate | 5 | 6 | ok |
 | carte dell'album | 11 | 12 | ok |
 | carte d'oro | 3 | 3 | ok |
-| parole per schermata (media) | 22.9 | 22.2 | ok |
+| parole per schermata (media) | 22.9 | 22.1 | ok |
 | parole per schermata (massimo) | 67 | 57 | ok |
-| parole nelle frasi di gioco (media) | 5.2 | 4.8 | ok |
+| parole nelle frasi di gioco (media) | 5.3 | 4.9 | ok |
 | schermate con più di 25 parole | 40 | 38 | ok |
 | problemi di impaginazione | 0 | 0 | ok |
 | parole difficili non spiegate prima | 0 | 0 | ok |
-| premi guadagnati | 103 | 124 | ok |
-| effetti speciali (scritte, onde, lampi, scosse...) | 2362 | 2886 | ok |
+| premi guadagnati | 99 | 132 | ok |
+| effetti speciali (scritte, onde, lampi, scosse...) | 2310 | 2930 | ok |
 | particelle sullo schermo (picco) | 650 | 650 | ok |
-| movimento dell'immagine (media) | 5.8 | 9.7 | ok |
-| fotogrammi al secondo (mediana) | 52 | 54 | ok |
-| fotogrammi al secondo (minimo) | 33 | 29 | **DA MIGLIORARE** |
-| fotogrammi su telefono lento (minimo tra le scene) | 29 | 41 | ok |
+| movimento dell'immagine (media) | 5.9 | 9.8 | ok |
+| fotogrammi al secondo (mediana) | 51.0 | 54 | ok |
+| fotogrammi al secondo (minimo) | 33 | 32 | ok |
+| fotogrammi su telefono lento (minimo tra le scene) | 32 | 43 | ok |
 
 ## Livello 1
 
-Partita completata: sì, in 444 s di gioco automatico.
+Partita completata: sì, in 445 s di gioco automatico.
 
 | Voce | Valore |
 | --- | --- |
@@ -58,19 +58,19 @@ Partita completata: sì, in 444 s di gioco automatico.
 | carte d'oro | 3 |
 | parole per schermata (media) | 22.9 |
 | parole per schermata (massimo) | 67 |
-| parole nelle frasi di gioco (media) | 5.2 |
+| parole nelle frasi di gioco (media) | 5.3 |
 | schermate con più di 25 parole | 40 |
 | problemi di impaginazione | 0 |
 | parole difficili non spiegate prima | 0 |
-| premi guadagnati | 103 |
-| effetti speciali (scritte, onde, lampi, scosse...) | 2362 |
+| premi guadagnati | 99 |
+| effetti speciali (scritte, onde, lampi, scosse...) | 2310 |
 | particelle sullo schermo (picco) | 650 |
-| movimento dell'immagine (media) | 5.8 |
-| fotogrammi al secondo (mediana) | 52 |
+| movimento dell'immagine (media) | 5.9 |
+| fotogrammi al secondo (mediana) | 51.0 |
 | fotogrammi al secondo (minimo) | 33 |
-| fotogrammi su telefono lento (minimo tra le scene) | 29 |
+| fotogrammi su telefono lento (minimo tra le scene) | 32 |
 
-Azioni del giocatore: accendi-fuoco (5), bastone (11), doppio-salto (3), orme (5), piume (1), salto (10), sconfiggi-bastone (1), tieni (1), tocca (30), tocca-paesaggio (361), trascina (3)
+Azioni del giocatore: accendi-fuoco (5), bastone (10), doppio-salto (2), orme (5), piume (1), salto (11), sconfiggi-bastone (1), tieni (1), tocca (31), tocca-paesaggio (361), trascina (3)
 
 Minigiochi (attività|gesto): alba|tocca, animali|tocca, animali|trascina, calore|tocca, cerva|tieni, cerva|tocca, cocchi|tocca, fuoco|tocca, segui|orme
 
@@ -80,9 +80,9 @@ Elementi delle prove: buche, buio, crolla, cuori, frammenti, freddo, frutti, fuo
 
 Nemici: granchio, riccio, vespa
 
-Tappe (secondo di inizio): segui 26s, animali 45s, corsa 82s, cocchi 145s, cerva 213s, fuoco 285s, calore 319s, misura 373s, alba 432s, fine 443s
+Tappe (secondo di inizio): segui 25s, animali 44s, corsa 82s, cocchi 145s, cerva 214s, fuoco 286s, calore 320s, misura 374s, alba 433s, fine 444s
 
-Fotogrammi al secondo con CPU rallentata 4 volte, densità 3 (soglia 30): segui 54, corsa 42, fuoco 30, alba 29, prova 35
+Fotogrammi al secondo con CPU rallentata 4 volte, densità 3 (soglia 30): segui 60, corsa 50, fuoco 35, alba 32, prova 36
 
 Leggibilità (grigio e sfocato): `collaudo/livello1/leggibilita.jpg`
 
@@ -90,16 +90,16 @@ Mosaico delle schermate: `collaudo/livello1/mosaico.jpg`
 
 Schermate con più parole:
 
-- 67 parole (capitolo, animali): Forte e veloce / Hayy corre in salita con un sasso pesante in mano. Rispetto alla corsa senza sasso, il fiato finisce… / dopo, perché il sas
+- 67 parole (capitolo, animali): Forte e veloce / Hayy corre in salita con un sasso pesante in mano. Rispetto alla corsa senza sasso, il fiato finisce… / uguale, si corre al
 - 64 parole (capitolo, segui): Hayy è diverso / Gli animali nascono con corna, pelo o guscio. Hayy no. Allora qual è il suo punto di forza? / con le mani e la testa costru
 - 64 parole (capitolo, corsa): Il cibo dell'isola / Un frutto è rosso e lucido, ma nessun animale lo mangia mai. Che cosa conviene pensare? / è il più buono e lo lasciano 
 - 62 parole (spiegazione, misura): Come lavora uno scienziato / Con i cocchi tre prove danno 300, 200 e 250 ms. Ne fai una quarta. Che cosa è più probabile? / 0 ms / un tempo 
-- 60 parole (capitolo, cerva): Il fuoco / C'è vento forte. Come proteggi meglio una fiammella? / le metti le mani intorno, ma lasci passare un po' d'aria / la chiudi in un
+- 60 parole (capitolo, cerva): Il fuoco / C'è vento forte. Come proteggi meglio una fiammella? / le metti le mani intorno, ma lasci passare un po' d'aria / ci soffi sopra 
 - 58 parole (spiegazione, corsa): Quando corri / I polmoni vanno veloci. Il cuore invece resta lento. Che cosa succede ai muscoli? / hanno tanto ossigeno / niente, il cuore n
 
 ## Livello 2
 
-Partita completata: sì, in 611 s di gioco automatico.
+Partita completata: sì, in 610 s di gioco automatico.
 
 | Voce | Valore |
 | --- | --- |
@@ -110,28 +110,28 @@ Partita completata: sì, in 611 s di gioco automatico.
 | elementi delle prove | 22 |
 | tipi di nemici | 4 |
 | barre del corpo da gestire | 4 |
-| tipi di azioni del giocatore | 17 |
+| tipi di azioni del giocatore | 16 |
 | minigiochi diversi (attività x gesto) | 10 |
 | cose del paesaggio che reagiscono | 12 |
 | domande di ragionamento | 17 |
 | parole nuove spiegate | 6 |
 | carte dell'album | 12 |
 | carte d'oro | 3 |
-| parole per schermata (media) | 22.2 |
+| parole per schermata (media) | 22.1 |
 | parole per schermata (massimo) | 57 |
-| parole nelle frasi di gioco (media) | 4.8 |
+| parole nelle frasi di gioco (media) | 4.9 |
 | schermate con più di 25 parole | 38 |
 | problemi di impaginazione | 0 |
 | parole difficili non spiegate prima | 0 |
-| premi guadagnati | 124 |
-| effetti speciali (scritte, onde, lampi, scosse...) | 2886 |
+| premi guadagnati | 132 |
+| effetti speciali (scritte, onde, lampi, scosse...) | 2930 |
 | particelle sullo schermo (picco) | 650 |
-| movimento dell'immagine (media) | 9.7 |
+| movimento dell'immagine (media) | 9.8 |
 | fotogrammi al secondo (mediana) | 54 |
-| fotogrammi al secondo (minimo) | 29 |
-| fotogrammi su telefono lento (minimo tra le scene) | 41 |
+| fotogrammi al secondo (minimo) | 32 |
+| fotogrammi su telefono lento (minimo tra le scene) | 43 |
 
-Azioni del giocatore: accendi-fuoco (8), bastone (9), doppio-salto (2), equilibrio (1), gira (1), piume (1), polso (35), respiro (20), respiro-completo (17), riposa (2), ritmo (13), salto (6), sconfiggi-bastone (1), timone (5), tocca (4), tocca-paesaggio (303), trascina (7)
+Azioni del giocatore: accendi-fuoco (8), bastone (11), doppio-salto (2), equilibrio (1), gira (1), piume (1), polso (35), respiro (20), respiro-completo (17), riposa (2), ritmo (13), salto (10), timone (5), tocca (4), tocca-paesaggio (305), trascina (7)
 
 Minigiochi (attività|gesto): battito|polso, eolo|tocca, lega|gira, otre|trascina, piano|respiro, respiro|respiro, rifiuto|respiro, sonno|ritmo, tempesta|equilibrio, timone|timone
 
@@ -141,9 +141,9 @@ Elementi delle prove: buche, buio, crolla, cuori, frammenti, freddo, frutti, fuo
 
 Nemici: gabbiano, granchio, medusa, riccio
 
-Tappe (secondo di inizio): eolo 28s, otre 63s, porto 128s, respiro 152s, timone 234s, battito 303s, sonno 379s, tempesta 423s, rifiuto 480s, piano 532s, fine 610s
+Tappe (secondo di inizio): eolo 28s, otre 63s, porto 129s, respiro 153s, timone 234s, battito 303s, sonno 379s, tempesta 422s, rifiuto 479s, piano 531s, fine 609s
 
-Fotogrammi al secondo con CPU rallentata 4 volte, densità 3 (soglia 30): eolo 54, respiro 52, sonno 56, tempesta 52, prova 41
+Fotogrammi al secondo con CPU rallentata 4 volte, densità 3 (soglia 30): eolo 58, respiro 58, sonno 59, tempesta 57, prova 43
 
 Leggibilità (grigio e sfocato): `collaudo/livello2/leggibilita.jpg`
 
@@ -151,11 +151,11 @@ Mosaico delle schermate: `collaudo/livello2/mosaico.jpg`
 
 Schermate con più parole:
 
-- 57 parole (pannello, piano): Fine del capitolo / 10395 / PUNTI / 20/21 / STELLE / 9/12 / CARTE /  / Domande giuste al primo colpo: 18 su 21. Le carte del quaderno aiutan
-- 55 parole (spiegazione, battito): Contare il battito / Perché non contare 10 secondi, poi fare per 6? / in 10 secondi non batte / 10 secondi sono troppi / anche l'errore dive
-- 53 parole (capitolo, None): L'isola di Eolo / Per un mese Ulisse racconta a Eolo il suo viaggio. Come si sente dopo? / più agitato di prima / uguale, parlare non serve 
+- 57 parole (pannello, piano): Fine del capitolo / 11100 / PUNTI / 20/21 / STELLE / 9/12 / CARTE /  / Domande giuste al primo colpo: 18 su 21. Le carte del quaderno aiutan
+- 55 parole (spiegazione, battito): Contare il battito / Perché non contare 10 secondi, poi fare per 6? / anche l'errore diventa 6 volte più grande / in 10 secondi non batte / 
+- 53 parole (capitolo, None): L'isola di Eolo / Per un mese Ulisse racconta a Eolo il suo viaggio. Come si sente dopo? / più tranquillo, perché si è confidato / uguale, p
 - 52 parole (spiegazione, respiro): Che cosa comandi tu / Devi parlare in classe e il cuore corre. Che fai? / trattengo il fiato / ordino al cuore di fermarsi / respiro e butto
-- 51 parole (spiegazione, battito): Il battito cambia / Il battito di Ulisse fa 70, poi 130, poi 90. Che cosa ha fatto? / ha sempre dormito / era fermo, poi ha remato, poi ha r
+- 51 parole (spiegazione, battito): Il battito cambia / Il battito di Ulisse fa 70, poi 130, poi 90. Che cosa ha fatto? / remato sempre di più / ha sempre dormito / era fermo, 
 - 50 parole (capitolo, respiro): Nove giorni al timone / Ripasso. Come viaggiano i messaggi nei nervi? / con l'aria che respiri / con il sangue, piano piano / come segnali e
 
 ## Altri schermi: 667x375

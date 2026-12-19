@@ -331,10 +331,61 @@ async def registratore(b_mic, problemi):
     return ris
 
 
+async def pulsante_e_voci(b, problemi):
+    """Il pulsante della voce in alto a destra, sempre sopra a tutto; la scelta tra le voci vere di voce/."""
+    ctx = await b.new_context(viewport={"width": 667, "height": 375}, has_touch=True)
+    pg = await ctx.new_page()
+    err = []
+    pg.on("pageerror", lambda e: err.append(str(e)))
+    await pg.goto(BASE + "/index.html")
+    await pg.wait_for_timeout(1200)
+    sopra = """() => { const b = document.getElementById('btn-voce'), r = b.getBoundingClientRect();
+      const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { visibile: r.width > 40 && r.top >= 0 && r.right <= innerWidth, sopra: !!e && b.contains(e), premuto: b.getAttribute('aria-pressed'),
+               voce: !!Salvataggio.impostazioni().voce, parla: Voce.parlando() }; }"""
+    r = {"titolo": await pg.evaluate(sopra)}
+    await pg.click("#btn-voce")
+    await pg.wait_for_timeout(1500)
+    r["acceso"] = await pg.evaluate(sopra)
+    await pg.click("#btn-voce")
+    await pg.wait_for_timeout(400)
+    r["spento"] = await pg.evaluate(sopra)
+    # con le impostazioni aperte (un pannello sopra il gioco)
+    await pg.evaluate("() => { Pannello.chiudi(); const b = document.getElementById('btn-impostazioni'); document.getElementById('barra').classList.remove('nascosto'); setTimeout(() => b.click(), 400); }")
+    await pg.wait_for_timeout(600)
+    await pg.wait_for_timeout(600)
+    r["pannello"] = await pg.evaluate(sopra)
+    if not (r["titolo"]["visibile"] and r["titolo"]["sopra"] and r["pannello"]["sopra"]):
+        problemi.append("pulsante della voce non visibile o coperto: %s" % r)
+    if not (r["acceso"]["voce"] and r["acceso"]["premuto"] == "true" and r["acceso"]["parla"]):
+        problemi.append("pulsante della voce: acceso non parla (%s)" % r["acceso"])
+    if r["spento"]["voce"] or r["spento"]["parla"] or r["spento"]["premuto"] != "false":
+        problemi.append("pulsante della voce: spento continua a parlare (%s)" % r["spento"])
+    # la scelta della voce
+    voci = await pg.evaluate("""async () => {
+      const e = await Voce.elenco(), out = [];
+      for (const v of e.voci) {
+        Salvataggio.imposta('voceGioco', v.cartella); await Voce.cambia();
+        out.push({ cartella: v.cartella, inUso: await Voce.inUso(), fonte: await Voce.fonte("Una gazzella trova Hayy"), prova: await Voce.fonte(v.prova) });
+      }
+      Salvataggio.imposta('voceGioco', null); await Voce.cambia();
+      return { predefinita: e.predefinita, voci: out, scelte: [...document.querySelectorAll('.righe-voci button')].map(b => b.firstChild.textContent) };
+    }""")
+    r["voci"] = voci
+    for v in voci["voci"]:
+        if v["inUso"] != v["cartella"] or v["fonte"] != "gioco" or v["prova"] != "gioco":
+            problemi.append("scelta della voce %s: %s" % (v["cartella"], v))
+    if len(voci["voci"]) > 1 and len(voci["scelte"]) != len(voci["voci"]):
+        problemi.append("nelle impostazioni mancano i pulsanti per scegliere la voce: %s" % voci["scelte"])
+    await ctx.close()
+    problemi += ["pulsante: errore " + e for e in err]
+    return r
+
+
 async def chiavetta(b, problemi):
     """Il gioco aperto da una chiavetta (file://): l'indice arriva come script, i file con <audio>. Usa la voce vera di voce/."""
-    if not os.path.exists(os.path.join(RADICE, "voce", "indice.js")):
-        return {"saltato": "manca voce/indice.js"}
+    if not os.path.exists(os.path.join(RADICE, "voce", "voci.js")):
+        return {"saltato": "manca voce/voci.js"}
     ctx = await b.new_context()
     await ctx.add_init_script("""
       window.__suonati = [];
@@ -386,7 +437,7 @@ async def main():
         mic = await p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required",
                                                                     "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"])
         ris = {"effetti": await effetti(b, problemi), "voce": await voce(b, cartella, problemi), "registratore": await registratore(mic, problemi),
-               "chiavetta": await chiavetta(b, problemi)}
+               "chiavetta": await chiavetta(b, problemi), "pulsante": await pulsante_e_voci(b, problemi)}
         await b.close()
         await mic.close()
     ris["problemi"] = problemi
@@ -408,6 +459,11 @@ async def main():
               "## Registratore", "",
               "- Frasi del livello 1: %d. Registrata e salvata: %s. Nel file: %d. Caricate su un altro telefono: %d." % (
                   ris["registratore"]["frasi_livello1"], "sì" if ris["registratore"]["salvate"] else "no", ris["registratore"]["file_voci"], ris["registratore"]["caricate"]),
+              "", "## Pulsante della voce e scelta della voce", "",
+              "- Visibile e sopra a tutto (anche con le impostazioni aperte): %s. Acceso parla: %s. Spento tace: %s." % (
+                  "sì" if ris["pulsante"]["titolo"]["sopra"] and ris["pulsante"]["pannello"]["sopra"] else "no",
+                  "sì" if ris["pulsante"]["acceso"]["parla"] else "no", "sì" if not ris["pulsante"]["spento"]["parla"] else "no"),
+              "- Voci: %s (predefinita %s); pulsanti nelle impostazioni: %s." % (", ".join(v["cartella"] + " → " + v["fonte"] for v in ris["pulsante"]["voci"]["voci"]), ris["pulsante"]["voci"]["predefinita"], ", ".join(ris["pulsante"]["voci"]["scelte"])),
               "", "## Da una chiavetta (file://)", "",
               "- Voce trovata: %s. File suonati con <audio>: %d." % (ris["chiavetta"].get("fonte"), len(ris["chiavetta"].get("suonati", []))),
               "", "## Problemi", ""] + (["- " + x for x in problemi] or ["Nessuno."])

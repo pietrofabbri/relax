@@ -20,6 +20,7 @@ Misure (usate da strumenti/prova_voci.py):
 """
 import functools
 import os
+import threading
 import re
 import sqlite3
 
@@ -152,7 +153,17 @@ def lessico(testo):
     return [o for o in out if o.strip(" ,.;:!?")]
 
 
+# espeak-ng e la connessione al dizionario non reggono due thread insieme: un lucchetto
+# (la fonetizzazione è veloce; la parte lenta, la sintesi, resta in parallelo)
+_LUCCHETTO = threading.Lock()
+
+
 def fonemi(testo, modo):
+    with _LUCCHETTO:
+        return _fonemi(testo, modo)
+
+
+def _fonemi(testo, modo):
     if modo == "espeak":
         return espeak(testo)
     if modo == "pulito":

@@ -84,7 +84,8 @@ body.movimento-ridotto #battito .cuore { animation: none; }
 #barra {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
-  right: max(14px, env(safe-area-inset-right));
+  /* a destra c'è il pulsante della voce */
+  right: calc(max(14px, env(safe-area-inset-right)) + 58px);
   display: flex;
   gap: 10px;
 }
@@ -102,6 +103,15 @@ body.movimento-ridotto #battito .cuore { animation: none; }
   padding: 0;
 }
 .tondo svg { width: 24px; height: 24px; }
+/* il pulsante della voce: sempre visibile, sopra tutto; acceso = giallo, spento = barrato */
+#btn-voce { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 70; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+#btn-voce.accesa { background: #ffd27a; color: #2b2240; }
+#btn-voce:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* la scelta della voce nelle impostazioni */
+.righe-voci { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.righe-voci button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; flex: 1 1 200px; }
+.righe-voci button small { font-weight: 400; font-size: 0.8em; opacity: 0.85; }
+.righe-voci button[aria-pressed="true"] { background: #ffd27a; color: #2b2240; border-color: #2b2240; }
 .tondo.nuovo { animation: richiamo 0.6s ease-in-out 3; color: var(--oro); }
 #btn-calore { background: rgba(232, 115, 90, 0.85); width: 60px; height: 60px; animation: richiamo 1.4s ease-in-out infinite; }
 #btn-calore svg { width: 30px; height: 30px; }

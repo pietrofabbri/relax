@@ -83,8 +83,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cartella", default=os.path.join(RADICE, "voce"))
     ap.add_argument("--solo", type=int, default=0)
+    ap.add_argument("--voce", help="la cartella della voce (per esempio kokoro-if_sara); senza: la predefinita di voci.json")
     a = ap.parse_args()
-    indice = json.load(open(os.path.join(a.cartella, "indice.json")))
+    elenco = json.load(open(os.path.join(a.cartella, "voci.json")))
+    indice = json.load(open(os.path.join(a.cartella, a.voce or elenco["predefinita"], "indice.json")))
     testi = json.load(open(os.path.join(a.cartella, indice["cartella"], "testi.json")))
     frasi = VT.frasi()
     lavori = [(k, testi[k], os.path.join(a.cartella, indice["cartella"], k + indice["estensione"]))
@@ -114,9 +116,9 @@ def main():
     for k, sentito, e, n in per_frase[:30]:
         righe.append("| %.0f%% | %s | %s |" % (100 * e / n, testi[k][:80].replace("|", "/"), sentito[:80]))
     os.makedirs(os.path.join(RADICE, "documentazione", "verifica"), exist_ok=True)
-    with open(os.path.join(RADICE, "documentazione", "verifica", "ascolto_voce.md"), "w") as f:
+    with open(os.path.join(RADICE, "documentazione", "verifica", "ascolto_voce_%s.md" % indice["cartella"]), "w") as f:
         f.write("\n".join(righe) + "\n")
-    with open(os.path.join(RADICE, "documentazione", "verifica", "ascolto_voce.json"), "w") as f:
+    with open(os.path.join(RADICE, "documentazione", "verifica", "ascolto_voce_%s.json" % indice["cartella"]), "w") as f:
         json.dump({"wer": wer, "frasi": len(ris), "brutte": [[testi[r[0]], r[1]] for r in brutte]}, f, ensure_ascii=False, indent=1)
     print("\n".join(righe[:40]))
 
