@@ -4,7 +4,7 @@ Questo file serve a riprendere il lavoro **da zero**, con un altro account o in 
 
 **Come usarlo con Claude:** collega la repository `pietrofabbri/relax` alla nuova sessione e scrivi: *«Leggi RIPARTIRE.md e riprendi il progetto da dove è rimasto.»*
 
-Aggiornato al 19 novembre 2026.
+Aggiornato al 20 dicembre 2026 (versione 22).
 
 ---
 
@@ -13,7 +13,7 @@ Aggiornato al 19 novembre 2026.
 - **Che cosa:** *Respira*, un gioco per smartphone (app web installabile) che insegna a rilassarsi e spiega perché funziona (corpo, nervi, cervello).
 - **Per chi:** fino a 12 anni. Tutto deve essere comprensibile a un dodicenne.
 - **Contesto:** progetto scolastico di 25 ore con uno studente di quinta (biotecnologie). In classe: storia e diritti umani (20 minuti), poi game design.
-- **Struttura:** 7 livelli, ognuno nato da un testo antico di una cultura diversa, collegato a uno o più diritti umani. Il livello 1 (*L'isola*, Ḥayy ibn Yaqẓān) è **giocabile**; gli altri sono progettati (`documentazione/livelli/`).
+- **Struttura:** 7 livelli, ognuno nato da un testo antico di una cultura diversa, collegato a uno o più diritti umani. Sono **giocabili** il livello 1 (*L'isola*, Ḥayy ibn Yaqẓān) e il livello 2 (*Ulisse e i venti*, Odissea libro X); gli altri sono progettati (`documentazione/livelli/`).
 - **Gioco pubblicato:** https://pietrofabbri.github.io/relax/ (GitHub Pages dal ramo `main`).
 - **Lingua:** italiano; traduzioni previste (tutti i testi del gioco stanno in `js/testi-it.js`).
 - **Privacy:** il gioco non raccoglie dati. Non mettere mai dati personali nella repository.
