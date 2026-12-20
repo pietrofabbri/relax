@@ -1,6 +1,6 @@
 # Respira: verifica scientifica, didattica e narrativa
 
-15 dicembre 2026 · copia del documento su claude.ai, aggiornata alla versione 18 del gioco
+15 dicembre 2026 · copia del [documento su claude.ai](https://claude.ai/artifact/K6KVbmjJLiB7toPzoo4SCz), aggiornata alla versione 18 del gioco
 
 ## In breve
 

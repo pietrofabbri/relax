@@ -88,6 +88,8 @@ Tutto in [documentazione/audio.md](documentazione/audio.md). Tre voci pre-genera
 | Respira: organizzazione del lavoro | 20 | https://claude.ai/artifact/GbhX6y7dsoVYMNp3c4Ugen |
 | Respira: roadmap disciplinare | 40 | https://claude.ai/artifact/TJCEYzrnxQ77RApr8YdHmv |
 
+Elenco completo di tutti gli artifact del progetto (anche documenti e pagine): [documentazione/artefatti.md](documentazione/artefatti.md).
+
 Gli artifact appartengono all'account originale: da un altro account **potrebbero non essere accessibili**. Per questo la repository contiene **tutti i file pubblicati** (`presentazioni/progetti/`), le immagini, i generatori e i **PDF** (`presentazioni/pdf/`). Come ricrearle in un nuovo account: `presentazioni/README.md`.
 
 ### Testo di approfondimento
