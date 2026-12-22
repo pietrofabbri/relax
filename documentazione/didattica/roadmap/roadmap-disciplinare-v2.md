@@ -3,6 +3,8 @@
 **Graduale, dettagliata e vagliata nelle criticità**
 Versione 2 · 11 novembre 2026 · Bozza da rivedere con un docente di scienze prima dell'uso con i bambini
 
+Controllo del 22 dicembre 2026: esiti e correzioni proposte in [controllo-v2.md](controllo-v2.md)
+
 ---
 
 ## Indice
@@ -495,7 +497,7 @@ Sono le sequenze da rispettare con più attenzione, perché attraversano più fi
 Fonti verificate per i punti critici di questa versione. Per tutti gli altri contenuti, che sono conoscenze da manuale, la verifica spetta al docente revisore.
 
 - Mantantzis K. et al. (2019), *Sugar rush or sugar crash? A meta-analysis of carbohydrate effects on mood*, Neuroscience & Biobehavioral Reviews — https://wrap.warwick.ac.uk/115618 · comunicato: https://warwick.ac.uk/news/pressreleases/no_such_thing
-- Misure dell'intestino tenue in persone vive e su cadaveri (Clinical Anatomy, 2013) — https://api-pubmed-ncbi.laibokeji.com/23519889 · Hounnou et al. (2002), Surgical and Radiologic Anatomy — https://dx.doi.org/10.1007/s00276-002-0057-y · confronto vivi/cadaveri — https://clinmedjournals.org/articles/ijsrp/international-journal-of-surgery-research-and-practice-ijsrp-7-107.php?jid=ijsrp
+- Misure dell'intestino tenue in persone vive e su cadaveri (Clinical Anatomy, 2013) — https://pubmed.ncbi.nlm.nih.gov/23519889/ · Hounnou et al. (2002), Surgical and Radiologic Anatomy — https://dx.doi.org/10.1007/s00276-002-0057-y · confronto vivi/cadaveri — https://clinmedjournals.org/articles/ijsrp/international-journal-of-surgery-research-and-practice-ijsrp-7-107.php?jid=ijsrp
 - American Academy of Sleep Medicine (2016), raccomandazioni sulle ore di sonno per l'età pediatrica — https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308 · https://www.eurekalert.org/news-releases/685231
 - Grossman P. (2023), critica alla teoria polivagale, Biological Psychology (sintesi e bibliografia) — https://journalofpsychiatryreform.com/2023/10/17/polyvagal-approaches-scientifically-questionable-but-useful-in-practice/ · risposta di Porges (2026) — https://pmc.ncbi.nlm.nih.gov/articles/PMC12937496 · panoramica del dibattito 2026 — https://mindsightinstitute.com/articles/polyvagal-theory-scientific-dialogue-and-the-integrative-path-of-interpersonal-neurobiology/
 - Respiro lento e biofeedback HRV nella scuola primaria (bambini 7-11 anni) — https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9099602/ · revisione sistematica su bambini e adolescenti — https://hal.univ-lille.fr/hal-03661647v1/document · respiro lento guidato da app in bambini e adolescenti — https://epub.uni-regensburg.de/58846/1/1-s2.0-S0306453024001938-main.pdf

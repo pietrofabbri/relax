@@ -27,6 +27,9 @@ La roadmap è la mappa di ciò che il gioco insegna sulla neurobiologia del rela
 
 ## Da fare
 
+- [x] Controllo della v2 passo per passo (22/12/2026): [controllo-v2.md](controllo-v2.md); prerequisiti controllabili con `python3 strumenti/controlla_roadmap.py`
+- [ ] Decidere quali correzioni proposte nel controllo applicare (versione 2.1)
+
 - [ ] Versione 3: riscrivere i 144 passi con le regole di scrittura per dodicenni
 - [ ] Revisione da parte di un docente di scienze
 - [ ] Dividere la roadmap in un file per filone, quando la versione 3 sarà stabile
