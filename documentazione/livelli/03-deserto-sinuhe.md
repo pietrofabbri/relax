@@ -66,3 +66,5 @@ Chi fugge ha diritto a essere accolto (art. 14) e a tornare a casa (art. 13). [I
 - [ ] Sinuhe può bere solo se chiede aiuto? sì / no
 - [ ] Nel ritorno c'è una scena con i figli del re che cantano? sì / no
 - [ ] Le carte-emozione sono più di sei? sì / no
+
+Tutte le domande (18), con che cosa cambia nel gioco per il sì e per il no, e le tappe proposte: [03-sinuhe-scelte.md](03-sinuhe-scelte.md). Prototipo della meccanica centrale: `prove/sinuhe-meccanica.html`.
