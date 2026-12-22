@@ -104,7 +104,7 @@ Gli artifact appartengono all'account originale: da un altro account **potrebber
 - **Un elemento visivo per slide** (mappa, illustrazione, schermata); niente fotografie disponibili nell'ambiente di lavoro: mappe disegnate in codice e illustrazioni del gioco.
 - **Niente colonne con disegni nelle tabelle** (richiesta esplicita).
 - **Immagini con larghezza e altezza esplicite**, altrimenti nel visualizzatore Slides coprono il testo.
-- **Diritti umani:** nella presentazione su Ḥayy si usano DUDU artt. 1, 26, 19, 27 e Costituzione artt. 3, 33. **Tolti su richiesta:** Convenzione ONU sui diritti dell'infanzia (artt. 28, 29, 12, 13, 31) e Costituzione art. 34. Collegamento all'art. 27 formulato così: «Ḥayy arriva da solo a vere scoperte sulla natura. Sull'isola abitata prova a condividerle: il sapere e i suoi benefici diventano di tutti.»
+- **Diritti umani:** nella presentazione su Ḥayy si usano DUDU artt. 1, 26, 19, 27 e Costituzione artt. 3, 33. **Tolti su richiesta:** Convenzione ONU sui diritti dell'infanzia (artt. 28, 29, 12, 13, 31) e Costituzione art. 34. La Convenzione resta invece nella roadmap disciplinare (M2.6 e M4.5, decisione del 22/12/2026). Collegamento all'art. 27 formulato così: «Ḥayy arriva da solo a vere scoperte sulla natura. Sull'isola abitata prova a condividerle: il sapere e i suoi benefici diventano di tutti.»
 - **Collegamenti «tematici»:** premettere sempre che nel XII secolo i diritti umani non esistevano (evitare l'anacronismo); etichette diretto / indiretto / contesto.
 - Nel testo su Ḥayy: **prima la storia, il gioco tutto in fondo**.
 - L'utente modifica a mano le slide nell'editor: **prima di ripubblicare, leggere sempre le sue modifiche** (vedi `presentazioni/README.md`) e riportarle nei generatori.

@@ -4,20 +4,21 @@ Controllo del 22 dicembre 2026 su [roadmap-disciplinare-v2.md](roadmap-disciplin
 
 ## In breve
 
-La roadmap regge: su 144 passi 126 sono corretti, 16 vanno corretti e 2 aspettano una decisione. Nessun errore grave: le correzioni sono precisazioni scientifiche (9), prerequisiti mancanti (4), sicurezza o regole della scuola (2) e linguaggio (1). Nessuna citazione testuale.
+La roadmap regge: su 144 passi 128 sono corretti e 16 vanno corretti. Nessun errore grave: le correzioni sono precisazioni scientifiche (9), prerequisiti mancanti (4), sicurezza o regole della scuola (2) e linguaggio (1). Nessuna citazione testuale.
+
+**Deciso da Pietro il 22/12/2026:** la Convenzione ONU sui diritti dell'infanzia **resta** nella roadmap (M2.6 e M4.5). Resta fuori solo dalla presentazione su Ḥayy.
 
 **Da decidere:**
 
-1. **Pietro:** la Convenzione ONU sui diritti dell'infanzia è stata tolta dalla presentazione su Ḥayy. Vale anche per la roadmap? Riguarda M2.6 e M4.5.
-2. **Pietro o il docente revisore:** quali delle 16 correzioni proposte portare nella roadmap. Si possono applicare tutte insieme in una versione 2.1, prima della versione 3 scritta per dodicenni.
-3. **Docente revisore:** i punti con fonte *R* (da manuale, non riaperti online).
+1. **Pietro o il docente revisore:** quali delle 16 correzioni proposte portare nella roadmap. Si possono applicare tutte insieme in una versione 2.1, prima della versione 3 scritta per dodicenni.
+2. **Docente revisore:** i punti con fonte *R* (da manuale, non riaperti online).
 
 ## Sintesi
 
 - **Passi controllati:** 144 su 144 (6 filoni × 4 mondi × 6 passi), tutti letti uno per uno; 25 passi dati per ok sono stati riletti una seconda volta a campione, senza trovare altro (B1.1, B1.5, B2.2, B2.6, B3.6, R1.2, R1.5, R2.5, R3.5, R4.3, A1.3, A2.6, A3.5, A4.2, E1.4, E2.5, E3.5, S1.4, S2.1, S3.2, S4.4, M1.6, M3.1, M4.1, M4.4).
-- **Ok:** 126 (di cui 12 con una nota facoltativa: igiene, gradualità, numeri da aggiungere).
+- **Ok:** 128 (di cui 12 con una nota facoltativa: igiene, gradualità, numeri da aggiungere).
 - **Da correggere:** 16: B3.2, B3.5, R1.4, R1.6, R3.1, A2.1, A2.2, E2.1, E3.1, E3.3, E3.4, S2.3, S2.6, M1.3, M2.2, M2.4.
-- **Da verificare:** 2: M2.6, M4.5 (decisione di Pietro sulla Convenzione ONU dei diritti dell'infanzia).
+- **Da verificare:** nessuno (M2.6 e M4.5 confermati da Pietro il 22/12/2026).
 - **Prerequisiti:** tutti i codici esistono, nessun ciclo, nessun passo richiede un mondo successivo, nello stesso filone l'ordine è sempre crescente. Un passo [ponte] (E2.1) non ha prerequisiti del mondo precedente. Le catene della sezione 10 non corrispondono in 10 punti alle tabelle (vedi sotto).
 - **Citazioni testuali:** nessuna. Le frasi tra virgolette sono miti da correggere o formulazioni proposte; l'attività di M1.6 (leggere l'articolo 24 e riscriverlo) riguarda la classe, non i testi del gioco.
 - **Sicurezza:** la sezione 9.2 copre bene respiro, battito e movimento. Da sistemare: A2.2 (prova con il cibo), M2.4 (cellulare in classe); note su igiene e taglio in R1.1, R2.1, R2.4.
@@ -188,7 +189,7 @@ La roadmap regge: su 144 passi 126 sono corretti, 16 vanno corretti e 2 aspettan
 | M2.3 | ok | Nota: manca il numero della raccomandazione. | "Almeno 60 minuti al giorno, in media". | OMS (2020), *Guidelines on physical activity and sedentary behaviour*: per 5-17 anni in media almeno 60 minuti al giorno di attività moderata o intensa (R) |
 | M2.4 | **da correggere** | Fattibilità e regole: contare le notifiche in un'ora richiede il cellulare acceso; alle medie il cellulare in classe è vietato anche per uso didattico. | Farlo a casa con un adulto (facoltativo) oppure su un diario di notifiche inventato preparato dal docente. | Circolare del Ministero dell'istruzione n. 5274 dell'11 luglio 2024 (divieto del cellulare in classe, anche per uso didattico, nel primo ciclo; esteso alle superiori nel 2025), https://www.orizzontescuola.it/stop-agli-smartphone-in-classe-anche-per-uso-didattico-se-previsti-da-pei-o-pdp-saranno-consentiti-circolare/ (V, fonte di stampa scolastica; il testo della circolare non è stato aperto) |
 | M2.5 | ok | — | — | — |
-| M2.6 | *da verificare* | La Convenzione ONU sui diritti dell'infanzia è stata tolta su richiesta dalla presentazione su Ḥayy. Non è chiaro se la decisione valga anche per la roadmap. | Chiedere a Pietro; se vale, sostituire con l'art. 24 della Dichiarazione universale e l'art. 36 della Costituzione (riposo settimanale e ferie). | `RIPARTIRE.md`, sezione 4: la Convenzione ONU sui diritti dell'infanzia (compreso l'art. 31) è stata tolta su richiesta dalla presentazione su Ḥayy |
+| M2.6 | ok | Nota: cita la Convenzione ONU sui diritti dell'infanzia, tolta solo dalla presentazione su Ḥayy. | Nessuna: resta così. | Decisione di Pietro, 22/12/2026 |
 | M3.1 | ok | Nota: "le ricompense imprevedibili sono le più potenti" è una semplificazione accettabile nel Mondo 3. | Facoltativo: "incerte" invece di "imprevedibili". | — |
 | M3.2 | ok | — | — | — |
 | M3.3 | ok | — | — | — |
@@ -199,7 +200,7 @@ La roadmap regge: su 144 passi 126 sono corretti, 16 vanno corretti e 2 aspettan
 | M4.2 | ok | — | — | — |
 | M4.3 | ok | — | — | — |
 | M4.4 | ok | — | — | — |
-| M4.5 | *da verificare* | Come M2.6: cita l'art. 31 della Convenzione sui diritti dell'infanzia. | Stessa decisione di M2.6. | `RIPARTIRE.md`, sezione 4: la Convenzione ONU sui diritti dell'infanzia (compreso l'art. 31) è stata tolta su richiesta dalla presentazione su Ḥayy |
+| M4.5 | ok | Nota: cita la Convenzione ONU sui diritti dell'infanzia, tolta solo dalla presentazione su Ḥayy. | Nessuna: resta così. | Decisione di Pietro, 22/12/2026 |
 | M4.6 | ok | — | — | — |
 
 ## Catene della sezione 10 e prerequisiti
