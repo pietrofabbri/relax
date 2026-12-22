@@ -8,7 +8,7 @@ Torna a: [scheda del livello 3](03-deserto-sinuhe.md) · [indice dei livelli](RE
 
 ## Come si usa
 
-1. In classe si leggono le domande una alla volta (circa 20 minuti in tutto). Il ragazzo risponde sì o no; se vuole, aggiunge un'idea sua nella colonna vuota.
+1. In classe si leggono le domande una alla volta (circa 20 minuti in tutto). Il ragazzo risponde sì o no; se ha un'idea diversa da tutte e due, la si scrive accanto alla risposta.
 2. Le risposte si segnano nella sezione 10 della [scheda del livello](03-deserto-sinuhe.md), che oggi contiene le prime cinque domande.
 3. Dalle risposte si scrive il livello, con la stessa struttura dei livelli 1 e 2: tappe in `js/livello3.js`, testi in `js/testi-livello3.js`, prove a piattaforme in `js/livelli/avventure-3.js`, disegni in un file d'arte del deserto.
 
