@@ -4,6 +4,8 @@ Torna a: [scheda del livello 3](03-deserto-sinuhe.md) · [indice dei livelli](RE
 
 *Proposta del 22 dicembre 2026, da rivedere con il ragazzo. Il livello 3 lo decide lui: qui ci sono solo le domande, e per ogni risposta che cosa cambia nel gioco. Nessuna scelta è già presa.*
 
+**In breve.** Per partire col livello 3 servono tre cose: le 18 risposte sì/no del ragazzo (una ventina di minuti in classe), il via di Pietro alle dieci tappe proposte qui sotto, e un parere sul prototipo della meccanica centrale (nome dell'emozione e tre respiri lenti che allargano un cerchio di luce), che si gioca già aprendo `prove/sinuhe-meccanica.html`.
+
 ## Come si usa
 
 1. In classe si leggono le domande una alla volta (circa 20 minuti in tutto). Il ragazzo risponde sì o no; se vuole, aggiunge un'idea sua nella colonna vuota.
@@ -72,10 +74,10 @@ Dieci tappe, come nel livello 2. Le tappe tra parentesi quadre dipendono dalle r
 
 **Come provarlo**
 - Sul computer: aprire `prove/sinuhe-meccanica.html` nel browser, anche da una chiavetta (non serve un server). Si respira tenendo premuto il mouse, o la barra spaziatrice.
-- Sul telefono, quando il branch sarà pubblicato: `…/relax/prove/sinuhe-meccanica.html`. Si respira tenendo premuto il dito in qualsiasi punto dello schermo.
+- Sul telefono: per ora solo copiando la cartella del gioco sul telefono o su una chiavetta, perché il sito pubblico si aggiorna solo da `main`; quando Pietro unirà il branch sarà su `…/relax/prove/sinuhe-meccanica.html`. Si respira tenendo premuto il dito in qualsiasi punto dello schermo.
 - Parametri utili: `?calmo=1` toglie le scosse dello schermo; `?veloce=1` accorcia i tempi (per i test automatici).
-- Collaudo automatico: `python3 strumenti/test_sinuhe.py` gioca il prototipo da solo, controlla che non ci siano errori JavaScript e salva le foto in una cartella temporanea.
+- Collaudo automatico: `python3 strumenti/test_sinuhe.py [cartella] --schermo 390x844` gioca il prototipo da solo fino in fondo, controlla che non ci siano errori JavaScript e salva le foto. Provato il 22/12 su 390x844, 667x375, 844x390 e 1280x800: si arriva alla fine, nessun errore.
 
 **Che cosa riusa e che cosa no.** Riusa lo stile (`css/stile.css`), i suoni (`js/suoni.js`) e la stessa regola del respiro del livello 2 (tieni premuto per l'aria che entra, lascia per l'aria che esce; mai più di 5 secondi dentro; respiro "lento" se l'aria esce più piano di come entra). Legge, senza modificarli, il ritmo misurato nel livello 2 e l'impostazione "Meno movimento sullo schermo". Non salva niente e non tocca i livelli 1 e 2. I testi stanno nella pagina perché è una prova: nel livello vero andranno in `js/testi-livello3.js`.
 
-**Scelte provvisorie del prototipo** (da cambiare dopo le risposte): domanda 1 sì (la terza ombra è una volpe), domanda 5 sì (10 carte), domanda 6 sì (ogni nome va bene), domanda 7 no (la luce cresce soltanto), domanda 12 no (solo vento).
+**Scelte provvisorie del prototipo** (da cambiare dopo le risposte): domanda 1 sì (la terza ombra è una volpe), domanda 5 sì (10 carte), domanda 6 sì (ogni nome va bene), domanda 7 no (i respiri veloci non contano ma non tolgono luce; è solo l'allarme a farla calare un po'), domanda 12 no (solo vento). Ogni respiro "lento" o "bene" allarga la luce; dopo ogni ombra rivelata la luce torna più piccola, ma un po' più grande della volta prima.

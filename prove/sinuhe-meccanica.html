@@ -21,6 +21,18 @@
     #avanti button { background: var(--calma); border: 0; border-radius: 12px; padding: 12px 22px; color: #fff; font-size: var(--testo); }
     #cuore { position: fixed; right: 14px; top: 12px; background: var(--vetro); border-radius: 14px; padding: 6px 12px; font-size: 18px; }
     #torna { position: fixed; left: 12px; bottom: 10px; color: var(--chiaro-2); font-size: 15px; }
+    body.scelta #torna { display: none; }
+    .emozione { white-space: nowrap; font-size: clamp(12px, 2vw, 16px); }
+    /* telefono in orizzontale e basso: icona accanto alla parola, carte più basse */
+    @media (max-height: 430px) {
+      .emozione { flex-direction: row; justify-content: center; gap: 4px; min-height: 36px; padding: 2px 2px; }
+      .emozione span { font-size: 16px; }
+    }
+    /* telefono in verticale: carte su tre colonne, la frase sotto il cuore */
+    @media (max-width: 560px) {
+      .emozione { width: calc(33.3% - 6px); font-size: 13px; padding: 4px 2px; }
+      #frase { top: 50px; width: 92vw; }
+    }
   </style>
 </head>
 <body>
@@ -76,11 +88,11 @@
       ["😨", "paura"], ["😲", "sorpresa"], ["😟", "preoccupazione"], ["😬", "agitazione"], ["😠", "rabbia"],
       ["😢", "tristezza"], ["🏠", "nostalgia"], ["🤔", "curiosità"], ["😳", "vergogna"], ["😌", "sollievo"]
     ];
-    /* le tre ombre: dove stanno (angolo, distanza in raggi) e che cosa sono davvero */
+    /* le tre ombre: dove stanno (in frazioni dello schermo, rispetto a Sinuhe) e che cosa sono davvero */
     var OMBRE = [
-      { ang: -2.75, d: 2.6, cosa: "cespuglio" },
-      { ang: -0.4, d: 2.6, cosa: "sasso" },
-      { ang: -1.95, d: 2.0, cosa: "volpe" }
+      { fx: 0.16, fy: -0.10, cosa: "cespuglio" },
+      { fx: 0.84, fy: -0.13, cosa: "sasso" },
+      { fx: 0.33, fy: -0.20, cosa: "volpe" }
     ];
 
     /* ---------- disegno ---------- */
@@ -142,7 +154,7 @@
       });
       ctx.globalAlpha = 1;
     }
-    function posOmbra(o) { var c = centro(), r = raggio(1) * o.d; return { x: c.x + Math.cos(o.ang) * r * 1.25, y: c.y + Math.sin(o.ang) * r * 0.55 }; }
+    function posOmbra(o) { var c = centro(); return { x: W * o.fx, y: c.y + H * o.fy }; }
     function disegnaOmbra(x, y, viva) {
       var s = U * (viva ? 1.15 + 0.05 * Math.sin(tempo * 6) : 1);
       ctx.fillStyle = "#000"; ctx.strokeStyle = "rgba(170,180,230,0.45)"; ctx.lineWidth = 1.5;
@@ -212,10 +224,11 @@
         CARTE.forEach(function (c) {
           var b = document.createElement("button");
           b.type = "button"; b.className = "emozione"; b.innerHTML = "<span>" + c[0] + "</span>" + c[1];
-          b.onclick = function () { elCarte.classList.add("nascosto"); ok(c[1]); };
+          b.onclick = function () { elCarte.classList.add("nascosto"); document.body.classList.remove("scelta"); ok(c[1]); };
           elCarte.appendChild(b);
         });
         elCarte.classList.remove("nascosto");
+        document.body.classList.add("scelta");
       });
     }
     function aspetta(s) { return new Promise(function (ok) { setTimeout(ok, (VELOCE ? s * 0.15 : s) * 1000); }); }
