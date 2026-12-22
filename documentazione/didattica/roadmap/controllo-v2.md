@@ -74,7 +74,7 @@ La roadmap regge: su 144 passi 126 sono corretti, 16 vanno corretti e 2 aspettan
 | R2.5 | ok | — | — | — |
 | R2.6 | ok | Nota: il video di un cuore che batte fuori dal corpo può impressionare. | Scegliere prima il video (meglio un'animazione o un cuore di laboratorio senza sangue) e avvisare la classe. | — |
 | R3.1 | **da correggere** | Prerequisito mancante: la catena 1 della sezione 10 passa da R2.5 (il respiro tra automatico e volontario) a R3.1, ma R3.1 non richiede R2.5, né direttamente né indirettamente. | Aggiungere R2.5 ai prerequisiti di R3.1 (B2.5, R2.6, R2.5). | Controllo automatico `strumenti/controlla_roadmap.py` |
-| R3.2 | ok | Nota: il simpatico usa l'acetilcolina sulle ghiandole del sudore. | Facoltativo: aggiungerlo come eccezione nella criticità. | Manuale di fisiologia (per esempio Silverthorn, *Fisiologia umana*): classificazione degli ormoni in peptidici, amminici e steroidei (R) |
+| R3.2 | ok | Nota: il simpatico usa l'acetilcolina sulle ghiandole del sudore. | Facoltativo: aggiungerlo come eccezione nella criticità. | Manuale di fisiologia (per esempio Silverthorn, *Fisiologia umana*): le fibre simpatiche dirette alle ghiandole sudoripare liberano acetilcolina (R) |
 | R3.3 | ok | — | — | — |
 | R3.4 | ok | — | — | — |
 | R3.5 | ok | — | — | — |
