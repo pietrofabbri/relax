@@ -26,7 +26,7 @@ Aggiornato al 20 dicembre 2026 (versione 22).
 | `js/livello1.js` | Le tappe del livello 1 | `documentazione/livelli/01-isola-hayy.md` |
 | `js/avventura.js`, `js/livelli/avventure-1.js` | Motore delle prove platform e le tre prove del livello 1 | sezione 4 qui sotto |
 | `js/testi-it.js` | Tutti i testi del gioco (capitoli, domande, spiegazioni, parole nuove, carte) | — |
-| `documentazione/didattica/` | Storie, diritti, **roadmap disciplinare v2** (144 passi) | `documentazione/didattica/README.md` |
+| `documentazione/didattica/` | Storie, diritti, **roadmap disciplinare v2.1** (144 passi) | `documentazione/didattica/README.md` |
 | `documentazione/livelli/` | Schede dei 7 livelli | `documentazione/livelli/README.md` |
 | `presentazioni/` | Le tre presentazioni: generatori, file pubblicati, immagini, PDF | `presentazioni/README.md` |
 | `testi/hayy/` | Testo di approfondimento su Ḥayy (PDF 12 pagine) e generatore | `testi/hayy/README.md` |
