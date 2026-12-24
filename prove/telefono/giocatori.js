@@ -55,7 +55,7 @@
   function finestra() {
     var b, e;
     if ((e = vede("pannello"))) {
-      if (el("pannello-titolo").textContent === TESTI.gioco.prova.fatto) return { fine: true };
+      if (el("pannello-titolo").textContent === TESTI.gioco.prova.fatto || e.querySelector(".finale")) return { fine: true };
       b = [].filter.call(e.querySelectorAll("#pannello-azioni button"), function (x) { return !x.disabled; });
       return { nome: "pannello", bottoni: b, giusto: b[b.length - 1], campo: e.querySelector("#pannello-testo input[type=number]") };
     }
@@ -231,6 +231,8 @@
 
   function guarda() {
     if (st.finito) return;
+    var q = finestra();
+    if (q && q.fine) { st.finito = true; st.fine = performance.now(); su(); return; }
     var ora = performance.now(), k = chiave();
     if (k !== st.k) { st.k = k; st.ultimoCambio = ora; }
     /* punto morto: niente finestra, niente mano, niente prova: chi gioca non sa che cosa fare */

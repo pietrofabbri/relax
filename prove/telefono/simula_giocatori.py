@@ -41,13 +41,25 @@ async def main():
                 await pg.goto("%s/index.html?livello=%d&tappa=%s&seme=%d" % (base, n, t, s))
                 await pg.evaluate(giocatori)
                 await pg.evaluate("([t, s]) => Giocatori.avvia(t, s)", [k, s])
-                t0 = time.time()
+                t0, q = time.time(), {"secondi": 0, "sconfitte": 0, "ozio": 0, "fermo": 0, "ozioDove": ""}
                 while True:
                     await asyncio.sleep(0.4)
-                    q = await pg.evaluate("Giocatori.stato()")
+                    try:
+                        q = await pg.evaluate("Giocatori.stato()")
+                    except Exception as e:          # la pagina è cambiata sotto le dita
+                        q = dict(q or {}, finito=False, k="pagina ricaricata: " + pg.url + " " + str(e)[:80], errori=["uscito dal capitolo"])
+                        break
                     if q["finito"] or q["secondi"] > limite or time.time() - t0 > 240:
                         break
-                await pg.evaluate("__orologio.ferma()")
+                if q["finito"] and await pg.query_selector("#pannello .finale"):
+                    # la festa finale: il bottone deve portare davvero fuori
+                    try:
+                        async with pg.expect_navigation(timeout=8000):
+                            await pg.evaluate("setTimeout(() => { const b = document.querySelectorAll('#pannello-azioni button'); b[b.length - 1].click(); }, 0)")
+                    except Exception:
+                        q["errori"].append("il bottone finale non riporta all'inizio")
+                else:
+                    await pg.evaluate("window.__orologio && __orologio.ferma()")
                 q.update(livello=n, tappa=t, tipo=k, seme=s, errori=sorted(set(q["errori"] + err))[:3], veri=round(time.time() - t0))
                 ris.append(q)
                 print("%-10s L%d %-9s %s %5.1f min  sconfitte %2d  punto morto %5.1f s  fermo %5.1f s  (%ss)%s%s" % (

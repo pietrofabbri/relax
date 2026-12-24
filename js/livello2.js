@@ -945,8 +945,12 @@
       return attivita({
         nome: "lega",
         gesto: "gira",
-        guida: function () { return giri < 0.2 ? { x: NX, y: NY, gesto: "gira" } : null; },
-        giu: function (wx, wy) { angolo = vicino(wx, wy, NX, NY, 260) ? Math.atan2(wy - NY, wx - NX) : null; },
+        guida: function () { return angolo === null ? { x: NX, y: NY, gesto: "gira" } : null; },
+        giu: function (wx, wy) {
+          angolo = vicino(wx, wy, NX, NY, 260) ? Math.atan2(wy - NY, wx - NX) : null;
+          /* anche chi tocca soltanto stringe un poco il nodo */
+          if (angolo !== null) { giri += 0.06; if (giri >= GIRI) { angolo = null; this.fine(); } }
+        },
         muovi: function (wx, wy) {
           if (angolo === null) return;
           if (Math.hypot(wx - NX, wy - NY) < 25) return;

@@ -908,7 +908,7 @@
     }).then(function () {
       Did.obiettivo(OB.cocchi);
       mondo.noTocchi = true;
-      var tempi = [], stato = "attesa", timer = 0, cocco = null, risultati = null, persi = 0;
+      var tempi = [], stato = "attesa", timer = 0, cocco = null, risultati = null, persi = 0, presti = 0;
       function nuovo() {
         stato = "attesa";
         timer = 1.2 + Math.random() * 2;
@@ -923,7 +923,8 @@
             M.scritta(D.presto, hayy.x, SUOLO - 380, { colore: "#ff8a8a", dim: 66 });
             window.Suoni.ops();
             M.scuoti(6, 0.2);
-            nuovo();
+            /* chi tocca sempre in anticipo non aspetta all'infinito: dopo tre volte il cocco cade lo stesso */
+            if (++presti <= 3) nuovo();
             return;
           }
           if (stato === "cade") {
@@ -1510,13 +1511,13 @@
       setTimeout(function () { M.fuochi(8, { ogni: 0.6 }); }, 6500);
       P.apri(F.titolo);
       var el = P.elementi();
-      var r = S.riepilogo(), I = window.Icone, Fm = window.Storia.formatta;
+      var tot = S.riepilogo(), I = window.Icone, Fm = window.Storia.formatta;
       var box = document.createElement("div");
       box.className = "finale";
       box.innerHTML =
         '<div class="bottino">' +
-        '<div class="premio-finale"><b>' + r.punti + "</b><span>" + F.punti + "</span></div>" +
-        '<div class="premio-finale">' + I.svg("stella") + "<b>" + r.stelle + "/" + r.max + "</b><span>" + F.stelle + "</span></div>" +
+        '<div class="premio-finale"><b>' + tot.punti + "</b><span>" + F.punti + "</span></div>" +
+        '<div class="premio-finale">' + I.svg("stella") + "<b>" + tot.stelle + "/" + tot.max + "</b><span>" + F.stelle + "</span></div>" +
         '<div class="premio-finale">' + I.svg("puzzle") + "<b>" + Q.numero() + "/" + Q.totale() + "</b><span>" + F.carte + "</span></div>" +
         "</div>" + rigaDomande() +
         '<div class="diritto-finale">' + I.svg("scuola") + "<div><p class=\"grande\">" + Fm(F.diritto) + '</p><p class="piccolo">' + Fm(F.fonte) + "</p></div></div>" +
