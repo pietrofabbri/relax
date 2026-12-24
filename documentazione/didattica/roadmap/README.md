@@ -4,7 +4,7 @@ Torna a: [parte didattica](../README.md)
 
 La roadmap è la mappa di ciò che il gioco insegna sulla neurobiologia del relax: come cibo, fisiologia, emozioni e ambiente sono collegati.
 
-- **File completo:** [roadmap-disciplinare-v2.md](roadmap-disciplinare-v2.md): 144 passi, revisione critica, fonti.
+- **File completo:** [roadmap-disciplinare-v2.md](roadmap-disciplinare-v2.md): versione 2.1, 144 passi, revisione critica, fonti.
 - **Struttura:** 6 filoni × 4 mondi × 6 passi.
 
 | Filone | Codice | Storia del Mondo 1 |
@@ -27,6 +27,10 @@ La roadmap è la mappa di ciò che il gioco insegna sulla neurobiologia del rela
 
 ## Da fare
 
+- [x] Controllo della v2 passo per passo (22/12/2026): [controllo-v2.md](controllo-v2.md); prerequisiti controllabili con `python3 strumenti/controlla_roadmap.py`
+- [x] Versione 2.1: applicate le 16 correzioni del controllo (23/12/2026)
+- [ ] Catene della sezione 10 ancora incoerenti: decidere se riscriverle (proposte in [controllo-v2.md](controllo-v2.md))
+- [ ] Riportare la 2.1 nella presentazione "Roadmap disciplinare" (`presentazioni/roadmap.json` è ancora alla v2)
 - [ ] Versione 3: riscrivere i 144 passi con le regole di scrittura per dodicenni
 - [ ] Revisione da parte di un docente di scienze
 - [ ] Dividere la roadmap in un file per filone, quando la versione 3 sarà stabile

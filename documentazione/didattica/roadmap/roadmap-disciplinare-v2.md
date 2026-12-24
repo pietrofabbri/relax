@@ -1,7 +1,11 @@
 # Respira — Roadmap disciplinare v2
 
 **Graduale, dettagliata e vagliata nelle criticità**
-Versione 2 · 11 novembre 2026 · Bozza da rivedere con un docente di scienze prima dell'uso con i bambini
+Versione 2.1 · 23 dicembre 2026 (versione 2: 11 novembre 2026) · Bozza da rivedere con un docente di scienze prima dell'uso con i bambini
+
+Controllo del 22 dicembre 2026: esiti in [controllo-v2.md](controllo-v2.md). Le 16 correzioni sono state applicate nella versione 2.1 (approvate da Pietro).
+
+**[da confermare]** nella colonna Criticità: la correzione si basa su conoscenze da manuale non riaperte, da confermare con il docente revisore.
 
 ---
 
@@ -38,7 +42,7 @@ Versione 2 · 11 novembre 2026 · Bozza da rivedere con un docente di scienze pr
 | Punto della v1 | Problema | Correzione |
 | --- | --- | --- |
 | A1.3 "la sete arriva quando ne serve già" | Mito molto diffuso: nelle persone sane la sete è un segnale affidabile | "La sete è un buon segnale: quando arriva, bevi" |
-| A2.1 intestino "circa 7-8 metri" | Il dato viene da misure su cadaveri; nelle persone vive l'intestino tenue misura in media circa 5 m | Dare un intervallo e spiegare perché le misure differiscono |
+| A2.1 intestino "circa 7-8 metri" | Il dato viene da misure su cadaveri; nelle persone vive l'intestino tenue misura in media circa 5-6 m | Dare un intervallo e spiegare perché le misure differiscono |
 | Meccanica "merendina: spinta veloce e poi crollo" | Una meta-analisi del 2019 su 31 studi non trova alcuna "spinta" dell'umore dovuta agli zuccheri; trova più stanchezza e meno attenzione entro un'ora | Lo zucchero nel gioco non dà mai un bonus; i pasti completi danno energia stabile |
 | R1.4 "4 secondi dentro, 6 fuori" per bambini | I bambini a riposo respirano più spesso degli adulti; un ritmo lento imposto può risultare scomodo | Partire da "un po' più lento del solito, espirazione più lunga" e adattare il ritmo al giocatore |
 | R1.1 contare 15 secondi × 4 | Moltiplicare per 4 quadruplica l'errore di conteggio | 30 secondi × 2 |
@@ -47,6 +51,13 @@ Versione 2 · 11 novembre 2026 · Bozza da rivedere con un docente di scienze pr
 | E4.3 contare il battito come misura dell'interocezione | Il compito è molto criticato: si può "indovinare" stimando il tempo | Usarlo come esperienza, discutendone i limiti, non come misura |
 | S2.4 "gli schermi la sera" | La luce sopprime la melatonina, ma l'effetto dell'uso tipico è modesto; contano anche contenuti e sonno sottratto | Spiegare tutti e tre i fattori |
 | Creatura "Cortisolo pesante" | Rischio di insegnare che il cortisolo è "cattivo" | Nessuna sostanza è cattiva: ogni creatura ha un lato utile |
+
+**Versione 2.1 (23 dicembre 2026):** 16 passi corretti dopo il controllo.
+
+- **Scienza:** B3.2, B3.5, R1.4, R1.6, A2.1, E3.3, E3.4, S2.6, M1.3
+- **Prerequisiti:** R3.1, E2.1, E3.1, S2.3
+- **Sicurezza e regole della scuola:** A2.2, M2.4
+- **Linguaggio:** M2.2
 
 ---
 
@@ -118,10 +129,10 @@ Le fondamenta di tutti gli altri filoni: come il corpo è organizzato, come comu
 | Codice | Passo | Prerequisiti | Esperienza | Verifica | Criticità |
 | --- | --- | --- | --- | --- | --- |
 | B3.1 | [ponte] Il segnale nervoso è elettrico perché la membrana separa cariche diverse (potenziale di riposo) | B2.3 | Simulazione interattiva del neurone | Spiega cosa crea il potenziale di riposo | Le analogie con le pile sono imperfette |
-| B3.2 | Potenziale d'azione: tutto o niente, canali del sodio e del potassio, pompa sodio-potassio | B3.1 | Simulazione: variare lo stimolo e osservare la soglia | Descrive le fasi del potenziale d'azione | — |
+| B3.2 | Potenziale d'azione: tutto o niente; si apre il canale del sodio, poi quello del potassio | B3.1 | Simulazione: variare lo stimolo e osservare la soglia | Descrive le fasi del potenziale d'azione | La pompa sodio-potassio ricarica la pila (mantiene le differenze di concentrazione), non fa partire il segnale [da confermare] |
 | B3.3 | Recettori: ogni molecola agisce solo dove trova il suo recettore; recettori eccitatori (glutammato) e inibitori (GABA) | B2.4, B3.2 | Modello chiave-serratura in cartone | Prevede l'effetto di un segnale inibitorio | Il modello chiave-serratura semplifica (affinità, sottotipi di recettori) |
 | B3.4 | Agonisti e antagonisti: molecole che imitano o bloccano un segnale | B3.3 | Caso della caffeina (rimanda ad A3.4) | Classifica esempi tra agonisti e antagonisti | — |
-| B3.5 | Ormoni peptidici e steroidei: recettori sulla membrana o dentro la cellula, tempi d'azione diversi | B2.6, B3.3 | Linea del tempo: adrenalina (secondi) e cortisolo (minuti-ore) | Spiega perché agiscono con tempi diversi | — |
+| B3.5 | Ormoni che agiscono sulla membrana (peptidici come l'insulina, amminici come l'adrenalina) e ormoni steroidei che entrano nella cellula (cortisolo): tempi d'azione diversi | B2.6, B3.3 | Linea del tempo: adrenalina (secondi) e cortisolo (minuti-ore) | Spiega perché agiscono con tempi diversi | L'adrenalina non è un ormone peptidico: è amminico, cioè deriva da un amminoacido, ma agisce anche lei sulla membrana [da confermare] |
 | B3.6 | Omeostasi: valore di riferimento, sensore, centro di controllo, effettore; feedback negativo (e positivo come eccezione) | B1.5, B2.6 | Termostato come modello; dati della temperatura corporea nel giorno | Disegna un circuito di feedback negativo | Il valore di riferimento non è fisso (cambia nella giornata): apre a B4.1 |
 
 ### Mondo 4 — Università
@@ -148,9 +159,9 @@ Il filone della meccanica principale del gioco. Il respiro è una delle pochissi
 | R1.1 | Il cuore batte sempre, anche quando dormi | B1.1 | Ascoltare il proprio cuore con uno stetoscopio fatto con tubo e imbuto | Indica dove si sente il battito | Meglio ascoltare sé stessi; ascoltare un compagno solo con il suo consenso |
 | R1.2 | Il battito si può contare, al polso o al collo | R1.1 | Contare per 30 secondi e moltiplicare per 2 | Misura il proprio battito | Sul collo premere leggermente e da un lato solo |
 | R1.3 | Il battito cambia: sale con il movimento e le emozioni, scende con il riposo | R1.2, B1.2 | Battito da seduti, dopo i saltelli, dopo 2 minuti: grafico di classe | Prevede quando il battito salirà | Nessuna gara su "chi ha il battito più basso"; alternativa da seduti |
-| R1.4 | Respirando prendiamo ossigeno e buttiamo fuori anidride carbonica | B1.1 | Contare i respiri in un minuto; alitare su uno specchio | Dice cosa entra e cosa esce | Espiriamo anche parecchio ossigeno: non dire "fuori esce solo anidride carbonica" |
+| R1.4 | Respirando prendiamo la parte dell'aria che serve al corpo (l'ossigeno) e buttiamo fuori l'aria già usata, con più anidride carbonica | B1.1 | Contare i respiri in un minuto; alitare su uno specchio: si appanna perché il fiato che esce porta anche acqua | Dice cosa entra e cosa esce | Espiriamo anche parecchio ossigeno: non dire "fuori esce solo anidride carbonica". Lo specchio mostra l'acqua, non l'anidride carbonica [da confermare]. I due nomi arrivano dopo il concetto |
 | R1.5 | Il respiro si può cambiare quando vogliamo, il battito no (non direttamente) | R1.3, R1.4 | Provare a cambiare il battito "pensandoci", poi provare a rallentare il respiro | Spiega cosa riusciamo a comandare | Pensieri ed emozioni cambiano il battito: per questo "non direttamente" |
-| R1.6 | Espirare piano aiuta il cuore a rallentare: è il "freno" del corpo | R1.5, B1.5 | 2 minuti di respiro un po' più lento del solito, con espirazione più lunga (per esempio 3 secondi dentro e 4-5 fuori); battito prima e dopo | Usa la tecnica da solo | L'effetto è piccolo e varia da persona a persona. Mai trattenere il fiato a lungo; se gira la testa ci si ferma |
+| R1.6 | Espirare piano aiuta il cuore a rallentare: è il "freno" del corpo | R1.5, B1.5 | 2 minuti di respiro un po' più lento del solito, con espirazione un po' più lunga (per esempio 2 secondi dentro e 2-3 fuori, oppure seguendo la guida del gioco, che parte dal ritmo di chi gioca); battito prima e dopo | Usa la tecnica da solo | L'effetto è piccolo e varia da persona a persona. Mai trattenere il fiato a lungo; se gira la testa ci si ferma |
 
 ### Mondo 2 — Medie
 
@@ -167,7 +178,7 @@ Il filone della meccanica principale del gioco. Il respiro è una delle pochissi
 
 | Codice | Passo | Prerequisiti | Esperienza | Verifica | Criticità |
 | --- | --- | --- | --- | --- | --- |
-| R3.1 | [ponte] Sistema nervoso autonomo: simpatico e parasimpatico, effetti su ogni organo | B2.5, R2.6 | Tabella degli effetti su pupilla, cuore, bronchi, digestione | Completa la tabella | Si apre la metafora "acceleratore e freno": i due sistemi lavorano spesso insieme e non sono un interruttore unico |
+| R3.1 | [ponte] Sistema nervoso autonomo: simpatico e parasimpatico, effetti su ogni organo | B2.5, R2.5, R2.6 | Tabella degli effetti su pupilla, cuore, bronchi, digestione | Completa la tabella | Si apre la metafora "acceleratore e freno": i due sistemi lavorano spesso insieme e non sono un interruttore unico |
 | R3.2 | I mediatori: noradrenalina (simpatico) e acetilcolina (parasimpatico), con i loro recettori | R3.1, B3.3 | Caso concettuale: cosa fa un farmaco che blocca i recettori beta | Prevede l'effetto di un bloccante | La midollare del surrene libera adrenalina nel sangue (collegamento con E3.1) |
 | R3.3 | Il nervo vago: percorso, organi raggiunti; la maggior parte delle sue fibre porta informazioni dagli organi al cervello | R3.1 | Disegno del percorso dal tronco encefalico all'addome | Distingue fibre che portano ordini e fibre che portano informazioni | La percentuale (spesso "80%") è una stima: citarla come tale |
 | R3.4 | Aritmia sinusale respiratoria: il battito accelera inspirando e rallenta espirando | R3.3, R2.2 | Fascia cardio o sensore durante il respiro lento: osservare l'oscillazione | Spiega il fenomeno con il nervo vago | I pulsossimetri economici sono lenti e imprecisi: meglio una fascia cardio |
@@ -206,8 +217,8 @@ Il collegamento tra cibo, fisiologia ed emozioni. Regola di fondo: **nessun cibo
 
 | Codice | Passo | Prerequisiti | Esperienza | Verifica | Criticità |
 | --- | --- | --- | --- | --- | --- |
-| A2.1 | [ponte] Apparato digerente: dalla bocca all'intestino | A1.1, B2.2 | Uno spago lungo quanto l'intestino tenue (in media circa 5 m in una persona viva) | Ordina gli organi della digestione | I manuali riportano spesso 6-8 m, misurati su cadaveri: dare un intervallo e spiegare perché |
-| A2.2 | Digestione meccanica e chimica; gli enzimi | A2.1 | Un cracker masticato a lungo diventa dolce (l'amido si scompone) | Spiega cosa fa un enzima | — |
+| A2.1 | [ponte] Apparato digerente: dalla bocca all'intestino | A1.1, B2.2 | Uno spago lungo quanto l'intestino tenue: circa 5-6 metri, con grandi differenze da persona a persona | Ordina gli organi della digestione | I manuali riportano spesso 6-8 m, misurati su cadaveri; gli studi su persone vive danno medie tra circa 4,6 e 6,3 m: dare un intervallo e spiegare perché |
+| A2.2 | Digestione meccanica e chimica; gli enzimi | A2.1 | Un cracker masticato a lungo diventa dolce (l'amido si scompone); senza cibo: amido, tintura di iodio ed enzima già pronto in provetta, mostrati dal docente o in video | Spiega cosa fa un enzima | Il cracker solo con autorizzazione scritta e allergie verificate (glutine), come dice la sezione 9.2 |
 | A2.3 | I nutrienti: carboidrati, proteine, grassi, fibre, vitamine, minerali, acqua | A2.2 | Leggere l'etichetta di tre prodotti | Legge un'etichetta nutrizionale | I grassi non sono "cattivi"; porzioni e valori per 100 g confondono |
 | A2.4 | Glicemia: lo zucchero nel sangue sale dopo i pasti e torna nella norma | A2.3, B1.5 | Grafico di curve glicemiche pubblicate (nessuna misura in classe) | Legge il grafico | Nessun test con il pungidito; non creare ansia sulla glicemia |
 | A2.5 | Fibre e indice glicemico: alcuni cibi alzano la glicemia più lentamente | A2.4 | Confronto tra due curve | Spiega la differenza tra le due curve | L'indice glicemico cambia con porzione e abbinamenti (carico glicemico) |
@@ -256,7 +267,7 @@ Dall'allarme che protegge alla regolazione delle emozioni. Regola di fondo: **tu
 
 | Codice | Passo | Prerequisiti | Esperienza | Verifica | Criticità |
 | --- | --- | --- | --- | --- | --- |
-| E2.1 | [ponte] Il cervello e le sue parti: corteccia, strutture profonde (sistema limbico), tronco encefalico | B2.5 | Modello del cervello fatto con la mano | Indica 3 parti e cosa fanno | Il modello della mano e il "cervello a tre piani" sono semplificazioni superate in neuroscienze |
+| E2.1 | [ponte] Il cervello e le sue parti: corteccia, strutture profonde (sistema limbico), tronco encefalico | E1.2, B2.5 | Modello del cervello fatto con la mano | Indica 3 parti e cosa fanno | Il modello della mano e il "cervello a tre piani" sono semplificazioni superate in neuroscienze; anche "sistema limbico" è un'etichetta comoda, non una parte con confini netti |
 | E2.2 | L'amigdala riconosce ciò che è importante, soprattutto le minacce | E2.1, E1.4 | Situazioni in cui scatta prima di pensare | Spiega il ruolo dell'amigdala | Non è "il centro della paura": lavora in una rete |
 | E2.3 | La corteccia prefrontale pianifica, frena gli impulsi e riconsidera; matura fino all'inizio dell'età adulta | E2.1 | Esempi di "pensare prima di agire" | Spiega il ruolo della prefrontale | "Matura a 25 anni" è una semplificazione |
 | E2.4 | Combattere, scappare, immobilizzarsi: cosa cambia nel corpo e perché è utile | E2.2, R2.4 | Lista dei cambiamenti e della loro utilità | Collega ogni cambiamento alla sua funzione | — |
@@ -267,10 +278,10 @@ Dall'allarme che protegge alla regolazione delle emozioni. Regola di fondo: **tu
 
 | Codice | Passo | Prerequisiti | Esperienza | Verifica | Criticità |
 | --- | --- | --- | --- | --- | --- |
-| E3.1 | [ponte] Risposta rapida allo stress: sistema simpatico e midollare del surrene, adrenalina e noradrenalina | R3.2, B2.6 | Linea del tempo dei primi secondi | Descrive la sequenza | — |
+| E3.1 | [ponte] Risposta rapida allo stress: sistema simpatico e midollare del surrene, adrenalina e noradrenalina | E2.4, R3.2, B2.6 | Linea del tempo dei primi secondi | Descrive la sequenza | — |
 | E3.2 | Risposta lenta: asse ipotalamo-ipofisi-surrene (CRH, ACTH, cortisolo) | E3.1, B3.5, B3.6 | Schema dell'asse da completare | Ricostruisce la sequenza | Il cortisolo non è un "ormone cattivo": serve al metabolismo e al risveglio |
-| E3.3 | Feedback negativo e ritmo giornaliero del cortisolo (picco al risveglio) | E3.2 | Grafico del cortisolo nelle 24 ore | Legge il grafico | — |
-| E3.4 | Ippocampo e prefrontale come freni dell'asse dello stress; stress e memoria | E3.3, E2.3 | Perché sotto forte stress si ricorda peggio | Spiega il collegamento | — |
+| E3.3 | Feedback negativo e ritmo giornaliero del cortisolo (picco nella prima ora dopo il risveglio) | E3.2 | Grafico del cortisolo nelle 24 ore | Legge il grafico | — |
+| E3.4 | Ippocampo e prefrontale come freni dell'asse dello stress; stress e memoria | E3.3, E2.3 | Perché in una verifica stressante non viene in mente una cosa che sai, mentre ricordi benissimo uno spavento? | Distingue l'effetto dello stress sul ricordare da quello sul memorizzare | Non dire "sotto stress si ricorda peggio" e basta: lo stress ostacola il recupero dei ricordi, ma aiuta a fissare quelli nuovi |
 | E3.5 | Attivazione e prestazione: un modello a U rovesciata, con molti limiti | E3.1 | Storia dell'esperimento del 1908 e delle sue generalizzazioni | Spiega cosa dice il modello e cosa non dice | Non chiamarla "legge": dipende dal compito ed è poco replicata |
 | E3.6 | Strategie di regolazione: rivalutazione, accettazione, distrazione, soppressione, risolvere il problema; costi e benefici | E2.6, E3.4 | Confronto tra strategie su casi inventati | Sceglie una strategia adatta a un caso | Nessuna strategia è sempre la migliore: conta la flessibilità |
 
@@ -308,10 +319,10 @@ Il riposo più profondo: l'orologio interno, la luce e il sonno come momento in 
 | --- | --- | --- | --- | --- | --- |
 | S2.1 | [ponte] Il ritmo circadiano dura circa 24 ore e continua anche senza orologi | S1.1 | Racconto degli esperimenti di vita in grotta | Spiega cosa significa "circadiano" | — |
 | S2.2 | Il sonno ha fasi: leggero, profondo, con sogni (REM) | S2.1 | Ipnogramma semplificato | Riconosce le fasi su un grafico | — |
-| S2.3 | La melatonina è l'ormone del buio, prodotto dalla ghiandola pineale | S2.1, B2.6 | Grafico della melatonina nelle 24 ore | Legge il grafico | Non è un sonnifero: segnala il buio |
+| S2.3 | La melatonina è l'ormone del buio, prodotto dalla ghiandola pineale | S1.2, S2.1, B2.6 | Grafico della melatonina nelle 24 ore | Legge il grafico | Non è un sonnifero: segnala il buio |
 | S2.4 | Il diario del sonno: misurare le proprie abitudini | S2.2, B1.6 | Ricostruire in classe gli orari dell'ultima settimana | Calcola le ore medie | Dati personali: restano anonimi |
 | S2.5 | Dormire poco peggiora attenzione, umore e appetito | S2.4 | Lettura di dati pubblicati | Elenca 3 effetti | Nessun esperimento di privazione del sonno |
-| S2.6 | La luce del mattino e orari regolari rimettono l'orologio; il "jet lag sociale" | S2.3 | Calcolo del proprio jet lag sociale (differenza tra orari feriali e festivi) | Esegue il calcolo | — |
+| S2.6 | La luce del mattino e orari regolari rimettono l'orologio; il "fuso orario sociale" | S2.3 | Calcolo guidato con un esempio: di quanto si sposta la metà del sonno tra i giorni di scuola e quelli liberi | Esegue il calcolo | In inglese si chiama "social jet lag": conta la metà del sonno, non l'ora in cui ci si alza |
 
 ### Mondo 3 — Superiori
 
@@ -347,7 +358,7 @@ I parametri esterni (sensi, ambiente, movimento, persone, tecnologia) e il colle
 | --- | --- | --- | --- | --- | --- |
 | M1.1 | I sensi portano il mondo dentro di noi | B1.3 | Un minuto di ascolto: elencare tutti i suoni sentiti | Elenca i sensi e un esempio ciascuno | Includere chi ha disabilità sensoriali; occhi chiusi facoltativi |
 | M1.2 | Troppi stimoli (rumore, luci, confusione) possono accendere l'allarme | M1.1, E1.4 | Confronto tra un momento rumoroso e uno silenzioso | Descrive come si sente nei due momenti | Ognuno ha una sensibilità diversa (anche per neurodivergenza): rispettarla |
-| M1.3 | Muoversi e giocare aiutano a scaricare la tensione | R1.3 | Umore e battito prima e dopo 5 minuti di gioco in movimento | Descrive il cambiamento | Attività adattabili a tutti |
+| M1.3 | Muoversi e giocare insieme fanno stare meglio | R1.3 | Umore e battito prima e dopo 5 minuti di gioco in movimento | Descrive il cambiamento | Attività adattabili a tutti. Sfogarsi non spegne la rabbia: dopo il gioco serve un momento di calma (R1.6) |
 | M1.4 | Le persone di fiducia aiutano a calmarsi | E1.6 | Disegnare le proprie persone di fiducia | Sa a chi rivolgersi | Non tutte le famiglie sono un posto sereno: parlare di "persone di fiducia" |
 | M1.5 | Natura e posti tranquilli aiutano molte persone | M1.1 | Disegnare il proprio posto tranquillo, reale o immaginato | Descrive il proprio posto | Non tutti hanno accesso al verde; il posto può essere immaginario |
 | M1.6 | Il riposo è un diritto di tutti (Dichiarazione universale dei diritti umani, art. 24) | M1.4 | Leggere l'articolo 24 e riscriverlo con parole proprie | Spiega l'articolo | — |
@@ -357,9 +368,9 @@ I parametri esterni (sensi, ambiente, movimento, persone, tecnologia) e il colle
 | Codice | Passo | Prerequisiti | Esperienza | Verifica | Criticità |
 | --- | --- | --- | --- | --- | --- |
 | M2.1 | [ponte] Organi di senso e vie sensoriali: dal recettore al cervello | B2.5, M1.1 | Mappa dei sensi e delle aree del cervello che li ricevono | Traccia la via di un senso | — |
-| M2.2 | Il rumore si misura in decibel (scala logaritmica); oltre certe soglie e durate è dannoso | M2.1 | Misurare il rumore della classe con un'app fonometro | Legge e confronta valori in decibel | Le app sono imprecise; musica solo a volume moderato |
+| M2.2 | Il rumore si misura in decibel: ogni 10 decibel in più il suono porta 10 volte più energia e all'orecchio sembra circa il doppio più forte; oltre certe soglie e durate è dannoso | M2.1 | Misurare il rumore della classe con un'app fonometro | Legge e confronta valori in decibel | Le app sono imprecise; musica solo a volume moderato. Il "circa il doppio" è un valore medio [da confermare] |
 | M2.3 | L'attività fisica fa bene a cuore, umore e sonno (per i ragazzi si raccomanda movimento ogni giorno) | R2.4 | Diario del movimento di una settimana | Collega movimento e benessere | Attività inclusive; nessun confronto tra corpi |
-| M2.4 | Abitudini e ricompense: ripetiamo ciò che ci fa stare bene; le notifiche sfruttano questo meccanismo | E2.1 | Contare le notifiche ricevute in un'ora (solo osservazione) | Spiega perché una notifica attira | Nessun giudizio sull'uso dello smartphone |
+| M2.4 | Abitudini e ricompense: ripetiamo ciò che ci fa stare bene; le notifiche sfruttano questo meccanismo | E2.1 | Contare le notifiche di un'ora su un diario inventato preparato dal docente; oppure a casa con un adulto, facoltativo | Spiega perché una notifica attira | Nessun giudizio sull'uso dello smartphone. In classe il cellulare è vietato, anche per uso didattico |
 | M2.5 | Relazioni e stress: sostegno, conflitti, bullismo; dove chiedere aiuto | M1.4, E2.5 | Casi inventati da discutere | Sa indicare a chi chiedere aiuto | Tema delicato: tenere pronta una persona di riferimento |
 | M2.6 | Diritti dei bambini: la Convenzione ONU sui diritti dell'infanzia riconosce il diritto al riposo e al gioco (art. 31) | M1.6 | Confronto tra l'art. 24 della Dichiarazione e l'art. 31 della Convenzione | Spiega le differenze tra i due testi | — |
 
@@ -495,10 +506,20 @@ Sono le sequenze da rispettare con più attenzione, perché attraversano più fi
 Fonti verificate per i punti critici di questa versione. Per tutti gli altri contenuti, che sono conoscenze da manuale, la verifica spetta al docente revisore.
 
 - Mantantzis K. et al. (2019), *Sugar rush or sugar crash? A meta-analysis of carbohydrate effects on mood*, Neuroscience & Biobehavioral Reviews — https://wrap.warwick.ac.uk/115618 · comunicato: https://warwick.ac.uk/news/pressreleases/no_such_thing
-- Misure dell'intestino tenue in persone vive e su cadaveri (Clinical Anatomy, 2013) — https://api-pubmed-ncbi.laibokeji.com/23519889 · Hounnou et al. (2002), Surgical and Radiologic Anatomy — https://dx.doi.org/10.1007/s00276-002-0057-y · confronto vivi/cadaveri — https://clinmedjournals.org/articles/ijsrp/international-journal-of-surgery-research-and-practice-ijsrp-7-107.php?jid=ijsrp
+- Misure dell'intestino tenue in persone vive e su cadaveri (Clinical Anatomy, 2013) — https://pubmed.ncbi.nlm.nih.gov/23519889/ · Hounnou et al. (2002), Surgical and Radiologic Anatomy — https://dx.doi.org/10.1007/s00276-002-0057-y · confronto vivi/cadaveri — https://clinmedjournals.org/articles/ijsrp/international-journal-of-surgery-research-and-practice-ijsrp-7-107.php?jid=ijsrp
 - American Academy of Sleep Medicine (2016), raccomandazioni sulle ore di sonno per l'età pediatrica — https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308 · https://www.eurekalert.org/news-releases/685231
 - Grossman P. (2023), critica alla teoria polivagale, Biological Psychology (sintesi e bibliografia) — https://journalofpsychiatryreform.com/2023/10/17/polyvagal-approaches-scientifically-questionable-but-useful-in-practice/ · risposta di Porges (2026) — https://pmc.ncbi.nlm.nih.gov/articles/PMC12937496 · panoramica del dibattito 2026 — https://mindsightinstitute.com/articles/polyvagal-theory-scientific-dialogue-and-the-integrative-path-of-interpersonal-neurobiology/
 - Respiro lento e biofeedback HRV nella scuola primaria (bambini 7-11 anni) — https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9099602/ · revisione sistematica su bambini e adolescenti — https://hal.univ-lille.fr/hal-03661647v1/document · respiro lento guidato da app in bambini e adolescenti — https://epub.uni-regensburg.de/58846/1/1-s2.0-S0306453024001938-main.pdf
 - Critiche al compito di conteggio del battito: Zamariola et al. (2018), Biological Psychology — https://sites.uclouvain.be/FOOD4GUT/wp-content/uploads/2018/10/Zamariola-et-al.-Biological-Psychology.-2018..pdf · Brener e Ring (2016) — https://pmc.ncbi.nlm.nih.gov/articles/PMC5062103
 - Yerkes-Dodson: storia e limiti — https://learningscientists.org/blog/2024/2/29-1 · Hancock e Ganey (2003) — https://docs.lib.purdue.edu/jhpee/vol7/iss1/3 · revisione storica — https://openresearch-repository.anu.edu.au/entities/publication/4f13f034-63fd-4cd1-ab63-53878546ed8e/full
 - Schermi, luce e sonno negli adolescenti: Höhn et al. (2024), Brain Communications — https://academic.oup.com/braincomms/article/6/3/fcae173/7675955 · sintesi sulle prove, compresa la revisione Cochrane 2023 sugli occhiali filtranti — https://acibademinternational.com/blog/blue-light-and-sleep-how-much-screens-really-matter-according-to-the-research/
+
+Aggiunte nella versione 2.1 (dettagli e limiti di ogni lettura in [controllo-v2.md](controllo-v2.md)):
+
+- R1.6, frequenza del respiro nei bambini: Fleming S. et al. (2011), The Lancet 377: 1011-1018 — https://pubmed.ncbi.nlm.nih.gov/21411136/
+- A2.1, intestino tenue in persone vive: Bekheit et al. (2019), Obesity Surgery — https://link.springer.com/10.1007/s11695-019-04238-z
+- E3.3, cortisolo dopo il risveglio: Fries E. et al. (2009), International Journal of Psychophysiology 72: 67-73 — https://pubmed.ncbi.nlm.nih.gov/18854200/
+- E3.4, stress e memoria: Schwabe L. et al. (2012), Neuroscience & Biobehavioral Reviews 36: 1740-1749 · de Quervain D. et al. (2017), Nature Reviews Neuroscience 18: 7-19
+- S2.6, fuso orario sociale: Wittmann M. et al. (2006), Chronobiology International 23: 497-509 — https://pubmed.ncbi.nlm.nih.gov/16687322/
+- M1.3, rabbia e attività fisica: Kjærvik S. L., Bushman B. J. (2024), Clinical Psychology Review — https://pubmed.ncbi.nlm.nih.gov/38518585/
+- M2.4, cellulare in classe: circolare del Ministero dell'istruzione n. 5274 dell'11 luglio 2024 (letta solo attraverso la stampa scolastica)

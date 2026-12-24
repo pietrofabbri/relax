@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Respira · prova del livello 3: la fuga nel buio</title>
+  <link rel="icon" href="../assets/icone/icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/stile.css">
+  <style>
+    /* Solo per questa prova: le finestre riprendono il «vetro» del gioco (variabili di css/stile.css). */
+    .vetro { position: fixed; left: 50%; transform: translateX(-50%); background: var(--vetro-forte); color: var(--chiaro);
+      border-radius: 18px; padding: 14px 18px; max-width: min(92vw, 720px); text-align: center; line-height: 1.35; }
+    #frase { top: 10px; width: min(80vw, 640px); max-width: none; padding: 8px 14px; font-size: var(--testo); }
+    #frase small { display: block; opacity: 0.75; font-size: 0.8em; margin-top: 4px; }
+    #carte { bottom: 8px; width: min(94vw, 600px); max-width: none; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    #carte h2 { width: 100%; margin: 0 0 2px; font-size: 1em; font-weight: normal; }
+    .emozione { background: var(--carta); color: var(--inchiostro); border: 0; border-radius: 12px; padding: 4px 6px; width: calc(20% - 7px); min-height: 48px;
+      display: flex; flex-direction: column; align-items: center; font-size: 17px; }
+    .emozione span { font-size: 20px; line-height: 1; }
+    #avanti { bottom: 16px; }
+    #avanti button { background: var(--calma); border: 0; border-radius: 12px; padding: 12px 22px; color: #fff; font-size: var(--testo); }
+    #cuore { position: fixed; right: 14px; top: 12px; background: var(--vetro); border-radius: 14px; padding: 6px 12px; font-size: 18px; }
+    #torna { position: fixed; left: 12px; bottom: 10px; color: var(--chiaro-2); font-size: 15px; }
+    body.scelta #torna { display: none; }
+    .emozione { white-space: nowrap; font-size: clamp(12px, 2vw, 16px); }
+    /* telefono in orizzontale e basso: icona accanto alla parola, carte più basse */
+    @media (max-height: 430px) {
+      .emozione { flex-direction: row; justify-content: center; gap: 4px; min-height: 36px; padding: 2px 2px; }
+      .emozione span { font-size: 16px; }
+    }
+    /* telefono in verticale: carte su tre colonne, la frase sotto il cuore */
+    @media (max-width: 560px) {
+      .emozione { width: calc(33.3% - 6px); font-size: 13px; padding: 4px 2px; }
+      #frase { top: 50px; width: 92vw; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="mondo"></canvas>
+  <div id="frase" class="vetro"></div>
+  <div id="cuore" aria-live="polite">♥ <b id="bpm">80</b></div>
+  <div id="carte" class="vetro nascosto" role="group" aria-label="Che cosa senti?"></div>
+  <div id="avanti" class="vetro nascosto"><button type="button" id="btn-avanti">Avanti</button></div>
+  <a id="torna" href="../prova.html">← torna alla pagina delle prove</a>
+
+  <script src="../js/suoni.js"></script>
+  <script>
+  /*
+   * Prototipo della meccanica centrale del livello 3 (Sinuhe, la fuga nel buio).
+   * Quando scatta un allarme: si sceglie il nome di ciò che si prova, poi tre respiri lenti
+   * (tieni premuto = l'aria entra, lascia = l'aria esce, come nel livello 2). Ogni passo allarga
+   * il cerchio di luce; quando la luce arriva all'ombra, si vede che cos'era: un falso allarme.
+   * Non salva niente: legge soltanto il ritmo del livello 2 e l'impostazione «meno movimento».
+   * Scheda e domande per il ragazzo: documentazione/livelli/03-sinuhe-scelte.md
+   */
+  (function () {
+    "use strict";
+    var q = new URLSearchParams(location.search);
+    var VELOCE = q.get("veloce") === "1";
+    var salvato = {};
+    try { salvato = JSON.parse(localStorage.getItem("respira.v1") || "{}"); } catch (e) { salvato = {}; }
+    var imp = salvato.impostazioni || {};
+    var CALMO = q.get("calmo") === "1" || !!imp.movimentoRidotto;
+    /* i suoni chiedono le impostazioni: qui solo in lettura, nessun salvataggio */
+    var impSuoni = { suoni: imp.suoni !== false, musica: false };
+    if (!window.Salvataggio) window.Salvataggio = { impostazioni: function () { return impSuoni; } };
+    var ritmo = (salvato.progressi && salvato.progressi.livello2 && salvato.progressi.livello2.ritmo) || { dentro: 2.4, fuori: 3.6 };
+    if (VELOCE) ritmo = { dentro: 0.3, fuori: 0.45 };
+
+    /* ---------- testi (nel livello vero andranno in js/testi-livello3.js) ---------- */
+    var T = {
+      inizio: "È notte. Sinuhe scappa nel deserto. Intorno a lui c'è solo un piccolo cerchio di luce.",
+      inizio2: "Nel buio le cose sembrano più grandi e più strane. Tocca Avanti per partire.",
+      allarme: ["Un fruscio dietro le dune.", "Qualcosa si muove vicino ai sassi.", "Due punti brillano nel buio."],
+      corpo: "Il cuore di Sinuhe batte forte: il corpo è in allarme.",
+      chiedi: "Che cosa senti?",
+      nome: "Hai dato un nome a ciò che senti: la luce si allarga un po'.",
+      respira: "Ora tre respiri lenti. Tieni premuto: l'aria entra. Lascia: l'aria esce, piano.",
+      lascia: "Lascia andare l'aria.",
+      lento: "Lento", bene: "Bene", veloce: "Un po' più piano",
+      rivela: ["Era un cespuglio mosso dal vento.", "Era un sasso con un ramo secco sopra.", "Era una volpe del deserto, curiosa come te."],
+      falso: "Un falso allarme. Ma l'allarme ha fatto il suo lavoro: ti ha fatto controllare.",
+      fine: "Tre allarmi, tre nomi, nove respiri tranquilli. La paura è un allarme: a volte suona senza un vero pericolo.",
+      fine2: "Se una paura non passa, parlane con un adulto di cui ti fidi.",
+      ancora: "Ricomincia"
+    };
+    var CARTE = [
+      ["😨", "paura"], ["😲", "sorpresa"], ["😟", "preoccupazione"], ["😬", "agitazione"], ["😠", "rabbia"],
+      ["😢", "tristezza"], ["🏠", "nostalgia"], ["🤔", "curiosità"], ["😳", "vergogna"], ["😌", "sollievo"]
+    ];
+    /* le tre ombre: dove stanno (in frazioni dello schermo, rispetto a Sinuhe) e che cosa sono davvero */
+    var OMBRE = [
+      { fx: 0.16, fy: -0.10, cosa: "cespuglio" },
+      { fx: 0.84, fy: -0.13, cosa: "sasso" },
+      { fx: 0.33, fy: -0.20, cosa: "volpe" }
+    ];
+
+    /* ---------- disegno ---------- */
+    var cv = document.getElementById("mondo"), ctx = cv.getContext("2d");
+    var W = 0, H = 0, U = 1, tempo = 0, scossa = 0;
+    var stelle = [];
+    for (var i = 0; i < 90; i++) stelle.push([Math.random(), Math.random() * 0.55, Math.random() * 1.5 + 0.5, Math.random() * 6]);
+    function misura() {
+      var r = window.devicePixelRatio || 1;
+      W = innerWidth; H = innerHeight; U = Math.min(W, H) / 400;
+      cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    }
+    addEventListener("resize", misura); misura();
+
+    var stato = { luce: 1, luceMeta: 1, bpm: 80, bpmMeta: 80, fase: "intro", ombra: -1, rivelate: [], respiro: null, scritte: [] };
+    function centro() { return { x: W / 2, y: H * 0.66 }; }
+    function raggio(l) { return (52 + 38 * l) * U; }
+    /* quanta luce serve perché il cerchio arrivi a un'ombra */
+    function luceFino(k) { var c = centro(), p = posOmbra(OMBRE[k]); return (Math.hypot(p.x - c.x, p.y - 20 * U - c.y) / U + 30 - 52) / 38; }
+
+    function disegna() {
+      var c = centro(), R = raggio(stato.luce);
+      ctx.save();
+      if (scossa > 0 && !CALMO) ctx.translate((Math.random() - 0.5) * 10 * scossa, (Math.random() - 0.5) * 10 * scossa);
+      /* cielo e stelle */
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "#0b1030"); g.addColorStop(0.6, "#1b2350"); g.addColorStop(1, "#3a2c2a");
+      ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+      stelle.forEach(function (s) {
+        ctx.globalAlpha = 0.5 + 0.5 * Math.sin(tempo * 1.3 + s[3]);
+        ctx.fillStyle = "#fff"; ctx.fillRect(s[0] * W, s[1] * H, s[2], s[2]);
+      });
+      ctx.globalAlpha = 1;
+      /* dune */
+      [[0.55, "#3b2f3a"], [0.62, "#4a3836"], [0.7, "#5b4232"]].forEach(function (d, k) {
+        ctx.fillStyle = d[1]; ctx.beginPath(); ctx.moveTo(-20, H + 20);
+        for (var x = -20; x <= W + 20; x += 20) ctx.lineTo(x, H * d[0] + Math.sin(x / (90 + k * 40) + k) * 18 * U);
+        ctx.lineTo(W + 20, H + 20); ctx.fill();
+      });
+      /* il buio con il cerchio di luce */
+      var b = ctx.createRadialGradient(c.x, c.y, R * 0.55, c.x, c.y, R * 1.25);
+      b.addColorStop(0, "rgba(5,6,18,0)"); b.addColorStop(1, "rgba(5,6,18,0.88)");
+      ctx.fillStyle = b; ctx.fillRect(-20, -20, W + 40, H + 40);
+      var l = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, R);
+      l.addColorStop(0, "rgba(255,214,140,0.28)"); l.addColorStop(1, "rgba(255,214,140,0)");
+      ctx.fillStyle = l; ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, 7); ctx.fill();
+      /* ombre: finché la luce non le raggiunge sono sagome scure; poi si vede che cosa sono */
+      OMBRE.forEach(function (o, k) {
+        var p = posOmbra(o);
+        if (stato.rivelate.indexOf(k) >= 0) disegnaCosa(o.cosa, p.x, p.y);
+        else disegnaOmbra(p.x, p.y, k === stato.ombra);
+      });
+      disegnaSinuhe(c.x, c.y);
+      ctx.restore();
+      if (stato.respiro) disegnaRespiro();
+      stato.scritte.forEach(function (s) {
+        ctx.globalAlpha = Math.max(0, Math.min(1, s.vita)); ctx.fillStyle = s.colore; ctx.textAlign = "center";
+        ctx.font = "800 " + Math.round(20 * U) + "px 'Trebuchet MS', sans-serif"; ctx.fillText(s.t, s.x, s.y - (1.6 - s.vita) * 30);
+      });
+      ctx.globalAlpha = 1;
+    }
+    function posOmbra(o) { var c = centro(); return { x: W * o.fx, y: c.y + H * o.fy }; }
+    function disegnaOmbra(x, y, viva) {
+      var s = U * (viva ? 1.15 + 0.05 * Math.sin(tempo * 6) : 1);
+      ctx.fillStyle = "#000"; ctx.strokeStyle = "rgba(170,180,230,0.45)"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x - 26 * s, y); ctx.lineTo(x - 26 * s, y - 30 * s); ctx.lineTo(x - 18 * s, y - 58 * s); ctx.lineTo(x - 8 * s, y - 44 * s);
+      ctx.lineTo(x + 8 * s, y - 44 * s); ctx.lineTo(x + 18 * s, y - 58 * s); ctx.lineTo(x + 26 * s, y - 30 * s); ctx.lineTo(x + 26 * s, y);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      if (viva) { /* due luccichii: misteriosi, non spaventosi */
+        ctx.fillStyle = "#ffe9a8"; ctx.beginPath(); ctx.arc(x - 8 * s, y - 26 * s, 2.6 * s, 0, 7); ctx.arc(x + 8 * s, y - 26 * s, 2.6 * s, 0, 7); ctx.fill();
+      }
+    }
+    function disegnaCosa(cosa, x, y) {
+      var s = U;
+      if (cosa === "cespuglio") {
+        ctx.fillStyle = "#6f7a3c";
+        [[-14, -14, 16], [8, -18, 18], [-2, -30, 15], [18, -8, 12]].forEach(function (f) { ctx.beginPath(); ctx.arc(x + f[0] * s, y + f[1] * s, f[2] * s, 0, 7); ctx.fill(); });
+      } else if (cosa === "sasso") {
+        ctx.fillStyle = "#8b7a68"; ctx.beginPath(); ctx.ellipse(x, y - 12 * s, 28 * s, 16 * s, 0, 0, 7); ctx.fill();
+        ctx.strokeStyle = "#5a4330"; ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(x - 20 * s, y - 26 * s); ctx.lineTo(x + 6 * s, y - 52 * s); ctx.lineTo(x + 20 * s, y - 44 * s); ctx.stroke();
+      } else {
+        /* volpe del deserto: orecchie grandi, coda */
+        ctx.fillStyle = "#d9a86a";
+        ctx.beginPath(); ctx.ellipse(x, y - 12 * s, 18 * s, 10 * s, 0, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + 16 * s, y - 24 * s, 9 * s, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x + 10 * s, y - 28 * s); ctx.lineTo(x + 8 * s, y - 50 * s); ctx.lineTo(x + 16 * s, y - 30 * s); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x + 18 * s, y - 30 * s); ctx.lineTo(x + 26 * s, y - 50 * s); ctx.lineTo(x + 24 * s, y - 26 * s); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(x - 22 * s, y - 16 * s + Math.sin(tempo * 4) * 2 * s, 12 * s, 6 * s, -0.4, 0, 7); ctx.fill();
+        ctx.fillStyle = "#2b2622"; ctx.beginPath(); ctx.arc(x + 19 * s, y - 25 * s, 1.8 * s, 0, 7); ctx.fill();
+      }
+    }
+    function disegnaSinuhe(x, y) {
+      var s = U, fiato = stato.respiro && stato.respiro.fase === "dentro" ? 1.04 : 1;
+      ctx.fillStyle = "#f2e6cf"; /* veste di lino */
+      ctx.beginPath(); ctx.moveTo(x - 14 * s, y); ctx.lineTo(x - 10 * s * fiato, y - 44 * s); ctx.lineTo(x + 10 * s * fiato, y - 44 * s); ctx.lineTo(x + 14 * s, y); ctx.fill();
+      ctx.fillStyle = "#a8724a"; ctx.beginPath(); ctx.arc(x, y - 54 * s, 10 * s, 0, 7); ctx.fill();
+      ctx.fillStyle = "#1d1815"; ctx.beginPath(); ctx.arc(x, y - 57 * s, 10.5 * s, Math.PI, 0); ctx.fill();
+    }
+    function disegnaRespiro() {
+      var st = stato.respiro, cx = W - 70 * U, cy = H - 70 * U, base = 26 * U, max = 52 * U, r = base;
+      if (st.fase === "dentro") r = base + (max - base) * Math.min(1, st.t / ritmo.dentro);
+      else if (st.fase === "fuori") r = max - (max - base) * Math.min(1, st.t / ritmo.fuori);
+      ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+      ctx.beginPath(); ctx.arc(cx, cy, max, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = st.fase === "dentro" ? "rgba(120,190,240,0.9)" : "rgba(240,170,110,0.9)";
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+      ctx.fillStyle = "#1d1815"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "900 " + Math.round(12 * U) + "px 'Trebuchet MS', sans-serif";
+      ctx.fillText(st.fase === "dentro" ? (st.t >= ritmo.dentro ? "LASCIA" : "ANNUSA") : st.fase === "fuori" ? "PIANO…" : "TIENI", cx, cy);
+      ctx.fillStyle = "#fff"; ctx.fillText(st.n + " / 3", cx, cy - max - 12 * U);
+      ctx.textBaseline = "alphabetic";
+    }
+    function scritta(t, colore) { var c = centro(); stato.scritte.push({ t: t, x: c.x, y: c.y - 90 * U, vita: 1.6, colore: colore || "#fff" }); }
+
+    /* ---------- interfaccia ---------- */
+    var elFrase = document.getElementById("frase"), elCarte = document.getElementById("carte"), elAvanti = document.getElementById("avanti");
+    function frase(t, sotto) { elFrase.innerHTML = ""; elFrase.appendChild(document.createTextNode(t)); if (sotto) { var s = document.createElement("small"); s.textContent = sotto; elFrase.appendChild(s); } }
+    function avanti(testo) {
+      return new Promise(function (ok) {
+        var b = document.getElementById("btn-avanti");
+        b.textContent = testo || "Avanti";
+        elAvanti.classList.remove("nascosto");
+        b.onclick = function () { window.Suoni.sblocca(); elAvanti.classList.add("nascosto"); b.onclick = null; ok(); };
+      });
+    }
+    function scegliCarta() {
+      return new Promise(function (ok) {
+        elCarte.innerHTML = "<h2>" + T.chiedi + "</h2>";
+        CARTE.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "emozione"; b.innerHTML = "<span>" + c[0] + "</span>" + c[1];
+          b.onclick = function () { elCarte.classList.add("nascosto"); document.body.classList.remove("scelta"); ok(c[1]); };
+          elCarte.appendChild(b);
+        });
+        elCarte.classList.remove("nascosto");
+        document.body.classList.add("scelta");
+      });
+    }
+    function aspetta(s) { return new Promise(function (ok) { setTimeout(ok, (VELOCE ? s * 0.15 : s) * 1000); }); }
+
+    /* ---------- il respiro (stessa regola del livello 2) ---------- */
+    function treRespiri() {
+      return new Promise(function (ok) {
+        stato.respiro = { fase: "pronto", t: 0, dentro: 0, n: 0, fine: ok };
+      });
+    }
+    function giu() {
+      var st = stato.respiro; if (!st || st.fase === "dentro") return;
+      if (st.fase === "fuori") valuta();
+      if (!stato.respiro) return;
+      stato.respiro.fase = "dentro"; stato.respiro.t = 0; window.Suoni.whoosh();
+    }
+    function su() { var st = stato.respiro; if (!st || st.fase !== "dentro") return; st.dentro = st.t; st.fase = "fuori"; st.t = 0; }
+    function valuta() {
+      var st = stato.respiro, fuori = st.t, dentro = st.dentro, ql;
+      if (fuori >= ritmo.fuori * 0.8 && fuori > dentro * 1.1 && !st.forzato) ql = "lento";
+      else if (fuori > dentro && !st.forzato) ql = "bene";
+      else ql = "veloce";
+      st.forzato = false; st.fase = "pronto"; st.t = 0;
+      if (ql === "veloce") { scritta(T.veloce, "#ffb0a0"); return; } /* il respiro veloce non conta: si riprova */
+      st.n++;
+      scritta(ql === "lento" ? T.lento : T.bene, "#9cf0b6");
+      window.Suoni.ding(st.n);
+      stato.luceMeta += ql === "lento" ? 0.45 : 0.3;
+      stato.bpmMeta = Math.max(78, stato.bpmMeta - (ql === "lento" ? 12 : 8));
+      if (st.n >= 3) { var f = st.fine; stato.respiro = null; f(); }
+    }
+    cv.addEventListener("pointerdown", function (e) { e.preventDefault(); window.Suoni.sblocca(); giu(); });
+    addEventListener("pointerup", su); addEventListener("pointercancel", su);
+    addEventListener("keydown", function (e) { if (e.code === "Space" && !e.repeat) { e.preventDefault(); giu(); } });
+    addEventListener("keyup", function (e) { if (e.code === "Space") su(); });
+
+    /* ---------- ciclo ---------- */
+    var prima = performance.now(), battitoT = 0;
+    function passo(adesso) {
+      var dt = Math.min(0.05, (adesso - prima) / 1000); prima = adesso; tempo += dt;
+      stato.luce += (stato.luceMeta - stato.luce) * Math.min(1, dt * 2.5);
+      stato.bpm += (stato.bpmMeta - stato.bpm) * Math.min(1, dt * 1.5);
+      scossa = Math.max(0, scossa - dt);
+      var st = stato.respiro;
+      if (st) {
+        st.t += dt;
+        if (st.fase === "dentro" && st.t > 5) { scritta(T.lascia, "#ffe08a"); st.dentro = 5; st.fase = "fuori"; st.t = 0; st.forzato = true; }
+        if (st.fase === "fuori" && st.t > ritmo.fuori + 2.5) valuta();
+      }
+      battitoT += dt;
+      if (battitoT > 60 / stato.bpm) { battitoT = 0; if (stato.bpm > 95) window.Suoni.battito(0.25); }
+      stato.scritte = stato.scritte.filter(function (s) { s.vita -= dt; return s.vita > 0; });
+      document.getElementById("bpm").textContent = Math.round(stato.bpm);
+      disegna();
+      requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+
+    /* ---------- la tappa ---------- */
+    function allarme(k) {
+      stato.ombra = k;
+      frase(T.allarme[k], T.corpo);
+      stato.bpmMeta = 118 + k * 6; scossa = 0.8; stato.luceMeta = Math.max(0.6, stato.luceMeta - 0.35);
+      window.Suoni.tonfo();
+      return aspetta(1.6).then(scegliCarta).then(function (nome) {
+        stato.luceMeta += 0.3; window.Suoni.scoperta();
+        frase(T.nome, "«" + nome + "»");
+        return aspetta(1.4);
+      }).then(function () {
+        frase(T.respira);
+        return treRespiri();
+      }).then(function () {
+        /* la luce arriva fino all'ombra */
+        stato.luceMeta = Math.max(stato.luceMeta, luceFino(k));
+        return aspetta(1.2);
+      }).then(function () {
+        stato.rivelate.push(k); stato.ombra = -1; stato.bpmMeta = 80;
+        /* la luce torna più piccola, ma un po' più grande di prima: la calma cresce */
+        setTimeout(function () { stato.luceMeta = 1 + 0.4 * (k + 1); }, VELOCE ? 200 : 1600);
+        frase(T.rivela[k], T.falso);
+        return avanti();
+      });
+    }
+    function gioca() {
+      stato.luce = stato.luceMeta = 1; stato.bpm = stato.bpmMeta = 80; stato.rivelate = []; stato.ombra = -1;
+      frase(T.inizio, T.inizio2);
+      avanti().then(function () { return allarme(0); }).then(function () { return allarme(1); }).then(function () { return allarme(2); })
+        .then(function () {
+          window.Suoni.fanfara(3);
+          frase(T.fine, T.fine2);
+          document.body.dataset.finito = "1";
+          return avanti(T.ancora);
+        }).then(function () { document.body.dataset.finito = ""; gioca(); });
+    }
+    gioca();
+  })();
+  </script>
+</body>
+</html>

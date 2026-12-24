@@ -111,7 +111,7 @@ Le presentazioni sono private finché non vengono condivise dal proprietario.
 
 **Fatto**
 - Concept, meccaniche, tecnologia
-- Roadmap disciplinare v2 (144 passi, revisione critica, fonti)
+- Roadmap disciplinare v2.1 (144 passi, revisione critica, fonti)
 - Le sette storie: scelte, verificate su fonti, ordinate secondo la roadmap
 - Documentazione didattica (storie e diritti) e schede dei livelli
 - **App installabile** sul telefono (Android e iPhone), aggiornata da GitHub Pages
