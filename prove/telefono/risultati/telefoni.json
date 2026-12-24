@@ -1,0 +1,374 @@
+[
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone SE landscape: audio fermo prima del tocco, attivo dopo",
+  "ok": true,
+  "nota": "[] -> ['running']"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone SE landscape: la voce parla al primo tocco",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone SE landscape: legge la voce scelta, non quella del telefono",
+  "ok": true,
+  "nota": "gioco"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone SE landscape: tutto dentro lo schermo",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone SE landscape: nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone 14 landscape: audio fermo prima del tocco, attivo dopo",
+  "ok": true,
+  "nota": "[] -> ['running']"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone 14 landscape: la voce parla al primo tocco",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone 14 landscape: legge la voce scelta, non quella del telefono",
+  "ok": true,
+  "nota": "gioco"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone 14 landscape: tutto dentro lo schermo",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "iPhone 14 landscape: nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Pixel 7 landscape: audio fermo prima del tocco, attivo dopo",
+  "ok": true,
+  "nota": "[] -> ['running']"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Pixel 7 landscape: la voce parla al primo tocco",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Pixel 7 landscape: legge la voce scelta, non quella del telefono",
+  "ok": true,
+  "nota": "gioco"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Pixel 7 landscape: tutto dentro lo schermo",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Pixel 7 landscape: nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Galaxy S9+ landscape: audio fermo prima del tocco, attivo dopo",
+  "ok": true,
+  "nota": "[] -> ['running']"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Galaxy S9+ landscape: la voce parla al primo tocco",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Galaxy S9+ landscape: legge la voce scelta, non quella del telefono",
+  "ok": true,
+  "nota": "gioco"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Galaxy S9+ landscape: tutto dentro lo schermo",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "Galaxy S9+ landscape: nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone SE, livello 1: girando quattro volte tutto resta dentro",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone SE, livello 1: in verticale si risponde alla domanda",
+  "ok": true,
+  "nota": "2 tocchi"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone SE, livello 2: girando quattro volte tutto resta dentro",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone SE, livello 2: in verticale si risponde alla domanda",
+  "ok": true,
+  "nota": "2 tocchi"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone SE: nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone 14, livello 1: girando quattro volte tutto resta dentro",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone 14, livello 1: in verticale si risponde alla domanda",
+  "ok": true,
+  "nota": "3 tocchi"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone 14, livello 2: girando quattro volte tutto resta dentro",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone 14, livello 2: in verticale si risponde alla domanda",
+  "ok": true,
+  "nota": "3 tocchi"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "iPhone 14: nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "Pixel 7, livello 1: girando quattro volte tutto resta dentro",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "Pixel 7, livello 1: in verticale si risponde alla domanda",
+  "ok": true,
+  "nota": "2 tocchi"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "Pixel 7, livello 2: girando quattro volte tutto resta dentro",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "Pixel 7, livello 2: in verticale si risponde alla domanda",
+  "ok": true,
+  "nota": "3 tocchi"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "Pixel 7: nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "interruzione",
+  "prova": "arriva una telefonata: silenzio",
+  "ok": true,
+  "nota": "['suspended']"
+ },
+ {
+  "gruppo": "interruzione",
+  "prova": "si torna al gioco: l'audio riprende",
+  "ok": true,
+  "nota": "['running']"
+ },
+ {
+  "gruppo": "interruzione",
+  "prova": "l'audio non riprende da solo: basta un tocco",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "interruzione",
+  "prova": "si cambia app con il dito premuto: il dito viene lasciato",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "interruzione",
+  "prova": "nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "interruzione",
+  "prova": "pagina ricaricata a metà: si riprende dal capitolo lasciato",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "memoria",
+  "prova": "memoria piena: il gioco parte",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "memoria",
+  "prova": "memoria bloccata: il gioco parte",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "memoria",
+  "prova": "memoria rovinata: il gioco parte",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "memoria",
+  "prova": "memoria strana: il gioco parte",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "memoria",
+  "prova": "progressi strani: il gioco parte",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "offline",
+  "prova": "alla prima apertura senza rete parte il livello 1",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "offline",
+  "prova": "alla prima apertura senza rete parte il livello 2",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "offline",
+  "prova": "senza rete l'elenco delle frasi della voce c'è",
+  "ok": true,
+  "nota": "gioco"
+ },
+ {
+  "gruppo": "offline",
+  "prova": "nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "permesso negato: si gioca col dito",
+  "ok": true,
+  "nota": "respiri 0 -> 1, mic False []"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "microfono assente: si gioca col dito",
+  "ok": true,
+  "nota": "respiri 0 -> 1, mic False []"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "browser senza microfono: si gioca col dito",
+  "ok": false,
+  "nota": "respiri 0 -> 0, mic False []"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "microfono occupato: si gioca col dito",
+  "ok": true,
+  "nota": "respiri 0 -> 1, mic False []"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "l'audio non parte: si gioca col dito",
+  "ok": true,
+  "nota": "respiri 0 -> 1, mic False []"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "permesso senza risposta: si gioca col dito",
+  "ok": true,
+  "nota": "respiri 0 -> 1, mic False []"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "microfono muto: si gioca col dito",
+  "ok": true,
+  "nota": "respiri 0 -> 1, mic False []"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "file audio vero, stanza silenziosa: soffi 4 s su 7",
+  "ok": true,
+  "nota": "{'buona': True, 'parte': 0.5955056179775281, 'volte': 5}"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "file audio vero, aula che parla, 12 dB sotto: soffi 4 s su 7",
+  "ok": true,
+  "nota": "{'buona': True, 'parte': 0.5882852292020373, 'volte': 5}"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "file audio vero, aula che parla, 6 dB sotto: soffi 4 s su 7",
+  "ok": true,
+  "nota": "{'buona': True, 'parte': 0.5826513911620295, 'volte': 5}"
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "un altro programma prende il microfono: si torna al dito",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "microfono",
+  "prova": "pagina nascosta: microfono spento, poi riacceso",
+  "ok": true,
+  "nota": "[False, 'ended']"
+ }
+]

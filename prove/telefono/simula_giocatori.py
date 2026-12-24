@@ -1,6 +1,6 @@
 """Cinque ragazzi simulati giocano ogni capitolo dei livelli 1 e 2, ognuno a modo suo: nessuno deve restare bloccato.
 
-Uso:  python3 prove/telefono/simula_giocatori.py [--tipi lento,sbaglia] [--tappe 1:segui,2:piano] [--semi 1,2] [--limite 20]
+Uso:  python3 prove/telefono/simula_giocatori.py [--tipi lento,sbaglia] [--tappe 1:segui,2:piano,1:tutto] [--semi 1,2] [--limite 20]
 Il tempo corre veloce (orologio.js): un'ora di gioco si prova in pochi minuti. Esito in risultati/giocatori.json
 Per ogni partita: minuti di gioco, sconfitte, punto morto più lungo (secondi in cui lo schermo non dice che cosa fare).
 """
@@ -11,6 +11,8 @@ from comune import CHROME, servi
 QUI = os.path.dirname(os.path.abspath(__file__))
 TAPPE = {1: "segui animali corsa cocchi cerva fuoco calore misura alba".split(),
          2: "eolo otre porto respiro timone battito sonno tempesta rifiuto piano".split()}
+for _t in TAPPE.values():
+    _t.append("tutto")      # il livello intero, dall'inizio alla festa finale e ritorno al titolo
 TIPI = ["attento", "impaziente", "lento", "sbaglia", "siferma"]
 
 
@@ -38,7 +40,7 @@ async def main():
                 err = []
                 pg.on("pageerror", lambda e: err.append(str(e)))
                 pg.on("console", lambda m: err.append(m.text) if m.type == "error" and "Failed to load" not in m.text else None)
-                await pg.goto("%s/index.html?livello=%d&tappa=%s&seme=%d" % (base, n, t, s))
+                await pg.goto("%s/index.html?livello=%d&%s&seme=%d" % (base, n, "tutto=1" if t == "tutto" else "tappa=" + t, s))
                 await pg.evaluate(giocatori)
                 await pg.evaluate("([t, s]) => Giocatori.avvia(t, s)", [k, s])
                 t0, q = time.time(), {"secondi": 0, "sconfitte": 0, "ozio": 0, "fermo": 0, "ozioDove": ""}
@@ -49,7 +51,7 @@ async def main():
                     except Exception as e:          # la pagina è cambiata sotto le dita
                         q = dict(q or {}, finito=False, k="pagina ricaricata: " + pg.url + " " + str(e)[:80], errori=["uscito dal capitolo"])
                         break
-                    if q["finito"] or q["secondi"] > limite or time.time() - t0 > 240:
+                    if q["finito"] or q["secondi"] > limite * (5 if t == "tutto" else 1) or time.time() - t0 > (900 if t == "tutto" else 240):
                         break
                 if q["finito"] and await pg.query_selector("#pannello .finale"):
                     # la festa finale: il bottone deve portare davvero fuori

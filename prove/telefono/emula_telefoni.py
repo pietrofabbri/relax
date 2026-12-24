@@ -235,7 +235,7 @@ async def microfono(b, p, base):
     async def entra(pg, tappa="respiro"):
         await pg.goto(base + "/index.html?livello=2&tappa=%s" % tappa)
         await pg.evaluate("Salvataggio.imposta('microfono', undefined)")
-        await pg.evaluate("window.__f = null; Livello2.carica(); window.__p = Livello2.sfidaClasse(); 0")
+        await pg.evaluate("Pannello.chiudi(); Livello2.carica(); window.__p = Livello2.sfidaClasse(); 0")
 
     async def avanti(pg, fine, s=30):
         """tocca le didascalie finché non si avvera la condizione"""
@@ -273,7 +273,7 @@ async def microfono(b, p, base):
             await pg.evaluate("document.getElementById('mondo').dispatchEvent(new PointerEvent('pointerdown', { clientX: 300, clientY: 200, pointerId: 3, bubbles: true }))")
             await pg.wait_for_timeout(2500)
             await pg.evaluate("document.getElementById('mondo').dispatchEvent(new PointerEvent('pointerup', { clientX: 300, clientY: 200, pointerId: 3, bubbles: true }))")
-            await pg.wait_for_timeout(9500)
+            await fino(pg, RESPIRO + " && " + RESPIRO + ".n > %d" % n0, 25)
         n1 = await pg.evaluate(RESPIRO + " && " + RESPIRO + ".n")
         esito("microfono", nome + ": si gioca col dito", ok and not att and n1 and n1 > n0 and not pg.errori, "respiri %s -> %s, mic %s %s" % (n0, n1, att, pg.errori))
         await ctx.close()
@@ -289,11 +289,8 @@ async def microfono(b, p, base):
         ctx, pg = await pagina(bm, p, "Pixel 7 landscape")
         await ctx.grant_permissions(["microphone"])
         await pg.goto(base + "/index.html")
-        await pg.evaluate("Soffio.accendi()")
-        # la calibrazione comincia in un momento di silenzio, come nel gioco
-        r = await pg.evaluate("""async () => { const a = new AudioContext(); await new Promise(r => setTimeout(r, 300));
-          const liv = () => Soffio.debug(); let prima = 0;
-          await new Promise(ok => { const t = setInterval(() => { const s = Soffio.soffia(); if (prima && !s) { clearInterval(t); ok(); } prima = s; }, 20); setTimeout(() => { clearInterval(t); ok(); }, 15000); });
+        # il file parte quando si apre il microfono: prima 3 s di fondo, poi 4 s di soffio, proprio come chiede il gioco
+        r = await pg.evaluate("""async () => { await Soffio.accendi();
           const c = await Soffio.calibra(); const t0 = performance.now(); let su = 0, n = 0, volte = 0, p = false, acceso = [];
           await new Promise(ok => { const t = setInterval(() => { const s = Soffio.soffia(); n++; if (s) su++; if (s && !p) volte++; p = s; if (performance.now() - t0 > 28000) { clearInterval(t); ok(); } }, 20); });
           return { buona: c.buona, parte: su / n, volte }; }""")
@@ -334,4 +331,5 @@ async def main():
     return 1 if MALE else 0
 
 
-sys.exit(asyncio.run(main()))
+if __name__ == "__main__":
+    sys.exit(asyncio.run(main()))

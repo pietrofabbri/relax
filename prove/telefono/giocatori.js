@@ -96,7 +96,13 @@
     if (tipo !== "sbaglia" && q.corpo.indexOf("respiro") >= 0 && q.agit > 0.6 && p.aTerra) { premi("cmd-dx", false); premi("cmd-respira", true); return dopo(1500).then(function () { premi("cmd-respira", false); }); }
     if (tipo !== "sbaglia" && q.fiato < 0.2 && p.aTerra) { premi("cmd-dx", false); return dopo(1500); }
     premi("cmd-dx", true);
-    if (tipo === "sbaglia") return dopo(200);                                   /* corre e basta */
+    if (tipo === "sbaglia") {
+      /* corre e basta; se un tasto brilla, dopo un po' ci prova */
+      var br = [].filter.call(document.querySelectorAll(".cmd.invito"), function (b) { return b.id !== "cmd-dx"; })[0];
+      if (!br || performance.now() - (st.brilla || -1e9) < 3000) return dopo(200);
+      st.brilla = performance.now(); premi(br.id, true);
+      return dopo(600).then(function () { premi(br.id, false); });
+    }
     if (tipo === "impaziente") { var c = caso(); if (c < 0.3) { premi("cmd-salta", true); return dopo(tra(60, 300)).then(function () { premi("cmd-salta", false); }); } if (c < 0.4) { premi("cmd-colpo", true); premi("cmd-colpo", false); } return dopo(130); }
     var salta = false, colpo = false, v = 1 + (tipo === "lento" ? 0.2 : 0);
     q.buche.forEach(function (b) { if (b[0] - x < 70 * v && b[0] - x > -40) salta = true; });
@@ -240,7 +246,9 @@
     if (k !== st.k) { st.k = k; st.ultimoCambio = ora; }
     /* punto morto: niente finestra, niente mano, niente prova: chi gioca non sa che cosa fare */
     var f = finestra(), L = livello();
-    var ozio = !vede("pannello-testo") && !(f && (f.tocco || (f.bottoni && f.bottoni.length))) && !Avventura.attivo() && !Mondo.guidaOra() && !indovinello() && !L.respiro && !L.timone && !L.polso && !L.ritmo && !L.eq;
+    /* (una frase che si sta leggendo, con la sua barra che avanza, non è un punto morto) */
+    var legge = f && !f.tocco && [].some.call(document.querySelectorAll("#racconto .barra-lettura, #spiegazione .barra-lettura"), visibile);
+    var ozio = !legge && !vede("pannello-testo") && !(f && (f.tocco || (f.bottoni && f.bottoni.length))) && !Avventura.attivo() && !Mondo.guidaOra() && !indovinello() && !L.respiro && !L.timone && !L.polso && !L.ritmo && !L.eq;
     if (!ozio) st.ozioDa = 0; else if (!st.ozioDa) st.ozioDa = ora;
     if (ozio && ora - st.ozioDa > st.ozioMax) { st.ozioMax = ora - st.ozioDa; st.ozioDove = k.slice(0, 120); }
     if (ora - st.ultimoCambio > st.fermoMax) { st.fermoMax = ora - st.ultimoCambio; st.fermoDove = k.slice(0, 120); }
