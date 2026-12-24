@@ -929,7 +929,8 @@ body.stile-inchiostro #mondo { filter: grayscale(1) brightness(1.4) contrast(1.0
   .pn-parola, .sp-testa .pn-parola { font-size: 1.2em !important; }
 }
 @media (max-width: 760px) {
-  #capitolo { grid-template-columns: 1fr !important; }
+  #capitolo { grid-template-columns: minmax(0, 1fr) !important; }
+  #capitolo .dl-scelte { flex-wrap: wrap; }
   .cap-sinistra { display: none !important; }
   #spiegazione .tocca-racconto { top: auto; bottom: 1.4vh; }
 }
@@ -997,4 +998,12 @@ body.stile-inchiostro.cultura-greca #velo-carta { background: radial-gradient(el
 }
 @media (max-height: 340px) {
   #pannello.titolo .giro-icone { display: none; }
+}
+
+/* telefono in verticale: si gioca meglio girandolo, ma tutto deve stare nello schermo */
+@media (max-width: 480px) {
+  #capitolo .filo, #pannello .filo { max-width: 100%; }
+  .filo .tondo-nodo { width: 24px; height: 24px; min-width: 24px; min-height: 24px; padding: 3px; border-width: 2px; }
+  .filo .nodo.attuale .tondo-nodo { width: 40px; height: 40px; }
+  .filo .tratto { width: 1vw; flex: none; }
 }

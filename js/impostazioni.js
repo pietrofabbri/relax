@@ -19,13 +19,10 @@
     }
   } catch (e) { /* niente */ }
 
-  function leggi() {
-    try {
-      var grezzo = window.localStorage.getItem(CHIAVE);
-      return grezzo ? JSON.parse(grezzo) : {};
-    } catch (e) {
-      return {};
-    }
+  /* legge un oggetto dalla memoria; se è vuota, bloccata o rovinata restituisce un oggetto vuoto */
+  function oggetto(v) { return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+  function leggi(chiave) {
+    try { return oggetto(JSON.parse(window.localStorage.getItem(chiave || CHIAVE))); } catch (e) { return {}; }
   }
 
   var stato = leggi();
@@ -35,7 +32,7 @@
     stato = { impostazioni: stato.impostazioni, progressi: {} };
     stato.progressi["livello" + modoProva.livello] = modoProva.tappa ? { tappa: modoProva.tappa } : {};
   }
-  stato.impostazioni = stato.impostazioni || {
+  if (oggetto(stato.impostazioni) !== stato.impostazioni) stato.impostazioni = {
     testoGrande: false,
     voce: false,
     vibrazione: true,
@@ -43,7 +40,7 @@
     musica: true,
     movimentoRidotto: false
   };
-  stato.progressi = stato.progressi || {};
+  stato.progressi = oggetto(stato.progressi);
 
   function salva() {
     try {
@@ -67,8 +64,7 @@
     /* record di una prova: restituisce il record di prima (o null) e salva quello nuovo se è migliore */
     record: function (chiave, tempo) {
       /* i record stanno in una memoria a parte: valgono anche giocando dalla pagina di prova */
-      var tutti = {};
-      try { tutti = JSON.parse(localStorage.getItem("respira.record") || "{}"); } catch (e) { tutti = {}; }
+      var tutti = leggi("respira.record");
       var prima = tutti[chiave] === undefined ? null : tutti[chiave];
       if (prima === null || tempo < prima) {
         tutti[chiave] = tempo;
@@ -77,7 +73,7 @@
       return prima;
     },
     progressi: function (livello) {
-      stato.progressi[livello] = stato.progressi[livello] || {};
+      stato.progressi[livello] = oggetto(stato.progressi[livello]);
       return stato.progressi[livello];
     },
     salvaProgressi: salva,
@@ -92,7 +88,7 @@
       try {
         var testo = String(codice || "").trim().replace(/^RESPIRA-/, "");
         var dati = JSON.parse(decodeURIComponent(escape(atob(testo))));
-        if (!dati || typeof dati.progressi !== "object") return false;
+        if (!dati || oggetto(dati.progressi) !== dati.progressi) return false;
         stato.progressi = dati.progressi;
         if (dati.quaderno) stato.quaderno = dati.quaderno;
         salva();

@@ -177,6 +177,7 @@ async def memoria(b, p, base):
             Object.defineProperty(window, 'localStorage', no); Object.defineProperty(window, 'indexedDB', no); Object.defineProperty(window, 'caches', no);""",
         "memoria rovinata": "localStorage.setItem('respira.v1', '{\\'mezzo'); localStorage.setItem('respira.record', 'x');",
         "memoria strana": "localStorage.setItem('respira.v1', 'null'); localStorage.setItem('respira.record', '[]');",
+        "progressi strani": "localStorage.setItem('respira.v1', JSON.stringify({ impostazioni: 3, progressi: [1], quaderno: 'x' }));",
     }
     for nome, js in casi.items():
         ctx, pg = await pagina(b, p, "iPhone SE landscape")

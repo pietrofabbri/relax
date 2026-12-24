@@ -229,6 +229,9 @@
     });
   }
 
+  /* le parole di Absal: c'è una domanda aperta sullo schermo, la mano arriva dopo 8 secondi di proposito */
+  function indovinello() { var o = el("suggerimento"); return !o.classList.contains("nascosto") && o.textContent.indexOf(TESTI.livello1.obiettivi.parole) >= 0; }
+
   function guarda() {
     if (st.finito) return;
     var q = finestra();
@@ -237,7 +240,7 @@
     if (k !== st.k) { st.k = k; st.ultimoCambio = ora; }
     /* punto morto: niente finestra, niente mano, niente prova: chi gioca non sa che cosa fare */
     var f = finestra(), L = livello();
-    var ozio = !vede("pannello-testo") && !(f && (f.tocco || (f.bottoni && f.bottoni.length))) && !Avventura.attivo() && !Mondo.guidaOra() && !L.respiro && !L.timone && !L.polso && !L.ritmo && !L.eq;
+    var ozio = !vede("pannello-testo") && !(f && (f.tocco || (f.bottoni && f.bottoni.length))) && !Avventura.attivo() && !Mondo.guidaOra() && !indovinello() && !L.respiro && !L.timone && !L.polso && !L.ritmo && !L.eq;
     if (!ozio) st.ozioDa = 0; else if (!st.ozioDa) st.ozioDa = ora;
     if (ozio && ora - st.ozioDa > st.ozioMax) { st.ozioMax = ora - st.ozioDa; st.ozioDove = k.slice(0, 120); }
     if (ora - st.ultimoCambio > st.fermoMax) { st.fermoMax = ora - st.ultimoCambio; st.fermoDove = k.slice(0, 120); }
