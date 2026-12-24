@@ -767,7 +767,7 @@
       M.scritta(D.cuoreAlto, ulisse.x, SUOLO - 380, { dim: 46, colore: "#ffb0c0", vita: 2.2 });
       Did.obiettivo(OB.fiducia);
       var nomi = [D.eoloNome, D.reginaNome, D.figlioNome, D.figliaNome];
-      var fatti = 0;
+      var fatti = 0, persi = 0;
       /*
        * Alla festa tutti sono indaffarati: ognuno ogni tanto si gira verso Ulisse e lo guarda.
        * Si tocca chi è libero e ti guarda: lui ascolta. Chi è occupato non sente.
@@ -785,7 +785,9 @@
             f.timer -= dt;
             if (f.timer <= 0) {
               f.libero = !f.libero;
-              f.timer = f.libero ? 1.9 : 2.2 + Math.random() * 2.2;
+              /* se passano tanti sguardi senza un tocco, chi si gira aspetta più a lungo */
+              if (!f.libero) persi++;
+              f.timer = f.libero ? 1.9 + limita((persi - 5) * 0.5, 0, 8) : 2.2 + Math.random() * 2.2;
               if (f.libero) window.Suoni.pop();
             }
             if (f.dest === undefined || Math.abs(f.dest - f.x) < 2) f.verso = verso(f);
@@ -1060,7 +1062,7 @@
     ulisse.offset = -380; ulisse.verso = -1;
     return parola("timone").then(function () {
       return Did.mostra(D.noveGiorni);
-    }).then(giocaTimone).then(function (st) {
+    }).then(function () { return giocaTimone(0); }).then(function (st) {
       progressi.riposi = st.riposi;
       mondo.itaca = 0.6;
       nave.x += 600;
@@ -1074,9 +1076,11 @@
     });
   }
 
-  function giocaTimone() {
+  /* aiuto: quante volte la nave è già affondata. Ogni volta il viaggio è un po' più facile; dalla terza non si affonda più */
+  function giocaTimone(aiuto) {
+    aiuto = aiuto > 0 ? aiuto : 0;
     var vw = M.vista(), H = 1000;
-    var st = { x: vw / 2, meta: vw / 2, fatica: 0, giorno: 1, scafo: 3, invul: 0, scogli: [], semi: [], vortici: [], t: 0, prossimo: 0.6, prossimoSeme: 1.4,
+    var st = { x: vw / 2, meta: vw / 2, fatica: 0, giorno: 1, scafo: 3 + Math.min(2, aiuto), invul: 0, scogli: [], semi: [], vortici: [], t: 0, prossimo: 0.6, prossimoSeme: 1.4,
       riposo: 0, sonno: 0, riposi: 0, colpi: 0, finito: false };
     mondo.timone = st;
     Did.obiettivo(OB.timone);
@@ -1136,7 +1140,7 @@
         /* scogli, vortici, semi di luce */
         st.prossimo -= dt;
         if (st.prossimo <= 0) {
-          st.prossimo = Math.max(0.55, 1.05 - st.giorno * 0.05);
+          st.prossimo = Math.max(0.55, 1.05 - st.giorno * 0.05) * (1 + 0.35 * Math.min(4, aiuto));
           st.scogli.push({ x: 120 + Math.random() * (vw - 240), y: -80, r: 46 + Math.random() * 34 });
         }
         st.prossimoSeme -= dt;
@@ -1157,7 +1161,7 @@
         st.scogli.forEach(function (s) {
           if (st.invul > 0 || s.colpito) return;
           if (Math.abs(s.x - st.x) < s.r + 34 && Math.abs(s.y - NY) < s.r + 70) {
-            s.colpito = true; st.scafo--; st.colpi++; st.invul = 1.2;
+            s.colpito = true; st.colpi++; if (aiuto < 3 || st.scafo > 1) st.scafo--; st.invul = 1.2;
             M.scuoti(18, 0.4); M.lampo([255, 90, 70], 0.3); window.Suoni.ops(); S.rompi();
             M.scritta(D.scoglio, M.camera.x + st.x, NY - 120, { dim: 54, colore: "#ff9a8a" });
           }
@@ -1224,7 +1228,7 @@
         /* indicatori: giorno, scafo, stanchezza */
         ctx.fillStyle = "#fff"; ctx.font = "900 40px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "top";
         ctx.fillText(D.giorno + " " + Math.min(9, Math.floor(st.giorno)) + " / 9", 40, 330);
-        for (var c = 0; c < 3; c++) {
+        for (var c = 0; c < Math.max(3, st.scafo); c++) {
           ctx.fillStyle = c < st.scafo ? "#f2c94c" : "rgba(255,255,255,0.25)";
           ctx.beginPath(); ctx.moveTo(60 + c * 60, 396); ctx.lineTo(90 + c * 60, 396); ctx.lineTo(80 + c * 60, 418); ctx.lineTo(70 + c * 60, 418); ctx.closePath(); ctx.fill();
         }
@@ -1253,7 +1257,7 @@
       M.ora(1);
       if (esito === "affondata") {
         window.Suoni.tonfo();
-        return Did.mostra(D.affondata).then(giocaTimone);
+        return Did.mostra(D.affondata).then(function () { return giocaTimone(aiuto + 1); });
       }
       return st;
     });
@@ -1537,7 +1541,7 @@
       compagni.forEach(function (c, i) { c.offset = [-230, 150, 300][i]; });
       ulisse.cuoreMeta = 130;
       return attendi(1800);
-    }).then(giocaEquilibrio).then(function () {
+    }).then(function () { return giocaEquilibrio(0); }).then(function () {
       /* chi ha riposato al timone ha più forze nella tempesta */
       var riposato = (progressi.riposi || 0) > 0;
       var prima = riposato ? Did.mostra(D.riposoPremio, { icona: "luna" }) : Promise.resolve();
@@ -1545,8 +1549,10 @@
     });
   }
 
-  function giocaEquilibrio() {
-    var st = { a: 0, va: 0, t: 0, spinta: 0, prossima: 1, lato: 0, colpi: (progressi.riposi || 0) > 0 ? 4 : 3, durata: 22, lampo: 3 };
+  /* aiuto: come per il timone, dopo ogni nave rovesciata le onde spingono meno; dalla terza si arriva in fondo comunque */
+  function giocaEquilibrio(aiuto) {
+    aiuto = aiuto > 0 ? aiuto : 0;
+    var st = { a: 0, va: 0, t: 0, spinta: 0, prossima: 1, lato: 0, colpi: ((progressi.riposi || 0) > 0 ? 4 : 3) + Math.min(2, aiuto), durata: 22, lampo: 3 };
     mondo.equilibrio = st;
     mondo.noTocchi = true;
     Did.obiettivo(OB.tempesta);
@@ -1566,7 +1572,7 @@
       aggiorna: function (dt) {
         st.t += dt;
         st.prossima -= dt;
-        if (st.prossima <= 0) { st.prossima = 0.9 + Math.random() * 1.1; st.spinta = (Math.random() < 0.5 ? -1 : 1) * (0.7 + Math.random() * 0.6 + st.t * 0.02); window.Suoni.whoosh(); M.scuoti(6, 0.3); M.onda(nave.x + st.spinta * 300, SUOLO + 60, { r: 260, colore: [220, 240, 255], vita: 0.8 }); M.emetti("goccia", nave.x + st.spinta * 300, SUOLO + 40, 30, { vy: -700, dispersione: 500 }); }
+        if (st.prossima <= 0) { st.prossima = 0.9 + Math.random() * 1.1; st.spinta = (Math.random() < 0.5 ? -1 : 1) * (0.7 + Math.random() * 0.6 + st.t * 0.02) * Math.pow(0.75, aiuto); window.Suoni.whoosh(); M.scuoti(6, 0.3); M.onda(nave.x + st.spinta * 300, SUOLO + 60, { r: 260, colore: [220, 240, 255], vita: 0.8 }); M.emetti("goccia", nave.x + st.spinta * 300, SUOLO + 40, 30, { vy: -700, dispersione: 500 }); }
         st.lampo -= dt;
         if (st.lampo <= 0) { st.lampo = 3 + Math.random() * 3; M.lampo([235, 240, 255], 0.8); window.Suoni.tuono(); M.scuoti(14, 0.4); }
         /* anche inclinando il telefono: si sposta il peso della ciurma da quella parte */
@@ -1580,7 +1586,7 @@
         st.a += st.va * dt;
         nave.sbanda = st.a * 0.6;
         if (Math.abs(st.a) > 0.85) {
-          st.colpi--; st.a = 0; st.va = 0;
+          if (aiuto < 3 || st.colpi > 1) st.colpi--; st.a = 0; st.va = 0;
           M.scuoti(30, 0.6); M.lampo([255, 90, 70], 0.4); window.Suoni.tonfo(); S.rompi();
           M.emetti("goccia", nave.x, SUOLO, 50, { vy: -800, dispersione: 900 });
           M.scritta(D.ribaltata, nave.x, SUOLO - 460, { dim: 54, colore: "#ff9a8a", vita: 1.8 });
@@ -1625,7 +1631,7 @@
       mondo.noTocchi = false;
       Did.obiettivo(null);
       nave.sbanda = 0;
-      if (esito === "persa") return Did.mostra(D.affondata).then(giocaEquilibrio);
+      if (esito === "persa") return Did.mostra(D.affondata).then(function () { return giocaEquilibrio(aiuto + 1); });
       window.Suoni.fanfara(2);
       S.premio(100, nave.x, SUOLO - 460, D.resistito, { colore: "#9cf0ff", dim: 64 });
       return attendi(1200);
@@ -1696,7 +1702,7 @@
       });
       return Did.mostra(D.calmaVento, { icona: "vento" });
     }).then(function () {
-      var calmati = 0, totale = 7;
+      var calmati = 0, totale = 7, veloci = 0;
       var partenza = nave.x, arrivo = ITACA;
       return respira({
         respiri: totale, continua: true, obiettivo: OB.piano,
@@ -1708,12 +1714,14 @@
         respiro: function (q) {
           var x = ulisse.x, y = SUOLO - 440;
           if (q === "misura") { S.premio(10, x, y, null, { dim: 40 }); return false; }
-          if (q === "lento" || q === "bene") {
+          /* chi soffia sempre in fretta non resta fermo qui: ogni tre respiri un vento si calma da solo */
+          var stanco = q === "veloce" && ++veloci % 3 === 0;
+          if (q === "lento" || q === "bene" || stanco) {
             var w = mondo.venti.filter(function (v) { return v.arrabbiato && !v.calmo; })[0];
             if (w) {
               w.calmo = true; w.arrabbiato = false; calmati++;
               S.serie();
-              S.premio(q === "lento" ? 80 : 50, w.x, w.y - 120, D.calmato, { serie: true, colore: "#9cf0b6", dim: 60 });
+              S.premio(q === "lento" ? 80 : stanco ? 10 : 50, w.x, w.y - 120, D.calmato, { serie: true, colore: "#9cf0b6", dim: 60 });
               M.emetti("stella", w.x, w.y, 24, { dispersione: 300, colori: [[180, 255, 210], [255, 255, 255]] });
               window.Suoni.ding(calmati);
             }

@@ -279,6 +279,25 @@
 
   function T0() { var c = contesto(); return c ? c.currentTime + 0.01 : 0; }
 
+  /*
+   * Il telefono può fermare il suono: prima del primo tocco («suspended»), oppure per una telefonata o la sveglia
+   * (su iPhone «interrupted»). Si riprende al tocco successivo, dovunque sia. Su iPhone vale quando il dito si alza,
+   * non quando si appoggia: per questo si ascoltano anche pointerup, touchend e click.
+   */
+  function riprendi() {
+    if (!ctx || document.hidden || ctx.state === "running" || ctx.state === "closed" || !ctx.resume) return;
+    try { var p = ctx.resume(); if (p && p.catch) p.catch(function () { /* al prossimo tocco */ }); } catch (e) { /* al prossimo tocco */ }
+  }
+  ["pointerup", "touchend", "click", "keydown"].forEach(function (n) { window.addEventListener(n, riprendi, { capture: true, passive: true }); });
+  /* il gioco non si vede: silenzio (prima il mare continuava); quando torna, riprende */
+  document.addEventListener("visibilitychange", function () {
+    if (!ctx || !ctx.suspend) return;
+    if (document.hidden) {
+      if (window.Voce) window.Voce.zitto();
+      try { var p = ctx.suspend(); if (p && p.catch) p.catch(function () { /* niente */ }); } catch (e) { /* niente */ }
+    } else riprendi();
+  });
+
   window.Suoni = {
     /* per la voce e per i programmi di prova */
     contesto: contesto,
@@ -394,10 +413,7 @@
       nota(f * 2.76, t + 0.01, 0.2, 0.015, "sine");
     },
 
-    sblocca: function () {
-      var c = contesto();
-      if (c && c.state === "suspended") { try { c.resume(); } catch (e) { /* niente */ } }
-    },
+    sblocca: function () { contesto(); riprendi(); },
     /* Battito doppio (lub-dub) */
     battito: function (volume) {
       if (!attivo() || !contesto()) return;

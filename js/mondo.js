@@ -925,6 +925,8 @@
       canvas.addEventListener("pointermove", muovi);
       canvas.addEventListener("pointerup", su);
       canvas.addEventListener("pointercancel", su);
+      /* si passa a un'altra app con il dito premuto: il dito non c'è più */
+      document.addEventListener("visibilitychange", function () { if (document.hidden && tocchi.giu) su({ clientX: 0, clientY: 0 }); });
       window.requestAnimationFrame(ciclo);
     },
     caricaScena: function (s) { scena = s; ridimensiona(); },

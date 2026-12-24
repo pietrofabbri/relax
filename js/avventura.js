@@ -74,6 +74,11 @@
       if (!tasti[k]) premuto(k);
       tasti[k] = true;
     });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) return;
+      Object.keys(tasti).forEach(function (k) { tasti[k] = false; });
+      comandi.querySelectorAll(".premuto").forEach(function (b) { b.classList.remove("premuto"); });
+    });
     window.addEventListener("keyup", function (e) {
       var k = mappa[e.code];
       if (!k) return;
@@ -285,10 +290,18 @@
     window.Suoni.tonfo();
     var box = document.getElementById("sconfitta");
     box.innerHTML = '<div class="sc-faccia">' + window.Icone.svg("cuore") + '</div><p class="sc-titolo">' + T.perso + '</p><p class="sc-testo">' + T.persoSotto +
-      '</p><button class="bottone principale" id="sc-riprova">' + T.riprova + "</button>";
+      '</p><button class="bottone principale" id="sc-riprova">' + T.riprova + "</button>" +
+      /* dopo tre sconfitte si può anche andare avanti nella storia */
+      (st.sconfitte >= 3 ? '<button class="bottone secondario" id="sc-avanti">' + window.TESTI.gioco.avanti + "</button>" : "");
     setTimeout(function () {
       box.classList.remove("nascosto");
-      var b = document.getElementById("sc-riprova");
+      var b = document.getElementById("sc-riprova"), va = document.getElementById("sc-avanti");
+      if (va) va.onclick = function () {
+        window.Suoni.pop();
+        box.classList.add("nascosto");
+        var fatto = st.fatto, ris = risultatoOra();
+        fine(); fatto(ris);
+      };
       b.focus();
       b.onclick = function () {
         window.Suoni.pop();
@@ -308,6 +321,10 @@
     }, 900);
   }
 
+  function risultatoOra() {
+    return { frammenti: st.contatori.frammenti, totFrammenti: st.frammenti.length, semi: st.contatori.semi, totSemi: st.semi.length, cadute: st.contatori.cadute, colpiti: st.contatori.colpiti, sconfitte: st.sconfitte || 0 };
+  }
+
   function vinci() {
     st.fermo = true;
     var p = st.p, T = window.TESTI.avventura;
@@ -319,8 +336,8 @@
     /* il tempo e il record di questa prova (tenuto sul telefono) */
     var tempo = Math.round(st.crono * 10) / 10, chiave = "prova-" + (st.def.nome || "");
     var vecchio = window.Salvataggio.record ? window.Salvataggio.record(chiave, tempo) : null;
-    var risultato = { frammenti: st.contatori.frammenti, totFrammenti: st.frammenti.length, semi: st.contatori.semi, totSemi: st.semi.length, cadute: st.contatori.cadute, colpiti: st.contatori.colpiti, sconfitte: st.sconfitte || 0,
-      tempo: tempo, record: vecchio, nuovoRecord: vecchio !== null && tempo < vecchio };
+    var risultato = risultatoOra();
+    risultato.tempo = tempo; risultato.record = vecchio; risultato.nuovoRecord = vecchio !== null && tempo < vecchio;
     var fatto = st.fatto;
     setTimeout(function () { fine(); fatto(risultato); }, 2800);
   }

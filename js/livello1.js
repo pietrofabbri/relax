@@ -686,10 +686,12 @@
        * Le orme della gazzella compaiono una alla volta sulla sabbia e svaniscono:
        * bisogna toccarle prima che spariscano. Ogni orma toccata, Hayy fa un passo.
        */
-      var TOT = 5, fatte = 0, orma = null;
+      var TOT = 5, fatte = 0, orma = null, svanite = 0;
       var x0 = hayy.x, passo = (700 - x0) / TOT;
       function nuova() {
         var vita = (3.4 - fatte * 0.3) * (piuTempo() ? 1.6 : 1);
+        /* chi ne ha già perse alcune ha più tempo anche per le prossime */
+        vita = Math.max(vita, Math.min(10, svanite * 1.6));
         orma = { x: x0 + passo * (fatte + 1) + (Math.random() - 0.5) * 40, y: SUOLO + 5 + Math.random() * 35, t: 0, vita: vita, verso: fatte % 2 };
         mondo.orma = orma;
       }
@@ -717,7 +719,8 @@
           if (orma.t > orma.vita) {
             /* svanita: ne torna una nello stesso punto, un po' più lenta */
             M.scritta(D.svanita, orma.x, orma.y - 120, { colore: "#ffffff", dim: 44, vita: 1 });
-            orma.t = 0; orma.vita = Math.min(piuTempo() ? 5.8 : 3.6, orma.vita + 0.4);
+            svanite++;
+            orma.t = 0; orma.vita = Math.max(Math.min(piuTempo() ? 5.8 : 3.6, orma.vita + 0.4), Math.min(10, svanite * 1.6));
           }
         },
         guida: function () { return orma && !orma.presa ? { x: orma.x, y: orma.y } : null; },
@@ -905,7 +908,7 @@
     }).then(function () {
       Did.obiettivo(OB.cocchi);
       mondo.noTocchi = true;
-      var tempi = [], stato = "attesa", timer = 0, cocco = null, risultati = null;
+      var tempi = [], stato = "attesa", timer = 0, cocco = null, risultati = null, persi = 0;
       function nuovo() {
         stato = "attesa";
         timer = 1.2 + Math.random() * 2;
@@ -925,6 +928,8 @@
           }
           if (stato === "cade") {
             var ms = Math.round(performance.now() - cocco.t0);
+            /* se intanto il gioco è rimasto nascosto, conta solo il tempo in cui il cocco si vedeva */
+            if (ms > cocco.eta * 1000 + 400) ms = Math.round(cocco.eta * 1000);
             tempi.push(ms);
             stato = "preso";
             cocco.stato = "preso";
@@ -946,16 +951,18 @@
             if (timer <= 0) {
               var px = mondo.palme[Math.floor(Math.random() * 3)];
               var alt = 470 + mondo.palme.indexOf(px) * 30;
-              cocco = { x: px + 40, y: SUOLO - 10 - alt + 26, vy: 0, t0: performance.now(), stato: "cade" };
+              cocco = { x: px + 40, y: SUOLO - 10 - alt + 26, vy: 0, t0: performance.now(), eta: 0, stato: "cade" };
               mondo.cocco = cocco;
               stato = "cade";
             }
           } else if (stato === "cade") {
-            cocco.vy += (piuTempo() ? 850 : 1500) * dt;
+            cocco.eta += dt;
+            /* a ogni cocco mancato il prossimo cade più piano: prima o poi ci riescono tutti */
+            cocco.vy += Math.max(20, (piuTempo() ? 850 : 1500) * Math.pow(0.6, Math.max(0, persi - 1))) * dt;
             cocco.y += cocco.vy * dt;
             if (cocco.y >= SUOLO - 6) {
               cocco.y = SUOLO - 6;
-              stato = "terra";
+              stato = "terra"; persi++;
               window.Suoni.tonfo();
               M.emetti("polvere", cocco.x, SUOLO, 10);
               M.scuoti(7, 0.2);
@@ -1131,6 +1138,7 @@
       return Did.mostra(D.fulmine);
     }).then(accendi);
 
+    var spenti = 0;
     function accendi() {
       mondo.bastone.visibile = true;
       hayy.equip.fuoco = false;
@@ -1190,7 +1198,7 @@
               S.premio(30, hayy.x, SUOLO - 380, D.parata, { serie: true, colore: "#9cf0ff" });
             }
             if (Math.random() < dt * 40) M.emetti("foglia", hayy.x + 500, SUOLO - 100 - Math.random() * 300, 1, { vx: -700, dispersione: 40 });
-            if (!tiene) hayy.fuocoForza = Math.max(0, hayy.fuocoForza - dt * 0.75);
+            if (!tiene) hayy.fuocoForza = Math.max(0, hayy.fuocoForza - dt * 0.75 * Math.pow(0.6, spenti));
             if (vento.soffia <= 0) vento.prossimo = 1.6 + Math.random() * 1.6;
           } else {
             hayy.fuocoForza = Math.min(1, hayy.fuocoForza + dt * 0.15);
@@ -1221,6 +1229,8 @@
         hayy.posa = "fermo";
         hayy.dest = hayy.x;
         if (esito === "spento") {
+          /* al prossimo tentativo il vento è un po' meno forte */
+          spenti++;
           M.emetti("fumo", hayy.x + 40, SUOLO - 270, 14);
           M.scritta(D.spentoBreve, hayy.x, SUOLO - 380, { colore: "#bbbbbb", dim: 66 });
           window.Suoni.ops();
