@@ -274,7 +274,7 @@
     var c = contesto();
     if (!c || !rete) return;
     parlanti = Math.max(0, parlanti + (si ? 1 : -1));
-    rete.abbassa.gain.setTargetAtTime(parlanti > 0 ? 0.35 : 1, c.currentTime, parlanti > 0 ? 0.08 : 0.4);
+    rete.abbassa.gain.setTargetAtTime(parlanti > 0 ? 0.25 : 1, c.currentTime, parlanti > 0 ? 0.03 : 0.4);
   }
 
   function T0() { var c = contesto(); return c ? c.currentTime + 0.01 : 0; }
@@ -286,8 +286,9 @@
     abbassa: abbassa,
     provaContesto: function (c) { ctx = c; rete = costruisciRete(c); rumoreBuf = null; },
     /* per le prove: programma «secondi» di musica dall'inizio (in un OfflineAudioContext il tempo non scorre) */
-    provaMusica: function (stile, secondi) {
+    provaMusica: function (stile, secondi, conBordone) {
       musica.stile = stile; musica.prossima = 0.05; musica.passo = 0;
+      if (conBordone) { musica.bordone = null; bordone(true); musica.bordone = null; }
       var sc = SCALE[stile];
       while (musica.prossima < secondi) {
         var k = MELODIA[musica.passo % MELODIA.length] % sc.length, f = sc[k] / (musica.passo % 4 === 0 ? 2 : 1);
