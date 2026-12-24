@@ -448,15 +448,23 @@
    * o: { respiri, calibra, obiettivo, durante(dt, fase, frazione), respiro(qualita, dentro, fuori) -> true per finire }
    */
   function respira(o) {
-    var st = { fase: "pronto", t: 0, dentro: 0, n: 0, misure: [], fermo: 0, silenzio: 0, forte: 0, mic: false };
+    var st = { fase: "pronto", t: 0, dentro: 0, n: 0, misure: [], fermo: 0, silenzio: 0, forte: 0, mic: false, dito: false, muto: 0 };
     var SF = window.Soffio;
+    /* il microfono è acceso e serve; se per 8 secondi non sente soffi, il gioco mostra come fare col dito */
+    var SENZA_SOFFI = 8, compito = null;
+    function conSoffio() { return !!(SF && SF.attivo() && st.muto < SENZA_SOFFI); }
+    function scriviCompito() {
+      var ob = o.obiettivo || (conSoffio() ? OB.respiraMic : OB.respira);
+      if (ob !== compito) { compito = ob; Did.obiettivo(ob); }
+    }
     var meta = o.meta || progressi.ritmo || { dentro: 2.4, fuori: 3.6 };
     var calibra = o.meta ? 0 : o.calibra === undefined ? (progressi.ritmo ? 0 : 2) : o.calibra;
     mondo.respiro = st;
-    Did.obiettivo(o.obiettivo || (SF && SF.attivo() ? OB.respiraMic : OB.respira));
+    scriviCompito();
     return attivita({
       gesto: "respiro",
       giu: function () {
+        st.dito = true;
         if (st.fase === "dentro") return;
         if (st.fase === "fuori") valuta(this);
         if (st.finito) return;
@@ -465,28 +473,34 @@
         M.onda(ulisse.x, SUOLO - 160, { r: 160, colore: [170, 225, 255], vita: 0.9 });
       },
       su: function () {
+        st.dito = false;
         if (st.fase !== "dentro") return;
         st.dentro = st.t; st.fase = "fuori"; st.t = 0;
       },
       aggiorna: function (dt) {
         st.t += dt;
         /* con il microfono: il soffio vero decide quando l'aria esce */
-        if (SF && SF.attivo()) {
+        /* (mentre il dito preme comanda il dito: un rumore dell'aula non gli toglie il respiro) */
+        if (SF && SF.attivo() && !st.dito) {
           if (SF.soffia()) {
-            if (st.fase !== "fuori" || !st.mic) {
-              st.dentro = st.fase === "dentro" ? st.t : Math.min(5, Math.max(0.8, st.t));
-              st.fase = "fuori"; st.t = 0; st.mic = true; st.silenzio = 0; st.forte = 0;
+            if (st.fase !== "fuori") {
+              st.dentro = Math.min(5, Math.max(0.8, st.t));
+              st.fase = "fuori"; st.t = 0; st.forte = 0;
             }
-            st.silenzio = 0;
+            st.mic = true; st.silenzio = 0; st.muto = 0;
             if (SF.troppoForte()) {
               st.forte += dt;
               if (st.forte > 0.5 && !st.avvisoForte) { st.avvisoForte = true; M.scritta(D.piuPiano, ulisse.x, SUOLO - 420, { dim: 50, colore: "#ffe08a", vita: 1.4 }); }
             }
-          } else if (st.fase === "fuori" && st.mic) {
-            st.silenzio += dt;
-            if (st.silenzio > 0.45) { st.t -= st.silenzio; valuta(this); st.t = st.silenzio; return; }
+          } else {
+            st.muto += dt;
+            if (st.fase === "fuori" && st.mic) {
+              st.silenzio += dt;
+              if (st.silenzio > 0.45) { st.t -= st.silenzio; valuta(this); st.t = st.silenzio; return; }
+            }
           }
         }
+        scriviCompito();
         if (st.fase === "dentro" && st.t > 5) {
           /* mai trattenere a lungo */
           M.scritta(D.lascia, ulisse.x, SUOLO - 420, { dim: 52, colore: "#ffe08a", vita: 1.8 });
@@ -500,7 +514,7 @@
         ulisse.respiro = st.fase === "dentro" ? 3 : 1.2;
       },
       guida: function () {
-        if (SF && SF.attivo()) return null;
+        if (conSoffio()) return null;
         var cx = M.vista() - 260, cy = 1000 - 280;
         if (st.fase === "pronto") return { sx: cx, sy: cy, gesto: "tieni", etichetta: D.gestoAnnusa };
         if (st.fase === "dentro" && st.n >= calibra && st.t >= meta.dentro) return { sx: cx, sy: cy, gesto: "lascia", etichetta: D.gestoSoffia };
@@ -538,7 +552,7 @@
         ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 5; ctx.stroke();
         ctx.fillStyle = "#1d1815"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.font = "900 40px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
-        var conMic = SF && SF.attivo();
+        var conMic = conSoffio();
         var scritta = st.fase === "dentro" ? (calibrato && st.t >= meta.dentro ? (conMic ? "SOFFIA" : "LASCIA") : "ANNUSA") : st.fase === "fuori" ? "PIANO…" : (conMic ? "SOFFIA" : "TIENI");
         ctx.fillText(scritta, cx, cy);
         ctx.font = "800 26px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif";
@@ -605,7 +619,14 @@
         if (!ok) { window.Salvataggio.imposta("microfono", false); return Did.mostra(D.micNegato).then(function () { return false; }); }
         window.Salvataggio.imposta("microfono", true);
         Mt("microfono");
-        return calibraSoffio();
+        /* se il soffio di prova non si sente si riprova una volta; poi si passa al dito */
+        return calibraSoffio().then(function (sente) {
+          return sente ? true : calibraSoffio().then(function (ora) {
+            if (ora) return true;
+            SF.spegni();
+            return Did.mostra(D.micNegato).then(function () { return false; });
+          });
+        });
       });
     });
   }
@@ -613,6 +634,8 @@
   function calibraSoffio() {
     var fase = "silenzio";
     var finito = false;
+    /* musica e mare si abbassano: l'altoparlante è vicino al microfono */
+    window.Suoni.abbassa(true);
     var lavoro = window.Soffio.calibra(function (f) { fase = f; });
     var schermo = {
       nome: "calibra",
@@ -638,9 +661,9 @@
       }
     };
     attivita(schermo);
-    lavoro.then(function () { finito = true; if (schermo.fine) schermo.fine(); });
+    lavoro.then(function () { finito = true; window.Suoni.abbassa(false); if (schermo.fine) schermo.fine(); });
     return lavoro.then(function (r) {
-      return Did.mostra(r.buona ? D.micOk : D.micDebole).then(function () { return true; });
+      return Did.mostra(r.buona ? D.micOk : D.micDebole).then(function () { return r.buona; });
     });
   }
 
@@ -1708,7 +1731,8 @@
         }
       });
     }).then(function () {
-      /* tutti calmi: si arriva */
+      /* tutti calmi: si arriva; il microfono non serve più */
+      if (window.Soffio) window.Soffio.spegni();
       mondo.tempesta = 0; mondo.itaca = 1;
       return attivita({
         aggiorna: function (dt) {
@@ -1905,6 +1929,7 @@
           }
         });
       }).then(function () {
+        if (window.Soffio) window.Soffio.spegni();
         M.coriandoli(ulisse.x, SUOLO - 500, 140);
         M.emetti("stella", ulisse.x, 260, 300, { dispersione: 1400, colori: [[255, 210, 120], [140, 220, 255], [255, 140, 170]] });
         window.Suoni.fanfara(3);

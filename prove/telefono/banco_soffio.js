@@ -43,6 +43,24 @@ function biquad(x, tipo, f, Q) {
   return y;
 }
 
+/* ---- lo spettro come lo dà AnalyserNode: finestra di Blackman, ampiezza / N, in decibel ---- */
+const tav = {};
+function spettro(y, da, N, out) {
+  if (!tav[N]) {
+    const w = new Float64Array(N), rev = new Uint32Array(N), c = new Float64Array(N / 2), s = new Float64Array(N / 2), bit = Math.log2(N);
+    for (let i = 0; i < N; i++) { w[i] = 0.42 - 0.5 * Math.cos(2 * Math.PI * i / N) + 0.08 * Math.cos(4 * Math.PI * i / N); let r = 0; for (let b = 0; b < bit; b++) if (i >> b & 1) r |= 1 << (bit - 1 - b); rev[i] = r; }
+    for (let i = 0; i < N / 2; i++) { c[i] = Math.cos(2 * Math.PI * i / N); s[i] = -Math.sin(2 * Math.PI * i / N); }
+    tav[N] = { w, rev, c, s, re: new Float64Array(N), im: new Float64Array(N) };
+  }
+  const { w, rev, c, s, re, im } = tav[N];
+  for (let i = 0; i < N; i++) { re[rev[i]] = (y[da + i] || 0) * w[i]; im[i] = 0; }
+  for (let L = 2; L <= N; L <<= 1) for (let i = 0; i < N; i += L) for (let j = 0, h = L >> 1, k = N / L; j < h; j++) {
+    const a = i + j, b = a + h, tr = re[b] * c[j * k] - im[b] * s[j * k], ti = re[b] * s[j * k] + im[b] * c[j * k];
+    re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+  }
+  for (let i = 0; i < out.length; i++) out[i] = 20 * Math.log10(Math.hypot(re[i], im[i]) / N + 1e-20);
+}
+
 /* ---- il telefono finto: orologio, timer, microfono ---- */
 function telefono(segnale) {
   let ora = 0, id = 1;
@@ -63,6 +81,8 @@ function telefono(segnale) {
     createGain() { const n = new Nodo(m => m.da.uscita().map(v => v * n.gain.value)); n.gain = { value: 1 }; return n; }
     createAnalyser() {
       const n = new Nodo(m => m.da.uscita()); n.fftSize = 2048;
+      Object.defineProperty(n, "frequencyBinCount", { get: () => n.fftSize / 2 });
+      n.getFloatFrequencyData = buf => { const y = n.uscita(), fine = Math.floor(ora / 1000 * FS); spettro(y, fine - n.fftSize, n.fftSize, buf); };
       n.getFloatTimeDomainData = buf => { const y = n.uscita(), fine = Math.floor(ora / 1000 * FS); for (let i = 0; i < buf.length; i++) buf[i] = y[fine - buf.length + i] || 0; };
       return n;
     }
@@ -163,12 +183,23 @@ async function prova(o) {
   P.push({ gruppo: "nessun soffio di prova", soffio: R, livello: L, senza: true }, { gruppo: "nessun soffio di prova", soffio: R, livello: L, senza: true, rumore: "brusio_classe", snr: 12 });
   const out = [];
   let gr = "";
-  for (const p of P) {
-    const r = await prova(p); out.push(r);
+  const breve = process.argv.includes("--breve");
+  /* le prove si dividono fra tre processi, per fare prima */
+  const { Worker, isMainThread, parentPort, workerData } = require("worker_threads"), N = 3;
+  if (!isMainThread) { for (let i = workerData; i < P.length; i += N) parentPort.postMessage([i, await prova(P[i])]); return; }
+  const fatti = [];
+  await Promise.all([0, 1, 2].map(k => new Promise((ok, no) => { const w = new Worker(__filename, { workerData: k, argv: process.argv.slice(2) }); w.on("message", m => { fatti[m[0]] = m[1]; }); w.on("error", no); w.on("exit", ok); })));
+  for (let i = 0; i < P.length; i++) {
+    const p = P[i], r = fatti[i]; out.push(r);
+    if (breve) continue;
     if (gr !== p.gruppo) { gr = p.gruppo; console.log("\n" + gr + "\n  " + "soffio".padEnd(15) + "dB   rumore         SNR  ricon.%  falsi/min  lunghi/min  acceso%  forte%  prova"); }
     console.log("  " + p.soffio.padEnd(15) + String(p.livello).padEnd(5) + (p.rumore || "-").padEnd(15) + String(p.snr === undefined ? "-" : p.snr).padStart(3) + String(r.riconosciuti).padStart(8) + String(r.falsiMin).padStart(11) + String(r.lunghiMin).padStart(12) + String(r.acceso).padStart(9) + String(r.forte).padStart(8) + "  " + r.buona);
   }
   const med = f => { const v = out.filter(f); return [Math.round(v.reduce((a, x) => a + x.riconosciuti, 0) / v.length), +(v.reduce((a, x) => a + x.lunghiMin, 0) / v.length).toFixed(1)]; };
+  console.log("\nPer rumore (riconosciuti % a 24/18/12/6/3/0 dB | falsi lunghi al minuto | falsi al minuto):");
+  for (const d of [false, true]) for (const r of rumori) { const v = out.filter(x => x.rumore === r && x.soffio === R && !!x.dopo === d && !x.senza); console.log("  " + (d ? "dopo  " : "prima ") + r.padEnd(15) + v.map(x => String(x.riconosciuti).padStart(4)).join("") + " |" + v.map(x => String(x.lunghiMin).padStart(5)).join("") + " |" + v.map(x => String(x.falsiMin).padStart(5)).join("")); }
+  const sil = out.filter(x => !x.rumore); console.log("  silenzio: " + sil.map(x => x.soffio.slice(-7) + (x.senza ? "*" : "") + x.livello + ":" + x.riconosciuti + "%/" + x.falsiMin).join("  "));
+  console.log("  altri: " + out.filter(x => x.gruppo.startsWith("altri")).map(x => x.soffio.slice(7) + "@" + x.snr + ":" + x.riconosciuti + "%/" + x.lunghiMin).join("  "));
   console.log("\nIn breve (riconosciuti %, falsi lunghi al minuto):");
   for (const g of [...new Set(out.map(x => x.gruppo))]) console.log("  " + g + ": " + med(x => x.gruppo === g).join(", "));
   if (arg("--json")) fs.writeFileSync(arg("--json"), JSON.stringify(out, null, 1));
