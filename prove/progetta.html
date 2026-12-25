@@ -48,7 +48,7 @@
     .azioni { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
     #consigli { padding-left: 22px; }
     #consigli li { margin: 6px 0; }
-    #copione { width: 100%; font: 15px/1.4 monospace; }
+    #copione { width: 100%; font: 16px/1.4 monospace; }
     .foglio { display: none; }
     [hidden] { display: none !important; }
     @media (max-width: 520px) { nav { grid-template-columns: 1fr; } .testa.mia { flex-wrap: wrap; } .testa.mia .testa { flex-basis: 100% !important; } }
@@ -154,7 +154,7 @@
       if (!P.LIVELLI[n]) n = 5;
 
       function el(tag, cls, testo) { var e = document.createElement(tag); if (cls) e.className = cls; if (testo !== undefined) e.textContent = testo; return e; }
-      function vuoto(k) { return { livello: k, scene: P.LIVELLI[k].scene.map(function (s) { return { id: s.id, usata: false, gesto: "", nota: "" }; }), idea: "", campi: {}, regole: {} }; }
+      function vuoto(k) { return { livello: k, scene: P.LIVELLI[k].scene.map(function (s) { return { id: s.id, usata: false, gesto: "", nota: "", titolo: "" }; }), idea: "", campi: {}, regole: {} }; }
       /* un progetto salvato può essere vecchio o arrivare da un file: si tiene solo quello che ha senso */
       function pulito(o, k) {
         var v = vuoto(k), testo = function (x) { return typeof x === "string" ? x.slice(0, 2000) : ""; };

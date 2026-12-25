@@ -16,6 +16,8 @@ Servono Google Chrome, `pip install playwright numpy scipy`, `ffmpeg`, `espeak-n
 | iPhone e Android finti | `python3 prove/telefono/emula_telefoni.py` |
 | Cinque giocatori simulati | `python3 prove/telefono/simula_giocatori.py` |
 | Dopo «Riprova» il mondo torna com'era | `python3 prove/telefono/riprova.py` |
+| Tavolo di progetto dei livelli 5, 6 e 7 | `python3 prove/telefono/progetta.py` |
+| Livelli 3 e 4 con ogni coppia di risposte del ragazzo | `python3 prove/telefono/simula_giocatori.py --scelte coppie --tipi attento` |
 | WebKitGTK | `xvfb-run -a -s "-screen 0 1000x900x24" python3 prove/telefono/webkit.py` |
 
 Gli esiti sono in `risultati/`, le schermate in `/tmp/relax/foto`.
