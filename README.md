@@ -40,7 +40,7 @@ L'icona sul telefono apre sempre la versione pubblicata su GitHub: ogni modifica
 | 1 | Hayy ibn Yaqzan | Andalusia | Com'è fatto il corpo e come si studia | Ragionare e imparare | **Giocabile** |
 | 2 | L'otre dei venti | Grecia | Il respiro guida il cuore | Riposare, tornare a casa | **Giocabile** |
 | 3 | Sinuhe | Egitto | La paura è un allarme, a volte falso | Essere accolti | Semilavorato giocabile, in attesa delle scelte del ragazzo |
-| 4 | Le persone di mais | Maya | Siamo fatti di ciò che mangiamo | Il cibo | Progettato |
+| 4 | Le persone di mais | Maya | Siamo fatti di ciò che mangiamo | Il cibo | Semilavorato giocabile, in attesa delle scelte del ragazzo |
 | 5 | Māui e il sole | Polinesia | Luce e buio danno il ritmo al corpo | Orari ragionevoli e riposo | Progettato |
 | 6 | Urashima Tarō | Giappone | Il mondo esterno può travolgerci | Il gioco e lo svago | Progettato |
 | 7 | Sundiata | Mali | Tutto insieme | La dignità di ognuno | Progettato |
@@ -134,6 +134,8 @@ Le presentazioni sono private finché non vengono condivise dal proprietario.
 - [ ] Prova con almeno 12 ragazzi con il [kit da stampare](documentazione/prova-ragazzi/) (6 domande prima e dopo, analisi con `strumenti/analizza_prova.py`)
 - [x] Livello 3 (Sinuhe) come semilavorato giocabile, con le 18 decisioni sì/no come interruttori ([come provarlo](documentazione/livelli/03-sinuhe-scelte.md))
 - [ ] Livello 3: risposte del ragazzo, voci dei testi nuovi, prova su un telefono vero
+- [x] Livello 4 (Popol Vuh) come semilavorato giocabile, con dieci scelte tra varianti pronte ([come provarlo](documentazione/livelli/04-popol-vuh-scelte.md))
+- [ ] Livello 4: risposte del ragazzo, voci dei testi nuovi, prova su un telefono vero
 - [ ] Scegliere con il ragazzo i nomi dei livelli
 - [ ] Sostituire i disegni provvisori con le scansioni del ragazzo
 - [ ] Roadmap v3: tutti i passi riscritti in linguaggio per dodicenni

@@ -26,7 +26,7 @@
     dune: function (ctx, p, camX, vw, alti) {
       alti = typeof alti === "number" ? alti : 1;
       ctx.fillStyle = rgba(p.cieloBasso);
-      ctx.fillRect(-40, 555, vw + 80, 130);
+      ctx.fillRect(-40, 555, vw + 80, 250);
       [[330, 640, 0.14, 0.34], [250, 520, 0.3, 0.08]].forEach(function (f, i) {
         ctx.fillStyle = rgba(verde(p, f[3]));
         ctx.beginPath(); ctx.moveTo(-60, 1010);

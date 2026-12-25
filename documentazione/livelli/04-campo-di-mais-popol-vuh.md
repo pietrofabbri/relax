@@ -11,7 +11,7 @@ Torna a: [indice dei livelli](README.md) · Storia: [opera](../didattica/storie/
 | **Filone** | A — Alimentazione ed energia |
 | **Passi della roadmap** | A1.1-A1.6 |
 | **Chi lo progetta** | Insieme: il ragazzo sceglie tra 2-3 varianti pronte per ogni elemento |
-| **Stato** | Da progettare |
+| **Stato** | Semilavorato giocabile in otto tappe, in attesa delle [dieci scelte del ragazzo](04-popol-vuh-scelte.md) |
 
 ## 2. Ambientazione
 

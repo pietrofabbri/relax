@@ -55,7 +55,13 @@
   var R = G.crea({ testi: T, eroe: eroe, avventure: window.AVVENTURE4, respiro: fiato,
     mondo: function () { return mondo; }, progressi: function () { return progressi; }, scena: function () { return scenaLivello; },
     soffio: function () { return SC.e("soffio", "microfono"); } });
-  var gioco = R.gioco, vai = R.vai, pagina = R.pagina;
+  var vai = R.vai, pagina = R.pagina;
+  /* nei giochi con i bottoni sullo schermo il paesaggio dietro non risponde al tocco */
+  function gioco(obiettivo, a) {
+    var prima = mondo.noTocchi;
+    if (a.disegnaSchermo) mondo.noTocchi = true;
+    return R.gioco(obiettivo, a).then(function (x) { mondo.noTocchi = prima; return x; });
+  }
 
   /* la ricompensa "mani calme" vale nelle prove che vengono dopo */
   function prova(nome, oro, tappa) { return R.prova(nome, oro, function () { posiziona(tappa); }, progressi.maniCalme ? 1 : 0); }
@@ -111,20 +117,25 @@
   }
   function disegna(ctx, p, tempo, camX, vw) {
     function vis(x, m) { return x > camX - (m || 300) && x < camX + vw + (m || 300); }
+    /* il campo resta indietro: le persone si devono vedere bene */
+    ctx.globalAlpha = 0.72;
     if (mondo.piante > 0.03) for (var i = Math.floor((camX - 200) / 150); i * 150 < camX + vw + 200; i++) {
       if (((i % 5) + 5) % 5 === 3) continue;
       AC.pianta(ctx, p, i * 150 + (i * 37) % 40, SUOLO + 6, (0.72 + (((i * 7) % 5) + 5) % 5 * 0.05) * mondo.piante, tempo, COLORI[((i % 4) + 4) % 4]);
     }
+    ctx.globalAlpha = 1;
     if (mondo.terra > 0.98) mondo.capanne.forEach(function (x) { if (vis(x)) AC.capanna(ctx, p, x, SUOLO + 2, 1); });
     mondo.altri.forEach(function (a) { if (vis(a.x)) AC.animale(ctx, p, a.nome, a.x, SUOLO, tempo + a.x, { verso: a.verso, terra: true }); });
     if (mondo.macina) AC.macina(ctx, p, mondo.macina.x, SUOLO, mondo.macina.avanti, mondo.macina.farina, COLORI[0]);
-    mondo.figure.forEach(function (f, k) { if (vis(f.x)) AC.figura(ctx, f.x, SUOLO - balzo("figura" + k), tempo, f); });
+    mondo.figure.forEach(function (f, k) { if (vis(f.x) && f.materia !== "mais") AC.figura(ctx, f.x, SUOLO - balzo("figura" + k), tempo, f); });
     disegnaPersona(ctx, p, nonna, "nonna", tempo);
     if (mondo.guida) AC.animale(ctx, p, GUIDA, mondo.guida.x, SUOLO - balzo("guida"), tempo, { verso: mondo.guida.verso, passo: mondo.guida.passo, terra: mondo.guida.dest === undefined });
     if (!eroe.inCorsa) { eroe.strato = "corpo"; disegnaPersona(ctx, p, eroe, "eroe", tempo); }
     mondo.uccelli.forEach(function (u) { if (vis(u.x)) AC.uccello(ctx, "pappagallo", u.x, u.y, tempo, { verso: 1 }); });
   }
   function disegnaColore(ctx, p, tempo) {
+    /* le persone di mais hanno il colore del loro mais: è una scelta del ragazzo e si deve vedere */
+    mondo.figure.forEach(function (f, k) { if (f.materia === "mais") AC.figura(ctx, f.x, SUOLO - balzo("figura" + k), tempo, f); });
     if (progressi.tappa === "vuoto" && !eroe.nascosto && !eroe.inCorsa) {
       var yb = SUOLO - 240 + Math.sin(tempo * 4) * 8;
       ctx.fillStyle = "#4a90e2"; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 4;
@@ -139,7 +150,7 @@
 
   /* un fumetto con una frase, sempre dentro lo schermo */
   function fumetto(ctx, testo, x, y, vw) {
-    var dim = 38; ctx.font = "800 " + dim + "px " + FONT;
+    var dim = 46; ctx.font = "800 " + dim + "px " + FONT;
     while (ctx.measureText(testo).width > vw - 80 && dim > 18) { dim -= 2; ctx.font = "800 " + dim + "px " + FONT; }
     var w = ctx.measureText(testo).width + 50, fx = limita(x, w / 2 + 12, vw - w / 2 - 12);
     ctx.fillStyle = "#fff6dc"; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 5;
@@ -147,15 +158,26 @@
     ctx.fillStyle = "#1d1815"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(testo, fx, y + 38);
   }
   /* un bottone tondo con un cibo e il suo nome */
-  function gettone(ctx, nome, x, y, r, spento, testo) {
+  function gettone(ctx, nome, x, y, r, spento, testo, largo) {
     ctx.save(); ctx.globalAlpha = spento ? 0.35 : 1;
     ctx.fillStyle = "#fbf0d2"; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke();
     AC.cibo(ctx, nome, x, y, r * 0.58);
-    if (testo) scrivi(ctx, testo, x, y + r + 20, 28, "#fff", r * 2.6);
+    if (testo) {
+      largo = largo || r * 2.6; ctx.font = "900 40px " + FONT;
+      /* due parole che non ci stanno vanno su due righe, non più piccole */
+      var righe = ctx.measureText(testo).width > largo ? testo.split(" ") : [testo];
+      righe.forEach(function (t, k) { scrivi(ctx, t, x, y + r + 24 + k * 36, 40, "#fff", largo); });
+    }
     ctx.restore();
   }
   /* n posti in fila, centrati; su uno schermo stretto si avvicinano */
-  function posto(i, n, y, largo) { var vw = M.vista(), passo = Math.min(largo || 200, (vw - 30) / n); return { x: vw / 2 + (i - (n - 1) / 2) * passo, y: y, r: Math.min(64, passo * 0.42) }; }
+  function posto(i, n, y, largo) {
+    var vw = M.vista(), riga = 0;
+    /* su uno schermo stretto più di quattro cose vanno su due righe */
+    if (n > 4 && vw < n * 120) { var a = Math.ceil(n / 2); riga = i < a ? -1 : 1; if (i >= a) { i -= a; n -= a; } else n = a; }
+    var passo = Math.min(largo || 250, (vw - 30) / n);
+    return { x: vw / 2 + (i - (n - 1) / 2) * passo, y: y + riga * 100, r: Math.min(84, passo * 0.38), l: passo - 12 };
+  }
   function preso(px, py, q) { return Math.hypot(px - q.x, py - q.y) < q.r + 18; }
 
   /* pezzi di materia da portare sulle figure. dopo(i): un pezzo è arrivato */
@@ -260,7 +282,7 @@
       },
       disegnaSchermo: function (ctx, vw) {
         D.domande.forEach(function (t, i) { if (fatte.indexOf(i) < 0) fumetto(ctx, t, riga(i).x, riga(i).y, vw); });
-        if (risposta) scrivi(ctx, risposta, limita(f.x - M.camera.x, 160, vw - 160), SUOLO + 90, 44, "#ffe08a", vw - 60);
+        if (risposta) scrivi(ctx, risposta, limita(f.x - M.camera.x, 160, vw - 160), SUOLO + 90, 60, "#ffe08a", vw - 60);
       }
     });
   }
@@ -284,9 +306,9 @@
 
   /* sei cibi, tre tasche: quello che ognuno fa di più */
   function zainoTasche() {
-    var ordine = ["fagioli", "mais", "zucca", "uova", "pomodoro", "patata"], messi = {}, presa = null, dove = [0, 0], n = 0, detto = false;
-    function cibo(i) { return posto(i, 6, 400, 190); }
-    function tasca(i) { var vw = M.vista(), w = Math.min(300, vw / 3 - 14); return { x: vw / 2 + (i - 1) * (w + 12), y: 640, w: w, h: 190 }; }
+    var ordine = ["fagioli", "mais", "zucca", "uova", "pomodoro", "patata"], messi = {}, presa = null, dove = [0, 0], n = 0;
+    function cibo(i) { return posto(i, 6, 330, 280); }
+    function tasca(i) { var vw = M.vista(), w = Math.min(420, vw / 3 - 14); return { x: vw / 2 + (i - 1) * (w + 12), y: 620, w: w, h: 270 }; }
     function giusta(c) { return TASCHE[0].indexOf(c) >= 0 ? 0 : TASCHE[1].indexOf(c) >= 0 ? 1 : 2; }
     return gioco(OB.tasche, {
       gesto: "trascina", aspetta: 3,
@@ -298,7 +320,7 @@
         if (i === null) return;
         var t = [0, 1, 2].filter(function (j) { var q = tasca(j); return Math.abs(dove[0] - q.x) < q.w / 2 + 8 && dove[1] > q.y - 50; })[0], c = ordine[i];
         if (t === undefined) return;
-        if (t !== giusta(c)) { S.rompi(); window.Suoni.ops(); M.scritta(D.altraTasca, sx(0.5), 560, { dim: 42, colore: "#ffd27a", vita: 1.4 }); if (!detto) { detto = true; M.scritta(D.tuttoUtile.split("\n")[0], sx(0.5), 500, { dim: 34, colore: "#fff", vita: 2.4 }); } return; }
+        if (t !== giusta(c)) { S.rompi(); window.Suoni.ops(); M.scritta(D.altraTasca, sx(0.5), 550, { dim: 52, colore: "#ffd27a", vita: 1.4 }); return; }
         messi[c] = t; n++; S.serie(); S.premio(20, M.camera.x + tasca(t).x, 600, null, { serie: true }); window.Suoni.ding(n);
         if (n === 6) setTimeout(function () { self.fine(); }, 900);
       },
@@ -308,13 +330,13 @@
           var q = tasca(j);
           ctx.fillStyle = ["#f2d58a", "#e8b79a", "#bcd69a"][j]; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 6;
           riquadro(ctx, q.x - q.w / 2, q.y, q.w, q.h, 26); ctx.fill(); ctx.stroke();
-          scrivi(ctx, D.tasche[j], q.x, q.y + 34, 36, "#fff", q.w - 20);
-          TASCHE[j].forEach(function (c, k) { if (messi[c] !== undefined) AC.cibo(ctx, c, q.x + (k ? 1 : -1) * q.w * 0.22, q.y + 122, Math.min(42, q.w * 0.2)); });
+          scrivi(ctx, D.tasche[j], q.x, q.y + 42, 50, "#fff", q.w - 20);
+          TASCHE[j].forEach(function (c, k) { if (messi[c] !== undefined) AC.cibo(ctx, c, q.x + (k ? 1 : -1) * q.w * 0.22, q.y + 165, Math.min(62, q.w * 0.2)); });
         });
         ordine.forEach(function (c, i) {
           if (messi[c] !== undefined) return;
           var q = cibo(i), mio = presa === i;
-          gettone(ctx, c, mio ? dove[0] : q.x, mio ? dove[1] : q.y, q.r, false, mio ? null : D.cibi[c]);
+          gettone(ctx, c, mio ? dove[0] : q.x, mio ? dove[1] : q.y, q.r, false, mio ? null : D.cibi[c], q.l);
         });
       }
     }).then(function () { return Did.mostra(D.tuttoUtile); });
@@ -328,18 +350,18 @@
     function varieta() { var g = {}; scelti.forEach(function (c) { g[gruppo(c)] = 1; }); return Object.keys(g).length; }
     return gioco(OB.libero, {
       gesto: "tocca", aspetta: 4,
-      guida: function () { var i = ["mais", "fagioli", "zucca"].filter(function (c) { return scelti.indexOf(c) < 0; }); if (!i.length || scelti.length > 2) return null; var q = posto(tutto.indexOf(i[0]), 7, 420, 190); return { sx: q.x, sy: q.y }; },
+      guida: function () { var i = ["mais", "fagioli", "zucca"].filter(function (c) { return scelti.indexOf(c) < 0; }); if (!i.length || scelti.length > 2) return null; var q = posto(tutto.indexOf(i[0]), 7, 380, 270); return { sx: q.x, sy: q.y }; },
       giu: function (wx, wy, px, py) {
         var self = this;
         tutto.forEach(function (c, i) {
-          if (scelti.length > 2 || scelti.indexOf(c) >= 0 || !preso(px, py, posto(i, 7, 420, 190))) return;
+          if (scelti.length > 2 || scelti.indexOf(c) >= 0 || !preso(px, py, posto(i, 7, 380, 270))) return;
           scelti.push(c); window.Suoni.ding(scelti.length); S.premio(15, M.camera.x + px, 340, null, { dim: 40 });
           if (scelti.length === 3) setTimeout(function () { self.fine(); }, 800);
         });
       },
       disegnaSchermo: function (ctx, vw, h) {
         ctx.fillStyle = "rgba(24,20,30,0.6)"; ctx.fillRect(0, 0, vw, h);
-        tutto.forEach(function (c, i) { var q = posto(i, 7, 420, 190); gettone(ctx, c, q.x, q.y, q.r, scelti.indexOf(c) >= 0, D.cibi[c]); });
+        tutto.forEach(function (c, i) { var q = posto(i, 7, 380, 270); gettone(ctx, c, q.x, q.y, q.r, scelti.indexOf(c) >= 0, D.cibi[c], q.l); });
         [0, 1, 2].forEach(function (i) { var q = posto(i, 3, 740, 200); ctx.fillStyle = "rgba(255,240,205,0.25)"; ctx.strokeStyle = "#ffe9b8"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(q.x, q.y, 66, 0, TAU); ctx.fill(); ctx.stroke(); if (scelti[i]) AC.cibo(ctx, scelti[i], q.x, q.y, 40); });
       }
     }).then(function () { return Did.mostra(D.strada, { tocca: false, durata: 1.8 }); }).then(function () {
@@ -365,9 +387,9 @@
     var n = 0, AZ = ["mangia", "bevi", "basta"], IC = { mangia: "mais", bevi: "acqua" };
     return gioco(OB.messaggi, {
       gesto: "ascolta", aspetta: 4,
-      guida: function () { var m = D.messaggi[n]; if (!m) return null; var q = posto(AZ.indexOf(m.r), 3, 880, 220); return { sx: q.x, sy: q.y }; },
+      guida: function () { var m = D.messaggi[n]; if (!m) return null; var q = posto(AZ.indexOf(m.r), 3, 845, 280); return { sx: q.x, sy: q.y }; },
       giu: function (wx, wy, px, py) {
-        var self = this, m = D.messaggi[n], i = [0, 1, 2].filter(function (j) { return preso(px, py, posto(j, 3, 880, 220)); })[0];
+        var self = this, m = D.messaggi[n], i = [0, 1, 2].filter(function (j) { return preso(px, py, posto(j, 3, 845, 280)); })[0];
         if (!m || i === undefined) return;
         if (AZ[i] !== m.r) { S.rompi(); window.Suoni.ops(); M.scritta(D.riascolta, sx(0.5), 420, { dim: 42, colore: "#ffd27a", vita: 1.4 }); return; }
         n++; S.serie(); S.premio(25, eroe.x, SUOLO - 440, D.ascoltato, { serie: true, dim: 44, colore: "#9cf0b6" }); window.Suoni.ding(n);
@@ -376,36 +398,47 @@
       disegnaSchermo: function (ctx, vw) {
         if (D.messaggi[n]) fumetto(ctx, D.messaggi[n].t, eroe.x - M.camera.x, SUOLO - 350, vw);
         AZ.forEach(function (a, j) {
-          var q = posto(j, 3, 880, 220);
+          var q = posto(j, 3, 845, 280);
           if (IC[a]) gettone(ctx, IC[a], q.x, q.y, q.r);
           else { ctx.fillStyle = "#fbf0d2"; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, TAU); ctx.fill(); ctx.stroke(); ctx.lineWidth = 11; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(q.x - 12, q.y - 20); ctx.lineTo(q.x - 12, q.y + 20); ctx.moveTo(q.x + 12, q.y - 20); ctx.lineTo(q.x + 12, q.y + 20); ctx.stroke(); }
-          scrivi(ctx, D.azioni[a], q.x, q.y + q.r + 22, 32);
+          scrivi(ctx, D.azioni[a], q.x, q.y + q.r + 26, 44, "#fff", q.l);
         });
       }
     });
   }
+  /* la scodella calda: resta: quanto cibo c'è ancora, da 1 a 0 */
+  function ciotola(ctx, cx, y, resta, tempo) {
+    var w = 330, h = 190;
+    function fondo() { ctx.beginPath(); ctx.moveTo(cx - w / 2, y); ctx.quadraticCurveTo(cx - w * 0.42, y + h, cx - 50, y + h); ctx.lineTo(cx + 50, y + h); ctx.quadraticCurveTo(cx + w * 0.42, y + h, cx + w / 2, y); ctx.closePath(); }
+    fondo(); ctx.fillStyle = "#c9824f"; ctx.fill(); ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 6; ctx.stroke();
+    ctx.fillStyle = "#8a4f2c"; ctx.beginPath(); ctx.ellipse(cx, y, w / 2, 40, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    if (resta > 0.02) { ctx.fillStyle = "#f2d58a"; ctx.beginPath(); ctx.ellipse(cx, y + 12 * (1 - resta), (w / 2 - 14) * (0.35 + 0.65 * resta), 30 * (0.35 + 0.65 * resta), 0, 0, TAU); ctx.fill(); }
+    ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 7; ctx.lineCap = "round";
+    [-70, 0, 70].forEach(function (dx) { var s = Math.sin(tempo * 2 + dx) * 12; ctx.beginPath(); ctx.moveTo(cx + dx, y - 45); ctx.quadraticCurveTo(cx + dx + s, y - 75, cx + dx, y - 105); ctx.stroke(); });
+  }
   /* il messaggio della sazietà arriva in ritardo: chi aspetta tra un boccone e l'altro lo sente in tempo */
   function giocaScodella() {
     var bocconi = 0, senti = 0, chiuso = false;
-    function tasto(k) { var vw = M.vista(), w = Math.min(260, vw * 0.42); return { x: vw / 2 + (k ? 1 : -1) * (w / 2 + 10), y: 850, w: w, h: 92 }; }
+    function tasto(k) { var vw = M.vista(), w = Math.min(360, vw * 0.44); return { x: vw / 2 + (k ? 1 : -1) * (w / 2 + 10), y: 830, w: w, h: 110 }; }
     return gioco(OB.scodella, {
       gesto: "ascolta",
       guida: function () { var k = senti > 0.62 ? 1 : bocconi / 8 - senti < 0.1 ? 0 : -1; if (k < 0 || chiuso) return null; var b = tasto(k); return { sx: b.x, sy: b.y + 46 }; },
       giu: function (wx, wy, px, py) {
         var self = this, k = [0, 1].filter(function (j) { var b = tasto(j); return Math.abs(px - b.x) < b.w / 2 && py > b.y - 10 && py < b.y + b.h + 10; })[0];
         if (k === undefined || chiuso) return;
-        if (k === 0) { if (bocconi < 8) { bocconi++; window.Suoni.pop(); S.premio(8, eroe.x, SUOLO - 400, D.boccone, { dim: 38 }); } return; }
+        if (k === 0) { if (bocconi < 8) { bocconi++; window.Suoni.pop(); S.premio(8, sx(0.5), 520, null, { dim: 44 }); } return; }
         if (senti < 0.55) { M.scritta(D.ancoraFame, sx(0.5), 520, { dim: 42, colore: "#ffd27a", vita: 1.4 }); return; }
         chiuso = true; S.premio(50, eroe.x, SUOLO - 420, null, {}); window.Suoni.scoperta(); setTimeout(function () { self.fine(bocconi); }, 900);
       },
       aggiorna: function (dt) { senti += limita(bocconi / 8 - senti, 0, 0.09 * dt); if (senti > 0.96 && !chiuso) { chiuso = true; this.fine(bocconi); } },
-      disegnaSchermo: function (ctx, vw) {
-        var w = Math.min(640, vw - 50), x = vw / 2 - w / 2, y = 340, i = Math.min(4, Math.floor(senti * 5));
+      disegnaSchermo: function (ctx, vw, h, p, tempo) {
+        var w = Math.min(900, vw - 50), x = vw / 2 - w / 2, y = 220, i = Math.min(4, Math.floor(senti * 5));
         var g = ctx.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, "#e08a5a"); g.addColorStop(0.5, "#8fcf8a"); g.addColorStop(0.8, "#8fcf8a"); g.addColorStop(1, "#d8b45a");
         ctx.fillStyle = g; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 5; riquadro(ctx, x, y, w, 46, 23); ctx.fill(); ctx.stroke();
         ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x + 20 + (w - 40) * senti, y + 23, 30, 0, TAU); ctx.fill(); ctx.stroke();
-        scrivi(ctx, D.scala[i], vw / 2, y + 100, 44, "#fff", vw - 40);
-        [D.boccone, D.sazio].forEach(function (t, k) { var b = tasto(k); ctx.fillStyle = k ? "#3a9a6a" : "#c9772f"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; riquadro(ctx, b.x - b.w / 2, b.y, b.w, b.h, 28); ctx.fill(); ctx.stroke(); scrivi(ctx, t, b.x, b.y + b.h / 2, 38, "#fff", b.w - 24); });
+        scrivi(ctx, D.scala[i], vw / 2, y + 105, 56, "#fff", vw - 40);
+        ciotola(ctx, vw / 2, 560, 1 - bocconi / 8, tempo);
+        [D.boccone, D.sazio].forEach(function (t, k) { var b = tasto(k); ctx.fillStyle = k ? "#3a9a6a" : "#c9772f"; ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; riquadro(ctx, b.x - b.w / 2, b.y, b.w, b.h, 28); ctx.fill(); ctx.stroke(); scrivi(ctx, t, b.x, b.y + b.h / 2, 50, "#fff", b.w - 24); });
       }
     }).then(function (n) { return Did.mostra(n > 6 ? D.troppoPieno : D.giusto); });
   }
@@ -437,10 +470,10 @@
   }
   function disegnaFarfalle(ctx, tempo) {
     var s = mondo.farfalle; if (!s) return;
-    var cx = eroe.x, cy = SUOLO - 330;
+    var cx = eroe.x, cy = SUOLO - 385;
     ctx.fillStyle = "rgba(255,246,222,0.92)"; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.ellipse(cx, cy, 120, 100, 0, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx, SUOLO - 205, 11, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(cx, SUOLO - 175, 7, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, SUOLO - 262, 11, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(cx, SUOLO - 236, 7, 0, TAU); ctx.fill(); ctx.stroke();
     for (var i = 0; i < 5; i++) {
       var giu = i < s.posate, v = giu ? 0 : 1;
       AC.farfalla(ctx, cx + (giu ? -70 + i * 35 : Math.sin(tempo * (2 + i * 0.4) + i * 2) * 76), giu ? cy + 58 : cy + Math.cos(tempo * (2.4 + i * 0.3) + i) * 52, 0.85, giu ? 0.15 + i : tempo + i * v, ["#f2c23a", "#e08a5a", "#7fb8e0", "#c78ad0", "#9ad07a"][i]);
@@ -526,12 +559,14 @@
   }
   /* l'acqua nell'impasto: si tiene premuto e si lascia sulla linea */
   function giocaVersa() {
-    var l = 0, premuto = false, prove = 0;
+    var l = 0, premuto = false, giu = false, prove = 0;
     return gioco(OB.versa, {
       gesto: "tieni",
-      guida: function () { return { sx: M.vista() / 2, sy: 620, gesto: premuto && l > 0.62 ? "lascia" : "tieni", etichetta: premuto && l > 0.62 ? D.gestoBasta : D.gestoVersa }; },
-      giu: function () { premuto = true; },
+      /* "Lascia" anche quando l'acqua è uscita dal bordo e il dito è ancora giù */
+      guida: function () { var via = giu && (!premuto || l > 0.62); return { sx: M.vista() / 2, sy: 620, gesto: via ? "lascia" : "tieni", etichetta: via ? D.gestoBasta : D.gestoVersa }; },
+      giu: function () { premuto = giu = true; },
       su: function () {
+        giu = false;
         if (!premuto) return;
         premuto = false; prove++;
         /* dopo quattro prove va bene comunque */
@@ -540,7 +575,7 @@
       aggiorna: function (dt) {
         if (!premuto) return;
         l += dt * 0.26; if (Math.random() < dt * 14) window.Suoni.pop();
-        if (l > 0.98) { l = 0.35; premuto = false; prove++; S.rompi(); M.scritta(D.troppaAcqua, sx(0.5), 420, { dim: 40, colore: "#ffd27a", vita: 1.8 }); }
+        if (l > 0.98) { l = 0.35; premuto = false; prove++; if (prove > 3) { this.fine(); return; } S.rompi(); M.scritta(D.troppaAcqua, sx(0.5), 420, { dim: 40, colore: "#ffd27a", vita: 1.8 }); }
       },
       disegnaSchermo: function (ctx, vw) {
         var cx = vw / 2, y = 480, w = Math.min(300, vw * 0.5), h = 230;
@@ -588,13 +623,13 @@
           if (trovati.length === 3) setTimeout(function () { self.fine(); }, 1300);
         });
       },
-      disegnaSchermo: function (ctx, vw, h) {
+      disegnaSchermo: function (ctx, vw, h, p, tempo) {
         ctx.fillStyle = "rgba(244,242,230,0.8)"; ctx.beginPath(); ctx.rect(0, 0, vw, h); if (lente) ctx.arc(lente[0], lente[1], 150, 0, TAU, true); ctx.fill();
         if (lente) { ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(lente[0], lente[1], 150, 0, TAU); ctx.stroke(); }
         POSTI.forEach(function (q, i) {
           var x = q[0] * vw, si = trovati.indexOf(i) >= 0;
           if (si) fumetto(ctx, D.segnali[i], x, q[1] - 37, vw);
-          else { ctx.globalAlpha = 0.4; scrivi(ctx, "•••", x, q[1], 44, "#8a8478"); ctx.globalAlpha = 1; }
+          else { ctx.fillStyle = "rgba(120,112,96,0.35)"; [0, 1, 2].forEach(function (j) { ctx.beginPath(); ctx.arc(x + (j - 1) * 46, q[1], 17 + Math.sin(tempo * 3 + j) * 4, 0, TAU); ctx.fill(); }); }
         });
       }
     });
@@ -629,9 +664,9 @@
     function chi() { return mondo.figure[n % 4]; }
     return gioco(OB.villaggio, {
       gesto: "tocca", aspetta: 4,
-      guida: function () { if (n >= ordine.length) return null; var q = posto(ordine[n], 4, 890, 200); return { sx: q.x, sy: q.y }; },
+      guida: function () { if (n >= ordine.length) return null; var q = posto(ordine[n], 4, 880, 240); return { sx: q.x, sy: q.y }; },
       giu: function (wx, wy, px, py) {
-        var self = this, i = [0, 1, 2, 3].filter(function (j) { return preso(px, py, posto(j, 4, 890, 200)); })[0];
+        var self = this, i = [0, 1, 2, 3].filter(function (j) { return preso(px, py, posto(j, 4, 880, 240)); })[0];
         if (i === undefined || n >= ordine.length) return;
         if (i !== ordine[n]) { S.rompi(); window.Suoni.ops(); M.scritta(D.nonManca, sx(0.5), 330, { dim: 42, colore: "#ffd27a", vita: 1.3 }); return; }
         S.serie(); S.premio(35, chi().x, SUOLO - 330, D.completo, { serie: true, dim: 44, colore: "#9cf0b6" }); mondo.salti["figura" + n % 4] = 0.7; window.Suoni.ding(n); n++;
@@ -640,11 +675,12 @@
       disegnaSchermo: function (ctx, vw) {
         if (n < ordine.length) {
           var x = chi().x - M.camera.x;
-          fumetto(ctx, GR[ordine[n]][1], x, 400, vw);
+          ctx.fillStyle = "rgba(251,240,210,0.92)"; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(limita(x, 190, vw - 190), 512, 180, 52, 0, 0, TAU); ctx.fill(); ctx.stroke();
+          fumetto(ctx, GR[ordine[n]][1], x, 370, vw);
           /* il piatto: tre cose ci sono, una no */
-          [0, 1, 2, 3].forEach(function (j) { var q = posto(j, 4, 520, 90); q.x += limita(x, 200, vw - 200) - vw / 2; ctx.globalAlpha = j === ordine[n] ? 0.22 : 1; AC.cibo(ctx, GR[j][0], q.x, q.y, 26); ctx.globalAlpha = 1; });
+          [0, 1, 2, 3].forEach(function (j) { var q = { x: limita(x, 190, vw - 190) + (j - 1.5) * 84, y: 505 }; ctx.globalAlpha = j === ordine[n] ? 0.22 : 1; AC.cibo(ctx, GR[j][0], q.x, q.y, 36); ctx.globalAlpha = 1; });
         }
-        GR.forEach(function (g, j) { var q = posto(j, 4, 890, 200); gettone(ctx, g[0], q.x, q.y, q.r); });
+        GR.forEach(function (g, j) { var q = posto(j, 4, 880, 240); gettone(ctx, g[0], q.x, q.y, q.r); });
       }
     });
   }
