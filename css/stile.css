@@ -700,7 +700,8 @@ body.movimento-ridotto .bottone.grande-gioca, body.movimento-ridotto .giro-icone
 .finale .bottino { grid-row: span 2; flex-direction: column; margin: 0; gap: 8px; }
 .finale .premio-finale { flex-direction: row; gap: 8px; min-width: 150px; justify-content: center; padding: 6px 12px; }
 .finale .premio-finale b { font-size: 1.3em; }
-.finale .prossimo-finale, .finale .domanda-finale { grid-column: 2; }
+.finale .prossimo-finale, .finale .domanda-finale, .finale .riga-domande { grid-column: 2; }
+.finale .centrato { grid-column: 1 / -1; }
 .finale .diritto-finale { grid-column: 2; }
 
 /* =====================================================================

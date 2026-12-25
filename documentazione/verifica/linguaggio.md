@@ -11,7 +11,7 @@ Testi esaminati: 1823. Esclamazioni in tutto: 1.
 | enfasi | 5 |
 | maiuscole | 2 |
 | frase lunga | 2 |
-| superlativo | 2 |
+| superlativo | 1 |
 
 ## Segnalazioni
 
@@ -52,7 +52,6 @@ Testi esaminati: 1823. Esclamazioni in tutto: 1.
 - `livello3.pagine.oroDune.titolo` «Carta d'oro: le dune» → formula «parola: spiegazione»
 - `livello3.pagine.oroOasi.titolo` «Carta d'oro: l'oasi» → formula «parola: spiegazione»
 - `livello3.pagine.oroSabbia.titolo` «Carta d'oro: la tempesta di sabbia» → formula «parola: spiegazione»
-- `livello4.capitoli.prove.ripasso.aiuto` «Ricordi i mattoncini piccolissimi del corpo?» → superlativo: piccolissimi
 - `livello4.pagine.oroSentiero.titolo` «Carta d'oro: il sentiero» → formula «parola: spiegazione»
 - `livello4.pagine.oroApi.titolo` «Carta d'oro: il bosco delle api» → formula «parola: spiegazione»
 - `livello4.pagine.oroAltopiano.titolo` «Carta d'oro: l'altopiano» → formula «parola: spiegazione»

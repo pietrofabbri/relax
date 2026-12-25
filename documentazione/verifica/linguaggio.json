@@ -7,7 +7,7 @@
   "maiuscole": 2,
   "frase lunga": 2,
   "formula «parola": 19,
-  "superlativo": 2
+  "superlativo": 1
  },
  "segnalazioni": [
   {
@@ -304,14 +304,6 @@
    "testo": "Carta d'oro: la tempesta di sabbia",
    "note": [
     "formula «parola: spiegazione»"
-   ]
-  },
-  {
-   "gruppo": "testi",
-   "chiave": "livello4.capitoli.prove.ripasso.aiuto",
-   "testo": "Ricordi i mattoncini piccolissimi del corpo?",
-   "note": [
-    "superlativo: piccolissimi"
    ]
   },
   {

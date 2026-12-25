@@ -16,6 +16,7 @@ Due ragazzi simulati:
 Uso:
     python3 strumenti/simula_domande.py            # tutto (circa 15 minuti)
     python3 strumenti/simula_domande.py --rapido   # solo il livello 2 e meno estrazioni
+    python3 strumenti/simula_domande.py --livelli 4   # i ragazzi rispondono solo in questi livelli
 Scrive documentazione/verifica/simula_domande.json e .md
 """
 import asyncio
@@ -31,6 +32,7 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
 USCITA = os.path.join(RADICE, "documentazione", "verifica")
 RAPIDO = "--rapido" in sys.argv
+SOLO = ["livello" + n for n in sys.argv[sys.argv.index("--livelli") + 1].split(",")] if "--livelli" in sys.argv else None
 CHROME = "/usr/bin/google-chrome"
 
 
@@ -228,7 +230,7 @@ async def main():
 
         # 2-5. i due ragazzi simulati, su due telefoni
         prove = [("tira a indovinare", "667x375"), ("sa", "844x390")]
-        livelli = ["livello2"] if RAPIDO else ["livello1", "livello2", "livello3", "livello4"]
+        livelli = SOLO or (["livello2"] if RAPIDO else ["livello1", "livello2", "livello3", "livello4"])
         risultati["ragazzi"] = []
         for agente, schermo in prove:
             w, h = map(int, schermo.split("x"))
