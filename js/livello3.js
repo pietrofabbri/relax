@@ -754,12 +754,11 @@
     mondo.capre = [0, 1, 2].map(function (i) { return { x: sx(1) + 260 + i * 130, verso: -1 }; });
     var meta = sinuhe.x + Math.min(260, M.vista() * 0.4), passi = pastora.x - meta;
     mondo.capre.forEach(function (c) { c.da = c.x; });
-    var cammino = vai(pastora, meta, 280);
+    var cammino = vai(pastora, meta, 420);
     var t = setInterval(function () { mondo.capre.forEach(function (c) { c.x = c.da - (passi - (pastora.x - meta)); }); }, 40);
-    return cammino.then(function () {
-      clearInterval(t); pastora.verso = -1;
-      return Did.mostra(D.nomadi);
-    }).then(function () { return parola("nomadi"); });
+    cammino = cammino.then(function () { clearInterval(t); pastora.verso = -1; });
+    /* il fumetto compare mentre arrivano: senza, lo schermo resta muto per molti secondi */
+    return Promise.all([cammino, Did.mostra(D.nomadi)]).then(function () { return parola("nomadi"); });
   }
 
   function giocaMiraggi() {
