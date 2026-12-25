@@ -15,6 +15,7 @@ Servono Google Chrome, `pip install playwright numpy scipy`, `ffmpeg`, `espeak-n
 | Voce dall'altoparlante | `python3 prove/telefono/livello_voce.py` |
 | iPhone e Android finti | `python3 prove/telefono/emula_telefoni.py` |
 | Cinque giocatori simulati | `python3 prove/telefono/simula_giocatori.py` |
+| Dopo «Riprova» il mondo torna com'era | `python3 prove/telefono/riprova.py` |
 | WebKitGTK | `xvfb-run -a -s "-screen 0 1000x900x24" python3 prove/telefono/webkit.py` |
 
 Gli esiti sono in `risultati/`, le schermate in `/tmp/relax/foto`.
@@ -66,3 +67,7 @@ In una stanza silenziosa, con soffi di quattro forze e di quattro tipi, i ricono
 ## La voce dall'altoparlante
 
 Filtro da altoparlante piccolo (300-8000 Hz), 40 frasi di Nicola: la voce sta 23-24 dB sopra musica e mare (traguardo: 20), 11 dB sopra gli effetti più forti, tuono e fanfara (traguardo: 10). Quando la voce parla, il resto si abbassa a un quarto (prima a un terzo circa: 3 dB di differenza). Il volume della voce, e quello della musica quando nessuno parla, non sono cambiati.
+
+## Trovato il 25/12/2026
+
+Su 105 partite simulate una si è fermata: dopo «Riprova» alla fine di una prova a piattaforme la gazzella restava lontana, fuori dallo schermo, e il capitolo dopo non poteva finire. Nel livello 2, nello stesso caso, Ulisse teneva in mano il bastone della prova. Corretti tutti e due; li controlla `riprova.py`.

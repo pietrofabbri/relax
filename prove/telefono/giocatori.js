@@ -196,6 +196,11 @@
       if (f.campo && !f.campo.value) f.campo.value = tipo === "sbaglia" && !st.numeroSbagliato ? (st.numeroSbagliato = 1, "900") : "36";
       if (f.giusto) {
         var vai = tipo === "sbaglia" && f.nome === "indovina" ? f.bottoni[f.bottoni.length - 1] : f.giusto;
+        /* chi sbaglia rifà una volta ogni prova già finita: dopo, il mondo dev'essere com'era prima */
+        if (tipo === "sbaglia" && f.nome === "risultato" && f.bottoni.length > 1) {
+          st.rifatta = !st.rifatta;
+          if (st.rifatta) vai = f.bottoni.filter(function (b) { return b !== f.giusto; })[0];
+        }
         return dopo(reazione()).then(function () { return visibile(vai) ? tocca.apply(null, centro(vai)) : null; }).then(function () { return dopo(500); });
       }
       if (f.tocco) return dopo(reazione()).then(function () { return tocca(W() / 2, H() * 0.4); }).then(function () { return dopo(200); });
