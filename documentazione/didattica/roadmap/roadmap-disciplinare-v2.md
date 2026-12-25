@@ -1,9 +1,9 @@
 # Respira — Roadmap disciplinare v2
 
 **Graduale, dettagliata e vagliata nelle criticità**
-Versione 2.1 · 23 dicembre 2026 (versione 2: 11 novembre 2026) · Bozza da rivedere con un docente di scienze prima dell'uso con i bambini
+Versione 2.2, proposta · 25 dicembre 2026 (versione 2.1: 23 dicembre 2026; versione 2: 11 novembre 2026) · Bozza da rivedere con un docente di scienze prima dell'uso con i bambini
 
-Controllo del 22 dicembre 2026: esiti in [controllo-v2.md](controllo-v2.md). Le 16 correzioni sono state applicate nella versione 2.1 (approvate da Pietro).
+Controllo del 22 dicembre 2026: esiti in [controllo-v2.md](controllo-v2.md). Le 16 correzioni sono state applicate nella versione 2.1 (approvate da Pietro). La versione 2.2 riscrive solo le catene della sezione 10: nessun passo e nessun prerequisito cambia. È una proposta finché Pietro non la approva.
 
 **[da confermare]** nella colonna Criticità: la correzione si basa su conoscenze da manuale non riaperte, da confermare con il docente revisore.
 
@@ -490,14 +490,20 @@ I parametri esterni (sensi, ambiente, movimento, persone, tecnologia) e il colle
 
 ## 10. Catene di propedeuticità più lunghe
 
-Sono le sequenze da rispettare con più attenzione, perché attraversano più filoni e tutti e quattro i mondi.
+Sono le sequenze da rispettare con più attenzione, perché attraversano più filoni o più mondi. Ogni freccia dice che il passo dopo richiede quello prima, da solo o passando per altri passi. Dove due argomenti partono dallo stesso passo e poi vanno ognuno per conto suo, la catena si divide in rami.
 
-1. **Dal respiro alla risonanza:** R1.4 → R1.5 → R1.6 → R2.5 → R3.1 → R3.3 → R3.4 → R4.1 → R4.3 → R4.4
-2. **Dal cibo all'asse intestino-cervello:** A1.1 → A2.1 → A2.3 → A3.5 → A3.6 → A4.1 → A4.2 → A4.3 (che richiede anche R3.3 ed E3.2)
+1. **Dal respiro alla risonanza:** R1.4 → R1.5 → R2.5 → R3.1 → R3.3 → R3.4 → R4.1 → R4.3 → R4.4
+   - **Ramo della pratica:** R1.4 → R1.5 → R1.6
+2. **Dal cibo all'asse intestino-cervello:** A1.1 → A2.1 → A3.6 → A4.1 → A4.3 (che richiede anche R3.3 ed E3.2)
+   - **Ramo della serotonina:** A2.1 → A2.3 → A3.5 → A4.2 (che richiede anche A4.1)
 3. **Dalla paura allo stress cronico:** E1.3 → E1.4 → E2.2 → E2.4 → E3.1 → E3.2 → E3.3 → E3.4 → E4.4 (che richiede anche B4.2)
-4. **Dall'equilibrio all'allostasi:** B1.5 → B3.6 → B4.1 → B4.2 → M4.2 → M4.3
-5. **Dal buio al sonno e alle emozioni:** S1.2 → S2.3 → S3.2 → S3.3 (che richiede A3.4) → S3.5 → S4.1 → S4.2 → S4.3 (che richiede E4.1)
-6. **Dai diritti alle politiche:** M1.6 → M2.6 → M4.3 → M4.5
+4. **Dall'equilibrio all'allostasi:** B1.5 → B3.6 → B4.1 → B4.2 → M4.2 (che richiede anche E4.4)
+   - **Ramo sociale:** B4.2 → M4.3 (che richiede anche M4.1)
+5. **Dal buio al sonno e alle emozioni:** S2.1 → S2.2 → S3.5 → S4.1 → S4.2 → S4.3 (che richiede E4.1)
+   - **Ramo della luce:** S1.2 → S2.3 → S3.2
+   - **Ramo dell'orologio:** S2.1 → S3.1 → S3.3 (che richiede A3.4)
+6. **Dai diritti alle politiche:** M1.6 → M2.6 → M4.5
+   - **Ramo delle condizioni di vita:** M4.1 → M4.3 → M4.5
 
 ---
 

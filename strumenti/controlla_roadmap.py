@@ -40,8 +40,11 @@ def leggi(percorso):
                 passi[cod]["doppio"] = True
             prereq = [m.group(0) for m in CODICE.finditer(celle[2])]
             passi[cod] = {"testo": celle[1], "pre": prereq, "ponte": "[ponte]" in celle[1], "doppio": False}
-        if sezione.startswith("## 10.") and re.match(r"^\d+\.", riga):
-            catene.append([m.group(0) for m in CODICE.finditer(re.sub(r"\([^)]*\)", "", riga))])
+        if sezione.startswith("## 10.") and re.match(r"^(\d+\.|\s+- )", riga):
+            # una riga numerata è una catena, una riga rientrata è un suo ramo
+            numero = re.match(r"^(\d+)\.", riga)
+            nome = numero.group(1) if numero else catene[-1][0].split(",")[0] + ", " + re.sub(r"[*:]", "", riga.split(":**")[0].strip(" -")).lower()
+            catene.append((nome, [m.group(0) for m in CODICE.finditer(re.sub(r"\([^)]*\)", "", riga))]))
     return passi, catene
 
 
@@ -111,7 +114,7 @@ def controlla(percorso):
             avvisi.append(f"{c}: primo passo del mondo {mondo(c)} non marcato [ponte]")
     for ciclo in cicli(passi):
         errori.append("ciclo: " + " -> ".join(ciclo))
-    for i, catena in enumerate(catene, 1):
+    for i, catena in catene:
         for a, b in zip(catena, catena[1:]):
             if a in passi and b in passi and a not in antenati(passi, b):
                 errori.append(f"catena {i}: {b} non richiede {a}, nemmeno indirettamente")
