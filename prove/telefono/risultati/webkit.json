@@ -121,8 +121,20 @@
  },
  {
   "gruppo": "livelli",
-  "prova": "la prova si è interrotta",
-  "ok": false,
-  "nota": "RuntimeError('{\"value\":{\"error\":\"javascript error\",\"message\":\"Can\\'t find variable: Giocatori\",\"stacktrace\":\"\"}}')"
+  "prova": "livello 1 dall'inizio alla fine, impaziente",
+  "ok": true,
+  "nota": "7 minuti di gioco, sconfitte 6, punto morto 7.8 s  []"
+ },
+ {
+  "gruppo": "livelli",
+  "prova": "livello 2 dall'inizio alla fine, attento",
+  "ok": true,
+  "nota": "17 minuti di gioco, sconfitte 3, punto morto 8.4 s  []"
+ },
+ {
+  "gruppo": "livelli",
+  "prova": "livello 2 dall'inizio alla fine, impaziente",
+  "ok": true,
+  "nota": "9 minuti di gioco, sconfitte 5, punto morto 9.1 s  []"
  }
 ]

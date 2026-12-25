@@ -65,6 +65,9 @@ Ogni domanda ha un «Perché» dopo la risposta giusta (campo `perche`, si va av
 ### Simulatori (versione 18)
 `strumenti/simula_domande.py` (ragazzi che sanno o tirano a indovinare, nell'interfaccia vera), `strumenti/simula_tempo.py` (ragazzi da 6 anni ad adulti nei giochi veloci, con e senza «più tempo»; `--modello` per il solo modello), `strumenti/analizza_prova.py` (analisi dei risultati del kit, `risultati.csv`) e `strumenti/simula_classe.py` (classi simulate per provarla). Risultati in `documentazione/verifica/simula_*.md`. Corretti grazie ai simulatori: il conteggio finale ora include le domande di ripasso; il ritmo mostrava 15 battiti e ne contava 14; i giudizi dei cocchi erano da adulti (ora 300/400/600 ms, «Con calma», e una frase sull'età). Per la prova servono almeno 12 ragazzi per dire se si impara. Parametro di prova `&salta=1`: salta le corse a piattaforme dentro una tappa.
 
+### Prove al posto del telefono (versione 23, 25 dicembre)
+Soffio riconosciuto anche con rumore, aiuti che arrivano solo dopo errori ripetuti, schermi bassi e verticali, telefonate e memoria piena. Provato solo con simulatori e audio sintetico: comandi, risultati e limiti in [prove/telefono/README.md](prove/telefono/README.md).
+
 ### Audio (versione 22)
 Tutto in [documentazione/audio.md](documentazione/audio.md). Tre voci pre-generate, scelte in Impostazioni → «Voce del gioco»: **Nicola** (Kokoro, maschile, pronuncia corretta; predefinita, scelta dall'utente con la prova d'ascolto alla cieca), **Paola** (Piper, madrelingua) e **Sara** (Kokoro, leggero accento inglese). Elenco in `voce/voci.json`, file in `voce/<cartella>/` con il loro `indice.json` (+ `.js` per la chiavetta). Pulsante con l'altoparlante sempre in alto a destra (`#btn-voce`, sopra pannelli e prove): accende e spegne la voce. Rifare le voci: `strumenti/voci.py` (vedi audio.md; Paola 2 minuti, Sara circa 90). Controlli: `strumenti/prova_voci.py` (banco di prova), `strumenti/ascolta_voce.py --voce <cartella>` (Vosk), `strumenti/collaudo_audio.py`. Prova d'ascolto alla cieca: https://claude.ai/artifact/FKq8GZx96f7qgBRysn85aV. Registratore: `registra.html`.
 
@@ -133,6 +136,7 @@ python3 strumenti/prestazioni.py 1 2       # fotogrammi con CPU 4 volte più len
 python3 strumenti/kit_prova.py             # rigenera il kit per la prova con i ragazzi
 python3 strumenti/test_livello1.py         # gioca tutto il livello 1 da solo (~10 min); foto in /tmp/foto_test
 python3 strumenti/test_avventure.py        # prova le tre prove platform
+# soffio, voce, telefoni finti, giocatori simulati, WebKitGTK: vedi prove/telefono/README.md
 python3 strumenti/test_mobile.py           # schermate su 667x375, 844x390, 375x667
 ```
 Servono Python 3 con Playwright e Google Chrome in `/usr/bin/google-chrome`.
