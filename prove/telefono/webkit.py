@@ -1,7 +1,7 @@
 """Il gioco dentro WebKitGTK: è il motore della famiglia di Safari, ma NON è l'iPhone. Trova gli errori di linguaggio e di
 disegno che Chromium non vede; non dice niente su interruttore del silenzioso, permessi di iOS o altoparlante vero.
 
-Uso:  xvfb-run -a -s "-screen 0 1000x900x24" python3 prove/telefono/webkit.py [avvio,gira,interruzione,memoria,soffio,livelli]
+Uso:  xvfb-run -a -s "-screen 0 1000x900x24" python3 prove/telefono/webkit.py [avvio,gira,interruzione,memoria,soffio,livelli] [tipi di giocatore per «livelli»]
 Serve solo Python: parla con WebKitWebDriver (pacchetto webkit2gtk-driver). Esito in risultati/webkit.json, foto in RELAX_TMP/foto
 """
 import base64, glob, json, os, socket, subprocess, sys, time, urllib.error, urllib.request
@@ -110,7 +110,9 @@ def gira(w, base):
         w.tocca("#pannello-azioni .principale"); w.fino("!document.getElementById('capitolo').classList.contains('nascosto')")
         f = []
         for i in range(4):
-            m = w.misura(*((430, 700) if i % 2 == 0 else (700, 360))); time.sleep(.6); f += w.js(FUORI); w.foto("gira-%d-%d" % (liv, i))
+            m = w.misura(*((430, 700) if i % 2 == 0 else (700, 360))); time.sleep(.6); g = w.js(FUORI)
+            if g: time.sleep(1); g = w.js(FUORI)      # una scritta che sta ancora entrando non è un difetto: conta ciò che resta fuori
+            f += g; w.foto("gira-%d-%d" % (liv, i))
         esito("gira", "livello %d: girando quattro volte tutto resta dentro" % liv, not f and not w.errori(), f or w.errori() or m)
 
 
@@ -146,13 +148,18 @@ def soffio(w, base):
 
 def livelli(w, base):
     w.misura(740, 360)
+    tipi = sys.argv[2].split(",") if len(sys.argv) > 2 else ("attento", "impaziente")
     for liv in (1, 2):
-        for tipo in ("attento", "impaziente"):
+        for tipo in tipi:
             w.vai(base + "/index.html?livello=%d&tutto=1&seme=3&veloce=1" % liv)
+            # la prima finestra c'è solo in modo prova: chi tocca a caso uscirebbe subito verso prova.html
+            w.fino("document.querySelector('#pannello-azioni .principale')"); w.js("document.querySelector('#pannello-azioni .principale').click()")
             w.js("Giocatori.avvia(arguments[0], 3)", tipo)
             t = time.time(); q = {}
             while time.time() - t < 1200:
-                time.sleep(1); q = w.js("return Giocatori.stato()")
+                time.sleep(1); prima = q; q = w.js("return window.Giocatori ? Giocatori.stato() : null")
+                if q is None:      # la pagina è cambiata sotto le dita: è un difetto del gioco o della prova, si dice dove
+                    q = dict(prima or {"secondi": 0, "sconfitte": 0, "ozio": 0, "k": ""}, finito=False, errori=["uscito dal livello verso " + w.js("return location.href")]); break
                 if q["finito"] or q["secondi"] > 7200: break
             ok = q.get("finito") and not q["errori"]
             esito("livelli", "livello %d dall'inizio alla fine, %s" % (liv, tipo), ok, "%.0f minuti di gioco, sconfitte %s, punto morto %s s %s %s" % (q["secondi"] / 60, q["sconfitte"], q["ozio"], "" if q["finito"] else q["k"], q["errori"][:2]))

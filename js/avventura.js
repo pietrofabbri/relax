@@ -345,14 +345,14 @@
   /* ---------- HUD ---------- */
 
   /*
-   * Chi non va più avanti da 5 secondi vede brillare il tasto che serve:
+   * Chi non va più avanti da 8 secondi vede brillare il tasto che serve:
    * salta davanti a un ostacolo, bastone davanti a un rovo, respira se è agitato, corri se è solo fermo.
    */
   function suggerisciTasto(dt) {
     var p = st.p, id = null;
     if (st.meta === undefined || p.x > st.meta + 40) { st.meta = p.x; st.senzaPassi = 0; }
     else if (!st.fermo) st.senzaPassi += dt;
-    if (st.senzaPassi > 5 && !st.fermo) {
+    if (st.senzaPassi > 8 && !st.fermo) {
       var davanti = function (q) { return q.x > p.x && q.x - q.w / 2 - p.x < 130; };
       id = st.corpo.indexOf("respiro") >= 0 && st.agit > 0.6 ? "cmd-respira" :
         st.rovi.some(function (r) { return r.vivo && davanti(r); }) ? "cmd-colpo" :

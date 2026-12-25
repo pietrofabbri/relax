@@ -68,8 +68,8 @@
  {
   "gruppo": "gira",
   "prova": "livello 2: girando quattro volte tutto resta dentro",
-  "ok": false,
-  "nota": "['dl-titolo -4-636/700', 'dl-scelta -4-206/700']"
+  "ok": true,
+  "nota": "[700, 360]"
  },
  {
   "gruppo": "interruzione",
