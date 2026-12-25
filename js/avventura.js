@@ -848,7 +848,7 @@
     /* buche: acqua scura tra due rive */
     st.buche.forEach(function (b) {
       if (!vis(b[0], b[1] - b[0] + 200)) return;
-      if (st.def.sfondo === "deserto" && !st.def.acqua) { window.ArteDeserto.crepaccio(ctx, pal, b[0], b[1], SUOLO); return; }
+      if (terraferma(st.def) && !st.def.acqua) { terraferma(st.def).crepaccio(ctx, pal, b[0], b[1], SUOLO); return; }
       var g = ctx.createLinearGradient(0, SUOLO - 8, 0, SUOLO + 240);
       g.addColorStop(0, A.rgba(A.mescola(pal.mareAlto, [10, 20, 40], 0.6)));
       g.addColorStop(1, A.rgba(A.mescola(pal.mareAlto, [0, 0, 10], 0.9)));
@@ -909,7 +909,7 @@
     /* ondate che attraversano il tratto */
     st.ondate.forEach(function (q) {
       if (q.x === null || !vis(q.x)) return;
-      if (st.def.sfondo === "deserto") { window.ArteDeserto.ondata(ctx, pal, q.x, SUOLO, tempo); return; }
+      if (terraferma(st.def)) { terraferma(st.def).ondata(ctx, pal, q.x, SUOLO, tempo); return; }
       var g = ctx.createLinearGradient(0, SUOLO - 150, 0, SUOLO + 10);
       g.addColorStop(0, A.rgba(A.mescola(pal.mareBasso, [255, 255, 255], 0.4)));
       g.addColorStop(1, A.rgba(pal.mareAlto, 0.9));
@@ -930,6 +930,7 @@
       else window.ArteDeserto.ombra(ctx, q.x, SUOLO, 1.25, tempo, Math.abs(q.x - st.p.x) < 460);
     });
     if (st.def.traguardo === "tenda" && vis(st.fine + 260, 700)) window.ArteDeserto.tenda(ctx, pal, st.fine + 300, SUOLO, 1.2, tempo);
+    if (st.def.traguardo === "capanna" && vis(st.fine + 300, 700)) window.ArteCampo.capanna(ctx, pal, st.fine + 320, SUOLO + 2, 1.15);
     if (st.def.traguardo === "porta" && vis(st.fine + 300, 900)) window.ArteDeserto.portale(ctx, pal, st.fine + 340, SUOLO, tempo);
 
     /* nave al traguardo */
@@ -1140,8 +1141,11 @@
     });
   }
 
+  /* i paesaggi senza mare hanno i loro disegni, con gli stessi nomi: deserto (livello 3), campo (livello 4) */
+  function terraferma(def) { return def.sfondo === "deserto" ? window.ArteDeserto : def.sfondo === "campo" ? window.ArteCampo : null; }
+
   function nemico(ctx, n, tempo, capovolto) {
-    if (n.aspetto) { window.ArteDeserto[n.aspetto](ctx, n, tempo); return; }
+    if (n.aspetto) { (terraferma(st.def) || window.ArteDeserto)[n.aspetto](ctx, n, tempo); return; }
     var I = "#2a1a14";
     ctx.lineWidth = 4; ctx.strokeStyle = I;
     if (n.tipo === "granchio") {
@@ -1269,8 +1273,8 @@
         larghezza: def.larghezza,
         sfondo: def.sfondo,
         disegnaFondo: def.sfondo === "mare" ? function (ctx, pal, tempo, camX, vw) { fondoMare(ctx, pal, tempo, camX, vw, def); } :
-          def.sfondo === "deserto" ? function (ctx, pal, tempo, camX, vw) { window.ArteDeserto.suolo(ctx, pal, camX, vw, tempo); } : null,
-        disegnaLontano: def.sfondo === "deserto" ? function (ctx, pal, tempo, camX, vw) { window.ArteDeserto.dune(ctx, pal, camX, vw); } : null,
+          terraferma(def) ? function (ctx, pal, tempo, camX, vw) { terraferma(def).suolo(ctx, pal, camX, vw, tempo); } : null,
+        disegnaLontano: terraferma(def) ? function (ctx, pal, tempo, camX, vw) { terraferma(def).dune(ctx, pal, camX, vw); } : null,
         spiaggiaDa: def.larghezza + 2000,
         disegna: disegna,
         disegnaColore: disegnaColore,

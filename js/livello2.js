@@ -1536,7 +1536,7 @@
 
   window.Livello2 = {
     carica: function () {
-      document.body.classList.remove("cultura-greca", "cultura-andalusa", "cultura-egizia");
+      document.body.classList.remove("cultura-greca", "cultura-andalusa", "cultura-egizia", "cultura-maya");
       document.body.classList.add("cultura-greca");
       window.Arte.figureNere = true;
       progressi = window.Salvataggio.progressi("livello2");

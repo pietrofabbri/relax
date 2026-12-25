@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il campo di mais, le dieci domande</title>
+  <link rel="icon" href="../assets/icone/icona.svg" type="image/svg+xml">
+  <style>
+    :root { --carta: #f4f0d8; --inchiostro: #2b2622; --blu: #2f6b4a; --rosso: #a5432a; --bordo: #cbb58a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--carta); color: var(--inchiostro); font: 18px/1.45 "Trebuchet MS", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 18px 16px 60px; }
+    h1 { font-size: 1.6em; margin: 0 0 4px; }
+    .quante { position: sticky; top: 0; z-index: 2; background: var(--carta); padding: 8px 0; font-weight: 700; border-bottom: 2px solid var(--bordo); }
+    fieldset { border: 0; border-bottom: 1px solid var(--bordo); margin: 0; padding: 18px 0; min-width: 0; }
+    legend { float: left; width: 100%; padding: 0; font-weight: 800; font-size: 1.1em; margin-bottom: 10px; }
+    legend + * { clear: both; }
+    .risposte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .risposte label { position: relative; display: block; border: 3px solid var(--bordo); border-radius: 12px; padding: 10px 12px; cursor: pointer; background: #fffaf0; }
+    .risposte b { display: block; font-size: 1.15em; }
+    .risposte input { position: absolute; opacity: 0; }
+    .risposte label:has(input:checked) { border-color: var(--blu); background: #dfeed9; }
+    .risposte label:has(input:focus-visible) { outline: 3px solid var(--rosso); outline-offset: 2px; }
+    .idea { width: 100%; margin-top: 10px; font: inherit; font-size: 0.95em; padding: 8px 10px; border: 2px solid var(--bordo); border-radius: 8px; background: #fffdf7; }
+    .azioni { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 10px; }
+    button { font: inherit; font-weight: 800; min-height: 48px; padding: 10px 20px; border-radius: 12px; border: 3px solid var(--inchiostro); background: #fffaf0; color: inherit; cursor: pointer; }
+    button.principale { background: var(--blu); border-color: var(--blu); color: #fff; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    textarea.codice { width: 100%; font: 15px/1.4 monospace; padding: 10px; border: 2px solid var(--bordo); border-radius: 8px; }
+    a { color: var(--blu); }
+    @media (max-width: 520px) { .risposte { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Come sarà il campo di mais?</h1>
+    <p>Il livello 4 lo decidi tu. Leggi una domanda alla volta e scegli la risposta che ti piace di più. Se hai un'altra idea, scrivila sotto. Alla fine puoi giocare subito con le tue scelte.</p>
+    <p class="quante" id="quante" aria-live="polite"></p>
+    <form id="domande"></form>
+    <div class="azioni">
+      <button class="principale" id="gioca" disabled>Gioca con queste scelte</button>
+      <button id="copia">Copia le risposte</button>
+      <button id="vuoto">Ricomincia</button>
+    </div>
+    <p id="nota">Le risposte restano su questo telefono. Per consegnarle, copiale e mandale al tuo insegnante.</p>
+    <textarea class="codice" id="codice" rows="6" readonly hidden aria-label="Le risposte da copiare"></textarea>
+    <p><a href="../prova.html">Torna alla scelta dei capitoli</a></p>
+  </main>
+  <script src="../js/livelli/scelte-4.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      /* domanda e varianti: stesso ordine di js/livelli/scelte-4.js e di documentazione/livelli/04-popol-vuh-scelte.md */
+      var DOMANDE = [
+        ["Quale animale ti fa da guida?", ["La volpe", "Corre davanti a te."], ["Il coyote", "Corre davanti a te."], ["Il pappagallo", "Vola davanti a te."], ["Il corvo", "Vola davanti a te."]],
+        ["Qual è la sfida finale?", ["Il villaggio affamato", "A ogni piatto manca un cibo. Tu lo trovi."], ["Il viaggio del mais", "Una lunga corsa con salti, api e vento."], ["La macina della pazienza", "Nove giri lenti con la pietra."]],
+        ["Che cosa ricevi alla fine?", ["Una ricetta", "Le tortillas della nonna."], ["Una creatura", "Una farfalla che si calma con te."], ["Un potere", "Un cuore in più nelle prove."]],
+        ["Come si macina il mais?", ["Con il respiro", "La pietra va avanti e indietro mentre respiri."], ["Con il dito", "Muovi la pietra avanti e indietro."], ["Con la musica", "Tocchi a tempo."]],
+        ["Come si riempie lo zaino?", ["Tre tasche", "Metti ogni cibo nella sua tasca."], ["Scelta libera", "Scegli tre cibi e vedi quanto dura l'energia."]],
+        ["Come si posano le farfalle nella pancia?", ["Con il respiro", "Fai quattro respiri lenti."], ["Con un nome", "Scegli il nome dell'emozione."], ["Con tutti e due", "Prima il nome, poi il respiro."]],
+        ["Di che colore è il mais?", ["Giallo e bianco", "Come nel racconto antico."], ["Quattro colori", "Anche rosso e nero, come nei campi di oggi."]],
+        ["Che cosa fai quando arriva la nebbia?", ["Cerchi", "Cerchi che cosa si vede ancora da vicino."], ["Ascolti", "La racconta il gioco."]],
+        ["Quante prove di corsa e salti ci sono?", ["Tre", "Il sentiero, le api e l'altopiano."], ["Due", "Il sentiero e le api."], ["Una", "Solo il sentiero."]],
+        ["Si può soffiare nel microfono?", ["Sì", "Puoi usare il tuo soffio vero, se vuoi."], ["No", "Si usa solo il dito."]]
+      ];
+      var CHIAVE = window.Scelte4.CHIAVE, BOZZA = "respira.scelte4.bozza";
+      var form = document.getElementById("domande"), stato = { r: [], idee: [] };
+      try { stato = JSON.parse(localStorage.getItem(BOZZA)) || stato; } catch (e) { /* si riparte da vuoto */ }
+
+      DOMANDE.forEach(function (d, i) {
+        var f = document.createElement("fieldset");
+        f.innerHTML = '<legend></legend><div class="risposte"></div><input class="idea" type="text" maxlength="200" placeholder="Un\'altra idea (se vuoi)">';
+        f.querySelector("legend").textContent = (i + 1) + ". " + d[0];
+        var idea = f.querySelector(".idea");
+        idea.setAttribute("aria-label", "Un'altra idea per la domanda " + (i + 1));
+        idea.value = stato.idee[i] || "";
+        idea.addEventListener("input", function () { stato.idee[i] = idea.value; salva(); });
+        d.slice(1).forEach(function (v, k) {
+          var l = document.createElement("label");
+          l.innerHTML = '<input type="radio" value="' + (k + 1) + '"><b></b><span></span>';
+          l.querySelector("b").textContent = v[0];
+          l.querySelector("span").textContent = v[1];
+          f.querySelector(".risposte").appendChild(l);
+          var r = l.querySelector("input");
+          r.name = "d" + i;
+          r.checked = stato.r[i] === r.value;
+          r.addEventListener("change", function () { stato.r[i] = r.value; salva(); });
+        });
+        form.appendChild(f);
+      });
+
+      function codice() { return DOMANDE.map(function (_, i) { return stato.r[i] || "-"; }).join(""); }
+      function salva() {
+        var n = stato.r.filter(Boolean).length, tutte = n === DOMANDE.length;
+        document.getElementById("quante").textContent = tutte ? "Hai risposto a tutte le domande." : "Risposte " + n + " su " + DOMANDE.length;
+        document.getElementById("gioca").disabled = !tutte;
+        try {
+          localStorage.setItem(BOZZA, JSON.stringify(stato));
+          if (tutte) localStorage.setItem(CHIAVE, codice()); else localStorage.removeItem(CHIAVE);
+        } catch (e) { document.getElementById("nota").textContent = "Questo telefono non riesce a salvare. Copia le risposte prima di chiudere."; }
+      }
+      document.getElementById("gioca").addEventListener("click", function () { location.href = "../index.html?livello=4&tutto=1&scelte=" + codice(); });
+      document.getElementById("copia").addEventListener("click", function () {
+        var a = document.getElementById("codice");
+        a.value = "Il campo di mais, risposte: " + codice() + "\n" + DOMANDE.map(function (d, i) {
+          return (i + 1) + ". " + d[0] + " " + (stato.r[i] ? d[Number(stato.r[i])][0] : "(manca)") + (stato.idee[i] ? ". Idea: " + stato.idee[i] : "");
+        }).join("\n");
+        a.hidden = false; a.focus(); a.select();
+        if (navigator.clipboard) navigator.clipboard.writeText(a.value).then(function () { document.getElementById("copia").textContent = "Copiate"; }, function () { /* resta il testo selezionato */ });
+      });
+      var vuoto = document.getElementById("vuoto"), sicuro = false;
+      vuoto.addEventListener("click", function () {
+        if (!sicuro) { sicuro = true; vuoto.textContent = "Tocca ancora per cancellare tutto"; setTimeout(function () { sicuro = false; vuoto.textContent = "Ricomincia"; }, 4000); return; }
+        try { localStorage.removeItem(BOZZA); localStorage.removeItem(CHIAVE); } catch (e) { /* niente */ }
+        location.reload();
+      });
+      salva();
+    })();
+  </script>
+</body>
+</html>

@@ -5,7 +5,7 @@
  */
 const fs = require("fs"), path = require("path");
 global.window = {};
-for (const f of ["testi-it.js", "testi-livello2.js", "testi-livello3.js"]) eval(fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8"));
+for (const f of ["testi-it.js", "testi-livello2.js", "testi-livello3.js", "testi-livello4.js"]) eval(fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8"));
 const out = [];
 (function visita(o, k) {
   if (typeof o === "string") out.push({ chiave: k, testo: o });

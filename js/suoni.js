@@ -189,7 +189,9 @@
     greca: [293.66, 329.63, 392.0, 440.0, 523.25, 587.33],
     andalusa: [329.63, 349.23, 415.3, 440.0, 493.88, 523.25, 587.33],
     /* la musica dell'antico Egitto non è arrivata fino a noi: questa scala è un'invenzione del gioco */
-    egizia: [293.66, 311.13, 392.0, 440.0, 466.16, 587.33]
+    egizia: [293.66, 311.13, 392.0, 440.0, 466.16, 587.33],
+    /* anche questa è inventata: non imita la musica dei Maya */
+    campo: [261.63, 293.66, 349.23, 392.0, 440.0, 523.25]
   };
   var MELODIA = [0, 2, 4, 3, 1, 2, 5, 4, 2, 3, 1, 0];
 

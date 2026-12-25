@@ -31,7 +31,7 @@ window.TESTI.livello4 = {
       icona: "mano", titolo: "Fango e legno",
       libro: ["I creatori provano a fare le persone con il fango.", "Poi provano con il legno."],
       gioco: "Costruisci le figure e guarda se funzionano.",
-      ripasso: { testo: "*Ripasso.* Di che cosa sono fatti i muscoli, il cuore e la pelle?", opzioni: ["di cellule", "di aria", "di fili"], giusta: 0, aiuto: "Ricordi i mattoncini piccolissimi del corpo?", perche: "Tutto il corpo è fatto di cellule. Per farne di nuove servono i materiali del cibo." },
+      ripasso: { testo: "*Ripasso.* Di che cosa sono fatti i muscoli, il cuore e la pelle?", opzioni: ["di cellule", "di aria", "di fili"], giusta: 0, aiuto: "Ricordi i mattoncini del corpo?", perche: "Tutto il corpo è fatto di cellule. Per farne di nuove servono i materiali del cibo." },
       domanda: {
         testo: "Le persone di legno camminano e parlano, ma non ricordano e non sentono niente. Che cosa manca?",
         perche: "Nel racconto non hanno cuore né memoria. Per i Maya K'iche' una persona sente, ricorda e rispetta gli altri.",
@@ -280,7 +280,7 @@ window.TESTI.livello4 = {
     acqua: {
       titolo: "L'acqua nel corpo",
       schede: [
-        { schema: "acquaCorpo", testo: "Più di metà del corpo è *acqua*.\nSta nel sangue e in tutte le cellule.", attesa: 3.2, fino: 1 },
+        { schema: "acquaCorpo", testo: "Metà del corpo, o anche di più, è *acqua*.\nSta nel sangue e in tutte le cellule.", attesa: 3.2, fino: 1 },
         { schema: "acquaCorpo", testo: "Un po' ne esce con il sudore,\ncon la pipì e con il respiro.", attesa: 3 }
       ],
       domanda: {
@@ -310,7 +310,7 @@ window.TESTI.livello4 = {
     pasto: { titolo: "Un pasto completo", testo: "Cibi diversi insieme danno energia che dura. Nessun cibo è cattivo.", icona: "sole", roadmap: "A1.4" },
     fame: { titolo: "Fame e sazietà", testo: "Sono messaggi del corpo. La fame cambia ogni giorno.", icona: "cuore", roadmap: "A1.2" },
     pancia: { titolo: "La pancia sente", testo: "Le emozioni si sentono anche nella pancia. Se fa male spesso, dillo a un adulto.", icona: "fulmine", roadmap: "A1.5" },
-    acqua: { titolo: "L'acqua nel corpo", testo: "Più di metà del corpo è acqua. La sete ti avvisa quando bere.", icona: "goccia", roadmap: "A1.3" },
+    acqua: { titolo: "L'acqua nel corpo", testo: "Metà del corpo, o anche di più, è acqua. La sete ti avvisa quando bere.", icona: "goccia", roadmap: "A1.3" },
     calma: { titolo: "Mangiare con calma", testo: "Se mangi piano senti i sapori e senti quando sei sazio.", icona: "orologio", roadmap: "A1.6" },
     campo: { titolo: "Mais, fagioli e zucca", testo: "In America Centrale crescono insieme da migliaia di anni. Il fagiolo si arrampica sul mais e la zucca copre la terra.", icona: "foglia", roadmap: "A1.4" },
     diritto: { titolo: "Il cibo è un diritto", testo: "Ognuno ha diritto a quello che serve per vivere in salute, anche al cibo. Dichiarazione universale, articolo 25.", icona: "mano", roadmap: "D25" },

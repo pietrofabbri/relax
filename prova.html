@@ -66,7 +66,9 @@
   <script src="js/testi-it.js"></script>
   <script src="js/testi-livello2.js"></script>
   <script src="js/testi-livello3.js"></script>
+  <script src="js/testi-livello4.js"></script>
   <script src="js/livelli/scelte-3.js"></script>
+  <script src="js/livelli/scelte-4.js"></script>
   <script>
     (function () {
       "use strict";
@@ -78,7 +80,11 @@
           prove: [["porto", "porto"], ["scogli", "rifiuto"], ["tempesta", "tempesta"]], sfida: true },
         /* semilavorato: le tappe e le prove seguono le risposte alle 18 domande */
         { n: 3, testi: T.livello3, ordine: ["notizia", "allarme", "fiume", "buio", "sete", "accoglienza", "sfida", "lettera", "ritorno", "onda"].filter(function (t) { return t !== "fiume" || window.Scelte3.si(9); }),
-          prove: [["dune", "buio"], ["oasi", "sfida"], ["sabbia", "ritorno"]].filter(function (p) { return p[0] !== "sabbia" || window.Scelte3.si(18); }), scelte: !window.Scelte3.confermate }
+          prove: [["dune", "buio"], ["oasi", "sfida"], ["sabbia", "ritorno"]].filter(function (p) { return p[0] !== "sabbia" || window.Scelte3.si(18); }), scelte: window.Scelte3.confermate ? null : ["Le 18 decisioni sono ancora da prendere.", "prove/sinuhe-scelte.html"] },
+        /* semilavorato: le prove dipendono da quante ne ha volute il ragazzo e dalla sfida finale scelta */
+        { n: 4, testi: T.livello4, ordine: ["vuoto", "prove", "animali", "fame", "pancia", "macina", "persone", "pasto"],
+          prove: [["sentiero", "animali"], ["api", "pancia"], ["altopiano", "macina"], ["viaggio", "pasto"]].filter(function (p) { var S = window.Scelte4; return p[0] === "api" ? !S.e("prove", "una") : p[0] === "altopiano" ? S.e("prove", "tre") : p[0] === "viaggio" ? S.e("finale", "viaggio") : true; }),
+          scelte: window.Scelte4.confermate ? null : ["Le dieci decisioni sono ancora da prendere.", "prove/popol-vuh-scelte.html"] }
       ];
       var tutto = document.getElementById("tutto");
       try { tutto.checked = localStorage.getItem("respira.prova.tutto") === "1"; } catch (e) { /* niente */ }
@@ -109,7 +115,7 @@
         if (L.scelte) {
           var nota = document.createElement("div");
           nota.className = "extra";
-          nota.innerHTML = '<span>È una bozza. Le 18 decisioni sono ancora da prendere.</span> <a href="prove/sinuhe-scelte.html">Rispondi alle domande</a>';
+          nota.innerHTML = '<span>È una bozza. ' + L.scelte[0] + '</span> <a href="' + L.scelte[1] + '">Rispondi alle domande</a>';
           sez.insertBefore(nota, sez.querySelector("h3"));
         }
         L.ordine.forEach(function (k, i) {

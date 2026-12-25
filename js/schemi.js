@@ -441,6 +441,60 @@
     return h;
   };
 
+  /* ---------- livello 4 ---------- */
+  function mais(x, y, s) {
+    return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')"><path d="M-6 58 C-40 30 -34 -6 -20 -20 C-22 14 -8 40 0 58 C8 40 22 14 20 -20 C34 -6 40 30 6 58 Z" fill="#8fbf6a" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<ellipse cx="0" cy="-10" rx="19" ry="46" fill="#f2c23a" stroke="' + INK + '" stroke-width="4"/><path d="M-17 -26h34M-19 -10h38M-17 6h34M-7 -52v84M7 -52v84" stroke="#b9861c" stroke-width="2.5"/></g>';
+  }
+  S.altopiano = function (L) {
+    var h = passo('<path d="M40 340 L190 340 L270 170 L560 170 L640 340 L760 340" fill="#cfe0b0" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/><path d="M20 340 L110 220 L190 340 M610 340 L690 200 L780 340" fill="#b8c79a" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>', 0);
+    h += passo('<path d="M275 160 H555" stroke="#c4421a" stroke-width="8" stroke-linecap="round"/>' + testo(415, 135, L.piatto, { dim: 28, colore: "#c4421a" }), 0.7);
+    h += passo(freccia(415, 335, 415, 190, "#2a6fc4") + testo(440, 280, L.alto, { dim: 28, colore: "#2a6fc4", ancora: "start" }), 1.4);
+    return h;
+  };
+  S.macina = function (L) {
+    var h = passo(mais(120, 150, 1) + testo(120, 260, L.chicchi, { dim: 28 }), 0);
+    h += passo('<path d="M260 250 Q400 300 560 230 L545 270 Q400 335 275 290 Z" fill="#a9a29a" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/><path d="M300 290 L285 350 M530 275 L545 350" stroke="' + INK + '" stroke-width="12" stroke-linecap="round"/><rect x="330" y="205" width="150" height="44" rx="22" fill="#c9c2b8" stroke="' + INK + '" stroke-width="5"/>', 0.6);
+    h += passo(freccia(340, 170, 470, 170, "#c4421a") + freccia(470, 145, 340, 145, "#c4421a"), 1.2);
+    h += passo('<path d="M600 330 Q670 230 740 330 Z" fill="#f7e6ae" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>' + testo(670, 372, L.farina, { dim: 28 }), 1.8);
+    return h;
+  };
+  S.cibo = function (L) {
+    var h = passo(mais(400, 180, 1.25) + freccia(340, 180, 220, 180, "#e08a2a") + tondo(140, 160, 62, "corsa") + testo(140, 275, L.energia, { dim: 32, colore: "#b45f10" }) + testo(140, 312, L.muovi, { dim: 24, peso: 600 }), 0);
+    h += passo(freccia(460, 180, 580, 180, "#2f7a4e") + tondo(660, 160, 62, "mano") + '<path d="M632 128 l28 28 m0 -28 l-28 28" stroke="#c4421a" stroke-width="7" stroke-linecap="round"/>' + testo(660, 275, L.materiali, { dim: 32, colore: "#2f7a4e" }) + testo(660, 312, L.ripara, { dim: 24, peso: 600 }), 0.7);
+    return h;
+  };
+  S.pasto = function (L) {
+    var assi = '<path d="M80 60 V330 H750" stroke="' + INK + '" stroke-width="5" fill="none"/>';
+    var h = passo(assi + testo(90, 45, L.energia, { dim: 24, ancora: "start" }) + testo(745, 370, L.tempo, { dim: 24, ancora: "end" }) + '<path d="M90 310 C180 170 260 150 380 155 S620 200 720 260" stroke="#2f7a4e" stroke-width="10" fill="none" stroke-linecap="round"/>' + testo(560, 150, L.insieme, { dim: 28, colore: "#2f7a4e" }), 0);
+    h += passo('<path d="M90 310 C120 90 170 60 210 95 S260 300 330 312 H720" stroke="#e08a2a" stroke-width="8" stroke-dasharray="4 16" fill="none" stroke-linecap="round"/>' + testo(230, 80, L.solo, { dim: 28, colore: "#b45f10", ancora: "start" }), 0.7);
+    return h;
+  };
+  S.fameScala = function (L) {
+    var h = passo('<path d="M80 150 Q400 90 720 150 L700 215 Q400 155 100 215 Z" fill="' + CARTA + '" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>' +
+      '<circle cx="150" cy="168" r="24" fill="#e08a5a" stroke="' + INK + '" stroke-width="4"/><circle cx="400" cy="143" r="24" fill="#8fcf8a" stroke="' + INK + '" stroke-width="4"/><circle cx="650" cy="168" r="24" fill="#d8b45a" stroke="' + INK + '" stroke-width="4"/>' +
+      testo(150, 80, L.fame, { dim: 32 }) + testo(400, 65, L.bene, { dim: 32 }) + testo(650, 80, L.sazio, { dim: 32 }), 0);
+    h += passo([60, 105, 80, 120, 70].map(function (a, i) { return '<rect x="' + (240 + i * 68) + '" y="' + (345 - a) + '" width="44" height="' + a + '" rx="8" fill="#e08a5a" stroke="' + INK + '" stroke-width="4"/>'; }).join("") + testo(400, 385, L.cambia, { dim: 28 }), 0.7);
+    return h;
+  };
+  S.panciaTesta = function (L) {
+    var h = passo(sagoma(400, 210, 1.15) + tondo(170, 90, 54, "cervello") + testo(170, 180, L.cervello, { dim: 30 }) + '<circle cx="170" cy="280" r="50" fill="#f3b9a0" stroke="' + INK + '" stroke-width="5"/><path d="M150 262 q40 -14 38 10 q-4 16 -30 14 q-22 4 -8 20 q18 12 38 -2" fill="none" stroke="#a5432a" stroke-width="7" stroke-linecap="round"/>' + testo(170, 368, L.pancia, { dim: 30 }) +
+      freccia(232, 110, 232, 260, "#2a6fc4", 40) + freccia(108, 260, 108, 110, "#c4421a", -40), 0);
+    function ala(x, y) { return '<g transform="translate(' + x + " " + y + ')"><path d="M0 0 C-14 -34 -46 -30 -38 -4 C-46 22 -14 26 0 0 C14 -34 46 -30 38 -4 C46 22 14 26 0 0" fill="#f2c23a" stroke="' + INK + '" stroke-width="4"/><path d="M0 -14V16" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/></g>'; }
+    h += passo(ala(610, 90) + ala(690, 130) + testo(650, 200, L.farfalle, { dim: 30 }) + '<path d="M560 290 C620 250 690 330 650 335 C610 340 640 250 740 295" stroke="#a5432a" stroke-width="10" fill="none" stroke-linecap="round"/>' + testo(650, 378, L.nodo, { dim: 30 }), 0.7);
+    return h;
+  };
+  S.acquaCorpo = function (L) {
+    var h = passo(sagoma(200, 200, 1.3) + '<rect x="60" y="200" width="280" height="180" rx="20" fill="#6fb3ff" opacity="0.45"/>' + testo(200, 392, L.acqua, { dim: 34, colore: "#2a6fc4" }), 0);
+    h += passo([["sole", L.sudore, 80], ["goccia", L.pipi, 200], ["vento", L.respiro, 320]].map(function (q) { return freccia(360, 200, 500, q[2], "#2a6fc4") + tondo(560, q[2], 42, q[0]) + testo(620, q[2] + 10, q[1], { dim: 32, ancora: "start" }); }).join(""), 0.7);
+    return h;
+  };
+  S.calmaPasto = function (L) {
+    var h = passo('<path d="M90 190 H330 Q320 300 210 300 Q100 300 90 190 Z" fill="#c9824f" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/><path d="M150 165 q-16 -26 0 -50 M210 165 q-16 -26 0 -50 M270 165 q-16 -26 0 -50" stroke="#c4421a" stroke-width="7" fill="none" stroke-linecap="round"/>' + testo(210, 365, L.sapore, { dim: 32 }), 0);
+    h += passo(freccia(360, 220, 450, 220) + tondo(530, 210, 60, "orologio") + testo(530, 325, L.tempo, { dim: 28 }) + tondo(690, 210, 56, "cuore") + testo(690, 325, L.sazio, { dim: 28 }), 0.7);
+    return h;
+  };
+
   window.Schemi = {
     svg: function (nome, etichette, o) {
       k = 0; indice = 0; opz = o || {};

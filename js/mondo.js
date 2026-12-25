@@ -327,8 +327,8 @@
     /* lontananza: il fondale disegnato dal ragazzo, oppure il paesaggio del codice */
     trasforma(ctx, false, 0.5);
     contorno = inchiostro;
-    /* mare e deserto si disegnano da sé il loro suolo; nel deserto non ci sono né isole né mare */
-    var proprio = scena.sfondo === "mare" || scena.sfondo === "deserto", secco = scena.sfondo === "deserto";
+    /* mare, deserto e campo si disegnano da sé il loro suolo; negli ultimi due non ci sono né isole né mare */
+    var secco = scena.sfondo === "deserto" || scena.sfondo === "campo", proprio = secco || scena.sfondo === "mare";
     if (!secco && !F.sostituisce("isole")) A.isoleLontane(ctx, p, camera.x, vw);
     if (!secco && !F.sostituisce("mare")) A.mare(ctx, p, camera.x, vw, tempo);
     contorno = false;

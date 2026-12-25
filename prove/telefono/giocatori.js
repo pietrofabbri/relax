@@ -80,7 +80,7 @@
     if (vede("cattura")) return { nome: "didascalia", tocco: true };
     return null;
   }
-  function livello() { if (/livello=3/.test(location.search)) return { respiro: Livello3.debug().respiro, k: W() / Mondo.vista(), vw: Mondo.vista() }; if (!/livello=2/.test(location.search)) return {}; var q = Livello2.debug(), m = q.mondo; return { respiro: m.respiro, timone: m.timone, polso: m.polso, ritmo: m.ritmo, eq: m.equilibrio, k: W() / Mondo.vista(), vw: Mondo.vista() }; }
+  function livello() { if (/livello=4/.test(location.search)) return { respiro: Livello4.debug().respiro, k: W() / Mondo.vista(), vw: Mondo.vista() }; if (/livello=3/.test(location.search)) return { respiro: Livello3.debug().respiro, k: W() / Mondo.vista(), vw: Mondo.vista() }; if (!/livello=2/.test(location.search)) return {}; var q = Livello2.debug(), m = q.mondo; return { respiro: m.respiro, timone: m.timone, polso: m.polso, ritmo: m.ritmo, eq: m.equilibrio, k: W() / Mondo.vista(), vw: Mondo.vista() }; }
   function chiave() {
     /* cambia quando il gioco va avanti: serve a trovare i punti morti */
     var f = finestra(), o = el("suggerimento");
@@ -192,7 +192,7 @@
         var scelta = f.bottoni[Math.floor(caso() * f.bottoni.length)];
         if (tipo === "sbaglia") {
           var tutte = [];
-          ["livello1", "livello2", "livello3"].forEach(function (n) { [TESTI[n].capitoli, TESTI[n].spiegazioni || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { [o[k].domanda, o[k].ripasso].forEach(function (d) { if (d) tutte.push(d.opzioni[d.giusta].replace(/\*/g, "")); }); }); }); });
+          ["livello1", "livello2", "livello3", "livello4"].forEach(function (n) { [TESTI[n].capitoli, TESTI[n].spiegazioni || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { [o[k].domanda, o[k].ripasso].forEach(function (d) { if (d) tutte.push(d.opzioni[d.giusta].replace(/\*/g, "")); }); }); }); });
           var male = f.bottoni.filter(function (b) { return tutte.indexOf(b.textContent) < 0; });
           if (male.length) scelta = male[0];
         }

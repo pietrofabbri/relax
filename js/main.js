@@ -62,8 +62,9 @@
   var LIVELLI = [
     { n: 1, icona: "fuoco" },
     { n: 2, icona: "barca" },
-    /* il livello 3 è un semilavorato: si vede solo quando il ragazzo ha scelto (js/livelli/scelte-3.js) */
-    { n: 3, icona: "sinuhe", pronto: function () { return window.Scelte3.confermate || window.Scelte3.inProva; } }
+    /* i livelli 3 e 4 sono semilavorati: si vedono solo quando il ragazzo ha scelto (js/livelli/scelte-3.js, scelte-4.js) */
+    { n: 3, icona: "sinuhe", pronto: function () { return window.Scelte3.confermate || window.Scelte3.inProva; } },
+    { n: 4, icona: "mais", pronto: function () { return window.Scelte4.confermate || window.Scelte4.inProva; } }
   ];
   var livelloAttivo = 1;
 
@@ -82,9 +83,9 @@
 
   function preparaLivello(n) {
     schermoAcceso();
-    window.Suoni.musica(n === 3 ? "egizia" : n === 2 ? "greca" : "andalusa");
-    /* i livelli 1 e 2 sono sul mare, il 3 è nel deserto */
-    window.Suoni.ambiente(n === 3 ? "vento" : "mare");
+    window.Suoni.musica(n === 4 ? "campo" : n === 3 ? "egizia" : n === 2 ? "greca" : "andalusa");
+    /* i livelli 1 e 2 sono sul mare, il 3 è nel deserto, il 4 sull'altopiano */
+    window.Suoni.ambiente(n > 2 ? "vento" : "mare");
     var L = window["Livello" + n];
     if (!L) return null;
     document.getElementById("pannello").classList.remove("titolo");

@@ -2,16 +2,16 @@
 
 Generato da `strumenti/linguaggio.py`.
 
-Testi esaminati: 1422. Esclamazioni in tutto: 1.
+Testi esaminati: 1823. Esclamazioni in tutto: 1.
 
 | Tipo | Quante |
 |---|---|
-| formula «parola | 15 |
+| formula «parola | 19 |
 | puntini | 13 |
 | enfasi | 5 |
-| frase lunga | 3 |
 | maiuscole | 2 |
-| superlativo | 1 |
+| frase lunga | 2 |
+| superlativo | 2 |
 
 ## Segnalazioni
 
@@ -49,8 +49,12 @@ Testi esaminati: 1422. Esclamazioni in tutto: 1.
 - `livello3.d.cuoreScommessa` «Sinuhe resta fermo e nascosto. Il cuore…» → puntini
 - `livello3.d.gambeScommessa` «Prima della prova il corpo di Sinuhe…» → puntini
 - `livello3.d.sinuhe` «SINUHE» → maiuscole: SINUHE
-- `livello3.spiegazioni.dire.domanda.perche` «Non c'è un solo modo. Se le parole non escono, si può scrivere, disegnare o chiedere a qualcuno di starti vici» → frase lunga (16 parole)
 - `livello3.pagine.oroDune.titolo` «Carta d'oro: le dune» → formula «parola: spiegazione»
 - `livello3.pagine.oroOasi.titolo` «Carta d'oro: l'oasi» → formula «parola: spiegazione»
 - `livello3.pagine.oroSabbia.titolo` «Carta d'oro: la tempesta di sabbia» → formula «parola: spiegazione»
+- `livello4.capitoli.prove.ripasso.aiuto` «Ricordi i mattoncini piccolissimi del corpo?» → superlativo: piccolissimi
+- `livello4.pagine.oroSentiero.titolo` «Carta d'oro: il sentiero» → formula «parola: spiegazione»
+- `livello4.pagine.oroApi.titolo` «Carta d'oro: il bosco delle api» → formula «parola: spiegazione»
+- `livello4.pagine.oroAltopiano.titolo` «Carta d'oro: l'altopiano» → formula «parola: spiegazione»
+- `livello4.pagine.oroViaggio.titolo` «Carta d'oro: il luogo del mais» → formula «parola: spiegazione»
 - `pannello.js:70` «Respira: testo mancante in un racconto» → formula «parola: spiegazione»

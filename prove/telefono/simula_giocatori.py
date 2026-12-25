@@ -1,4 +1,4 @@
-"""Cinque ragazzi simulati giocano ogni capitolo dei livelli 1, 2 e 3, ognuno a modo suo: nessuno deve restare bloccato.
+"""Cinque ragazzi simulati giocano ogni capitolo dei livelli da 1 a 4, ognuno a modo suo: nessuno deve restare bloccato.
 
 Uso:  python3 prove/telefono/simula_giocatori.py [--tipi lento,sbaglia] [--tappe 1:segui,2:piano,1:tutto] [--semi 1,2] [--limite 20] [--scelte SNSS…]
 Il tempo corre veloce (orologio.js): un'ora di gioco si prova in pochi minuti. Esito in risultati/giocatori.json
@@ -11,7 +11,8 @@ from comune import CHROME, servi
 QUI = os.path.dirname(os.path.abspath(__file__))
 TAPPE = {1: "segui animali corsa cocchi cerva fuoco calore misura alba".split(),
          2: "eolo otre porto respiro timone battito sonno tempesta rifiuto piano".split(),
-         3: "notizia allarme fiume buio sete accoglienza sfida lettera ritorno onda".split()}
+         3: "notizia allarme fiume buio sete accoglienza sfida lettera ritorno onda".split(),
+         4: "vuoto prove animali fame pancia macina persone pasto".split()}
 for _t in TAPPE.values():
     _t.append("tutto")      # il livello intero, dall'inizio alla festa finale e ritorno al titolo
 TIPI = ["attento", "impaziente", "lento", "sbaglia", "siferma"]
@@ -26,7 +27,7 @@ async def main():
     tappe = [(int(x.split(":")[0]), x.split(":")[1]) for x in arg("--tappe", "").split(",") if x] or [(n, t) for n in TAPPE for t in TAPPE[n]]
     semi = [int(x) for x in arg("--semi", "1").split(",")]
     limite = float(arg("--limite", 20)) * 60       # minuti di gioco oltre i quali un capitolo è «bloccato»
-    scelte = arg("--scelte", "")                   # le 18 risposte del livello 3, per esempio SSSS…
+    scelte = arg("--scelte", "")                   # le risposte del livello 3 (18 lettere) o del 4 (10 cifre)
     lavori = [(n, t, k, s) for k in tipi for (n, t) in tappe for s in semi]
     base, server = servi()
     ris, orologio, giocatori = [], open(os.path.join(QUI, "orologio.js")).read(), open(os.path.join(QUI, "giocatori.js")).read()

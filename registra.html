@@ -89,6 +89,7 @@
   <script src="js/testi-it.js"></script>
   <script src="js/testi-livello2.js"></script>
   <script src="js/testi-livello3.js"></script>
+  <script src="js/testi-livello4.js"></script>
   <script src="js/impostazioni.js"></script>
   <script src="js/voce.js"></script>
   <script src="js/suoni.js"></script>
@@ -106,7 +107,7 @@
       var k = V.chiave(t);
       if (viste[k]) return;
       viste[k] = true;
-      var parte = /^livello1\./.test(da) ? "Livello 1 · Hayy" : /^livello2\./.test(da) ? "Livello 2 · Ulisse" : /^livello3\./.test(da) ? "Livello 3 · Sinuhe" : "Tutto il gioco";
+      var parte = /^livello1\./.test(da) ? "Livello 1 · Hayy" : /^livello2\./.test(da) ? "Livello 2 · Ulisse" : /^livello3\./.test(da) ? "Livello 3 · Sinuhe" : /^livello4\./.test(da) ? "Livello 4 · Popol Vuh" : "Tutto il gioco";
       frasi.push({ k: k, testo: t, parte: parte });
     }
     (function giro(o, via) {

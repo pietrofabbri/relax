@@ -1,13 +1,13 @@
 {
  "conteggi": {
   "esclamazioni": 1,
-  "stringhe": 1422,
+  "stringhe": 1823,
   "puntini": 13,
   "enfasi": 5,
   "maiuscole": 2,
-  "frase lunga": 3,
-  "formula «parola": 15,
-  "superlativo": 1
+  "frase lunga": 2,
+  "formula «parola": 19,
+  "superlativo": 2
  },
  "segnalazioni": [
   {
@@ -284,14 +284,6 @@
   },
   {
    "gruppo": "testi",
-   "chiave": "livello3.spiegazioni.dire.domanda.perche",
-   "testo": "Non c'è un solo modo. Se le parole non escono, si può scrivere, disegnare o chiedere a qualcuno di starti vicino.",
-   "note": [
-    "frase lunga (16 parole)"
-   ]
-  },
-  {
-   "gruppo": "testi",
    "chiave": "livello3.pagine.oroDune.titolo",
    "testo": "Carta d'oro: le dune",
    "note": [
@@ -310,6 +302,46 @@
    "gruppo": "testi",
    "chiave": "livello3.pagine.oroSabbia.titolo",
    "testo": "Carta d'oro: la tempesta di sabbia",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello4.capitoli.prove.ripasso.aiuto",
+   "testo": "Ricordi i mattoncini piccolissimi del corpo?",
+   "note": [
+    "superlativo: piccolissimi"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello4.pagine.oroSentiero.titolo",
+   "testo": "Carta d'oro: il sentiero",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello4.pagine.oroApi.titolo",
+   "testo": "Carta d'oro: il bosco delle api",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello4.pagine.oroAltopiano.titolo",
+   "testo": "Carta d'oro: l'altopiano",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello4.pagine.oroViaggio.titolo",
+   "testo": "Carta d'oro: il luogo del mais",
    "note": [
     "formula «parola: spiegazione»"
    ]
