@@ -1,15 +1,15 @@
 {
- "quando": "2026-12-25 02:50",
+ "quando": "2026-12-25 04:07",
  "problemi": [],
  "ordine": {
   "estrazioni": 3700,
-  "domande": 57,
+  "domande": 74,
   "posizioni": [
-   1252,
-   1222,
-   1226
+   1225,
+   1255,
+   1220
   ],
-  "chi_quadro": 0.43,
+  "chi_quadro": 0.58,
   "soglia_1%": 9.21,
   "ok": true
  },
@@ -17,40 +17,18 @@
   {
    "ragazzo": "tira a indovinare",
    "telefono": "667x375",
-   "domande": 57,
-   "giuste_al_primo_colpo": 18,
+   "domande": 17,
+   "giuste_al_primo_colpo": 7,
    "conteggi": {
-    "livello1": {
+    "livello4": {
      "gioco": {
-      "giuste": 3,
-      "fatte": 16,
-      "tutte": 16
+      "giuste": 7,
+      "fatte": 17,
+      "tutte": 17
      },
      "registro": {
-      "giuste": 3,
-      "fatte": 16
-     }
-    },
-    "livello2": {
-     "gioco": {
-      "giuste": 6,
-      "fatte": 21,
-      "tutte": 21
-     },
-     "registro": {
-      "giuste": 6,
-      "fatte": 21
-     }
-    },
-    "livello3": {
-     "gioco": {
-      "giuste": 9,
-      "fatte": 20,
-      "tutte": 20
-     },
-     "registro": {
-      "giuste": 9,
-      "fatte": 20
+      "giuste": 7,
+      "fatte": 17
      }
     }
    },
@@ -60,40 +38,18 @@
   {
    "ragazzo": "sa",
    "telefono": "844x390",
-   "domande": 57,
-   "giuste_al_primo_colpo": 57,
+   "domande": 17,
+   "giuste_al_primo_colpo": 17,
    "conteggi": {
-    "livello1": {
+    "livello4": {
      "gioco": {
-      "giuste": 16,
-      "fatte": 16,
-      "tutte": 16
+      "giuste": 17,
+      "fatte": 17,
+      "tutte": 17
      },
      "registro": {
-      "giuste": 16,
-      "fatte": 16
-     }
-    },
-    "livello2": {
-     "gioco": {
-      "giuste": 21,
-      "fatte": 21,
-      "tutte": 21
-     },
-     "registro": {
-      "giuste": 21,
-      "fatte": 21
-     }
-    },
-    "livello3": {
-     "gioco": {
-      "giuste": 20,
-      "fatte": 20,
-      "tutte": 20
-     },
-     "registro": {
-      "giuste": 20,
-      "fatte": 20
+      "giuste": 17,
+      "fatte": 17
      }
     }
    },
