@@ -2,15 +2,15 @@
 
 Generato da `strumenti/linguaggio.py`.
 
-Testi esaminati: 948. Esclamazioni in tutto: 1.
+Testi esaminati: 1422. Esclamazioni in tutto: 1.
 
 | Tipo | Quante |
 |---|---|
-| formula «parola | 12 |
-| puntini | 11 |
+| formula «parola | 15 |
+| puntini | 13 |
 | enfasi | 5 |
-| frase lunga | 2 |
-| maiuscole | 1 |
+| frase lunga | 3 |
+| maiuscole | 2 |
 | superlativo | 1 |
 
 ## Segnalazioni
@@ -46,4 +46,11 @@ Testi esaminati: 948. Esclamazioni in tutto: 1.
 - `livello2.pagine.oroScogli.titolo` «Carta d'oro: gli scogli» → formula «parola: spiegazione»
 - `livello2.pagine.oroTempesta.titolo` «Carta d'oro: la tempesta» → formula «parola: spiegazione»
 - `livello2.finale.prossimo` «Prossima storia: in arrivo» → formula «parola: spiegazione»
+- `livello3.d.cuoreScommessa` «Sinuhe resta fermo e nascosto. Il cuore…» → puntini
+- `livello3.d.gambeScommessa` «Prima della prova il corpo di Sinuhe…» → puntini
+- `livello3.d.sinuhe` «SINUHE» → maiuscole: SINUHE
+- `livello3.spiegazioni.dire.domanda.perche` «Non c'è un solo modo. Se le parole non escono, si può scrivere, disegnare o chiedere a qualcuno di starti vici» → frase lunga (16 parole)
+- `livello3.pagine.oroDune.titolo` «Carta d'oro: le dune» → formula «parola: spiegazione»
+- `livello3.pagine.oroOasi.titolo` «Carta d'oro: l'oasi» → formula «parola: spiegazione»
+- `livello3.pagine.oroSabbia.titolo` «Carta d'oro: la tempesta di sabbia» → formula «parola: spiegazione»
 - `pannello.js:70` «Respira: testo mancante in un racconto» → formula «parola: spiegazione»

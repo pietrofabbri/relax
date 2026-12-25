@@ -227,6 +227,8 @@ Frasi da dire ad alta voce a un ragazzo di 10-12 anni: soggetto, verbo, compleme
 - **Collaudo completo:** `python3 strumenti/collaudo.py` (vedi sopra).
 - **Test automatico del solo livello 1:** `python3 strumenti/test_livello1.py`. Richiede Python con Playwright e Chrome. Il test gioca tutto il livello da solo (tocca, trascina, salta, tiene premuto, scrive il battito), fallisce se compare un errore o se una tappa resta ferma, e salva una schermata per tappa in `/tmp/foto_test`.
 
+- **Livello 3 e giocatori simulati:** `python3 prove/telefono/simula_giocatori.py --tappe 3:notizia,3:buio --tipi attento,lento` gioca le tappe indicate con un orologio accelerato. `--scelte` prende 18 lettere S o N. Se una partita si blocca dice in che punto della prova.
+
 ## Regole per chi scrive codice qui
 
 - Nomi in italiano, commenti brevi che spiegano il **perché**.

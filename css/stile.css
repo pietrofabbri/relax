@@ -431,6 +431,7 @@ body.movimento-ridotto #indovina .etichetta-indovina, body.movimento-ridotto #pu
   border-radius: 26px;
   box-shadow: 0 7px 0 rgba(43,34,64,0.9), 0 14px 30px rgba(0,0,0,0.35);
   padding: 12px 24px;
+  width: max-content;   /* senza, il fumetto usa solo metà schermo e il testo va a capo a ogni parola */
 }
 #didascalia.visibile { animation: fumetto 0.4s cubic-bezier(.2,1.7,.4,1); }
 @keyframes fumetto { from { transform: translate(-50%, 30px) scale(0.6); opacity: 0; } }
@@ -449,6 +450,8 @@ body.movimento-ridotto #indovina .etichetta-indovina, body.movimento-ridotto #pu
   padding: 4px 14px; border-radius: 999px; white-space: nowrap; letter-spacing: 0.02em;
   animation: invita-tocco-basso 1.4s ease-in-out infinite;
 }
+/* una freccia che si muove terrebbe la scritta attaccata a sé, sopra le parole: qui sta ferma */
+#didascalia-freccia:not(.nascosto) { animation: none; }
 @keyframes invita-tocco-basso { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
 
 /* --- obiettivo in alto --- */
@@ -462,6 +465,9 @@ body.movimento-ridotto #indovina .etichetta-indovina, body.movimento-ridotto #pu
   box-shadow: 0 4px 0 #2b2240;
   padding: 6px 18px;
 }
+/* schermi piccoli: l'obiettivo sta fra il battito e i pulsanti, senza finirci sotto */
+@media (max-width: 900px) and (orientation: landscape) { #suggerimento { left: calc(50% - 45px); max-width: calc(100vw - 370px); line-height: 1.2; } }
+@media (max-width: 620px) and (orientation: portrait) { #spiegazione .sp-testa { font-size: 0.72em; padding-right: 56px; } #suggerimento { top: 132px; max-width: 86vw; } }
 #suggerimento .freccia-obiettivo { display: inline-block; margin-right: 8px; color: #c4421a; animation: spinta 0.8s ease-in-out infinite; }
 #suggerimento .evidenzia { color: #c4421a; }
 #suggerimento.cambia { animation: compito-nuovo 0.9s cubic-bezier(.2,1.6,.4,1); }
@@ -1034,7 +1040,7 @@ body.stile-inchiostro.cultura-greca #velo-carta { background: radial-gradient(el
   background: linear-gradient(#fffaf0, #f3e2b6); border: 3px solid #2b2622; border-radius: 16px; box-shadow: 0 5px 0 #8a6a34; transition: transform 0.15s, opacity 0.3s;
 }
 .ce-nome { max-width: 100%; overflow-wrap: anywhere; }
-.tante .ce-carta { font-size: clamp(12px, 1.6vw, 17px); letter-spacing: -0.02em; padding: 6px 1px; }
+.tante .ce-carta { font-size: clamp(10.5px, 1.6vw, 17px); letter-spacing: -0.02em; padding: 6px 1px; }
 .frasi .ce-carta { flex-direction: row; gap: 12px; min-height: clamp(48px, 15vh, 76px); padding: 8px 16px; font-size: 1em; }
 .ce-icona { font-size: clamp(24px, 9vh, 46px); line-height: 1.1; }
 .ce-carta:focus-visible { outline: 4px solid #ffd65a; outline-offset: 2px; }

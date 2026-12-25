@@ -373,7 +373,7 @@ window.TESTI.livello3 = {
       ],
       domanda: {
         testo: "Sei triste ma non riesci a parlarne. Che cosa puoi provare?",
-        perche: "Non c'è un solo modo. Se le parole non escono, si può scrivere, disegnare o chiedere a qualcuno di starti vicino.",
+        perche: "Non c'è un solo modo. Se le parole non escono, si può scrivere o disegnare. Oppure si chiede a qualcuno di stare vicino.",
         opzioni: ["scriverlo o disegnarlo", "tenere tutto dentro per sempre", "arrabbiarmi con chi mi è vicino"],
         giusta: 0, aiuto: "Che cosa ha fatto Sinuhe quando aveva nostalgia?"
       }

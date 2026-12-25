@@ -4,7 +4,7 @@ Questo file serve a riprendere il lavoro **da zero**, con un altro account o in 
 
 **Come usarlo con Claude:** collega la repository `pietrofabbri/relax` alla nuova sessione e scrivi: *«Leggi RIPARTIRE.md e riprendi il progetto da dove è rimasto.»*
 
-Aggiornato al 20 dicembre 2026 (versione 22).
+Aggiornato al 25 dicembre 2026 (versione 24, sul branch `cantiere/livello3-sinuhe`).
 
 ---
 
@@ -13,7 +13,7 @@ Aggiornato al 20 dicembre 2026 (versione 22).
 - **Che cosa:** *Respira*, un gioco per smartphone (app web installabile) che insegna a rilassarsi e spiega perché funziona (corpo, nervi, cervello).
 - **Per chi:** fino a 12 anni. Tutto deve essere comprensibile a un dodicenne.
 - **Contesto:** progetto scolastico di 25 ore con uno studente di quinta (biotecnologie). In classe: storia e diritti umani (20 minuti), poi game design.
-- **Struttura:** 7 livelli, ognuno nato da un testo antico di una cultura diversa, collegato a uno o più diritti umani. Sono **giocabili** il livello 1 (*L'isola*, Ḥayy ibn Yaqẓān) e il livello 2 (*Ulisse e i venti*, Odissea libro X); gli altri sono progettati (`documentazione/livelli/`).
+- **Struttura:** 7 livelli, ognuno nato da un testo antico di una cultura diversa, collegato a uno o più diritti umani. Sono **giocabili** il livello 1 (*L'isola*, Ḥayy ibn Yaqẓān) e il livello 2 (*Ulisse e i venti*, Odissea libro X); il livello 3 (*Sinuhe e le ombre*) è un semilavorato giocabile che aspetta le scelte del ragazzo; gli altri sono progettati (`documentazione/livelli/`).
 - **Gioco pubblicato:** https://pietrofabbri.github.io/relax/ (GitHub Pages dal ramo `main`).
 - **Lingua:** italiano; traduzioni previste (tutti i testi del gioco stanno in `js/testi-it.js`).
 - **Privacy:** il gioco non raccoglie dati. Non mettere mai dati personali nella repository.
@@ -24,6 +24,7 @@ Aggiornato al 20 dicembre 2026 (versione 22).
 | --- | --- | --- |
 | `index.html`, `css/`, `js/`, `assets/`, `sw.js`, `manifest.webmanifest` | Il gioco | `documentazione/sviluppo.md` |
 | `js/livello1.js` | Le tappe del livello 1 | `documentazione/livelli/01-isola-hayy.md` |
+| `js/livello3.js`, `js/testi-livello3.js`, `js/arte-deserto.js`, `js/livelli/scelte-3.js`, `js/livelli/avventure-3.js` | Il livello 3: tappe, testi, disegni, le 18 scelte e le prove a piattaforme. `js/comune.js` ha il respiro e il microfono | `documentazione/livelli/03-sinuhe-scelte.md` |
 | `js/avventura.js`, `js/livelli/avventure-1.js` | Motore delle prove platform e le tre prove del livello 1 | sezione 4 qui sotto |
 | `js/testi-it.js` | Tutti i testi del gioco (capitoli, domande, spiegazioni, parole nuove, carte) | — |
 | `documentazione/didattica/` | Storie, diritti, **roadmap disciplinare v2.1** (144 passi) | `documentazione/didattica/README.md` |

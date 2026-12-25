@@ -823,11 +823,12 @@
   }
 
   function giocaSorsi() {
-    var t = 0, premuto = false, sorsi = 0, TOT = 5, MIN = 0.35, MAX = 1.5;
+    var t = 0, premuto = false, sorsi = 0, male = 0, TOT = 5, MIN = 0.35, MAX = 1.5;
     function lascia(att) {
       if (!premuto) return;
       premuto = false;
-      if (t < MIN) { M.scritta(D.pocoSorso, sinuhe.x, SUOLO - 380, { dim: 44, colore: "#fff", vita: 1 }); return; }
+      /* chi non trova la misura non resta bloccato: ogni tre tentativi vale un sorso */
+      if (t < MIN && ++male % 3) { M.scritta(D.pocoSorso, sinuhe.x, SUOLO - 380, { dim: 44, colore: "#fff", vita: 1 }); return; }
       sorsi++; S.serie(); S.premio(25, sinuhe.x, SUOLO - 380, D.sorso, { serie: true, colore: "#9cd8ff" });
       window.Suoni.pop(); M.emetti("goccia", sinuhe.x + 20, SUOLO - 170, 8, { vy: -160, dispersione: 120 });
       sinuhe.cuoreMeta = Math.max(76, sinuhe.cuoreMeta - 3);
@@ -840,7 +841,7 @@
       aggiorna: function (dt) {
         if (!premuto) return;
         t += dt;
-        if (t > MAX) { premuto = false; S.rompi(); window.Suoni.ops(); M.scritta(D.troppo, sinuhe.x, SUOLO - 380, { dim: 44, colore: "#ffb0a0", vita: 1.6 }); }
+        if (t > MAX) { if (++male % 3 === 0) { lascia(this); return; } premuto = false; S.rompi(); window.Suoni.ops(); M.scritta(D.troppo, sinuhe.x, SUOLO - 380, { dim: 44, colore: "#ffb0a0", vita: 1.6 }); }
       },
       disegnaSchermo: function (ctx, vw) {
         var w = Math.min(460, vw - 60), x = vw / 2 - w / 2, y = 330;
@@ -1029,7 +1030,8 @@
       }
     }).then(function () {
       mondo.gara = null;
-      if (io > suoi) return null;
+      /* si riprova contro un avversario più veloce; dopo tre volte si va avanti comunque */
+      if (io > suoi || k < 0.7) return null;
       return Did.mostra(D.persa).then(function () { return garaDiRespiri(k * 0.8); });
     });
   }

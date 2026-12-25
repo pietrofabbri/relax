@@ -64,6 +64,9 @@ async def main():
                         q["errori"].append("il bottone finale non riporta all'inizio")
                 else:
                     await pg.evaluate("window.__orologio && __orologio.ferma()")
+                if not q["finito"]:
+                    # nelle prove a piattaforme dice anche in che punto si è fermato
+                    q["k"] += await pg.evaluate("(() => { const d = window.Avventura && Avventura.debug(); return d && d.p ? ' a x=' + Math.round(d.p.x) + ' y=' + Math.round(d.p.y) + ' agitazione=' + (d.agit || 0).toFixed(2) + ' fermo=' + !!d.fermo : ''; })()")
                 q.update(livello=n, tappa=t, tipo=k, seme=s, errori=sorted(set(q["errori"] + err))[:3], veri=round(time.time() - t0))
                 ris.append(q)
                 print("%-10s L%d %-9s %s %5.1f min  sconfitte %2d  punto morto %5.1f s  fermo %5.1f s  (%ss)%s%s" % (

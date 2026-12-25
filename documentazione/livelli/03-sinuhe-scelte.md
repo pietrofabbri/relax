@@ -6,11 +6,23 @@ Torna a: [scheda del livello 3](03-deserto-sinuhe.md) · [indice dei livelli](RE
 
 **In breve.** Per partire col livello 3 servono tre cose: le 18 risposte sì/no del ragazzo (una ventina di minuti in classe), il via di Pietro alle dieci tappe proposte qui sotto, e un parere sul prototipo della meccanica centrale (nome dell'emozione e tre respiri lenti che allargano un cerchio di luce), che si gioca già aprendo `prove/sinuhe-meccanica.html`.
 
+**Aggiornamento del 25 dicembre 2026.** Le dieci tappe si giocano tutte, dalla notizia all'onda. Le 18 domande sono interruttori: ogni risposta cambia davvero il gioco. Le risposte usate per ora sono provvisorie (tutte sì, tranne la 8 e la 12) e le decide il ragazzo. Finché non sono confermate il livello 3 non compare nella mappa dei livelli.
+
+## Provare il livello 3
+
+- **Rispondere e giocare:** aprire `prove/sinuhe-scelte.html`. Si risponde alle 18 domande, si può scrivere un'altra idea, si copiano le risposte e si gioca subito con quelle scelte.
+- **Giocare una tappa alla volta:** aprire `prova.html` e scegliere il livello 3.
+- **Confermare le risposte:** in `js/livelli/scelte-3.js` si scrivono le 18 risposte in `predefinite` e si mette `confermate = true`. Da quel momento il livello è nella mappa.
+- **Collaudo:** `python3 prove/telefono/simula_giocatori.py --tappe 3:tutto --tipi attento --scelte SSSSSSSNSSSNSSSSSS` (una lettera per domanda, S o N). Il 25/12 sono arrivati in fondo tutti e cinque i giocatori simulati, tappa per tappa, e le partite intere con tutti sì, tutti no e le risposte provvisorie, senza errori.
+- **Che cosa manca:** le voci registrate dei testi nuovi (per ora legge la voce del telefono), la prova su un telefono vero e le risposte del ragazzo.
+
+Le carte-emozione scelte dal giocatore restano solo nella memoria della partita e non si salvano.
+
 ## Come si usa
 
 1. In classe si leggono le domande una alla volta (circa 20 minuti in tutto). Il ragazzo risponde sì o no; se ha un'idea diversa da tutte e due, la si scrive accanto alla risposta.
 2. Le risposte si segnano nella sezione 10 della [scheda del livello](03-deserto-sinuhe.md), che oggi contiene le prime cinque domande.
-3. Dalle risposte si scrive il livello, con la stessa struttura dei livelli 1 e 2: tappe in `js/livello3.js`, testi in `js/testi-livello3.js`, prove a piattaforme in `js/livelli/avventure-3.js`, disegni in un file d'arte del deserto.
+3. Le risposte si riportano nel gioco (vedi sopra). Le idee nuove si aggiungono al livello: tappe in `js/livello3.js`, testi in `js/testi-livello3.js`, prove a piattaforme in `js/livelli/avventure-3.js`, disegni in un file d'arte del deserto.
 
 La meccanica centrale si può già provare: [prototipo](#prototipo-della-meccanica-centrale) in fondo.
 

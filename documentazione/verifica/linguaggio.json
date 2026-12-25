@@ -1,12 +1,12 @@
 {
  "conteggi": {
   "esclamazioni": 1,
-  "stringhe": 948,
-  "puntini": 11,
+  "stringhe": 1422,
+  "puntini": 13,
   "enfasi": 5,
-  "maiuscole": 1,
-  "frase lunga": 2,
-  "formula «parola": 12,
+  "maiuscole": 2,
+  "frase lunga": 3,
+  "formula «parola": 15,
   "superlativo": 1
  },
  "segnalazioni": [
@@ -254,6 +254,62 @@
    "gruppo": "testi",
    "chiave": "livello2.finale.prossimo",
    "testo": "Prossima storia: in arrivo",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello3.d.cuoreScommessa",
+   "testo": "Sinuhe resta fermo e nascosto. Il cuore…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello3.d.gambeScommessa",
+   "testo": "Prima della prova il corpo di Sinuhe…",
+   "note": [
+    "puntini"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello3.d.sinuhe",
+   "testo": "SINUHE",
+   "note": [
+    "maiuscole: SINUHE"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello3.spiegazioni.dire.domanda.perche",
+   "testo": "Non c'è un solo modo. Se le parole non escono, si può scrivere, disegnare o chiedere a qualcuno di starti vicino.",
+   "note": [
+    "frase lunga (16 parole)"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello3.pagine.oroDune.titolo",
+   "testo": "Carta d'oro: le dune",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello3.pagine.oroOasi.titolo",
+   "testo": "Carta d'oro: l'oasi",
+   "note": [
+    "formula «parola: spiegazione»"
+   ]
+  },
+  {
+   "gruppo": "testi",
+   "chiave": "livello3.pagine.oroSabbia.titolo",
+   "testo": "Carta d'oro: la tempesta di sabbia",
    "note": [
     "formula «parola: spiegazione»"
    ]

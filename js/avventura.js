@@ -135,7 +135,7 @@
       fuochi: (d.fuochi || []).map(function (x) { return { x: x, acceso: false }; }),
       fine: d.fine,
       raffiche: (d.raffiche || []).map(function (q) { q.t = q.ritardo || 0; q.stato = "calma"; return q; }),
-      ondate: (d.ondate || []).map(function (q) { q.t = q.ritardo || 0; q.x = null; return q; }),
+      ondate: (d.ondate || []).map(function (q) { q.t = q.ritardo || 0; q.x = null; q.prese = 0; return q; }),
       ombre: (d.ombre || []).map(function (q) { q.luce = 0; q.svelata = false; return q; }),
       respiro: { t: 0, anelli: 0 }, panico: 0, lampoT: d.lampi ? d.lampi * 0.6 : 0,
       razzi: [], crono: 0, catena: 0, ultimoSeme: -9,
@@ -694,11 +694,13 @@
     /* ondate: un'onda attraversa il tratto; se prende Ulisse a terra lo spinge indietro e toglie fiato */
     st.ondate.forEach(function (q) {
       q.t += dt;
-      if (q.x === null && q.t >= q.periodo) { q.t = 0; q.x = q.a; q.colpito = false; window.Suoni.whoosh(); }
+      if (q.x === null && q.t >= q.periodo + Math.max(0, q.prese - 2)) { q.t = 0; q.x = q.a; q.colpito = false; window.Suoni.whoosh(); }
       if (q.x !== null) {
         q.x -= (q.vel || 520) * dt;
         if (!q.colpito && !st.fermo && Math.abs(q.x - p.x) < 50 && p.y > SUOLO - 90) {
-          q.colpito = true; p.vx = -560; p.vy = -420; p.aTerra = false; p.su = null; st.fiato = Math.max(0, st.fiato - 0.3);
+          /* chi viene preso più volte trova onde più rade e meno forti, così non resta fermo lì */
+          var spinta = Math.max(0.2, 1 - 0.2 * Math.max(0, q.prese - 2));
+          q.prese++; q.colpito = true; p.vx = -560 * spinta; p.vy = -420 * spinta; p.aTerra = false; p.su = null; st.fiato = Math.max(0, st.fiato - 0.3);
           agita(0.25); window.Suoni.tonfo(); M.emetti("goccia", p.x, p.y - 80, 30, { vy: -500, dispersione: 500 }); S.rompi();
         }
         if (q.x < q.da) q.x = null;
