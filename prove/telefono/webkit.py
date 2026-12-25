@@ -72,6 +72,9 @@ FUORI = """const W = innerWidth, H = innerHeight, out = [];
     if (r.width < 2 || s.visibility === 'hidden' || +s.opacity < 0.05 || e.closest('.nascosto')) return;
     if (r.left < -3 || r.right > W + 3) out.push((e.id || e.className) + ' ' + Math.round(r.left) + '-' + Math.round(r.right) + '/' + W);
     if ((r.top < -3 || r.bottom > H + 3) && !e.closest('#pannello,#capitolo,#spiegazione')) out.push((e.id || e.className) + ' alto ' + Math.round(r.top) + '-' + Math.round(r.bottom) + '/' + H); });
+  const bb = [...document.querySelectorAll('button')].filter(e => e.getBoundingClientRect().width > 2 && !e.closest('.nascosto'));
+  bb.forEach(e => { const r = e.getBoundingClientRect(); [[.5,.5],[.15,.5],[.85,.5],[.5,.2],[.5,.8]].forEach(q => { const x = r.left + r.width * q[0], y = r.top + r.height * q[1], t = document.elementFromPoint(x, y), b = t && t.closest('button');
+    if (b && b !== e) out.push((e.id || e.className) + ' coperto da ' + (b.id || b.className)); }); });
   return out;"""
 NASCOSTO = """const si = arguments[0]; Object.defineProperty(document, 'hidden', { configurable: true, get: () => si });
   Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => si ? 'hidden' : 'visible' }); document.dispatchEvent(new Event('visibilitychange'));"""
