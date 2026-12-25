@@ -250,11 +250,12 @@
 
   /* ================= PROVE PLATFORM ================= */
 
-  function prova(nome, oro, dopo, cuoriInPiu) {
+  function prova(nome, oro, dopo, cuoriInPiu, comeEra) {
     var def = cose.avventure[nome], TA = window.TESTI.avventura;
     def.nome = nome;
     if (cuoriInPiu) { def = Object.assign({}, def); def.cuori0 = (def.cuori0 || 3) + cuoriInPiu; }
-    var prima = { ora: M.oraAttuale(), equip: eroe.equip, bordo: eroe.aBordo };
+    /* chi riprova torna a com'era prima del primo tentativo: ora del giorno e oggetti */
+    var prima = comeEra || { ora: M.oraAttuale(), equip: eroe.equip, bordo: eroe.aBordo };
     Did.obiettivo(null);
     return S.sipario(null, TA.nomi[nome], function () {
       window.EroeAvventura = eroe;
@@ -277,7 +278,7 @@
     }).then(function (ris) {
       return risultato(ris, oro);
     }).then(function (scelta) {
-      if (scelta === "riprova") return prova(nome, oro, dopo, cuoriInPiu);
+      if (scelta === "riprova") return prova(nome, oro, dopo, cuoriInPiu, prima);
       return S.sipario(null, null, function () {
         window.EroeAvventura = null;
         M.caricaScena(cose.scena());
