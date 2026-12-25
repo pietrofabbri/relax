@@ -918,6 +918,14 @@
       telaColore = document.getElementById("colore");
       cc = telaColore.getContext("2d");
       preparaContorno(cw);
+      /* fogli su cui preparare una volta le cose pesanti (le chiome delle palme), con lo stesso contorno a inchiostro */
+      cw.contornoAttivo = function () { return contorno; };
+      cw.nuovoFoglio = function (w, h) {
+        var f = document.createElement("canvas");
+        f.width = w; f.height = h;
+        preparaContorno(f.getContext("2d"));
+        return f;
+      };
       buio = document.createElement("canvas");
       bctx = buio.getContext("2d");
       carta = preparaCarta();

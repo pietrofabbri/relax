@@ -137,7 +137,7 @@ Così il disegno a matita o a china del ragazzo e il disegno del codice stanno b
 - **Corpo:** il fiato cala correndo e torna fermandosi; un colpo alza l'agitazione (salti più deboli, Hayy trema) che scende se ci si ferma; lontano dai fuochi il calore cala (brividi, poi un cuore perso).
 - **Premi e sconfitta:** 3 pezzi di carta per prova aprono una carta d'oro (`oroBosco`, `oroScogliera`, `oroNotte` in `testi-it.js`); senza cuori compare «Hai perso!» e si riprova la prova.
 - **Nel livello:** `prova(nome, oro, xDopo)` in `js/livello1.js` cambia scena, gioca, mostra il risultato (con «Riprova la prova») e torna alla scena del livello.
-- **Test:** `strumenti/test_avventure.py`; `strumenti/test_livello1.py` gioca anche le prove (le gioca qualche secondo, poi porta Hayy al traguardo).
+- **Test:** `strumenti/test_avventure.py`; `strumenti/test_livello1.py` gioca anche le prove, fino al traguardo.
 
 ## Parole nuove e paesaggio da toccare
 
@@ -225,7 +225,7 @@ Frasi da dire ad alta voce a un ragazzo di 10-12 anni: soggetto, verbo, compleme
 
 - **A mano:** apri `index.html` in un browser. Per simulare un telefono, usa gli strumenti per sviluppatori del browser (modalità dispositivo, in orizzontale).
 - **Collaudo completo:** `python3 strumenti/collaudo.py` (vedi sopra).
-- **Test automatico del solo livello 1:** `python3 strumenti/test_livello1.py`. Richiede Python con Playwright e Chrome. Il test gioca tutto il livello da solo (tocca, trascina, salta, tiene premuto, scrive il battito), fallisce se compare un errore o se una tappa resta ferma, e salva una schermata per tappa in `/tmp/foto_test`.
+- **Test automatico del solo livello 1:** `python3 strumenti/test_livello1.py`. Richiede Python con Playwright e Chrome. Usa il giocatore simulato di `prove/telefono/`: gioca tutto il livello in circa un minuto e fallisce se compare un errore o se resta fermo. Il programma di prima è in `strumenti/superati/`.
 
 - **Livello 3 e giocatori simulati:** `python3 prove/telefono/simula_giocatori.py --tappe 3:notizia,3:buio --tipi attento,lento` gioca le tappe indicate con un orologio accelerato. `--scelte` prende 18 lettere S o N. Se una partita si blocca dice in che punto della prova.
 

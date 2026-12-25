@@ -122,6 +122,61 @@
     return l;
   })();
 
+  /*
+   * La chioma di una palma: più di cento foglioline, ognuna con il suo contorno a inchiostro.
+   * È la cosa più pesante da disegnare sull'isola, quindi si disegna una volta per posa e poi si copia.
+   */
+  function chioma(ctx, tx, ty, verde, fase) {
+    for (var f = 0; f < 9; f++) {
+      var a = -Math.PI / 2 + (f - 4) * 0.42 + Math.sin(fase + f) * 0.05;
+      var l = 170 + (f % 3) * 25;
+      var ex = tx + Math.cos(a) * l, ey = ty + Math.sin(a) * l * 0.55 + l * 0.35;
+      var mx = (tx + ex) / 2 + Math.cos(a - Math.PI / 2) * 10, my = (ty + ey) / 2 - 40;
+      var col = rgba(mescola(verde, [0, 0, 0], (f % 2) * 0.15));
+      /* nervatura */
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.quadraticCurveTo(mx, my, ex, ey);
+      ctx.stroke();
+      /* foglioline */
+      for (var k = 2; k < 14; k++) {
+        var u = k / 14;
+        var qx = (1 - u) * (1 - u) * tx + 2 * (1 - u) * u * mx + u * u * ex;
+        var qy = (1 - u) * (1 - u) * ty + 2 * (1 - u) * u * my + u * u * ey;
+        var lf = 46 * (1 - u * 0.6);
+        ctx.lineWidth = 6 * (1 - u * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(qx, qy);
+        ctx.lineTo(qx + Math.cos(a + 1.2) * lf * 0.4, qy + lf);
+        ctx.moveTo(qx, qy);
+        ctx.lineTo(qx + Math.cos(a - 1.2) * lf * 0.4, qy + lf * 0.9);
+        ctx.stroke();
+      }
+    }
+  }
+
+  var POSE = 24, chiome = { chiave: "", pose: [] };
+  function chiomaPronta(ctx, tx, ty, verde, fase) {
+    if (!ctx.nuovoFoglio) { chioma(ctx, tx, ty, verde, fase); return; }
+    var m = ctx.getTransform(), k = Math.ceil(m.a * 10) / 10;
+    /* al tramonto i colori cambiano di continuo: a piccoli scalini le pose non si rifanno a ogni fotogramma */
+    var v = verde.map(function (c) { return Math.min(255, Math.round(c / 6) * 6); });
+    var chiave = k + "|" + v.join() + "|" + ctx.contornoAttivo();
+    if (chiave !== chiome.chiave) { chiome.chiave = chiave; chiome.pose = []; }
+    var giro = Math.PI * 2, n = Math.round((fase % giro + giro) % giro / giro * POSE) % POSE;
+    var L = 520, A = 360, foglio = chiome.pose[n];
+    if (!foglio) {
+      foglio = chiome.pose[n] = ctx.nuovoFoglio(Math.ceil(L * k), Math.ceil(A * k));
+      var c = foglio.getContext("2d");
+      c.setTransform(k, 0, 0, k, 0, 0);
+      c.lineCap = ctx.lineCap; c.lineJoin = ctx.lineJoin;
+      chioma(c, L / 2, 150, v, n / POSE * giro);
+    }
+    ctx.drawImage(foglio, tx - L / 2, ty - 150, foglio.width / k, foglio.height / k);
+  }
+
   var Arte = {
     tavolozza: tavolozza,
     rgba: rgba,
@@ -386,35 +441,7 @@
       ctx.quadraticCurveTo(x - 10, y - alt * 0.5, tx + 6, ty);
       ctx.stroke();
       /* foglie */
-      var verde = mescola(p.medio, [30, 70, 40], 0.35);
-      for (var f = 0; f < 9; f++) {
-        var a = -Math.PI / 2 + (f - 4) * 0.42 + Math.sin(tempo * 1.1 + f + x) * 0.05;
-        var l = 170 + (f % 3) * 25;
-        var ex = tx + Math.cos(a) * l, ey = ty + Math.sin(a) * l * 0.55 + l * 0.35;
-        var mx = (tx + ex) / 2 + Math.cos(a - Math.PI / 2) * 10, my = (ty + ey) / 2 - 40;
-        var col = rgba(mescola(verde, [0, 0, 0], (f % 2) * 0.15));
-        /* nervatura */
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(tx, ty);
-        ctx.quadraticCurveTo(mx, my, ex, ey);
-        ctx.stroke();
-        /* foglioline */
-        for (var k = 2; k < 14; k++) {
-          var u = k / 14;
-          var qx = (1 - u) * (1 - u) * tx + 2 * (1 - u) * u * mx + u * u * ex;
-          var qy = (1 - u) * (1 - u) * ty + 2 * (1 - u) * u * my + u * u * ey;
-          var lf = 46 * (1 - u * 0.6);
-          ctx.lineWidth = 6 * (1 - u * 0.5);
-          ctx.beginPath();
-          ctx.moveTo(qx, qy);
-          ctx.lineTo(qx + Math.cos(a + 1.2) * lf * 0.4, qy + lf);
-          ctx.moveTo(qx, qy);
-          ctx.lineTo(qx + Math.cos(a - 1.2) * lf * 0.4, qy + lf * 0.9);
-          ctx.stroke();
-        }
-      }
+      chiomaPronta(ctx, tx, ty, mescola(p.medio, [30, 70, 40], 0.35), tempo * 1.1 + x);
       if (cocchi) {
         for (var c = 0; c < cocchi; c++) {
           Arte.cocco(ctx, p, tx - 14 + c * 18, ty + 18 + (c % 2) * 6, 14);

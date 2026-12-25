@@ -49,11 +49,14 @@ async def main():
         # sconfitta
         await pg.evaluate("""(() => { const d = AVVENTURE1.bosco; Mondo.caricaScena(Avventura.scena(d)); Avventura.gioca(d); })()""")
         await pg.wait_for_timeout(300)
-        await pg.evaluate("(() => { const s = Avventura.debug(); s.cuori = 1; s.p.x = 860; s.p.y = 700; })()")
+        await pg.evaluate("(() => { const s = Avventura.debug(); const b = s.buche[0]; s.cuori = 1; s.p.x = (b[0] + b[1]) / 2; s.p.y = 700; })()")
         await pg.wait_for_timeout(1800)
         await pg.screenshot(path=f"{FOTO}/sconfitta.png")
-        print("sconfitta visibile:", await pg.evaluate("!document.getElementById('sconfitta').classList.contains('nascosto')"))
+        vista = await pg.evaluate("!document.getElementById('sconfitta').classList.contains('nascosto')")
+        print("sconfitta visibile:", vista)
         print("ERRORI:", errori)
         await b.close()
+        if errori or not vista:
+            raise SystemExit(1)
 
 asyncio.run(main())

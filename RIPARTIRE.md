@@ -135,7 +135,7 @@ python3 strumenti/collaudo.py              # gioca e misura i livelli 1 e 2 (~20
 python3 strumenti/collaudo.py 2 --rapido   # solo il livello 2, solo il telefono principale (~10 min)
 python3 strumenti/prestazioni.py 1 2       # fotogrammi con CPU 4 volte più lenta
 python3 strumenti/kit_prova.py             # rigenera il kit per la prova con i ragazzi
-python3 strumenti/test_livello1.py         # gioca tutto il livello 1 da solo (~10 min); foto in /tmp/foto_test
+python3 strumenti/test_livello1.py         # gioca tutto il livello 1 da solo (circa 1 minuto)
 python3 strumenti/test_avventure.py        # prova le tre prove platform
 # soffio, voce, telefoni finti, giocatori simulati, WebKitGTK: vedi prove/telefono/README.md
 python3 strumenti/test_mobile.py           # schermate su 667x375, 844x390, 375x667

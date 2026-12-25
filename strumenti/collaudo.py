@@ -798,7 +798,7 @@ async def scorcio(browser, n, viewport):
     return {"schermate": len(g.schermate), "problemi": problemi, "errori": errori, "finito": True}
 
 
-PRESTAZIONI_TAPPE = {1: ["segui", "corsa", "fuoco", "alba"], 2: ["eolo", "respiro", "sonno", "tempesta"]}
+PRESTAZIONI_TAPPE = {1: ["segui", "corsa", "fuoco", "alba"], 2: ["eolo", "respiro", "sonno", "tempesta"], 3: ["notizia", "buio", "sfida", "onda"]}
 
 
 async def prestazioni(browser, n, rallenta=4):
