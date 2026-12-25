@@ -54,3 +54,7 @@ Ogni ragazzo ha diritto al riposo e al gioco (Convenzione sui diritti dell'infan
 ## 9. Accessibilità
 
 - Stimoli sonori e visivi regolabili: chi è sensibile agli stimoli non deve stare male mentre impara.
+
+## 10. Decisioni aperte
+
+Tutte. Il ragazzo progetta il livello nella pagina `prove/progetta.html` ([come si usa](progettare-un-livello.md)).

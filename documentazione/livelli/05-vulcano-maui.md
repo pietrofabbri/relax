@@ -60,6 +60,8 @@ Tutti hanno diritto a orari di lavoro ragionevoli e al riposo (art. 24). [Il rag
 
 ## 10. Scheda guida per il ragazzo
 
+Si compila nella pagina `prove/progetta.html` ([come si usa](progettare-un-livello.md)).
+
 - [ ] Concetto scelto (tra S1.1-S1.6)
 - [ ] Esperimento sul corpo da fare in classe
 - [ ] Meccanica

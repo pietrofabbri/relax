@@ -136,6 +136,8 @@ Le presentazioni sono private finché non vengono condivise dal proprietario.
 - [ ] Livello 3: risposte del ragazzo, voci dei testi nuovi, prova su un telefono vero
 - [x] Livello 4 (Popol Vuh) come semilavorato giocabile, con dieci scelte tra varianti pronte ([come provarlo](documentazione/livelli/04-popol-vuh-scelte.md))
 - [ ] Livello 4: risposte del ragazzo, voci dei testi nuovi, prova su un telefono vero
+- [x] Pagina con cui il ragazzo progetta i livelli 5, 6 e 7 ([come si usa](documentazione/livelli/progettare-un-livello.md))
+- [ ] Livelli 5, 6 e 7: il progetto del ragazzo
 - [ ] Scegliere con il ragazzo i nomi dei livelli
 - [ ] Sostituire i disegni provvisori con le scansioni del ragazzo
 - [ ] Roadmap v3: tutti i passi riscritti in linguaggio per dodicenni

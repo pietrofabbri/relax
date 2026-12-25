@@ -20,6 +20,8 @@ I nomi sono provvisori: li sceglie il ragazzo.
 
 **Gioco giocabile dall'ora 3:** livelli 1, 2 e 3, con la sfida finale del livello 3 (l'onda dell'allarme).
 
+**Per progettare i livelli 5, 6 e 7:** la pagina `prove/progetta.html` ([come si usa](progettare-un-livello.md)).
+
 ## Cosa è uguale in tutti i livelli
 
 - **Il Guardiano**: una sagoma a inchiostro, senza età, genere o cultura. Entra nella storia aprendo una pagina del quaderno e diventa uno dei personaggi.

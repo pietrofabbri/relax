@@ -55,3 +55,7 @@ La dignità non dipende da ciò che il corpo sa fare (art. 1, art. 2; Convenzion
 ## 9. Accessibilità
 
 - Il finale deve essere giocabile da chiunque abbia completato i livelli, senza prove di abilità difficili.
+
+## 10. Decisioni aperte
+
+Tutte. Il ragazzo progetta il livello nella pagina `prove/progetta.html` ([come si usa](progettare-un-livello.md)).
