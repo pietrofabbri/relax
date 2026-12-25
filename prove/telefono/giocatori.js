@@ -62,6 +62,11 @@
     if ((e = vede("sconfitta"))) { b = [].slice.call(e.querySelectorAll("button")); return { nome: "sconfitta", bottoni: b, giusto: b[b.length - 1] }; }
     if ((e = vede("avv-risultato"))) { b = [].slice.call(e.querySelectorAll("button")); return { nome: "risultato", bottoni: b, giusto: e.querySelector(".principale") }; }
     if ((e = vede("indovina"))) { b = [].filter.call(e.querySelectorAll(".scelta"), visibile); return { nome: "indovina", bottoni: b, giusto: b[0] }; }
+    if ((e = vede("carte-emozione"))) {
+      /* carte e frasi del livello 3: vanno bene tutte; chi sbaglia sceglie l'ultima, che con certe scelte non è adatta */
+      if (e.classList.contains("scelta")) return { nome: "carte-emozione" };
+      b = [].slice.call(e.querySelectorAll(".ce-carta")); return { nome: "carte-emozione", bottoni: b, giusto: tipo === "sbaglia" && caso() < 0.6 ? b[b.length - 1] : b[0] };
+    }
     if ((e = vede("stelle"))) return { nome: "stelle", tocco: e.classList.contains("aspetta") };
     var tre = ["racconto", "capitolo", "spiegazione", "carta-nuova"];
     for (var i = 0; i < tre.length; i++) if ((e = vede(tre[i]))) {
@@ -75,7 +80,7 @@
     if (vede("cattura")) return { nome: "didascalia", tocco: true };
     return null;
   }
-  function livello() { if (!/livello=2/.test(location.search)) return {}; var q = Livello2.debug(), m = q.mondo; return { respiro: m.respiro, timone: m.timone, polso: m.polso, ritmo: m.ritmo, eq: m.equilibrio, k: W() / Mondo.vista(), vw: Mondo.vista() }; }
+  function livello() { if (/livello=3/.test(location.search)) return { respiro: Livello3.debug().respiro, k: W() / Mondo.vista(), vw: Mondo.vista() }; if (!/livello=2/.test(location.search)) return {}; var q = Livello2.debug(), m = q.mondo; return { respiro: m.respiro, timone: m.timone, polso: m.polso, ritmo: m.ritmo, eq: m.equilibrio, k: W() / Mondo.vista(), vw: Mondo.vista() }; }
   function chiave() {
     /* cambia quando il gioco va avanti: serve a trovare i punti morti */
     var f = finestra(), o = el("suggerimento");
@@ -187,7 +192,7 @@
         var scelta = f.bottoni[Math.floor(caso() * f.bottoni.length)];
         if (tipo === "sbaglia") {
           var tutte = [];
-          ["livello1", "livello2"].forEach(function (n) { [TESTI[n].capitoli, TESTI[n].spiegazioni || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { [o[k].domanda, o[k].ripasso].forEach(function (d) { if (d) tutte.push(d.opzioni[d.giusta].replace(/\*/g, "")); }); }); }); });
+          ["livello1", "livello2", "livello3"].forEach(function (n) { [TESTI[n].capitoli, TESTI[n].spiegazioni || {}].forEach(function (o) { Object.keys(o).forEach(function (k) { [o[k].domanda, o[k].ripasso].forEach(function (d) { if (d) tutte.push(d.opzioni[d.giusta].replace(/\*/g, "")); }); }); }); });
           var male = f.bottoni.filter(function (b) { return tutte.indexOf(b.textContent) < 0; });
           if (male.length) scelta = male[0];
         }

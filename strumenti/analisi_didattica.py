@@ -109,7 +109,7 @@ def main():
             out["concetti"].setdefault(c, {})[liv] = dove
 
     # domande (dai file dei testi: posizione della risposta giusta)
-    for f, liv in (("testi-it.js", "1"), ("testi-livello2.js", "2")):
+    for f, liv in (("testi-it.js", "1"), ("testi-livello2.js", "2"), ("testi-livello3.js", "3")):
         src = open(os.path.join(RADICE, "js", f)).read()
         pos = [int(x) for x in GIUSTE_RE.findall(src)]
         out["domande"][liv] = {"quante": len(pos), "posizione_giusta": dict(collections.Counter(pos))}

@@ -158,6 +158,9 @@
         rotta: [C.luoghi.troia, [25, 38.6], [23, 36.2], [19, 36.6], [15.6, 37.4], [14.95, 38.5], [18, 38.9], [20.5, 38.4]]
       });
     }
+    if (nome === "cartina-egitto") {
+      return C.svg({ vista: [18, 40, 28, 14], punti: [{ luogo: C.luoghi.egitto, nome: "Egitto", grande: true, colore: "#e0a32a" }] });
+    }
     if (nome === "nave-venti") return '<div class="coppia">' + I.svg("vento", "gigante") + I.svg("barca", "gigante") + I.svg("onda", "gigante") + "</div>";
     if (nome === "gazzella-bimbo") return '<div class="coppia">' + I.svg("gazzella", "gigante") + I.svg("cuore", "piccola battente") + I.svg("bimbo", "gigante") + "</div>";
     return '<div class="coppia">' + I.svg(nome, "gigante") + "</div>";

@@ -327,18 +327,20 @@
     /* lontananza: il fondale disegnato dal ragazzo, oppure il paesaggio del codice */
     trasforma(ctx, false, 0.5);
     contorno = inchiostro;
-    if (!F.sostituisce("isole")) A.isoleLontane(ctx, p, camera.x, vw);
-    if (!F.sostituisce("mare")) A.mare(ctx, p, camera.x, vw, tempo);
+    /* mare e deserto si disegnano da sé il loro suolo; nel deserto non ci sono né isole né mare */
+    var proprio = scena.sfondo === "mare" || scena.sfondo === "deserto", secco = scena.sfondo === "deserto";
+    if (!secco && !F.sostituisce("isole")) A.isoleLontane(ctx, p, camera.x, vw);
+    if (!secco && !F.sostituisce("mare")) A.mare(ctx, p, camera.x, vw, tempo);
     contorno = false;
     F.disegna(ctx, p, ora.valore, camera.x, vw, scena.larghezza);
     contorno = inchiostro;
-    if (!F.sostituisce("giungla") && scena.sfondo !== "mare") A.giungla(ctx, p, camera.x, vw, tempo);
+    if (!F.sostituisce("giungla") && !proprio) A.giungla(ctx, p, camera.x, vw, tempo);
     if (scena.disegnaLontano) scena.disegnaLontano(ctx, p, tempo, camera.x, vw);
 
     t0 = segna("lontano", t0);
     /* mondo vicino */
     trasforma(ctx, true);
-    if (scena.sfondo === "mare") { if (scena.disegnaFondo) scena.disegnaFondo(ctx, p, tempo, camera.x, vw); }
+    if (proprio) { if (scena.disegnaFondo) scena.disegnaFondo(ctx, p, tempo, camera.x, vw); }
     else A.terreno(ctx, p, camera.x, vw, tempo, scena.larghezza, scena.spiaggiaDa);
     if (scena.disegna) scena.disegna(ctx, p, tempo, camera.x, vw);
     if (attivita && attivita.disegnaMondo) attivita.disegnaMondo(ctx, p, tempo);
@@ -347,7 +349,7 @@
     t0 = segna("vicino", t0);
     /* primo piano */
     trasforma(ctx, false, 1.4);
-    if (scena.sfondo !== "mare") A.primoPiano(ctx, p, camera.x, vw, tempo, scena.larghezza);
+    if (!proprio) A.primoPiano(ctx, p, camera.x, vw, tempo, scena.larghezza);
     contorno = false;
 
     t0 = segna("primoPiano", t0);

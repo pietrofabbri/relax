@@ -365,6 +365,82 @@
     return h;
   };
 
+  /* ===== livello 3: emozioni ===== */
+  function fumetto(x, y, l, t, col) {
+    return '<rect x="' + (x - l / 2) + '" y="' + (y - 30) + '" width="' + l + '" height="60" rx="26" fill="' + (col || "#fff4cc") + '" stroke="' + INK + '" stroke-width="4"/>' + testo(x, y + 9, t, { dim: 24 });
+  }
+  S.papiro = function (L) {
+    var g = "";
+    [[150, 0], [200, -14], [250, 8]].forEach(function (q) {
+      g += '<path d="M' + q[0] + " 330 Q" + (q[0] + q[1]) + " 220 " + (q[0] + q[1]) + ' 120" stroke="#4f8c4a" stroke-width="9" fill="none"/>';
+      for (var i = -3; i <= 3; i++) g += '<path d="M' + (q[0] + q[1]) + " 120 l" + i * 13 + " " + (-44 + Math.abs(i) * 7) + '" stroke="#4f8c4a" stroke-width="5" stroke-linecap="round"/>';
+    });
+    var h = passo(g + '<path d="M80 335 H330" stroke="#4a90e2" stroke-width="8" stroke-linecap="round"/>' + testo(205, 382, L.pianta, { dim: 26 }), 0);
+    h += passo(freccia(350, 210, 450, 210, "#c4421a") + '<rect x="490" y="100" width="230" height="210" fill="#f0dca6" stroke="' + INK + '" stroke-width="5"/><path d="M520 150 H690 M520 190 H690 M520 230 H650" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>' +
+      testo(605, 382, L.foglio, { dim: 26 }), 0.9);
+    return h;
+  };
+  S.miraggio = function (L) {
+    var h = passo(tondo(660, 80, 44, "sole") + sagoma(130, 250, 0.9) + '<path d="M40 350 H760" stroke="' + INK + '" stroke-width="5"/>', 0);
+    h += passo('<ellipse cx="560" cy="330" rx="130" ry="20" fill="#6fb3ff" stroke="' + INK + '" stroke-width="3" stroke-dasharray="9 8"/>' + testo(560, 280, L.sembra, { dim: 26, colore: "#2a6fc4" }), 0.8);
+    h += passo('<path d="M470 240 q14 -18 0 -36 M560 240 q14 -18 0 -36 M650 240 q14 -18 0 -36" stroke="#c4421a" stroke-width="6" fill="none" stroke-linecap="round"/>' + testo(560, 180, L.aria, { dim: 26, colore: "#c4421a" }), 1.6);
+    return h;
+  };
+  S.nomadi = function (L) {
+    function t(x) { return '<path d="M' + (x - 100) + " 270 L" + (x - 30) + " 150 Q" + x + " 168 " + (x + 30) + " 150 L" + (x + 100) + ' 270 Z" fill="#a5714e" stroke="' + INK + '" stroke-width="5"/><path d="M' + (x - 18) + " 270 L" + x + " 200 L" + (x + 24) + ' 270 Z" fill="' + INK + '"/>'; }
+    var h = passo(t(180) + tondo(180, 85, 34, "sole") + testo(180, 330, L.estate, { dim: 26 }), 0);
+    h += passo(freccia(300, 230, 490, 230, "#c4421a", 0) + tondo(395, 160, 36, "capra"), 0.8);
+    h += passo(t(620) + tondo(620, 85, 34, "luna") + testo(620, 330, L.inverno, { dim: 26 }), 1.5);
+    return h;
+  };
+  S.nomi = function (L) {
+    var h = passo(sagoma(400, 260, 0.95) + fumetto(400, 52, 190, L.male, "#e3ddd0"), 0), n = L.nomi || [];
+    var g = "";
+    [[150, 120], [650, 120], [130, 230], [670, 230], [160, 340]].forEach(function (q, i) { if (n[i]) g += fumetto(q[0], q[1], 200, n[i], ["#cfe0ff", "#d8e8d0", "#ffe0b8", "#ffd0c8", "#f3d6ec"][i]); });
+    h += passo(g, 0.8);
+    return h;
+  };
+  S.corpoPaura = function (L) {
+    var h = passo(sagoma(400, 250, 1.1), 0);
+    h += passo(cuoreSvg(412, 150, 0.8) + freccia(560, 100, 450, 140, "#c4421a") + testo(570, 100, L.cuore, { ancora: "start", dim: 24, colore: "#c4421a" }), 0.6);
+    h += passo('<circle cx="323" cy="228" r="13" fill="#4a90e2" stroke="' + INK + '" stroke-width="3"/>' + testo(290, 215, L.mani, { ancora: "end", dim: 24, colore: "#2a6fc4" }), 1.2);
+    h += passo('<circle cx="400" cy="215" r="15" fill="#2fb27a" stroke="' + INK + '" stroke-width="3"/>' + freccia(560, 220, 425, 216, "#2f7a4e") + testo(570, 228, L.pancia, { ancora: "start", dim: 24, colore: "#2f7a4e" }), 1.8);
+    h += passo('<circle cx="372" cy="330" r="13" fill="#9a6a2a" stroke="' + INK + '" stroke-width="3"/>' + testo(340, 336, L.gambe, { ancora: "end", dim: 24, colore: "#7a4e14" }), 2.4);
+    return h;
+  };
+  S.allarme = function (L) {
+    function sirena(x) { return '<path d="M' + (x - 44) + " 170 V130 a44 44 0 0 1 88 0 V170 Z" + '" fill="#e5484d" stroke="' + INK + '" stroke-width="5"/><rect x="' + (x - 60) + '" y="170" width="120" height="24" rx="6" fill="#8a8aa0" stroke="' + INK + '" stroke-width="4"/>' +
+      '<path d="M' + (x - 80) + " 100 l-22 -16 M" + (x + 80) + " 100 l22 -16 M" + x + ' 66 v-26" stroke="#c4421a" stroke-width="6" stroke-linecap="round"/>'; }
+    var h = passo(sirena(200) + tondo(200, 265, 44, "fuoco") + testo(200, 350, L.vero, { dim: 28, colore: "#c4421a" }), 0);
+    h += passo(sirena(600) + tondo(600, 265, 44, "foglia") + testo(600, 350, L.falso, { dim: 28, colore: "#2f7a4e" }), 0.9);
+    h += passo(tondo(400, 200, 46, "occhio") + testo(400, 290, L.controlla, { dim: 26 }), 1.7);
+    return h;
+  };
+  S.sete = function (L) {
+    var h = passo(tondo(90, 80, 40, "sole") + sagoma(260, 260, 1) + '<g transform="translate(330,110) scale(.6)">' + window.Icone.svgInterno("goccia") + '</g><g transform="translate(160,170) scale(.5)">' + window.Icone.svgInterno("goccia") + "</g>" + testo(260, 392, L.sudore, { dim: 24, colore: "#2a6fc4" }), 0);
+    h += passo(freccia(400, 180, 520, 180, "#c4421a") + '<path d="M570 110 h120 l-14 170 h-92 z" fill="#e3f1ff" stroke="' + INK + '" stroke-width="5"/><path d="M577 180 h106 l-9 92 h-88 z" fill="#6fb3ff"/>' + testo(620, 330, L.sete, { dim: 24, colore: "#c4421a" }), 0.9);
+    return h;
+  };
+  S.ondaEmozione = function (L) {
+    var h = passo('<path d="M70 40 V330 H760" stroke="' + INK + '" stroke-width="5" fill="none"/>' + testo(740, 370, L.tempo, { dim: 22, ancora: "end" }), 0);
+    h += passo('<path d="M80 310 C190 300 210 80 320 80" stroke="#c4421a" stroke-width="10" fill="none" stroke-linecap="round"/>' + testo(150, 190, L.sale, { dim: 26, colore: "#c4421a" }) + testo(330, 55, L.alto, { dim: 26 }), 0.7);
+    h += passo('<path d="M320 80 C430 80 450 290 560 305 C610 310 620 250 660 250 C700 250 700 312 750 314" stroke="#2a6fc4" stroke-width="10" fill="none" stroke-linecap="round"/>' + testo(530, 190, L.scende, { dim: 26, colore: "#2a6fc4" }), 1.6);
+    return h;
+  };
+  S.prepara = function (L) {
+    var h = passo(tondo(140, 130, 56, "cuore") + testo(140, 225, L.cuore, { dim: 26 }), 0);
+    h += passo(freccia(210, 130, 330, 130, "#e5484d") + tondo(400, 130, 56, "corsa") + testo(400, 225, L.muscoli, { dim: 26 }), 0.7);
+    h += passo('<rect x="60" y="280" width="680" height="34" rx="17" fill="' + CARTA + '" stroke="' + INK + '" stroke-width="4"/><rect x="62" y="282" width="330" height="30" rx="15" fill="#9cd6a8"/><rect x="560" y="282" width="178" height="30" rx="15" fill="#f0a090"/>' +
+      testo(225, 360, L.poca, { dim: 26, colore: "#2f7a4e" }) + testo(650, 360, L.troppa, { dim: 26, colore: "#c4421a" }), 1.5);
+    return h;
+  };
+  S.dire = function (L) {
+    var h = passo(sagoma(110, 260, 0.75) + sagoma(230, 260, 0.75) + tondo(170, 60, 40, "parola") + testo(170, 385, L.parla, { dim: 26 }), 0);
+    h += passo(tondo(430, 190, 74, "libro") + testo(430, 385, L.scrivi, { dim: 26 }), 0.8);
+    h += passo(tondo(660, 190, 74, "vento") + testo(660, 385, L.respira, { dim: 26 }), 1.5);
+    return h;
+  };
+
   window.Schemi = {
     svg: function (nome, etichette, o) {
       k = 0; indice = 0; opz = o || {};

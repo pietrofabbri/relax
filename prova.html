@@ -65,6 +65,8 @@
 
   <script src="js/testi-it.js"></script>
   <script src="js/testi-livello2.js"></script>
+  <script src="js/testi-livello3.js"></script>
+  <script src="js/livelli/scelte-3.js"></script>
   <script>
     (function () {
       "use strict";
@@ -73,7 +75,10 @@
         { n: 1, testi: T.livello1, ordine: ["segui", "animali", "corsa", "cocchi", "cerva", "fuoco", "calore", "misura", "alba"],
           prove: [["bosco", "corsa"], ["scogliera", "cocchi"], ["notte", "calore"]] },
         { n: 2, testi: T.livello2, ordine: ["eolo", "otre", "porto", "respiro", "timone", "battito", "sonno", "tempesta", "rifiuto", "piano"],
-          prove: [["porto", "porto"], ["scogli", "rifiuto"], ["tempesta", "tempesta"]], sfida: true }
+          prove: [["porto", "porto"], ["scogli", "rifiuto"], ["tempesta", "tempesta"]], sfida: true },
+        /* semilavorato: le tappe e le prove seguono le risposte alle 18 domande */
+        { n: 3, testi: T.livello3, ordine: ["notizia", "allarme", "fiume", "buio", "sete", "accoglienza", "sfida", "lettera", "ritorno", "onda"].filter(function (t) { return t !== "fiume" || window.Scelte3.si(9); }),
+          prove: [["dune", "buio"], ["oasi", "sfida"], ["sabbia", "ritorno"]].filter(function (p) { return p[0] !== "sabbia" || window.Scelte3.si(18); }), scelte: !window.Scelte3.confermate }
       ];
       var tutto = document.getElementById("tutto");
       try { tutto.checked = localStorage.getItem("respira.prova.tutto") === "1"; } catch (e) { /* niente */ }
@@ -101,6 +106,12 @@
         var sez = document.createElement("section");
         sez.innerHTML = "<h2>Livello " + L.n + "<small>" + pulito(L.testi.nome) + "</small></h2><h3>Capitoli</h3>";
         var ol = document.createElement("ol");
+        if (L.scelte) {
+          var nota = document.createElement("div");
+          nota.className = "extra";
+          nota.innerHTML = '<span>È una bozza. Le 18 decisioni sono ancora da prendere.</span> <a href="prove/sinuhe-scelte.html">Rispondi alle domande</a>';
+          sez.insertBefore(nota, sez.querySelector("h3"));
+        }
         L.ordine.forEach(function (k, i) {
           var c = L.testi.capitoli[k] || {};
           var li = document.createElement("li");

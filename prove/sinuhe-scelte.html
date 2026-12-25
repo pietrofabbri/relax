@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sinuhe, le 18 domande</title>
+  <link rel="icon" href="../assets/icone/icona.svg" type="image/svg+xml">
+  <style>
+    :root { --carta: #f8efd8; --inchiostro: #2b2622; --blu: #1f5f80; --rosso: #a5432a; --bordo: #cbb58a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--carta); color: var(--inchiostro); font: 18px/1.45 "Trebuchet MS", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 18px 16px 60px; }
+    h1 { font-size: 1.6em; margin: 0 0 4px; }
+    .quante { position: sticky; top: 0; z-index: 2; background: var(--carta); padding: 8px 0; font-weight: 700; border-bottom: 2px solid var(--bordo); }
+    fieldset { border: 0; border-bottom: 1px solid var(--bordo); margin: 0; padding: 18px 0; min-width: 0; }
+    legend { float: left; width: 100%; padding: 0; font-weight: 800; font-size: 1.1em; margin-bottom: 10px; }
+    legend + * { clear: both; }
+    .risposte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .risposte label { position: relative; display: block; border: 3px solid var(--bordo); border-radius: 12px; padding: 10px 12px; cursor: pointer; background: #fffaf0; }
+    .risposte b { display: block; font-size: 1.15em; }
+    .risposte input { position: absolute; opacity: 0; }
+    .risposte label:has(input:checked) { border-color: var(--blu); background: #dcedf3; }
+    .risposte label:has(input:focus-visible) { outline: 3px solid var(--rosso); outline-offset: 2px; }
+    .idea { width: 100%; margin-top: 10px; font: inherit; font-size: 0.95em; padding: 8px 10px; border: 2px solid var(--bordo); border-radius: 8px; background: #fffdf7; }
+    .azioni { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 10px; }
+    button { font: inherit; font-weight: 800; min-height: 48px; padding: 10px 20px; border-radius: 12px; border: 3px solid var(--inchiostro); background: #fffaf0; color: inherit; cursor: pointer; }
+    button.principale { background: var(--blu); border-color: var(--blu); color: #fff; }
+    button:disabled { opacity: 0.45; cursor: default; }
+    textarea.codice { width: 100%; font: 15px/1.4 monospace; padding: 10px; border: 2px solid var(--bordo); border-radius: 8px; }
+    a { color: var(--blu); }
+    @media (max-width: 520px) { .risposte { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Come sarà il viaggio di Sinuhe?</h1>
+    <p>Il livello 3 lo decidi tu. Leggi una domanda alla volta e scegli sì o no. Se hai un'altra idea, scrivila sotto. Alla fine puoi giocare subito con le tue scelte.</p>
+    <p class="quante" id="quante" aria-live="polite"></p>
+    <form id="domande"></form>
+    <div class="azioni">
+      <button class="principale" id="gioca" disabled>Gioca con queste scelte</button>
+      <button id="copia">Copia le risposte</button>
+      <button id="vuoto">Ricomincia</button>
+    </div>
+    <p id="nota">Le risposte restano su questo telefono. Per consegnarle, copiale e mandale al tuo insegnante.</p>
+    <textarea class="codice" id="codice" rows="6" readonly hidden aria-label="Le risposte da copiare"></textarea>
+    <p><a href="../prova.html">Torna alla scelta dei capitoli</a></p>
+  </main>
+  <script src="../js/livelli/scelte-3.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      /* domanda, se sì, se no: stesso ordine di documentazione/livelli/03-sinuhe-scelte.md */
+      var DOMANDE = [
+        ["L'ombra più grande è un animale?", "È una volpe, e poi viaggia con Sinuhe.", "Tutte le ombre sono cose, come sassi e cespugli."],
+        ["Nella sfida finale si sente il battito del cuore?", "Il battito si sente e accelera con l'onda.", "Si vede solo il cuore disegnato. È più tranquillo."],
+        ["Sinuhe può bere solo se chiede aiuto?", "Senza chiedere ai pastori non si trova il pozzo.", "Trova il pozzo da solo. I pastori offrono il latte."],
+        ["Quando Sinuhe torna, i figli del re cantano?", "C'è un gioco a tempo di musica.", "Scegli tu le parole da dire al re."],
+        ["Le carte delle emozioni sono più di sei?", "Ce ne sono dodici.", "Ce ne sono sei."],
+        ["Ogni emozione che scegli va bene?", "Nessuna carta è sbagliata.", "Alcune carte non vanno bene e devi riprovare."],
+        ["Se respiri in fretta la luce si fa più piccola?", "La luce cala e le ombre si avvicinano.", "La luce può solo crescere."],
+        ["Se la luce si spegne si ricomincia da capo?", "Si torna all'inizio della fuga.", "Resta sempre un po' di luce."],
+        ["Sinuhe attraversa il fiume in barca?", "Guidi la barca con il respiro.", "Si va subito nel deserto."],
+        ["Tocchi tu il corpo dove si sente la paura?", "Scegli i punti sulla figura.", "Te li mostra il gioco."],
+        ["Si può soffiare nel microfono?", "Puoi usare il tuo soffio vero, se vuoi.", "Si usa solo il dito."],
+        ["Le ombre fanno rumore?", "Senti dei fruscii.", "Senti solo il vento."],
+        ["La sfida con l'uomo forte è una gara di respiri?", "Vince chi respira più piano.", "Tieni ferma l'acqua in una ciotola."],
+        ["Prima delle prove provi a indovinare che cosa succede?", "Indovini prima e poi controlli.", "Si comincia subito."],
+        ["La lettera al re la scrivi tu?", "Scegli le frasi.", "La racconta il gioco."],
+        ["Sinuhe aiuta un altro viaggiatore?", "Gli dai acqua, pane e riparo.", "Questa scena non c'è."],
+        ["Gli anni che passano sono un'onda che scende?", "Segui l'onda con il dito.", "Il gioco dice solo che passano molti anni."],
+        ["Le prove di corsa e salti sono tre?", "Dune, oasi e tempesta di sabbia.", "Solo due, ma la sfida finale è più lunga."]
+      ];
+      var CHIAVE = window.Scelte3.CHIAVE, BOZZA = "respira.scelte3.bozza";
+      var form = document.getElementById("domande"), stato = { r: [], idee: [] };
+      try { stato = JSON.parse(localStorage.getItem(BOZZA)) || stato; } catch (e) { /* si riparte da vuoto */ }
+
+      DOMANDE.forEach(function (d, i) {
+        var f = document.createElement("fieldset");
+        f.innerHTML = '<legend></legend><div class="risposte"><label><input type="radio" value="S"><b>Sì</b><span></span></label><label><input type="radio" value="N"><b>No</b><span></span></label></div><input class="idea" type="text" maxlength="200" placeholder="Un\'altra idea (se vuoi)">';
+        f.querySelector("legend").textContent = (i + 1) + ". " + d[0];
+        var idea = f.querySelector(".idea");
+        idea.setAttribute("aria-label", "Un'altra idea per la domanda " + (i + 1));
+        idea.value = stato.idee[i] || "";
+        idea.addEventListener("input", function () { stato.idee[i] = idea.value; salva(); });
+        f.querySelectorAll("label").forEach(function (l, k) {
+          l.querySelector("span").textContent = d[k + 1];
+          var r = l.querySelector("input");
+          r.name = "d" + i;
+          r.checked = stato.r[i] === r.value;
+          r.addEventListener("change", function () { stato.r[i] = r.value; salva(); });
+        });
+        form.appendChild(f);
+      });
+
+      function codice() { return DOMANDE.map(function (_, i) { return stato.r[i] || "-"; }).join(""); }
+      function salva() {
+        var n = stato.r.filter(Boolean).length, tutte = n === DOMANDE.length;
+        document.getElementById("quante").textContent = tutte ? "Hai risposto a tutte le domande." : "Risposte " + n + " su " + DOMANDE.length;
+        document.getElementById("gioca").disabled = !tutte;
+        try {
+          localStorage.setItem(BOZZA, JSON.stringify(stato));
+          if (tutte) localStorage.setItem(CHIAVE, codice()); else localStorage.removeItem(CHIAVE);
+        } catch (e) { document.getElementById("nota").textContent = "Questo telefono non riesce a salvare. Copia le risposte prima di chiudere."; }
+      }
+      document.getElementById("gioca").addEventListener("click", function () { location.href = "../index.html?livello=3&tutto=1&scelte=" + codice(); });
+      document.getElementById("copia").addEventListener("click", function () {
+        var a = document.getElementById("codice");
+        a.value = "Sinuhe, risposte: " + codice() + "\n" + DOMANDE.map(function (d, i) {
+          return (i + 1) + ". " + d[0] + " " + ({ S: "Sì", N: "No" }[stato.r[i]] || "(manca)") + (stato.idee[i] ? ". Idea: " + stato.idee[i] : "");
+        }).join("\n");
+        a.hidden = false; a.focus(); a.select();
+        if (navigator.clipboard) navigator.clipboard.writeText(a.value).then(function () { document.getElementById("copia").textContent = "Copiate"; }, function () { /* resta il testo selezionato */ });
+      });
+      var vuoto = document.getElementById("vuoto"), sicuro = false;
+      vuoto.addEventListener("click", function () {
+        if (!sicuro) { sicuro = true; vuoto.textContent = "Tocca ancora per cancellare tutto"; setTimeout(function () { sicuro = false; vuoto.textContent = "Ricomincia"; }, 4000); return; }
+        try { localStorage.removeItem(BOZZA); localStorage.removeItem(CHIAVE); } catch (e) { /* niente */ }
+        location.reload();
+      });
+      salva();
+    })();
+  </script>
+</body>
+</html>

@@ -187,7 +187,9 @@
   var musica = { stile: null, prossima: 0, passo: 0, timer: null, bordone: null };
   var SCALE = {
     greca: [293.66, 329.63, 392.0, 440.0, 523.25, 587.33],
-    andalusa: [329.63, 349.23, 415.3, 440.0, 493.88, 523.25, 587.33]
+    andalusa: [329.63, 349.23, 415.3, 440.0, 493.88, 523.25, 587.33],
+    /* la musica dell'antico Egitto non è arrivata fino a noi: questa scala è un'invenzione del gioco */
+    egizia: [293.66, 311.13, 392.0, 440.0, 466.16, 587.33]
   };
   var MELODIA = [0, 2, 4, 3, 1, 2, 5, 4, 2, 3, 1, 0];
 
@@ -256,7 +258,8 @@
     if (!c || !amb.nome || !musicaAttiva()) return;
     var src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain(), lf = c.createGain();
     src.buffer = rumoreBuffer(c); src.loop = true;
-    f.type = "lowpass"; f.frequency.value = 600; f.Q.value = 0.4;
+    /* il vento del deserto è lo stesso fruscio, più acuto e più piano */
+    f.type = nome === "vento" ? "bandpass" : "lowpass"; f.frequency.value = nome === "vento" ? 900 : 600; f.Q.value = 0.4;
     /* le onde: circa una ogni 7 secondi; il filtro si apre quando l'onda arriva */
     lfo.frequency.value = 0.14;
     lg.gain.value = 0.05; lfo.connect(lg); lg.connect(g.gain);

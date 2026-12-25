@@ -45,7 +45,7 @@ def chi_quadro(conti):
 
 ESTRAZIONI = """(n) => {
   const tutte = [];
-  for (const L of ['livello1', 'livello2']) {
+  for (const L of ['livello1', 'livello2', 'livello3']) {
     const T = TESTI[L];
     for (const g of [T.capitoli, T.spiegazioni || {}]) for (const k in g) {
       if (g[k].domanda) tutte.push(g[k].domanda);
@@ -228,7 +228,7 @@ async def main():
 
         # 2-5. i due ragazzi simulati, su due telefoni
         prove = [("tira a indovinare", "667x375"), ("sa", "844x390")]
-        livelli = ["livello2"] if RAPIDO else ["livello1", "livello2"]
+        livelli = ["livello2"] if RAPIDO else ["livello1", "livello2", "livello3"]
         risultati["ragazzi"] = []
         for agente, schermo in prove:
             w, h = map(int, schermo.split("x"))

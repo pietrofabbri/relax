@@ -61,7 +61,9 @@
   /* I livelli: ogni livello è una storia di un'altra cultura */
   var LIVELLI = [
     { n: 1, icona: "fuoco" },
-    { n: 2, icona: "barca" }
+    { n: 2, icona: "barca" },
+    /* il livello 3 è un semilavorato: si vede solo quando il ragazzo ha scelto (js/livelli/scelte-3.js) */
+    { n: 3, icona: "sinuhe", pronto: function () { return window.Scelte3.confermate || window.Scelte3.inProva; } }
   ];
   var livelloAttivo = 1;
 
@@ -80,9 +82,9 @@
 
   function preparaLivello(n) {
     schermoAcceso();
-    window.Suoni.musica(n === 2 ? "greca" : "andalusa");
-    /* tutti e due i livelli sono sul mare: un'isola e una nave */
-    window.Suoni.ambiente("mare");
+    window.Suoni.musica(n === 3 ? "egizia" : n === 2 ? "greca" : "andalusa");
+    /* i livelli 1 e 2 sono sul mare, il 3 è nel deserto */
+    window.Suoni.ambiente(n === 3 ? "vento" : "mare");
     var L = window["Livello" + n];
     if (!L) return null;
     document.getElementById("pannello").classList.remove("titolo");
@@ -151,7 +153,7 @@
 
   /* la mappa dei livelli: due isole, si sceglie toccando */
   function scegliLivello() {
-    var disponibili = LIVELLI.filter(function (l) { return window["Livello" + l.n]; });
+    var disponibili = LIVELLI.filter(function (l) { return window["Livello" + l.n] && (!l.pronto || l.pronto()); });
     if (disponibili.length < 2) return avviaLivello(1);
     P.apri("");
     document.getElementById("pannello").classList.add("titolo");

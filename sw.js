@@ -1,5 +1,5 @@
 /* Service worker: conserva i file del gioco per giocare anche senza connessione. */
-var VERSIONE = "respira-v23";
+var VERSIONE = "respira-v24";
 /* i file della voce non cambiano con le versioni del gioco: stanno in una cache a parte e non si riscaricano */
 var VOCE = "respira-voce";
 var FILE = [
@@ -7,11 +7,13 @@ var FILE = [
   "index.html",
   "prova.html",
   "registra.html",
+  "prove/sinuhe-scelte.html",
   "voce/voci.json",
   "voce/voci.js",
   "css/stile.css",
   "js/testi-it.js",
   "js/testi-livello2.js",
+  "js/testi-livello3.js",
   "js/impostazioni.js",
   "js/voce.js",
   "js/suoni.js",
@@ -26,16 +28,21 @@ var FILE = [
   "js/didascalia.js",
   "js/arte.js",
   "js/arte-mare.js",
+  "js/arte-deserto.js",
   "js/fondale.js",
   "js/app.js",
   "js/quaderno.js",
   "js/mondo.js",
   "js/spettacolo.js",
   "js/avventura.js",
+  "js/comune.js",
   "js/livelli/avventure-1.js",
   "js/livello1.js",
   "js/livelli/avventure-2.js",
   "js/livello2.js",
+  "js/livelli/scelte-3.js",
+  "js/livelli/avventure-3.js",
+  "js/livello3.js",
   "js/main.js",
   "js/metriche.js",
   "manifest.webmanifest",

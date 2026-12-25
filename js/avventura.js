@@ -136,6 +136,7 @@
       fine: d.fine,
       raffiche: (d.raffiche || []).map(function (q) { q.t = q.ritardo || 0; q.stato = "calma"; return q; }),
       ondate: (d.ondate || []).map(function (q) { q.t = q.ritardo || 0; q.x = null; return q; }),
+      ombre: (d.ombre || []).map(function (q) { q.luce = 0; q.svelata = false; return q; }),
       respiro: { t: 0, anelli: 0 }, panico: 0, lampoT: d.lampi ? d.lampi * 0.6 : 0,
       razzi: [], crono: 0, catena: 0, ultimoSeme: -9,
       contatori: { semi: 0, frammenti: 0, cadute: 0, colpiti: 0 },
@@ -712,6 +713,7 @@
         agita(0.32);
       }
     }
+    var respiraOmbre = st.ombre.length > 0 && respiraOra() && p.aTerra && !st.fermo;
     /* respiro: fermi, espirando piano, l'agitazione scende in fretta e il fiato torna */
     if (st.corpo.indexOf("respiro") >= 0) {
       var resp = respiraOra() && p.aTerra && !st.fermo;
@@ -729,6 +731,22 @@
         ferisci(p.x);
       }
     }
+
+    /* ombre nel buio (livello 3): da vicino fanno salire l'agitazione; respirando piano la luce arriva e si vede che cosa sono */
+    st.ombre.forEach(function (q) {
+      if (q.svelata || st.fermo) return;
+      var lontana = Math.abs(q.x - p.x);
+      if (lontana > 460) return;
+      if (!q.vista) { q.vista = true; agita(0.3); window.Suoni.tonfo(); M.scritta(window.TESTI.avventura.ombra, q.x, SUOLO - 340, { dim: 50, colore: "#ffe08a", vita: 1.8 }); }
+      if (respiraOmbre) q.luce += dt;
+      else st.agit = Math.min(1, st.agit + dt * 0.1);
+      if (q.luce > 1.3) {
+        q.svelata = true; Mt("svela-ombra");
+        M.bagliore(q.x, SUOLO - 90, [255, 230, 160], 2);
+        window.Suoni.scoperta();
+        S.premio(40, q.x, SUOLO - 300, window.TESTI.avventura.svelate[q.cosa], { colore: "#ffe27a", dim: 56 });
+      }
+    });
 
     /* calma: l'agitazione scende piano; molto più in fretta se ci si ferma a respirare */
     if (st.corpo.indexOf("calma") >= 0) {
@@ -828,6 +846,7 @@
     /* buche: acqua scura tra due rive */
     st.buche.forEach(function (b) {
       if (!vis(b[0], b[1] - b[0] + 200)) return;
+      if (st.def.sfondo === "deserto" && !st.def.acqua) { window.ArteDeserto.crepaccio(ctx, pal, b[0], b[1], SUOLO); return; }
       var g = ctx.createLinearGradient(0, SUOLO - 8, 0, SUOLO + 240);
       g.addColorStop(0, A.rgba(A.mescola(pal.mareAlto, [10, 20, 40], 0.6)));
       g.addColorStop(1, A.rgba(A.mescola(pal.mareAlto, [0, 0, 10], 0.9)));
@@ -888,6 +907,7 @@
     /* ondate che attraversano il tratto */
     st.ondate.forEach(function (q) {
       if (q.x === null || !vis(q.x)) return;
+      if (st.def.sfondo === "deserto") { window.ArteDeserto.ondata(ctx, pal, q.x, SUOLO, tempo); return; }
       var g = ctx.createLinearGradient(0, SUOLO - 150, 0, SUOLO + 10);
       g.addColorStop(0, A.rgba(A.mescola(pal.mareBasso, [255, 255, 255], 0.4)));
       g.addColorStop(1, A.rgba(pal.mareAlto, 0.9));
@@ -900,6 +920,15 @@
       ctx.closePath();
       ctx.fill();
     });
+
+    /* deserto: le ombre (o ciò che erano davvero) e la tenda al traguardo */
+    st.ombre.forEach(function (q) {
+      if (!vis(q.x)) return;
+      if (q.svelata) window.ArteDeserto.cosa(ctx, pal, q.cosa, q.x, SUOLO, tempo);
+      else window.ArteDeserto.ombra(ctx, q.x, SUOLO, 1.25, tempo, Math.abs(q.x - st.p.x) < 460);
+    });
+    if (st.def.traguardo === "tenda" && vis(st.fine + 260, 700)) window.ArteDeserto.tenda(ctx, pal, st.fine + 300, SUOLO, 1.2, tempo);
+    if (st.def.traguardo === "porta" && vis(st.fine + 300, 900)) window.ArteDeserto.portale(ctx, pal, st.fine + 340, SUOLO, tempo);
 
     /* nave al traguardo */
     if (st.def.traguardo === "nave" && vis(st.fine + 400, 900)) {
@@ -1032,6 +1061,8 @@
       }
       ctx.stroke();
     }
+    /* sabbia nel vento */
+    if (st.def.sabbia) window.ArteDeserto.sabbiaVento(ctx, camX, vw, tempo, st.def.sabbia);
     /* respiro: anelli azzurri che si allargano piano */
     if (respiraOra() && st.corpo.indexOf("respiro") >= 0 && st.p.aTerra) {
       for (var ra = 0; ra < 3; ra++) {
@@ -1108,6 +1139,7 @@
   }
 
   function nemico(ctx, n, tempo, capovolto) {
+    if (n.aspetto) { window.ArteDeserto[n.aspetto](ctx, n, tempo); return; }
     var I = "#2a1a14";
     ctx.lineWidth = 4; ctx.strokeStyle = I;
     if (n.tipo === "granchio") {
@@ -1152,7 +1184,9 @@
   function luci() {
     if (!st) return [];
     var l = st.fuochi.filter(function (f) { return f.acceso; }).map(function (f) { return { x: f.x, y: SUOLO - 60, r: 380, colore: [255, 180, 90] }; });
-    l.push({ x: st.p.x, y: st.p.y - 100, r: 420, colore: [255, 220, 160] });
+    /* nelle notti del livello 3 il cerchio di luce è grande quanto la calma */
+    l.push({ x: st.p.x, y: st.p.y - 100, r: st.def.luceCalma ? 620 - 330 * st.agit : 420, colore: [255, 220, 160] });
+    st.ombre.forEach(function (q) { if (q.svelata) l.push({ x: q.x, y: SUOLO - 80, r: 260, colore: [255, 210, 140] }); });
     if (st.def.traguardo === "fuoco") l.push({ x: st.fine + 160, y: SUOLO - 80, r: 600, colore: [255, 170, 80] });
     if (st.def.fuochiStile === "lanterna") st.fuochi.forEach(function (f) { if (f.acceso) l.push({ x: f.x, y: SUOLO - 130, r: 320, colore: [255, 200, 110] }); });
     return l;
@@ -1232,7 +1266,9 @@
       return {
         larghezza: def.larghezza,
         sfondo: def.sfondo,
-        disegnaFondo: def.sfondo === "mare" ? function (ctx, pal, tempo, camX, vw) { fondoMare(ctx, pal, tempo, camX, vw, def); } : null,
+        disegnaFondo: def.sfondo === "mare" ? function (ctx, pal, tempo, camX, vw) { fondoMare(ctx, pal, tempo, camX, vw, def); } :
+          def.sfondo === "deserto" ? function (ctx, pal, tempo, camX, vw) { window.ArteDeserto.suolo(ctx, pal, camX, vw, tempo); } : null,
+        disegnaLontano: def.sfondo === "deserto" ? function (ctx, pal, tempo, camX, vw) { window.ArteDeserto.dune(ctx, pal, camX, vw); } : null,
         spiaggiaDa: def.larghezza + 2000,
         disegna: disegna,
         disegnaColore: disegnaColore,
