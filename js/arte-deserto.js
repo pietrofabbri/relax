@@ -22,6 +22,9 @@
 
     /* le dune lontane, in due file che scorrono più piano del suolo */
     dune: function (ctx, p, camX, vw) {
+      /* il cielo finisce dove negli altri livelli comincia il mare: qui arriva fino alle dune */
+      ctx.fillStyle = rgba(p.cieloBasso);
+      ctx.fillRect(-40, 555, vw + 80, 130);
       [[640, 34, 0.0042, 0.18, -0.02], [715, 26, 0.0061, 0.36, -0.16]].forEach(function (f, i) {
         var g = ctx.createLinearGradient(0, f[0] - 60, 0, 1000);
         g.addColorStop(0, rgba(sabbia(p, 0.25 - i * 0.12)));
@@ -165,6 +168,24 @@
       ctx.restore();
     },
 
+    /* capra dei pastori, bruna: quella bianca del livello 1 sulla sabbia chiara non si vede */
+    capra: function (ctx, p, x, y, verso, tempo) {
+      A.ombra(ctx, x, y, 70, 0.26);
+      ctx.save(); ctx.translate(x, y); ctx.scale(verso || 1, 1);
+      var pelo = rgba(mescola([134, 92, 64], p.bordo, 0.14)), scuro = rgba(mescola([84, 56, 42], p.bordo, 0.1));
+      [-32, -18, 20, 34].forEach(function (dx) { A.capsula(ctx, dx, -50, dx, 0, 6, scuro); });
+      ctx.fillStyle = pelo;
+      ctx.beginPath(); ctx.ellipse(0, -66, 50, 26, 0, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-48, -76); ctx.lineTo(-66, -92); ctx.lineTo(-46, -88); ctx.closePath(); ctx.fill();
+      var t = Math.sin(tempo * 1.4 + x) * 3;
+      ctx.beginPath(); ctx.moveTo(28, -80); ctx.lineTo(54, -122 + t); ctx.lineTo(86, -100 + t); ctx.lineTo(80, -88 + t); ctx.lineTo(48, -64); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = scuro; ctx.lineWidth = 7; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(56, -120 + t); ctx.quadraticCurveTo(46, -150 + t, 24, -146 + t); ctx.stroke();
+      ctx.fillStyle = scuro; ctx.beginPath(); ctx.moveTo(72, -90 + t); ctx.lineTo(76, -70 + t); ctx.lineTo(80, -88 + t); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(62, -108 + t, 3.4, 0, TAU); ctx.fill();
+      ctx.restore();
+    },
+
     /* tenda dei pastori: scura, bassa e larga. monta 0..1: quanto è tesa */
     tenda: function (ctx, p, x, S, s, tempo, monta) {
       monta = monta === undefined ? 1 : monta;
@@ -264,7 +285,7 @@
 
     /* il copricapo del re */
     copricapo: function (ctx, x, y, verso) {
-      ctx.save(); ctx.translate(x, y); ctx.scale(verso || 1, 1);
+      ctx.save(); ctx.translate(x, y); ctx.scale(1.3 * (verso || 1), 1.3);
       ctx.fillStyle = "#2f6f8f"; ctx.strokeStyle = INK; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(-26, 40); ctx.quadraticCurveTo(-40, -8, 0, -16); ctx.quadraticCurveTo(24, -12, 22, 4); ctx.lineTo(-6, 8); ctx.lineTo(-10, 44); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#f2c94c"; ctx.fillRect(-2, -8, 24, 8);
@@ -275,7 +296,7 @@
     muro: function (ctx, p, x, x1, S, tempo) {
       if (x > x1) return;
       for (var f = 2; f >= 0; f--) {
-        ctx.fillStyle = rgba(sabbia(p, f === 0 ? 0.12 : f === 1 ? -0.12 : -0.28), 0.94);
+        ctx.fillStyle = rgba(sabbia(p, f === 0 ? -0.2 : f === 1 ? -0.34 : -0.48), 0.97);
         ctx.beginPath(); ctx.moveTo(x1 + 60, S + 40); ctx.lineTo(x + f * 50, S + 40);
         for (var y = S; y > S - 660 + f * -40; y -= 60) {
           var b = x + f * 50 + Math.sin(y * 0.014 + tempo * 1.1 + f) * 34 + (S - y) * 0.12;

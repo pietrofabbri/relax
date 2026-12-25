@@ -77,6 +77,8 @@
       piattaforme: [
         { x: 820, y: 640, w: 180 },
         { x: 1520, y: 690, w: 160 },
+        /* anche senza le piume si supera il muro alto */
+        { x: 2230, y: 620, w: 190 },
         { x: 3230, y: 690, w: 170 },
         { x: 3950, y: 500, w: 180 },
         { x: 4930, y: 660, w: 170, tipo: "crolla" }

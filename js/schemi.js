@@ -417,7 +417,7 @@
     return h;
   };
   S.sete = function (L) {
-    var h = passo(tondo(90, 80, 40, "sole") + sagoma(260, 260, 1) + '<g transform="translate(330,110) scale(.6)">' + window.Icone.svgInterno("goccia") + '</g><g transform="translate(160,170) scale(.5)">' + window.Icone.svgInterno("goccia") + "</g>" + testo(260, 392, L.sudore, { dim: 24, colore: "#2a6fc4" }), 0);
+    var h = passo(tondo(90, 80, 40, "sole") + sagoma(260, 245, 0.92) + '<g transform="translate(330,110) scale(.6)">' + window.Icone.svgInterno("goccia") + '</g><g transform="translate(160,170) scale(.5)">' + window.Icone.svgInterno("goccia") + "</g>" + testo(260, 384, L.sudore, { dim: 24, colore: "#2a6fc4" }), 0);
     h += passo(freccia(400, 180, 520, 180, "#c4421a") + '<path d="M570 110 h120 l-14 170 h-92 z" fill="#e3f1ff" stroke="' + INK + '" stroke-width="5"/><path d="M577 180 h106 l-9 92 h-88 z" fill="#6fb3ff"/>' + testo(620, 330, L.sete, { dim: 24, colore: "#c4421a" }), 0.9);
     return h;
   };

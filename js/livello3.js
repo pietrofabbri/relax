@@ -95,12 +95,15 @@
       M.attivita(def);
     });
   }
-  /* def.aspetta: secondi senza tocchi prima che la mano mostri che cosa fare (nei giochi in cui si deve ragionare) */
+  /* def.aspetta: secondi senza progressi prima che la mano mostri che cosa fare (nei giochi in cui si deve ragionare) */
   function gioco(obiettivo, def) {
-    var fermo = 0, giu = def.giu, passo = def.aggiorna, guida = def.guida;
+    var fermo = 0, punti = 0, passo = def.aggiorna, guida = def.guida;
     if (def.aspetta) {
-      def.giu = function () { fermo = 0; if (giu) return giu.apply(def, arguments); };
-      def.aggiorna = function (dt, t) { fermo += dt; if (passo) passo.call(def, dt, t); };
+      def.aggiorna = function (dt, t) {
+        var ora = S.riepilogo().punti;
+        fermo = ora === punti ? fermo + dt : 0; punti = ora;
+        if (passo) passo.call(def, dt, t);
+      };
       def.guida = function () { return fermo > def.aspetta ? guida.call(def) : null; };
     }
     Did.obiettivo(obiettivo);
@@ -310,7 +313,7 @@
     ctx.translate(-o.x, -SUOLO);
     A.persona(ctx, p, o, tempo);
     ctx.restore();
-    if (o === re) AD.copricapo(ctx, o.x + 4 * o.verso, SUOLO - 178, o.verso);
+    if (o === re) AD.copricapo(ctx, o.x + 4 * o.verso, SUOLO - 194, o.verso);
   }
 
   function disegnaLontano(ctx, p, tempo, camX, vw) {
@@ -330,7 +333,7 @@
     var L = mondo.luogo;
     function vis(x, m) { return x > camX - (m || 400) && x < camX + vw + (m || 400); }
     if (L === "campo") [260, 1500, 2700].forEach(function (x) { if (vis(x)) AD.tenda(ctx, p, x, SUOLO, 0.95, tempo); });
-    if (L === "tende") [[180, 0.8], [1900, 0.95], [2600, 0.8]].forEach(function (q) { if (vis(q[0])) AD.tenda(ctx, p, q[0], SUOLO, q[1], tempo); });
+    if (L === "tende") [[180, 0.8], [2200, 0.95], [2750, 0.8]].forEach(function (q) { if (vis(q[0])) AD.tenda(ctx, p, q[0], SUOLO, q[1], tempo); });
     if (L === "giorno" || L === "fiume") [120, 3300, 3700].forEach(function (x) { if (vis(x)) A.palma(ctx, p, x, SUOLO + 4, 330, tempo, 0); });
     if (L === "notte" || L === "onda") for (var r = 0; r * 700 < LARGHEZZA; r++) if (vis(r * 700 + 90)) A.roccia(ctx, p, r * 700 + 90, SUOLO + 8, 110 + (r * 37) % 60, 60 + (r * 23) % 40, r + 2);
     if (mondo.tenda) {
@@ -344,7 +347,7 @@
       else if (o.viva) AD.ombra(ctx, o.x, SUOLO, o.s, tempo, true);
       else if (o.vista) AD.ombra(ctx, o.x, SUOLO, o.s, tempo, false);
     });
-    mondo.capre.forEach(function (c) { if (vis(c.x)) A.capra(ctx, p, c.x, SUOLO - Math.sin(Math.min(1, (c.salto || 0) / 0.7) * Math.PI) * 50, c.verso, tempo); });
+    mondo.capre.forEach(function (c) { if (vis(c.x)) AD.capra(ctx, p, c.x, SUOLO - Math.sin(Math.min(1, (c.salto || 0) / 0.7) * Math.PI) * 50, c.verso, tempo); });
     if (mondo.onda) AD.muro(ctx, p, ondaX(), camX + vw, SUOLO, tempo);
     mondo.chi.forEach(function (o) { if (vis(o.x)) disegnaPersona(ctx, p, o, tempo); });
     if (conVolpe()) {
@@ -407,10 +410,12 @@
     if (mondo.gara) {
       /* la sfida: quanto dura l'aria che esce, per i due */
       [[sinuhe.x, mondo.gara.io, D.tu, "#7ff0b0"], [forte.x, mondo.gara.lui, D.lui, "#ffb48a"]].forEach(function (q) {
+        ctx.save(); if (q[2] === D.lui) ctx.translate(0, -70);
         ctx.fillStyle = "rgba(16,14,30,0.7)"; riquadro(ctx, q[0] - 22, SUOLO - 510, 44, 200, 20); ctx.fill();
         var h = 188 * limita(q[1], 0.08, 1);
         ctx.fillStyle = q[3]; riquadro(ctx, q[0] - 16, SUOLO - 316 - h, 32, h, 15); ctx.fill();
         scrivi(ctx, q[2] + " " + (q[2] === D.tu ? mondo.gara.puntiIo : mondo.gara.puntiLui), q[0], SUOLO - 540, 34);
+        ctx.restore();
       });
     }
     if (mondo.ciotola) {
@@ -759,13 +764,13 @@
 
   function giocaMiraggi() {
     var veri = 2, trovata = false, t = 0;
-    var pozze = [0.13, 0.38, 0.63, 0.87].map(function (f, i) { return { f: f, y: 610 + (i % 2) * 44, vera: i === veri, via: 0 }; });
+    var pozze = [0.09, 0.23, 0.63, 0.87].map(function (f, i) { return { f: f, y: 610 + (i % 2) * 44, vera: i === veri, via: 0 }; });
     return gioco(OB.miraggi, {
       gesto: "osserva",
       aspetta: 9,
       guida: function () { return trovata ? null : { sx: pozze[veri].f * M.vista(), sy: pozze[veri].y }; },
       giu: function (wx, wy, px, py) {
-        var self = this, vw = M.vista(), q = pozze.filter(function (z) { return !z.via && Math.abs(px - z.f * vw) < Math.min(130, vw * 0.12) && Math.abs(py - z.y) < 110; })[0];
+        var self = this, vw = M.vista(), q = pozze.filter(function (z) { return !z.via && Math.abs(px - z.f * vw) < Math.min(130, vw * 0.075) && Math.abs(py - z.y) < 110; })[0];
         if (!q || trovata) return;
         if (q.vera) {
           trovata = true; S.serie(); S.premio(60, wx, q.y - 100, D.acquaVera, { colore: "#9cd8ff", dim: 62 }); window.Suoni.scoperta();
@@ -774,7 +779,7 @@
       },
       aggiorna: function (dt) { t += dt; pozze.forEach(function (q) { if (q.via) q.via = Math.min(1, q.via + dt * 1.5); }); },
       disegnaSchermo: function (ctx, vw) {
-        var l = Math.min(110, vw * 0.1);
+        var l = Math.min(110, vw * 0.06);
         pozze.forEach(function (q, i) {
           if (q.via >= 1) return;
           var x = q.f * vw;
@@ -1229,9 +1234,10 @@
 
   /* ---------- ogni tappa ha il suo luogo: si prepara al buio, durante il cambio di scena ---------- */
 
-  function posiziona(tappa) {
+  /* luogo: solo se diverso da quello della tappa */
+  function posiziona(tappa, luogo) {
     if (TAPPE.indexOf(tappa) < 0) tappa = "notizia";
-    var L = LUOGHI[tappa], i = TAPPE.indexOf(tappa);
+    var L = luogo || LUOGHI[tappa], i = TAPPE.indexOf(tappa);
     sinuhe.x = tappa === "notizia" ? 800 : tappa === "allarme" ? 1130 : 900;
     sinuhe.dest = undefined; sinuhe.arrivo = null; sinuhe.posa = "fermo"; sinuhe.verso = 1; sinuhe.k = "sinuhe"; sinuhe.y = SUOLO;
     sinuhe.cuore = sinuhe.cuoreMeta = 80; sinuhe.equip = i >= TAPPE.indexOf("buio") ? { bastone: true } : {};
@@ -1244,7 +1250,7 @@
     if (L === "fiume") { sinuhe.x = 860; mondo.barca = { x: 860, vx: 0, giro: 0, giroMeta: 0 }; }
     if (L === "giorno") { mondo.pozzo = { x: sx(0.72), giu: 1, nascosto: true }; mondo.chi = [pastora]; }
     if (L === "tende") {
-      mondo.capre = [{ x: 420, verso: 1 }, { x: 1500, verso: -1 }];
+      mondo.capre = [{ x: 420, verso: 1 }, { x: 600, verso: -1 }];
       mondo.chi = [principe, forte, ospite];
       if (tappa === "accoglienza") principe.nascosto = false;
       else mondo.tenda = { x: sx(0.86), s: 0.9, monta: 1 };
@@ -1254,6 +1260,9 @@
     B.udibile(false);
   }
 
+  /* il ritorno, con la terza prova, comincia in viaggio: il palazzo si vede solo dopo */
+  function partenza(tappa) { return tappa === "ritorno" && SC.si(18) ? "giorno" : undefined; }
+
   /* ---------- interfaccia pubblica ---------- */
 
   window.Livello3 = {
@@ -1261,6 +1270,8 @@
       document.body.classList.remove("cultura-greca", "cultura-andalusa");
       document.body.classList.add("cultura-egizia");
       window.Arte.figureNere = false;
+      /* con la paura il battito sale in pochi secondi */
+      B.velocita(9);
       progressi = window.Salvataggio.progressi("livello3");
       /* il ritmo del respiro misurato con Ulisse vale anche qui */
       if (!progressi.ritmo) { var due = window.Salvataggio.progressi("livello2"); if (due && due.ritmo) progressi.ritmo = due.ritmo; }
@@ -1273,7 +1284,7 @@
       S.prepara(progressi);
       Q.catalogo(catalogo());
       window.Storia.usa(T.capitoli, ORDINE);
-      posiziona(progressi.tappa || ORDINE[0]);
+      posiziona(progressi.tappa || ORDINE[0], partenza(progressi.tappa));
     },
 
     /* opz.solo: gioca solo la tappa scelta */
@@ -1292,7 +1303,7 @@
         return pr.then(function () {
           document.getElementById("num-capitolo").textContent = ORDINE.indexOf(nome) + 1;
           salvaTappa(nome);
-          return S.sipario(null, null, function () { posiziona(nome); }, undefined, undefined, function () { return window.Storia.capitolo(nome); });
+          return S.sipario(null, null, function () { posiziona(nome, partenza(nome)); }, undefined, undefined, function () { return window.Storia.capitolo(nome); });
         }).then(function () {
           S.tappa(nome, MASSIMI[nome]);
           return sequenza[nome]();

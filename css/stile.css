@@ -1034,6 +1034,7 @@ body.stile-inchiostro.cultura-greca #velo-carta { background: radial-gradient(el
   background: linear-gradient(#fffaf0, #f3e2b6); border: 3px solid #2b2622; border-radius: 16px; box-shadow: 0 5px 0 #8a6a34; transition: transform 0.15s, opacity 0.3s;
 }
 .ce-nome { max-width: 100%; overflow-wrap: anywhere; }
+.tante .ce-carta { font-size: clamp(12px, 1.6vw, 17px); letter-spacing: -0.02em; padding: 6px 1px; }
 .frasi .ce-carta { flex-direction: row; gap: 12px; min-height: clamp(48px, 15vh, 76px); padding: 8px 16px; font-size: 1em; }
 .ce-icona { font-size: clamp(24px, 9vh, 46px); line-height: 1.1; }
 .ce-carta:focus-visible { outline: 4px solid #ffd65a; outline-offset: 2px; }
