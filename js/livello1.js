@@ -588,12 +588,13 @@
    * Una prova "platform": si cambia scena, si gioca (si può perdere), poi il risultato.
    * I tre pezzi di carta aprono la carta d'oro: un premio vero, che si può anche mancare.
    */
-  function prova(nome, oro, xDopo) {
+  function prova(nome, oro, xDopo, comeEra) {
     var mp = window.Salvataggio.modoProva();
     if (mp && mp.salta) { if (xDopo) hayy.x = xDopo; return Promise.resolve(); }
     var def = window.AVVENTURE1[nome], TA = window.TESTI.avventura;
     def.nome = nome;
-    var prima = { x: xDopo || hayy.x, cx: cerva.x, cv: cerva.visibile, ora: M.oraAttuale() };
+    /* chi riprova torna a com'era prima del primo tentativo: durante la prova la gazzella corre lontano */
+    var prima = comeEra || { x: xDopo || hayy.x, cx: cerva.x, cv: cerva.visibile, ora: M.oraAttuale() };
     Did.obiettivo(null);
     return S.sipario(null, TA.nomi[nome], function () {
       M.caricaScena(window.Avventura.scena(def));
@@ -616,7 +617,7 @@
     }).then(function (ris) {
       return risultato(ris, oro);
     }).then(function (scelta) {
-      if (scelta === "riprova") return prova(nome, oro, xDopo || prima.x);
+      if (scelta === "riprova") return prova(nome, oro, xDopo, prima);
       return S.sipario(null, null, function () {
         M.caricaScena(scenaLivello);
         M.ora(prima.ora);
