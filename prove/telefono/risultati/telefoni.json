@@ -20,8 +20,8 @@
  {
   "gruppo": "avvio",
   "prova": "iPhone SE landscape: tutto dentro lo schermo",
-  "ok": true,
-  "nota": "[]"
+  "ok": false,
+  "nota": "['btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racc"
  },
  {
   "gruppo": "avvio",
@@ -50,8 +50,8 @@
  {
   "gruppo": "avvio",
   "prova": "iPhone 14 landscape: tutto dentro lo schermo",
-  "ok": true,
-  "nota": "[]"
+  "ok": false,
+  "nota": "['btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racc"
  },
  {
   "gruppo": "avvio",
@@ -80,8 +80,8 @@
  {
   "gruppo": "avvio",
   "prova": "Pixel 7 landscape: tutto dentro lo schermo",
-  "ok": true,
-  "nota": "[]"
+  "ok": false,
+  "nota": "['btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racc"
  },
  {
   "gruppo": "avvio",
@@ -110,8 +110,8 @@
  {
   "gruppo": "avvio",
   "prova": "Galaxy S9+ landscape: tutto dentro lo schermo",
-  "ok": true,
-  "nota": "[]"
+  "ok": false,
+  "nota": "['btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racc"
  },
  {
   "gruppo": "avvio",
@@ -141,7 +141,7 @@
   "gruppo": "gira",
   "prova": "iPhone SE, livello 2: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "2 tocchi"
+  "nota": "3 tocchi"
  },
  {
   "gruppo": "gira",
@@ -159,7 +159,7 @@
   "gruppo": "gira",
   "prova": "iPhone 14, livello 1: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "3 tocchi"
+  "nota": "1 tocchi"
  },
  {
   "gruppo": "gira",
@@ -171,7 +171,7 @@
   "gruppo": "gira",
   "prova": "iPhone 14, livello 2: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "3 tocchi"
+  "nota": "1 tocchi"
  },
  {
   "gruppo": "gira",
@@ -189,7 +189,7 @@
   "gruppo": "gira",
   "prova": "Pixel 7, livello 1: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "2 tocchi"
+  "nota": "3 tocchi"
  },
  {
   "gruppo": "gira",
@@ -201,7 +201,7 @@
   "gruppo": "gira",
   "prova": "Pixel 7, livello 2: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "3 tocchi"
+  "nota": "1 tocchi"
  },
  {
   "gruppo": "gira",
@@ -314,8 +314,8 @@
  {
   "gruppo": "microfono",
   "prova": "browser senza microfono: si gioca col dito",
-  "ok": false,
-  "nota": "respiri 0 -> 0, mic False []"
+  "ok": true,
+  "nota": "respiri 0 -> 1, mic False []"
  },
  {
   "gruppo": "microfono",
@@ -345,19 +345,19 @@
   "gruppo": "microfono",
   "prova": "file audio vero, stanza silenziosa: soffi 4 s su 7",
   "ok": true,
-  "nota": "{'buona': True, 'parte': 0.5955056179775281, 'volte': 5}"
+  "nota": "{'buona': True, 'parte': 0.5982230997038499, 'volte': 5}"
  },
  {
   "gruppo": "microfono",
   "prova": "file audio vero, aula che parla, 12 dB sotto: soffi 4 s su 7",
   "ok": true,
-  "nota": "{'buona': True, 'parte': 0.5882852292020373, 'volte': 5}"
+  "nota": "{'buona': True, 'parte': 0.5904027420736933, 'volte': 5}"
  },
  {
   "gruppo": "microfono",
   "prova": "file audio vero, aula che parla, 6 dB sotto: soffi 4 s su 7",
   "ok": true,
-  "nota": "{'buona': True, 'parte': 0.5826513911620295, 'volte': 5}"
+  "nota": "{'buona': True, 'parte': 0.5812765957446808, 'volte': 5}"
  },
  {
   "gruppo": "microfono",

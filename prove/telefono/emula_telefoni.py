@@ -34,8 +34,13 @@ FUORI = """() => { const W = innerWidth, H = innerHeight, out = [];
     if ((r.top < -3 || r.bottom > H + 3) && !e.closest('#pannello,#capitolo,#spiegazione')) out.push((e.id || e.className) + ' alto ' + Math.round(r.top) + '-' + Math.round(r.bottom) + '/' + H); });
   const c = document.getElementById('mondo').getBoundingClientRect(); if (Math.abs(c.width - W) > 2 || Math.abs(c.height - H) > 2) out.push('tela ' + c.width + 'x' + c.height);
   const bb = [...document.querySelectorAll('button')].filter(e => e.getBoundingClientRect().width > 2 && !e.closest('.nascosto'));
-  bb.forEach(e => { const r = e.getBoundingClientRect(); [[.5,.5],[.15,.5],[.85,.5],[.5,.2],[.5,.8]].forEach(q => { const x = r.left + r.width * q[0], y = r.top + r.height * q[1], t = document.elementFromPoint(x, y), b = t && t.closest('button');
-    if (b && b !== e) out.push((e.id || e.className) + ' coperto da ' + (b.id || b.className)); }); });
+  /* un pulsante che sta sotto uno strato a tutto schermo (il racconto, un pannello) è fuori gioco apposta: non conta */
+  const strato = x => x.closest('#racconto,#pannello,#capitolo,#spiegazione,#sconfitta');
+  bb.forEach(e => { const r = e.getBoundingClientRect(), su = [];
+    [[.5,.5],[.15,.5],[.85,.5],[.5,.2],[.5,.8]].forEach(q => { const t = document.elementFromPoint(r.left + r.width * q[0], r.top + r.height * q[1]); if (t) su.push(t); });
+    if (su.length && su.every(t => strato(t) && !strato(t).contains(e))) return;
+    const b = su.map(t => t.closest('button')).find(b => b && b !== e);
+    if (b) out.push((e.id || e.className) + ' coperto da ' + (b.id || b.className)); });
   return out; }"""
 
 

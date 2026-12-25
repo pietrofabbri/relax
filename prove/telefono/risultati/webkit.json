@@ -1,0 +1,128 @@
+[
+ {
+  "gruppo": "avvio",
+  "prova": "SE: misura dello schermo",
+  "ok": true,
+  "nota": "[568, 320]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "SE: al primo tocco la voce scelta parla",
+  "ok": true,
+  "nota": "gioco"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "SE: il livello 1 parte",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "SE: tutto dentro lo schermo",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "SE: nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "14: misura dello schermo",
+  "ok": true,
+  "nota": "[844, 390]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "14: al primo tocco la voce scelta parla",
+  "ok": true,
+  "nota": "gioco"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "14: il livello 1 parte",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "14: tutto dentro lo schermo",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "avvio",
+  "prova": "14: nessun errore",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "livello 1: girando quattro volte tutto resta dentro",
+  "ok": true,
+  "nota": "[700, 360]"
+ },
+ {
+  "gruppo": "gira",
+  "prova": "livello 2: girando quattro volte tutto resta dentro",
+  "ok": false,
+  "nota": "['dl-titolo -4-636/700', 'dl-scelta -4-206/700']"
+ },
+ {
+  "gruppo": "interruzione",
+  "prova": "pagina nascosta: la voce tace",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "interruzione",
+  "prova": "ritorno: nessun errore, il gioco va avanti",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "interruzione",
+  "prova": "pagina ricaricata: si riprende dal capitolo lasciato",
+  "ok": true,
+  "nota": ""
+ },
+ {
+  "gruppo": "memoria",
+  "prova": "memoria rovinata: il gioco parte",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "memoria",
+  "prova": "memoria strana: il gioco parte",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "memoria",
+  "prova": "memoria con dati di tipo sbagliato: il gioco parte",
+  "ok": true,
+  "nota": "[]"
+ },
+ {
+  "gruppo": "soffio",
+  "prova": "senza microfono la richiesta finisce e si gioca col dito",
+  "ok": true,
+  "nota": "[True, True, 'function'] esito False"
+ },
+ {
+  "gruppo": "livelli",
+  "prova": "livello 1 dall'inizio alla fine, attento",
+  "ok": true,
+  "nota": "13 minuti di gioco, sconfitte 3, punto morto 6 s  []"
+ },
+ {
+  "gruppo": "livelli",
+  "prova": "la prova si è interrotta",
+  "ok": false,
+  "nota": "RuntimeError('{\"value\":{\"error\":\"javascript error\",\"message\":\"Can\\'t find variable: Giocatori\",\"stacktrace\":\"\"}}')"
+ }
+]
