@@ -40,7 +40,6 @@
         { x: 4570, y: 680, w: 150 }
       ],
       muri: [{ x: 1950, h: 130, w: 110 }, { x: 5150, h: 150, w: 120 }],
-      palme: [2550],
       nemici: [
         { tipo: "vespa", x: 1780, y: 560, ampX: 60, ampY: 60, vel: 0.8 },
         { tipo: "granchio", aspetto: "armadillo", x: 2450, da: 2380, a: 2700, vel: 0.8 },

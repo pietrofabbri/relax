@@ -387,9 +387,9 @@
     var n = 0, AZ = ["mangia", "bevi", "basta"], IC = { mangia: "mais", bevi: "acqua" };
     return gioco(OB.messaggi, {
       gesto: "ascolta", aspetta: 4,
-      guida: function () { var m = D.messaggi[n]; if (!m) return null; var q = posto(AZ.indexOf(m.r), 3, 845, 280); return { sx: q.x, sy: q.y }; },
+      guida: function () { var m = D.messaggi[n]; if (!m) return null; var q = posto(AZ.indexOf(m.r), 3, 822, 280); return { sx: q.x, sy: q.y }; },
       giu: function (wx, wy, px, py) {
-        var self = this, m = D.messaggi[n], i = [0, 1, 2].filter(function (j) { return preso(px, py, posto(j, 3, 845, 280)); })[0];
+        var self = this, m = D.messaggi[n], i = [0, 1, 2].filter(function (j) { return preso(px, py, posto(j, 3, 822, 280)); })[0];
         if (!m || i === undefined) return;
         if (AZ[i] !== m.r) { S.rompi(); window.Suoni.ops(); M.scritta(D.riascolta, sx(0.5), 420, { dim: 42, colore: "#ffd27a", vita: 1.4 }); return; }
         n++; S.serie(); S.premio(25, eroe.x, SUOLO - 440, D.ascoltato, { serie: true, dim: 44, colore: "#9cf0b6" }); window.Suoni.ding(n);
@@ -398,7 +398,7 @@
       disegnaSchermo: function (ctx, vw) {
         if (D.messaggi[n]) fumetto(ctx, D.messaggi[n].t, eroe.x - M.camera.x, SUOLO - 350, vw);
         AZ.forEach(function (a, j) {
-          var q = posto(j, 3, 845, 280);
+          var q = posto(j, 3, 822, 280);
           if (IC[a]) gettone(ctx, IC[a], q.x, q.y, q.r);
           else { ctx.fillStyle = "#fbf0d2"; ctx.strokeStyle = "#1d1815"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, TAU); ctx.fill(); ctx.stroke(); ctx.lineWidth = 11; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(q.x - 12, q.y - 20); ctx.lineTo(q.x - 12, q.y + 20); ctx.moveTo(q.x + 12, q.y - 20); ctx.lineTo(q.x + 12, q.y + 20); ctx.stroke(); }
           scrivi(ctx, D.azioni[a], q.x, q.y + q.r + 26, 44, "#fff", q.l);
@@ -458,7 +458,7 @@
   function nominaEmozione() {
     return R.scegli(D.chiedi, D.emozioni.map(function (e) { return { icona: e[0], testo: e[1] }; }), false, D.nessunaSbagliata).then(function (i) {
       /* il nome scelto resta solo sullo schermo: ciò che uno sente non si salva */
-      S.premio(40, eroe.x, SUOLO - 420, D.emozioni[i][1], { colore: "#ffe08a", dim: 72 }); eroe.cuoreMeta -= 8;
+      S.premio(40, eroe.x, SUOLO - 420, null, {}); eroe.cuoreMeta -= 8;
       return Did.mostra(D.nome.replace("{e}", D.emozioni[i][1]), { tocca: false, durata: 1.8 });
     });
   }

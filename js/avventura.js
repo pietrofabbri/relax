@@ -1273,7 +1273,7 @@
         larghezza: def.larghezza,
         sfondo: def.sfondo,
         disegnaFondo: def.sfondo === "mare" ? function (ctx, pal, tempo, camX, vw) { fondoMare(ctx, pal, tempo, camX, vw, def); } :
-          terraferma(def) ? function (ctx, pal, tempo, camX, vw) { terraferma(def).suolo(ctx, pal, camX, vw, tempo); } : null,
+          terraferma(def) ? function (ctx, pal, tempo, camX, vw) { var T = terraferma(def); (T.suoloProva || T.suolo)(ctx, pal, camX, vw, tempo); } : null,
         disegnaLontano: terraferma(def) ? function (ctx, pal, tempo, camX, vw) { terraferma(def).dune(ctx, pal, camX, vw); } : null,
         spiaggiaDa: def.larghezza + 2000,
         disegna: disegna,

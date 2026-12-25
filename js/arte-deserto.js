@@ -23,8 +23,12 @@
     /* le dune lontane, in due file che scorrono più piano del suolo */
     dune: function (ctx, p, camX, vw) {
       /* il cielo finisce dove negli altri livelli comincia il mare: qui arriva fino alle dune */
-      ctx.fillStyle = rgba(p.cieloBasso);
-      ctx.fillRect(-40, 555, vw + 80, 130);
+      /* una sfumatura tutta uguale: a un colore pieno lo stile "inchiostro" farebbe il contorno, una riga nel cielo.
+         Comincia trasparente e un po' più su, così non si apre una fessura quando lo schermo trema */
+      var cielo = ctx.createLinearGradient(0, 515, 0, 550);
+      cielo.addColorStop(0, rgba(p.cieloBasso, 0)); cielo.addColorStop(1, rgba(p.cieloBasso));
+      ctx.fillStyle = cielo;
+      ctx.fillRect(-40, 515, vw + 80, 170);
       [[640, 34, 0.0042, 0.18, -0.02], [715, 26, 0.0061, 0.36, -0.16]].forEach(function (f, i) {
         var g = ctx.createLinearGradient(0, f[0] - 60, 0, 1000);
         g.addColorStop(0, rgba(sabbia(p, 0.25 - i * 0.12)));

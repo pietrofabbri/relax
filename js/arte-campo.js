@@ -25,8 +25,12 @@
     /* i monti, in due file. alti 0..1: quanto sono già usciti dal mare (scena del mondo vuoto) */
     dune: function (ctx, p, camX, vw, alti) {
       alti = typeof alti === "number" ? alti : 1;
-      ctx.fillStyle = rgba(p.cieloBasso);
-      ctx.fillRect(-40, 555, vw + 80, 250);
+      /* una sfumatura tutta uguale: a un colore pieno lo stile "inchiostro" farebbe il contorno, una riga nel cielo.
+         Comincia trasparente e un po' più su, così non si apre una fessura quando lo schermo trema */
+      var cielo = ctx.createLinearGradient(0, 515, 0, 550);
+      cielo.addColorStop(0, rgba(p.cieloBasso, 0)); cielo.addColorStop(1, rgba(p.cieloBasso));
+      ctx.fillStyle = cielo;
+      ctx.fillRect(-40, 515, vw + 80, 290);
       [[330, 640, 0.14, 0.34], [250, 520, 0.3, 0.08]].forEach(function (f, i) {
         ctx.fillStyle = rgba(verde(p, f[3]));
         ctx.beginPath(); ctx.moveTo(-60, 1010);
@@ -38,6 +42,14 @@
         }
         ctx.lineTo(vw + 60, 1010); ctx.closePath(); ctx.fill();
       });
+    },
+
+    /* nelle prove a piattaforme: il suolo e, dietro, qualche pianta di mais piccola e chiara che non si confonde con gli ostacoli */
+    suoloProva: function (ctx, p, camX, vw, tempo) {
+      C.suolo(ctx, p, camX, vw);
+      ctx.save(); ctx.globalAlpha = 0.5;
+      for (var i = Math.floor(camX / 260) - 1; i * 260 < camX + vw + 200; i++) if ((i * 7) % 4) C.pianta(ctx, p, i * 260 + (i * 53) % 90, 792, 0.52, tempo, i % 2 ? "giallo" : "bianco");
+      ctx.restore();
     },
 
     suolo: function (ctx, p, camX, vw) {

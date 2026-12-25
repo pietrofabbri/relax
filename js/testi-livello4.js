@@ -118,9 +118,9 @@ window.TESTI.livello4 = {
     libero: "Scegli tre cibi per il viaggio",
     messaggi: "Che cosa chiede il corpo?",
     scodella: "Mangia piano e fermati quando sei sazio",
-    farfalle: "Respira piano, le farfalle si posano",
+    farfalle: "Respira e posa le farfalle",
     macinaRespiro: "Un respiro lento, un giro di macina",
-    macinaDito: "Trascina avanti e indietro, piano",
+    macinaDito: "Avanti e indietro, piano",
     macinaMusica: "Macina quando il cerchio arriva",
     versa: "Tieni premuto e versa l'acqua",
     forma: "Porta l'impasto sulle figure",
@@ -346,10 +346,10 @@ window.TESTI.livello4 = {
     altopiano: "In alto c'è vento.\nFermati e *respira*.",
     viaggio: "È la strada più lunga.\nUsa il fiato con calma."
   });
-  T.avventura.piumePappagallo = "Con le piume di pappagallo salti due volte";
+  T.avventura.piumePappagallo = "Ora salti due volte";
   Object.assign(T.paroleNuove, {
     altopiano: { parola: "altopiano", frase: "Un *altopiano* è una pianura in alto,\nin mezzo alle montagne." },
-    macina: { parola: "macina", frase: "La *macina* è una pietra che schiaccia i chicchi.\nCosì il mais diventa farina." }
+    macina: { parola: "macina", frase: "La *macina* è una pietra che schiaccia\ni chicchi. Così il mais diventa farina." }
   });
   Object.assign(T.schemi, {
     altopiano: { alto: "in alto", piatto: "piatto" },
