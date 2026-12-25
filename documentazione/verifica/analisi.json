@@ -9,7 +9,7 @@
    "parole_per_schermata": 21.0,
    "gulpease_media": 85.5,
    "gulpease_min": 66.0,
-   "durata_bot_s": 18,
+   "durata_bot_s": 20,
    "gulpease_frasi": 85.9,
    "frasi": 4
   },
@@ -18,12 +18,12 @@
    "n": 2,
    "tappa": "animali",
    "schermate": 17,
-   "parole": 318,
-   "parole_per_schermata": 18.7,
-   "gulpease_media": 86.0,
+   "parole": 359,
+   "parole_per_schermata": 21.1,
+   "gulpease_media": 81.7,
    "gulpease_min": 53.6,
-   "durata_bot_s": 37,
-   "gulpease_frasi": 95.1,
+   "durata_bot_s": 39,
+   "gulpease_frasi": 95.0,
    "frasi": 13
   },
   "1:corsa": {
@@ -31,65 +31,65 @@
    "n": 3,
    "tappa": "corsa",
    "schermate": 19,
-   "parole": 458,
+   "parole": 457,
    "parole_per_schermata": 24.1,
-   "gulpease_media": 70.4,
+   "gulpease_media": 71.6,
    "gulpease_min": 52.3,
-   "durata_bot_s": 62,
-   "gulpease_frasi": 92.9,
-   "frasi": 14
+   "durata_bot_s": 65,
+   "gulpease_frasi": 93.7,
+   "frasi": 15
   },
   "1:cocchi": {
    "livello": 1,
    "n": 4,
    "tappa": "cocchi",
    "schermate": 17,
-   "parole": 461,
-   "parole_per_schermata": 27.1,
-   "gulpease_media": 70.3,
+   "parole": 484,
+   "parole_per_schermata": 28.5,
+   "gulpease_media": 67.8,
    "gulpease_min": 49.3,
    "durata_bot_s": 71,
-   "gulpease_frasi": 86.6,
-   "frasi": 14
+   "gulpease_frasi": 84.1,
+   "frasi": 13
   },
   "1:cerva": {
    "livello": 1,
    "n": 5,
    "tappa": "cerva",
-   "schermate": 23,
-   "parole": 511,
-   "parole_per_schermata": 22.2,
-   "gulpease_media": 78.6,
+   "schermate": 21,
+   "parole": 500,
+   "parole_per_schermata": 23.8,
+   "gulpease_media": 72.7,
    "gulpease_min": 53.3,
-   "durata_bot_s": 72,
-   "gulpease_frasi": 94.3,
-   "frasi": 22
+   "durata_bot_s": 75,
+   "gulpease_frasi": 92.7,
+   "frasi": 21
   },
   "1:fuoco": {
    "livello": 1,
    "n": 6,
    "tappa": "fuoco",
    "schermate": 9,
-   "parole": 197,
-   "parole_per_schermata": 21.9,
-   "gulpease_media": 82.1,
+   "parole": 214,
+   "parole_per_schermata": 23.8,
+   "gulpease_media": 81.9,
    "gulpease_min": 61.1,
    "durata_bot_s": 35,
-   "gulpease_frasi": 95.4,
-   "frasi": 11
+   "gulpease_frasi": 96.2,
+   "frasi": 10
   },
   "1:calore": {
    "livello": 1,
    "n": 7,
    "tappa": "calore",
-   "schermate": 16,
-   "parole": 340,
-   "parole_per_schermata": 21.2,
-   "gulpease_media": 78.5,
+   "schermate": 17,
+   "parole": 348,
+   "parole_per_schermata": 20.5,
+   "gulpease_media": 81.0,
    "gulpease_min": 56.0,
-   "durata_bot_s": 54,
-   "gulpease_frasi": 99.0,
-   "frasi": 9
+   "durata_bot_s": 56,
+   "gulpease_frasi": 101.3,
+   "frasi": 10
   },
   "1:misura": {
    "livello": 1,
@@ -100,7 +100,7 @@
    "parole_per_schermata": 10.8,
    "gulpease_media": 96.4,
    "gulpease_min": 63.3,
-   "durata_bot_s": 59,
+   "durata_bot_s": 60,
    "gulpease_frasi": 98.8,
    "frasi": 11
   },
@@ -126,7 +126,7 @@
    "parole_per_schermata": 18.0,
    "gulpease_media": 80.3,
    "gulpease_min": 54.2,
-   "durata_bot_s": 35,
+   "durata_bot_s": 37,
    "gulpease_frasi": 92.1,
    "frasi": 11
   },
@@ -134,12 +134,12 @@
    "livello": 2,
    "n": 2,
    "tappa": "otre",
-   "schermate": 16,
-   "parole": 294,
-   "parole_per_schermata": 18.4,
-   "gulpease_media": 78.5,
+   "schermate": 18,
+   "parole": 335,
+   "parole_per_schermata": 18.6,
+   "gulpease_media": 80.4,
    "gulpease_min": 47.9,
-   "durata_bot_s": 64,
+   "durata_bot_s": 66,
    "gulpease_frasi": 100.4,
    "frasi": 11
   },
@@ -152,7 +152,7 @@
    "parole_per_schermata": 33.4,
    "gulpease_media": 68.3,
    "gulpease_min": 65.0,
-   "durata_bot_s": 23,
+   "durata_bot_s": 27,
    "gulpease_frasi": 84.1,
    "frasi": 4
   },
@@ -160,12 +160,12 @@
    "livello": 2,
    "n": 4,
    "tappa": "respiro",
-   "schermate": 15,
-   "parole": 332,
-   "parole_per_schermata": 22.1,
-   "gulpease_media": 77.5,
+   "schermate": 16,
+   "parole": 357,
+   "parole_per_schermata": 22.3,
+   "gulpease_media": 76.8,
    "gulpease_min": 52.3,
-   "durata_bot_s": 81,
+   "durata_bot_s": 84,
    "gulpease_frasi": 91.5,
    "frasi": 18
   },
@@ -174,11 +174,11 @@
    "n": 5,
    "tappa": "timone",
    "schermate": 11,
-   "parole": 197,
-   "parole_per_schermata": 17.9,
-   "gulpease_media": 84.9,
+   "parole": 185,
+   "parole_per_schermata": 16.8,
+   "gulpease_media": 88.6,
    "gulpease_min": 67.2,
-   "durata_bot_s": 69,
+   "durata_bot_s": 71,
    "gulpease_frasi": 102.0,
    "frasi": 8
   },
@@ -186,12 +186,12 @@
    "livello": 2,
    "n": 6,
    "tappa": "battito",
-   "schermate": 21,
-   "parole": 504,
-   "parole_per_schermata": 24.0,
-   "gulpease_media": 71.2,
+   "schermate": 18,
+   "parole": 441,
+   "parole_per_schermata": 24.5,
+   "gulpease_media": 70.4,
    "gulpease_min": 55.0,
-   "durata_bot_s": 75,
+   "durata_bot_s": 77,
    "gulpease_frasi": 91.8,
    "frasi": 15
   },
@@ -199,13 +199,13 @@
    "livello": 2,
    "n": 7,
    "tappa": "sonno",
-   "schermate": 12,
-   "parole": 228,
-   "parole_per_schermata": 19.0,
-   "gulpease_media": 80.4,
+   "schermate": 11,
+   "parole": 224,
+   "parole_per_schermata": 20.4,
+   "gulpease_media": 76.3,
    "gulpease_min": 57.5,
    "durata_bot_s": 45,
-   "gulpease_frasi": 97.0,
+   "gulpease_frasi": 95.5,
    "frasi": 11
   },
   "2:tempesta": {
@@ -217,7 +217,7 @@
    "parole_per_schermata": 27.2,
    "gulpease_media": 82.8,
    "gulpease_min": 65.8,
-   "durata_bot_s": 55,
+   "durata_bot_s": 58,
    "gulpease_frasi": 97.1,
    "frasi": 9
   },
@@ -225,12 +225,12 @@
    "livello": 2,
    "n": 9,
    "tappa": "rifiuto",
-   "schermate": 9,
-   "parole": 186,
-   "parole_per_schermata": 20.7,
-   "gulpease_media": 93.4,
-   "gulpease_min": 65.6,
-   "durata_bot_s": 52,
+   "schermate": 8,
+   "parole": 162,
+   "parole_per_schermata": 20.2,
+   "gulpease_media": 96.5,
+   "gulpease_min": 65.8,
+   "durata_bot_s": 55,
    "gulpease_frasi": 94.5,
    "frasi": 4
   },
@@ -238,10 +238,10 @@
    "livello": 2,
    "n": 10,
    "tappa": "piano",
-   "schermate": 11,
-   "parole": 275,
-   "parole_per_schermata": 25.0,
-   "gulpease_media": 71.3,
+   "schermate": 12,
+   "parole": 278,
+   "parole_per_schermata": 23.2,
+   "gulpease_media": 76.9,
    "gulpease_min": 53.7,
    "durata_bot_s": null,
    "gulpease_frasi": 83.6,
@@ -364,6 +364,12 @@
    "testo": "Quando corri / polmoni / aria / cuore / ossigeno / muscoli / sangue / il sangue torna indietro e ricomincia il giro /  / Il cuore spinge quel sangue ai muscoli."
   },
   {
+   "livello": 2,
+   "tappa": "otre",
+   "gulpease": 56.8,
+   "testo": "Aria dentro, aria fuori / aria che entra / ossigeno / aria che esce / anidride carbonica / ancora un po' di ossigeno / Nel soccorso si soffia aria in bocca. Per"
+  },
+  {
    "livello": 1,
    "tappa": "cerva",
    "gulpease": 57.3,
@@ -445,8 +451,14 @@
     "0": 21
    }
   },
-  "con_aiuto": 33,
-  "totale_testi": 33
+  "3": {
+   "quante": 20,
+   "posizione_giusta": {
+    "0": 20
+   }
+  },
+  "con_aiuto": 50,
+  "totale_testi": 50
  },
  "concetti": {
   "cuore e battito": {
@@ -487,7 +499,6 @@
   },
   "ossigeno": {
    "1": [
-    "animali",
     "corsa",
     "cerva",
     "fuoco"
@@ -620,6 +631,7 @@
   },
   "persone di fiducia": {
    "1": [
+    "calore",
     "misura"
    ],
    "2": [
@@ -628,6 +640,7 @@
   },
   "sonno e riposo": {
    "1": [
+    "corsa",
     "cerva"
    ],
    "2": [
@@ -641,29 +654,29 @@
  },
  "livelli": {
   "1": {
-   "gulpease_media": 83.8,
-   "schermate": 156,
-   "parole": 2974,
+   "gulpease_media": 82.6,
+   "schermate": 155,
+   "parole": 3051,
    "sotto_60": 19,
-   "sotto_80": 81,
-   "misurate": 154
+   "sotto_80": 83,
+   "misurate": 153
   },
   "2": {
-   "gulpease_media": 78.4,
-   "schermate": 123,
-   "parole": 2678,
-   "sotto_60": 11,
-   "sotto_80": 89,
-   "misurate": 122
+   "gulpease_media": 79.2,
+   "schermate": 122,
+   "parole": 2644,
+   "sotto_60": 12,
+   "sotto_80": 87,
+   "misurate": 121
   }
  },
  "frasi": {
   "1": {
-   "quante": 166,
-   "media": 95.4,
+   "quante": 175,
+   "media": 95.6,
    "sotto_80": 32,
    "sotto_60": 0,
-   "mai_viste_dal_collaudo": 68,
+   "mai_viste_dal_collaudo": 78,
    "piu_difficili": [
     {
      "chiave": "livello1.capitoli.animali.domanda.perche",

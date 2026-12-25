@@ -6,30 +6,30 @@ Generato da `strumenti/analisi_didattica.py` sui testi e sull'ultimo collaudo.
 
 | Liv. | N | Capitolo | Schermate | Parole | Parole/schermata | Gulpease medio | Gulpease minimo | Durata (giocatore automatico, s) |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 1 | segui | 7 | 147 | 21.0 | 85.5 | 66.0 | 18 |
-| 1 | 2 | animali | 17 | 318 | 18.7 | 86.0 | 53.6 | 37 |
-| 1 | 3 | corsa | 19 | 458 | 24.1 | 70.4 | 52.3 | 62 |
-| 1 | 4 | cocchi | 17 | 461 | 27.1 | 70.3 | 49.3 | 71 |
-| 1 | 5 | cerva | 23 | 511 | 22.2 | 78.6 | 53.3 | 72 |
-| 1 | 6 | fuoco | 9 | 197 | 21.9 | 82.1 | 61.1 | 35 |
-| 1 | 7 | calore | 16 | 340 | 21.2 | 78.5 | 56.0 | 54 |
-| 1 | 8 | misura | 43 | 465 | 10.8 | 96.4 | 63.3 | 59 |
+| 1 | 1 | segui | 7 | 147 | 21.0 | 85.5 | 66.0 | 20 |
+| 1 | 2 | animali | 17 | 359 | 21.1 | 81.7 | 53.6 | 39 |
+| 1 | 3 | corsa | 19 | 457 | 24.1 | 71.6 | 52.3 | 65 |
+| 1 | 4 | cocchi | 17 | 484 | 28.5 | 67.8 | 49.3 | 71 |
+| 1 | 5 | cerva | 21 | 500 | 23.8 | 72.7 | 53.3 | 75 |
+| 1 | 6 | fuoco | 9 | 214 | 23.8 | 81.9 | 61.1 | 35 |
+| 1 | 7 | calore | 17 | 348 | 20.5 | 81.0 | 56.0 | 56 |
+| 1 | 8 | misura | 43 | 465 | 10.8 | 96.4 | 63.3 | 60 |
 | 1 | 9 | alba | 3 | 12 | 4.0 | 118.2 | 114.0 | – |
-| 2 | 1 | eolo | 13 | 234 | 18.0 | 80.3 | 54.2 | 35 |
-| 2 | 2 | otre | 16 | 294 | 18.4 | 78.5 | 47.9 | 64 |
-| 2 | 3 | porto | 5 | 167 | 33.4 | 68.3 | 65.0 | 23 |
-| 2 | 4 | respiro | 15 | 332 | 22.1 | 77.5 | 52.3 | 81 |
-| 2 | 5 | timone | 11 | 197 | 17.9 | 84.9 | 67.2 | 69 |
-| 2 | 6 | battito | 21 | 504 | 24.0 | 71.2 | 55.0 | 75 |
-| 2 | 7 | sonno | 12 | 228 | 19.0 | 80.4 | 57.5 | 45 |
-| 2 | 8 | tempesta | 9 | 245 | 27.2 | 82.8 | 65.8 | 55 |
-| 2 | 9 | rifiuto | 9 | 186 | 20.7 | 93.4 | 65.6 | 52 |
-| 2 | 10 | piano | 11 | 275 | 25.0 | 71.3 | 53.7 | – |
+| 2 | 1 | eolo | 13 | 234 | 18.0 | 80.3 | 54.2 | 37 |
+| 2 | 2 | otre | 18 | 335 | 18.6 | 80.4 | 47.9 | 66 |
+| 2 | 3 | porto | 5 | 167 | 33.4 | 68.3 | 65.0 | 27 |
+| 2 | 4 | respiro | 16 | 357 | 22.3 | 76.8 | 52.3 | 84 |
+| 2 | 5 | timone | 11 | 185 | 16.8 | 88.6 | 67.2 | 71 |
+| 2 | 6 | battito | 18 | 441 | 24.5 | 70.4 | 55.0 | 77 |
+| 2 | 7 | sonno | 11 | 224 | 20.4 | 76.3 | 57.5 | 45 |
+| 2 | 8 | tempesta | 9 | 245 | 27.2 | 82.8 | 65.8 | 58 |
+| 2 | 9 | rifiuto | 8 | 162 | 20.2 | 96.5 | 65.8 | 55 |
+| 2 | 10 | piano | 12 | 278 | 23.2 | 76.9 | 53.7 | – |
 
 ## Livelli
 
-- Livello 1: Gulpease medio 83.8; 154 schermate misurate, 81 sotto 80, 19 sotto 60; 2974 parole in tutto.
-- Livello 2: Gulpease medio 78.4; 122 schermate misurate, 89 sotto 80, 11 sotto 60; 2678 parole in tutto.
+- Livello 1: Gulpease medio 82.6; 153 schermate misurate, 83 sotto 80, 19 sotto 60; 3051 parole in tutto.
+- Livello 2: Gulpease medio 79.2; 121 schermate misurate, 87 sotto 80, 12 sotto 60; 2644 parole in tutto.
 
 ## Schermate più difficili (Gulpease < 60, almeno 6 parole)
 
@@ -52,6 +52,7 @@ Generato da `strumenti/analisi_didattica.py` sui testi e sull'ultimo collaudo.
 - L1 calore (56): La temperatura del corpo / 37 °C / caldo / sudi / freddo / tremi / il cervello riporta il corpo a 37 °C /  / Quando hai freddo tremi, / e i muscoli si scaldano.
 - L1 calore (56): La temperatura del corpo / 37 °C / caldo / sudi /  / Quando hai caldo sudi, / e il sudore evaporando ti rinfresca. /  / Tocca per continuare ▸
 - L1 corsa (57): Quando corri / polmoni / aria / cuore / ossigeno / muscoli / sangue / il sangue torna indietro e ricomincia il giro /  / Il cuore spinge quel sangue ai muscoli.
+- L2 otre (57): Aria dentro, aria fuori / aria che entra / ossigeno / aria che esce / anidride carbonica / ancora un po' di ossigeno / Nel soccorso si soffia aria in bocca. Per
 - L1 cerva (57): Carta nuova / B1.4 / Ormoni: messaggi lenti / Gli ormoni, come l'adrenalina, viaggiano nel sangue e durano minuti.
 - L1 animali (57): Come è fatto il corpo / cervello / pensa e comanda / polmoni / prendono l'aria / cuore / spinge il sangue / stomaco / digerisce / muscoli / muovono /  / Il corp
 - L2 battito (57): Il battito cambia / battiti al minuto / fermo /  / Il battito sale quando ti muovi / o ti emozioni. /  / Tocca per continuare ▸
@@ -66,7 +67,7 @@ Generato da `strumenti/analisi_didattica.py` sui testi e sull'ultimo collaudo.
 
 ## Leggibilità delle sole frasi (Gulpease)
 
-- Livello 1: 166 frasi, media 95.4, 32 sotto 80, 0 sotto 60, 68 mai mostrate nel collaudo.
+- Livello 1: 175 frasi, media 95.6, 32 sotto 80, 0 sotto 60, 78 mai mostrate nel collaudo.
     - 61 · segui · Hayy osserva gli animali e copia quello che gli serve: un bastone come corna, foglie come piume.
     - 63 · ? · Dichiarazione universale dei diritti umani, articolo 26
     - 64 · cerva · Gli ormoni, come l'adrenalina, viaggiano nel sangue e durano minuti.
@@ -96,12 +97,12 @@ Generato da `strumenti/analisi_didattica.py` sui testi e sull'ultimo collaudo.
 | Liv. | Capitolo | Frasi | Gulpease delle frasi |
 |---|---|---|---|
 | 1 | segui | 4 | 85.9 |
-| 1 | animali | 13 | 95.1 |
-| 1 | corsa | 14 | 92.9 |
-| 1 | cocchi | 14 | 86.6 |
-| 1 | cerva | 22 | 94.3 |
-| 1 | fuoco | 11 | 95.4 |
-| 1 | calore | 9 | 99.0 |
+| 1 | animali | 13 | 95.0 |
+| 1 | corsa | 15 | 93.7 |
+| 1 | cocchi | 13 | 84.1 |
+| 1 | cerva | 21 | 92.7 |
+| 1 | fuoco | 10 | 96.2 |
+| 1 | calore | 10 | 101.3 |
 | 1 | misura | 11 | 98.8 |
 | 1 | alba | 0 | None |
 | 2 | eolo | 11 | 92.1 |
@@ -110,7 +111,7 @@ Generato da `strumenti/analisi_didattica.py` sui testi e sull'ultimo collaudo.
 | 2 | respiro | 18 | 91.5 |
 | 2 | timone | 8 | 102.0 |
 | 2 | battito | 15 | 91.8 |
-| 2 | sonno | 11 | 97.0 |
+| 2 | sonno | 11 | 95.5 |
 | 2 | tempesta | 9 | 97.1 |
 | 2 | rifiuto | 4 | 94.5 |
 | 2 | piano | 13 | 83.6 |
@@ -126,7 +127,7 @@ Generato da `strumenti/analisi_didattica.py` sui testi e sull'ultimo collaudo.
 |---|---|---|
 | cuore e battito | animali, corsa, cocchi, cerva, calore, misura | eolo, respiro, timone, battito, sonno, tempesta, rifiuto, piano |
 | respiro e polmoni | animali, corsa, cocchi, fuoco | otre, porto, respiro, timone, rifiuto, piano |
-| ossigeno | animali, corsa, cerva, fuoco | otre, timone, battito, sonno |
+| ossigeno | corsa, cerva, fuoco | otre, timone, battito, sonno |
 | anidride carbonica | – | otre |
 | sangue e circolazione | animali, corsa, cerva | respiro, timone, battito, tempesta |
 | muscoli | animali, corsa, cocchi, cerva, fuoco, calore | timone, sonno |
@@ -139,5 +140,5 @@ Generato da `strumenti/analisi_didattica.py` sui testi e sull'ultimo collaudo.
 | misurare e fare la media | calore, misura | – |
 | contare il polso | misura | timone, battito |
 | respiro lento che calma | corsa, cerva, fuoco | porto, respiro, battito, sonno, tempesta, rifiuto, piano |
-| persone di fiducia | misura | eolo |
-| sonno e riposo | cerva | respiro, timone, battito, sonno, piano |
+| persone di fiducia | calore, misura | eolo |
+| sonno e riposo | corsa, cerva | respiro, timone, battito, sonno, piano |

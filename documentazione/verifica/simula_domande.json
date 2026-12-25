@@ -1,15 +1,15 @@
 {
- "quando": "2026-12-15 08:34",
+ "quando": "2026-12-25 02:50",
  "problemi": [],
  "ordine": {
   "estrazioni": 3700,
-  "domande": 37,
+  "domande": 57,
   "posizioni": [
-   1225,
-   1242,
-   1233
+   1252,
+   1222,
+   1226
   ],
-  "chi_quadro": 0.12,
+  "chi_quadro": 0.43,
   "soglia_1%": 9.21,
   "ok": true
  },
@@ -17,29 +17,40 @@
   {
    "ragazzo": "tira a indovinare",
    "telefono": "667x375",
-   "domande": 37,
-   "giuste_al_primo_colpo": 10,
+   "domande": 57,
+   "giuste_al_primo_colpo": 18,
    "conteggi": {
     "livello1": {
      "gioco": {
-      "giuste": 5,
+      "giuste": 3,
       "fatte": 16,
       "tutte": 16
      },
      "registro": {
-      "giuste": 5,
+      "giuste": 3,
       "fatte": 16
      }
     },
     "livello2": {
      "gioco": {
-      "giuste": 5,
+      "giuste": 6,
       "fatte": 21,
       "tutte": 21
      },
      "registro": {
-      "giuste": 5,
+      "giuste": 6,
       "fatte": 21
+     }
+    },
+    "livello3": {
+     "gioco": {
+      "giuste": 9,
+      "fatte": 20,
+      "tutte": 20
+     },
+     "registro": {
+      "giuste": 9,
+      "fatte": 20
      }
     }
    },
@@ -49,8 +60,8 @@
   {
    "ragazzo": "sa",
    "telefono": "844x390",
-   "domande": 37,
-   "giuste_al_primo_colpo": 37,
+   "domande": 57,
+   "giuste_al_primo_colpo": 57,
    "conteggi": {
     "livello1": {
      "gioco": {
@@ -72,6 +83,17 @@
      "registro": {
       "giuste": 21,
       "fatte": 21
+     }
+    },
+    "livello3": {
+     "gioco": {
+      "giuste": 20,
+      "fatte": 20,
+      "tutte": 20
+     },
+     "registro": {
+      "giuste": 20,
+      "fatte": 20
      }
     }
    },
