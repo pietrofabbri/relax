@@ -5,7 +5,7 @@
  * Il corpo da ascoltare cresce ancora: dopo l'emozione del livello 3 qui entrano la fame, la sazietà e la sete.
  * Nessun cibo è cattivo, niente si conta, nessuno deve mangiare meno: si osserva solo che effetto fa.
  *
- * SEMILAVORATO: il ragazzo sceglie tra varianti pronte (js/livelli/scelte-4.js). SC.e("finale", "viaggio") = ha scelto quella.
+ * Dieci cose hanno varianti pronte, decise il 26/12/2026 (js/livelli/scelte-4.js). SC.e("finale", "viaggio") = ha scelto quella.
  *
  *  1 vuoto     le parole dei creatori fanno nascere il mondo                      introduzione
  *  2 prove     le persone di fango e di legno                                     A1.1

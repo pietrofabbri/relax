@@ -10,8 +10,8 @@ Questa parte descrive **come** le storie e la scienza diventano gioco. Per i con
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | L'isola | Hayy ibn Yaqzan | Hayy | B Basi | Noi · **fatto, versione 1** | [scheda](01-isola-hayy.md) |
 | 2 | Il mare dei venti | L'otre dei venti | Ulisse | R Respiro e cuore | Noi, completo prima della sessione 1 | [scheda](02-mare-dei-venti-ulisse.md) |
-| 3 | Il deserto della paura | Sinuhe | Sinuhe | E Emozioni | Noi, semilavorato con decisioni sì/no | [scheda](03-deserto-sinuhe.md) |
-| 4 | Il campo di mais | Popol Vuh | La nonna Xmucane | A Alimentazione | Insieme: il ragazzo sceglie tra varianti pronte | [scheda](04-campo-di-mais-popol-vuh.md) |
+| 3 | Il deserto della paura | Sinuhe | Sinuhe | E Emozioni | Noi, nella mappa dal 26/12/2026 | [scheda](03-deserto-sinuhe.md) |
+| 4 | Il campo di mais | Popol Vuh | La nonna Xmucane | A Alimentazione | Noi, nella mappa dal 26/12/2026 | [scheda](04-campo-di-mais-popol-vuh.md) |
 | 5 | Il vulcano del sole | Māui | Māui | S Sonno e ritmi | Il ragazzo, con una scheda guida | [scheda](05-vulcano-maui.md) |
 | 6 | Il palazzo sotto il mare | Urashima Tarō | Urashima | M Mondo esterno | Il ragazzo, da zero | [scheda](06-palazzo-del-mare-urashima.md) |
 | 7 | Il villaggio del baobab (finale) | Sundiata | Sundiata, poi tutti | Tutti | Il ragazzo, da zero | [scheda](07-finale-sundiata.md) |

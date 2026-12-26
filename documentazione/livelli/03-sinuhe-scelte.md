@@ -2,6 +2,8 @@
 
 Torna a: [scheda del livello 3](03-deserto-sinuhe.md) · [indice dei livelli](README.md) · Storia: [vicende](../didattica/storie/03-sinuhe/vicende.md) · [diritti](../didattica/storie/03-sinuhe/diritti.md)
 
+**Deciso il 26 dicembre 2026.** Le scelte non aspettano più il ragazzo: il gioco lo porta avanti Claude e Pietro dice che cosa migliorare giocando. Valgono tutte sì, tranne la 8 e la 12; il livello è nella mappa. Il resto della pagina racconta come ci si è arrivati; le domande restano utili per provare altre varianti.
+
 *Proposta del 22 dicembre 2026, da rivedere con il ragazzo. Il livello 3 lo decide lui: qui ci sono solo le domande, e per ogni risposta che cosa cambia nel gioco. Nessuna scelta è già presa.*
 
 **In breve.** Per partire col livello 3 servono tre cose: le 18 risposte sì/no del ragazzo (una ventina di minuti in classe), il via di Pietro alle dieci tappe proposte qui sotto, e un parere sul prototipo della meccanica centrale (nome dell'emozione e tre respiri lenti che allargano un cerchio di luce), che si gioca già aprendo `prove/sinuhe-meccanica.html`.
@@ -14,7 +16,7 @@ Torna a: [scheda del livello 3](03-deserto-sinuhe.md) · [indice dei livelli](RE
 - **Giocare una tappa alla volta:** aprire `prova.html` e scegliere il livello 3.
 - **Confermare le risposte:** in `js/livelli/scelte-3.js` si scrivono le 18 risposte in `predefinite` e si mette `confermate = true`. Da quel momento il livello è nella mappa.
 - **Collaudo:** `python3 prove/telefono/simula_giocatori.py --tappe 3:tutto --tipi attento --scelte SSSSSSSNSSSNSSSSSS` (una lettera per domanda, S o N). Il 25/12 sono arrivati in fondo tutti e cinque i giocatori simulati, tappa per tappa, e le partite intere con tutti sì, tutti no e le risposte provvisorie, senza errori.
-- **Che cosa manca:** le voci registrate dei testi nuovi (per ora legge la voce del telefono), la prova su un telefono vero e le risposte del ragazzo.
+- **Che cosa manca:** la prova su un telefono vero.
 
 Le carte-emozione scelte dal giocatore restano solo nella memoria della partita e non si salvano.
 

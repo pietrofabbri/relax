@@ -4,7 +4,7 @@ Questo file serve a riprendere il lavoro **da zero**, con un altro account o in 
 
 **Come usarlo con Claude:** collega la repository `pietrofabbri/relax` alla nuova sessione e scrivi: *«Leggi RIPARTIRE.md e riprendi il progetto da dove è rimasto.»*
 
-Aggiornato al 26 dicembre 2026 (versione 26, su `main`, con i livelli 3 e 4 e la pagina di progetto).
+Aggiornato al 26 dicembre 2026 (versione 27: livelli 3 e 4 nella mappa, voci registrate, appunti di chi prova).
 
 ---
 
@@ -13,7 +13,7 @@ Aggiornato al 26 dicembre 2026 (versione 26, su `main`, con i livelli 3 e 4 e la
 - **Che cosa:** *Respira*, un gioco per smartphone (app web installabile) che insegna a rilassarsi e spiega perché funziona (corpo, nervi, cervello).
 - **Per chi:** fino a 12 anni. Tutto deve essere comprensibile a un dodicenne.
 - **Contesto:** progetto scolastico di 25 ore con uno studente di quinta (biotecnologie). In classe: storia e diritti umani (20 minuti), poi game design.
-- **Struttura:** 7 livelli, ognuno nato da un testo antico di una cultura diversa, collegato a uno o più diritti umani. Sono **giocabili** il livello 1 (*L'isola*, Ḥayy ibn Yaqẓān) e il livello 2 (*Ulisse e i venti*, Odissea libro X); il livello 3 (*Sinuhe e le ombre*) e il livello 4 (*Il campo di mais*) sono semilavorati giocabili che aspettano le scelte del ragazzo; gli altri sono progettati (`documentazione/livelli/`).
+- **Struttura:** 7 livelli, ognuno nato da un testo antico di una cultura diversa, collegato a uno o più diritti umani. Sono **giocabili** il livello 1 (*L'isola*, Ḥayy ibn Yaqẓān) e il livello 2 (*Ulisse e i venti*, Odissea libro X); il livello 3 (*Sinuhe e le ombre*) e il livello 4 (*Il campo di mais*); gli altri sono progettati (`documentazione/livelli/`).
 - **Gioco pubblicato:** https://pietrofabbri.github.io/relax/ (GitHub Pages dal ramo `main`).
 - **Lingua:** italiano; traduzioni previste (tutti i testi del gioco stanno in `js/testi-it.js`).
 - **Privacy:** il gioco non raccoglie dati. Non mettere mai dati personali nella repository.
@@ -36,6 +36,10 @@ Aggiornato al 26 dicembre 2026 (versione 26, su `main`, con i livelli 3 e 4 e la
 | `strumenti/` | Test automatici, preparazione fondali, QR, ambiente | sezione 5 qui sotto |
 
 ## 3. Dove siamo arrivati
+
+### Livelli 3 e 4 nella mappa, appunti di chi prova (versione 27)
+Dal 26 dicembre 2026 il videogioco lo porta avanti Claude; Pietro ci gioca e dice che cosa migliorare. Le scelte aperte dei livelli 3 e 4 sono state decise (`js/livelli/scelte-3.js`, `scelte-4.js`) e i due livelli sono nella mappa. Le 746 frasi nuove hanno la voce registrata di Nicola.
+**Appunti:** aprendo il gioco con `?appunti=1` compare una matita: si scrive che cosa migliorare e il gioco aggiunge da solo il punto (livello, capitolo, frase). «Copia tutti» li copia per incollarli in chat. Restano sul telefono; con `?appunti=0` la matita sparisce. Codice in `js/appunti.js`, prova in `prove/telefono/appunti.py`.
 
 ### Gioco: mappa dei livelli (versione 11)
 Sulla schermata iniziale, dopo «Gioca», si sceglie l'isola: **livello 1** (Hayy) o **livello 2** (Ulisse). Ognuno salva i suoi progressi.

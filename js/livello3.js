@@ -5,7 +5,7 @@
  * Il corpo da governare cresce ancora: dopo il respiro del livello 2 qui entra l'EMOZIONE. Quando scatta l'allarme
  * si dà un nome a ciò che si sente, poi si respira piano: il cerchio di luce si allarga e l'ombra si vede per quello che è.
  *
- * SEMILAVORATO: le 18 scelte del ragazzo sono interruttori (js/livelli/scelte-3.js). SC.si(7) = risposta alla domanda 7.
+ * Le 18 scelte, decise il 26/12/2026, restano interruttori (js/livelli/scelte-3.js). SC.si(7) = risposta alla domanda 7.
  *
  *  1 notizia      prendere le parole che escono dalla tenda; la prima carta-emozione        E1.1
  *  2 allarme      dove si sente la paura; restare nascosti dalla lanterna                   E1.2, R1.3

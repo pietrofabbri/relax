@@ -39,8 +39,8 @@ L'icona sul telefono apre sempre la versione pubblicata su GitHub: ogni modifica
 | --- | --- | --- | --- | --- | --- |
 | 1 | Hayy ibn Yaqzan | Andalusia | Com'è fatto il corpo e come si studia | Ragionare e imparare | **Giocabile** |
 | 2 | L'otre dei venti | Grecia | Il respiro guida il cuore | Riposare, tornare a casa | **Giocabile** |
-| 3 | Sinuhe | Egitto | La paura è un allarme, a volte falso | Essere accolti | Semilavorato giocabile, in attesa delle scelte del ragazzo |
-| 4 | Le persone di mais | Maya | Siamo fatti di ciò che mangiamo | Il cibo | Semilavorato giocabile, in attesa delle scelte del ragazzo |
+| 3 | Sinuhe | Egitto | La paura è un allarme, a volte falso | Essere accolti | Giocabile |
+| 4 | Le persone di mais | Maya | Siamo fatti di ciò che mangiamo | Il cibo | Giocabile |
 | 5 | Māui e il sole | Polinesia | Luce e buio danno il ritmo al corpo | Orari ragionevoli e riposo | Progettato |
 | 6 | Urashima Tarō | Giappone | Il mondo esterno può travolgerci | Il gioco e lo svago | Progettato |
 | 7 | Sundiata | Mali | Tutto insieme | La dignità di ognuno | Progettato |

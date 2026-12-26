@@ -11,7 +11,7 @@ Torna a: [indice dei livelli](README.md) · Storia: [opera](../didattica/storie/
 | **Filone** | E — Emozioni e stress |
 | **Passi della roadmap** | E1.1-E1.6 |
 | **Ruolo nel gioco** | Prima sfida finale; con questo livello il gioco è giocabile (ora 3) |
-| **Chi lo progetta** | Noi, come semilavorato: il ragazzo decide con una serie di sì/no |
+| **Chi lo progetta** | Noi; le [18 scelte](03-sinuhe-scelte.md) sono decise dal 26/12/2026 |
 | **Stato** | Da sviluppare |
 
 ## 2. Ambientazione

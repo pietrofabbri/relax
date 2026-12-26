@@ -2,6 +2,8 @@
 
 Torna a: [scheda del livello 4](04-campo-di-mais-popol-vuh.md) · [indice dei livelli](README.md) · Storia: [vicende](../didattica/storie/04-popol-vuh-persone-di-mais/vicende.md) · [diritti](../didattica/storie/04-popol-vuh-persone-di-mais/diritti.md)
 
+**Deciso il 26 dicembre 2026.** Le scelte non aspettano più il ragazzo: il gioco lo porta avanti Claude e Pietro dice che cosa migliorare giocando. Vale sempre la prima variante, tranne la guida: è il pappagallo, perché la volpe accompagna già il livello 3 (`3111111111`). Il livello è nella mappa. Il resto della pagina racconta come ci si è arrivati.
+
 *Proposta del 25 dicembre 2026, da rivedere con il ragazzo. Le otto tappe si giocano tutte, ma dieci cose le decide lui scegliendo tra varianti già pronte. Le risposte usate per ora sono provvisorie (sempre la prima). Finché non sono confermate il livello non compare nella mappa.*
 
 ## Provare il livello 4
@@ -10,7 +12,7 @@ Torna a: [scheda del livello 4](04-campo-di-mais-popol-vuh.md) · [indice dei li
 - **Giocare una tappa alla volta:** aprire `prova.html` e scegliere il livello 4.
 - **Confermare le risposte:** in `js/livelli/scelte-4.js` si scrivono le dieci cifre in `predefinite` e si mette `confermate = true`.
 - **Collaudo:** `python3 prove/telefono/simula_giocatori.py --tappe 4:tutto --tipi attento --scelte 1111111111` (una cifra per domanda).
-- **Che cosa manca:** le risposte del ragazzo, le voci registrate dei testi nuovi (per ora legge la voce del telefono), la prova su un telefono vero.
+- **Che cosa manca:** la prova su un telefono vero.
 
 ## Le dieci domande
 
