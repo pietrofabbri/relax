@@ -20,8 +20,8 @@
  {
   "gruppo": "avvio",
   "prova": "iPhone SE landscape: tutto dentro lo schermo",
-  "ok": false,
-  "nota": "['btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racc"
+  "ok": true,
+  "nota": "[]"
  },
  {
   "gruppo": "avvio",
@@ -50,8 +50,8 @@
  {
   "gruppo": "avvio",
   "prova": "iPhone 14 landscape: tutto dentro lo schermo",
-  "ok": false,
-  "nota": "['btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racc"
+  "ok": true,
+  "nota": "[]"
  },
  {
   "gruppo": "avvio",
@@ -80,8 +80,8 @@
  {
   "gruppo": "avvio",
   "prova": "Pixel 7 landscape: tutto dentro lo schermo",
-  "ok": false,
-  "nota": "['btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racc"
+  "ok": true,
+  "nota": "[]"
  },
  {
   "gruppo": "avvio",
@@ -110,8 +110,8 @@
  {
   "gruppo": "avvio",
   "prova": "Galaxy S9+ landscape: tutto dentro lo schermo",
-  "ok": false,
-  "nota": "['btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-quaderno coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racconto', 'btn-impostazioni coperto da salta-racc"
+  "ok": true,
+  "nota": "[]"
  },
  {
   "gruppo": "avvio",
@@ -171,7 +171,7 @@
   "gruppo": "gira",
   "prova": "iPhone 14, livello 2: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "1 tocchi"
+  "nota": "3 tocchi"
  },
  {
   "gruppo": "gira",
@@ -189,7 +189,7 @@
   "gruppo": "gira",
   "prova": "Pixel 7, livello 1: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "3 tocchi"
+  "nota": "1 tocchi"
  },
  {
   "gruppo": "gira",
@@ -201,7 +201,7 @@
   "gruppo": "gira",
   "prova": "Pixel 7, livello 2: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "1 tocchi"
+  "nota": "2 tocchi"
  },
  {
   "gruppo": "gira",
@@ -345,19 +345,19 @@
   "gruppo": "microfono",
   "prova": "file audio vero, stanza silenziosa: soffi 4 s su 7",
   "ok": true,
-  "nota": "{'buona': True, 'parte': 0.5982230997038499, 'volte': 5}"
+  "nota": "{'buona': True, 'parte': 0.5993690851735016, 'volte': 5}"
  },
  {
   "gruppo": "microfono",
   "prova": "file audio vero, aula che parla, 12 dB sotto: soffi 4 s su 7",
   "ok": true,
-  "nota": "{'buona': True, 'parte': 0.5904027420736933, 'volte': 5}"
+  "nota": "{'buona': True, 'parte': 0.5834697217675942, 'volte': 5}"
  },
  {
   "gruppo": "microfono",
   "prova": "file audio vero, aula che parla, 6 dB sotto: soffi 4 s su 7",
   "ok": true,
-  "nota": "{'buona': True, 'parte': 0.5812765957446808, 'volte': 5}"
+  "nota": "{'buona': True, 'parte': 0.5863486842105263, 'volte': 5}"
  },
  {
   "gruppo": "microfono",

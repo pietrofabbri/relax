@@ -71,12 +71,20 @@
     nota.setAttribute("aria-live", "polite");
     var riga = crea("div", "appunti-bottoni");
 
+    /* vero quando nel riquadro c'è l'elenco da copiare a mano, che non è un appunto nuovo */
+    var daCopiare = false;
+
     function conta() { var n = leggi().length; nota.textContent = n ? T.quanti.replace("{n}", n) : T.privato; }
-    function chiudi() { f.classList.add("nascosto"); b.focus(); }
+    function chiudi() {
+      if (daCopiare) { area.value = ""; daCopiare = false; }
+      f.classList.add("nascosto");
+      window.Mondo.pausa(false);
+      b.focus();
+    }
     /* salva quello che è scritto; se non c'è niente di scritto non fa nulla */
     function salva() {
       var v = leggi(), t = area.value.trim();
-      if (!t) return true;
+      if (!t || daCopiare) return true;
       v.push({ testo: t, dove: dove.textContent });
       if (!scrivi(v)) { nota.textContent = T.pieno; return false; }
       area.value = "";
@@ -94,7 +102,7 @@
       var v = leggi();
       if (!v.length) { conta(); return; }
       var tutto = T.intestazione + "\n" + testo(v);
-      function aMano() { area.value = tutto; area.select(); nota.textContent = T.aMano; }
+      function aMano() { area.value = tutto; daCopiare = true; area.select(); nota.textContent = T.aMano; }
       try { navigator.clipboard.writeText(tutto).then(function () { nota.textContent = T.copiati.replace("{n}", v.length); }, aMano); } catch (e) { aMano(); }
     });
     bottone(T.chiudi, "secondario", chiudi);
@@ -110,6 +118,7 @@
     f.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
     b.addEventListener("click", function () {
       dove.textContent = punto();
+      window.Mondo.pausa(true);
       conta();
       f.classList.remove("nascosto");
       area.focus();

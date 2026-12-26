@@ -657,7 +657,11 @@
     }
   }
 
+  /* il mondo fermo del tutto mentre chi prova il gioco scrive un appunto */
+  var inPausa = false;
+
   function ciclo(adesso) {
+    if (inPausa) { ultimo = adesso; window.requestAnimationFrame(ciclo); return; }
     var dtReale = (adesso - (ultimo || adesso)) / 1000;
     if (dtReale > 0 && dtReale < 1) regolaQualita(dtReale);
     var dtVero = Math.min(0.05, (adesso - (ultimo || adesso)) / 1000);
@@ -941,6 +945,7 @@
     },
     caricaScena: function (s) { scena = s; ridimensiona(); },
     attivita: function (a) { attivita = a; },
+    pausa: function (si) { inPausa = !!si; },
     camera: camera,
     vista: function () { return vw; },
     tempo: function () { return tempo; },
