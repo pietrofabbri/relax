@@ -1,7 +1,7 @@
 # Respira — Roadmap disciplinare v2
 
 **Graduale, dettagliata e vagliata nelle criticità**
-Versione 2.2, proposta · 25 dicembre 2026 (versione 2.1: 23 dicembre 2026; versione 2: 11 novembre 2026) · Bozza da rivedere con un docente di scienze prima dell'uso con i bambini
+Versione 2.2 · 26 dicembre 2026 (versione 2.1: 23 dicembre 2026; versione 2: 11 novembre 2026) · Bozza da rivedere con un docente di scienze prima dell'uso con i bambini
 
 Controllo del 22 dicembre 2026: esiti in [controllo-v2.md](controllo-v2.md). Le 16 correzioni sono state applicate nella versione 2.1 (approvate da Pietro). La versione 2.2 riscrive solo le catene della sezione 10: nessun passo e nessun prerequisito cambia. È una proposta finché Pietro non la approva.
 

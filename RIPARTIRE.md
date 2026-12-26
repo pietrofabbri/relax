@@ -4,7 +4,7 @@ Questo file serve a riprendere il lavoro **da zero**, con un altro account o in 
 
 **Come usarlo con Claude:** collega la repository `pietrofabbri/relax` alla nuova sessione e scrivi: *«Leggi RIPARTIRE.md e riprendi il progetto da dove è rimasto.»*
 
-Aggiornato al 25 dicembre 2026 (versione 26, sul branch `cantiere/progetta-livelli`, che contiene anche i livelli 3 e 4).
+Aggiornato al 26 dicembre 2026 (versione 26, su `main`, con i livelli 3 e 4 e la pagina di progetto).
 
 ---
 
