@@ -1,0 +1,131 @@
+TITOLO: L'*Epopea di Sundiata*
+SOTTO: La storia, il contesto, la fortuna del racconto e i collegamenti con i diritti umani
+INDICE: Introduzione; I narratori e il loro tempo; L'opera: titolo, forma, data, fonti; La storia, episodio per episodio; Personaggi, luoghi, oggetti; I temi; Il viaggio del racconto fino a noi; I diritti umani collegati alla storia; Fonti; La storia nel gioco Respira
+
+# 1. Introduzione
+L'*Epopea di Sundiata* racconta la vita di Sundiata Keita, il re che nel XIII secolo fondò l'Impero del Mali, nell'Africa occidentale. Da bambino non riesce a camminare ed è deriso insieme alla madre; cresce, si alza in piedi, deve fuggire in esilio e infine torna per liberare il suo popolo da un re crudele.
+È un'[[epopea|lungo racconto delle imprese di un eroe, spesso legato alla nascita di un popolo o di uno Stato.]] trasmessa a voce da circa otto secoli. La cantano ancora oggi i griot, narratori di professione. Il protagonista è un personaggio storico, ma la sua vita ci è arrivata mescolata a elementi leggendari.
+Questo testo riassume il racconto con parole nuove, senza citazioni, seguendo soprattutto la versione pubblicata nel 1960 dallo storico guineano Djibril Tamsir Niane. L'ultima parte riporta per intero gli articoli sui diritti umani collegati alla storia, chiarendo i limiti di un confronto che sarebbe altrimenti un {anacronismo}.
+
+# 2. I narratori e il loro tempo
+## I griot
+I [[griot|narratori, musicisti e consiglieri dell'Africa occidentale; nelle lingue mandinga si chiamano jeli.]] conservano la memoria delle famiglie e dei regni. Il mestiere passa di padre in figlio, e anche le donne lo praticano, soprattutto nel canto. Un griot impara per anni genealogie, proverbi e racconti, e si accompagna con strumenti come la [[kora|strumento a corde ricavato da una grande zucca, con ventuno corde pizzicate.]] e il [[balafon|strumento a percussione simile allo xilofono, con tavolette di legno e piccole zucche che ne aumentano il suono.]]. Nei regni antichi era anche ambasciatore e consigliere del re, e poteva dirgli verità che altri tacevano.
+La versione di Niane viene dal racconto del griot **Mamadou Kouyaté**, di un villaggio della Guinea. I Kouyaté si considerano discendenti del griot di Sundiata.
+!sundiata-mappa|L'Africa occidentale nel XIII secolo: i luoghi dell'epopea. Le posizioni di alcuni regni sono indicative.|68
+## L'Africa occidentale nel XIII secolo
+Tra il deserto del Sahara e le foreste del sud si stendono grandi pianure attraversate dal fiume Niger. Qui passava il commercio dell'oro e del sale. L'antico [[regno del Ghana|Stato dell'Africa occidentale, detto anche Wagadu, potente tra l'VIII e l'XI secolo; si trovava tra gli attuali Mauritania e Mali, lontano dallo Stato che oggi porta lo stesso nome.]] si era indebolito e diversi regni si contendevano il suo posto, tra cui quello dei **Sosso**. Il Mandé, o Manden, terra dei [[Mandinka|popolo dell'Africa occidentale, chiamato anche Malinké; oggi vive soprattutto in Guinea, Mali, Senegal, Gambia e Costa d'Avorio.]], era allora un piccolo paese lungo il Niger.
+## Il contesto: che cosa accadeva intanto
+|Anno|In Africa occidentale|In Europa e in Italia
+|circa 1200|Il regno dei Sosso si espande|Fioriscono i Comuni; dal 1220 Federico II è imperatore
+|circa 1235|Battaglia di Kirina; nasce l'Impero del Mali|1237: Federico II sconfigge i Comuni a Cortenuova
+|circa 1255|Morte di Sundiata, secondo la tradizione|1265: nasce Dante
+|1324|L'imperatore Mansa Musa va in pellegrinaggio alla Mecca con enormi quantità d'oro|1321: muore Dante
+|1352–1353|Il viaggiatore Ibn Battuta visita il Mali|1348: peste nera
+
+# 3. L'opera: titolo, forma, data, fonti
+## Il titolo
+Il nome dell'eroe si scrive in molti modi: Sundiata, Sunjata, Soundjata. Una spiegazione diffusa lo collega al nome della madre, Sogolon, e alla parola che indica il leone. È chiamato anche Mari Djata, e il leone è il simbolo della sua famiglia, i Keita.
+## La forma
+Non esiste un testo unico. Ogni griot racconta l'epopea a modo suo, alternando narrazione, canto e lodi. Una recitazione può durare molte ore. La versione di Niane è in prosa e ha la forma di un romanzo.
+## La data
+I fatti si collocano nella prima metà del XIII secolo. Il racconto nacque probabilmente poco dopo e si è trasformato nel tempo. Le prime versioni scritte in lingue europee sono della fine dell'Ottocento.
+## Le fonti
+La fonte principale è la tradizione orale. Un documento scritto conferma l'esistenza del re: nel Trecento lo storico arabo **Ibn Khaldun**, basandosi su testimonianze raccolte al Cairo, cita Mari Djata come il sovrano che sconfisse i Sosso e regnò venticinque anni. Molti particolari dell'epopea, invece, non si possono verificare.
+
+# 4. La storia, episodio per episodio
+## 1. La profezia
+Un cacciatore indovino arriva alla corte di **Naré Maghan**, re del Mandé. Gli annuncia che sposerà una donna gobba e di aspetto sgradevole e che il loro figlio diventerà il più grande dei re. Tempo dopo due cacciatori portano a corte **Sogolon**, che corrisponde alla descrizione. Il re la sposa. La prima moglie, **Sassouma Bérété**, teme per il futuro di suo figlio Dankaran Touman.
+## 2. Il bambino che non cammina
+Sogolon partorisce Sundiata. A tre anni il bambino si trascina ancora per terra; parla poco e passa molto tempo seduto, osservando. Passano gli anni e non cammina. A corte si ride di lui. Sassouma invita le altre donne a guardarlo e umilia Sogolon davanti a tutti.
+Il vecchio re, però, non dimentica la profezia. Poco prima di morire chiama il figlio e gli dona un griot, **Balla Fasséké**, figlio del suo: sarà il suo maestro e la sua voce. Alla morte del re il consiglio degli anziani, spinto da Sassouma, mette sul trono Dankaran Touman. Sogolon e i figli vengono relegati in un cortile sul retro del palazzo.
+## 3. Le foglie di baobab
+Un giorno Sogolon ha bisogno di foglie di [[baobab|albero africano dal tronco enorme, che può vivere molti secoli; le foglie si usano in cucina.]] per cucinare e le chiede a Sassouma. Lei gliele dà con disprezzo: il suo figlio, dice, a sette anni gliele raccoglieva da solo; quello di Sogolon non è capace. Sogolon torna a casa in lacrime. Sundiata le chiede che cosa sia successo, poi le dice con calma che quel giorno camminerà.
+## 4. La sbarra di ferro
+Sundiata manda a chiedere ai [[fabbri|nella società mandinga i fabbri formavano un gruppo rispettato e temuto, a cui si attribuivano anche poteri magici.]] una pesantissima sbarra di ferro. Servono più uomini per portarla. Davanti a tutti si trascina fino alla sbarra, la solleva da un lato, vi si appoggia. Le gambe tremano, il sudore scorre; con uno sforzo enorme si alza, e il ferro si piega come un arco. Balla Fasséké improvvisa un canto in suo onore. In altre versioni la sbarra si spezza e il ragazzo si alza appoggiandosi a un ramo tagliato dalla madre.
+Poi Sundiata va fino a un giovane baobab, lo sradica e lo pianta davanti alla casa della madre: da quel giorno saranno gli altri a chiederle le foglie.
+## 5. L'esilio
+Sundiata diventa un cacciatore ammirato, circondato da amici. Sassouma ha paura di lui e cerca il modo di eliminarlo. Sogolon capisce il pericolo e decide di partire con i figli. Prima della partenza Dankaran Touman manda Balla Fasséké come ambasciatore dai Sosso, separandolo da Sundiata.
+L'esilio dura anni. Alcuni sovrani li accolgono e poi li mandano via, per paura o per denaro. Passano dal vecchio regno del Ghana, dove sono trattati bene, e infine arrivano a **Mema**. Il re **Moussa Tounkara** li protegge e tratta Sundiata come un figlio: gli insegna a governare e a combattere, e lo fa suo vice.
+## 6. Soumaoro, il re dei Sosso
+Intanto **Soumaoro Kanté**, re dei Sosso, conquista un regno dopo l'altro. Nel racconto è un fabbro e uno stregone, che nessun'arma può ferire. Trattiene presso di sé Balla Fasséké. Quando attacca il Mandé, Dankaran Touman fugge e il paese è distrutto.
+Gli abitanti ricordano la profezia. Alcuni messaggeri partono in segreto e cercano Sundiata di mercato in mercato, vendendo foglie di baobab e altri prodotti del loro paese. A Mema la sorella di Sundiata riconosce quelle merci, e così lo trovano. Sundiata decide di tornare. In quei giorni Sogolon muore, lontana da casa.
+## 7. Il ritorno e la battaglia di Kirina
+Sundiata raccoglie gli alleati lungo la strada: gli amici dell'infanzia sono diventati capi e re. La sorellastra **Nana Triban** e Balla Fasséké riescono a fuggire dai Sosso e gli rivelano il segreto di Soumaoro: solo lo [[sperone|la punta ossea che il gallo ha dietro la zampa.]] di un gallo bianco può togliergli i poteri. Nella pianura di **Kirina** Sundiata lo colpisce con una freccia che porta quella punta. Il re dei Sosso perde la sua forza, fugge verso le montagne e scompare.
+## 8. L'assemblea di Kouroukan Fouga
+I re alleati si riuniscono a **Kouroukan Fouga**, vicino all'attuale Kangaba, e riconoscono Sundiata come [[mansa|parola mandinga che significa «re» o «imperatore».]], cioè imperatore. Vengono stabiliti i compiti di ogni famiglia e le regole di convivenza tra i popoli. Sundiata ricostruisce le città e governa in pace. Il racconto si chiude con un invito a ricordare e a rispettare i segreti dei griot.
+
+# 5. Personaggi, luoghi, oggetti
+|Personaggio|Ruolo nella storia
+|Sundiata|Il protagonista: bambino deriso, esule, primo imperatore del Mali
+|Sogolon|La madre; lo difende e lo porta in salvo
+|Naré Maghan|Il padre, re del Mandé; crede alla profezia
+|Sassouma Bérété|La prima moglie del re; perseguita Sogolon
+|Dankaran Touman|Il fratellastro; re debole, fugge davanti ai Sosso
+|Balla Fasséké|Il griot di Sundiata
+|Moussa Tounkara|Re di Mema; accoglie gli esuli
+|Soumaoro Kanté|Re dei Sosso, stregone e conquistatore
+|Nana Triban|La sorellastra; scopre il segreto di Soumaoro
+
+|Luogo|Che cosa vi accade
+|La corte del Mandé|L'infanzia, le umiliazioni, il primo passo
+|Mema|L'esilio e l'accoglienza
+|Kirina|La battaglia decisiva
+|Kouroukan Fouga|L'assemblea e le regole comuni
+
+|Oggetto|Uso|Che cosa mostra
+|Le foglie di baobab|Cucinare; farsi riconoscere a Mema|Una cosa comune può umiliare o salvare
+|La sbarra di ferro|Alzarsi in piedi|Lo sforzo e l'aiuto dei fabbri
+|Il balafon|Accompagnare il canto|La parola e la musica come potere
+|Lo sperone di gallo|Vincere Soumaoro|Anche il più forte ha un punto debole
+
+# 6. I temi
+## La dignità
+Il momento più famoso è quello in cui Sundiata si alza. È facile leggerlo come una vittoria sulla disabilità, ma c'è una domanda da porsi prima: il bambino meritava di essere deriso quando non camminava? La derisione era ingiusta fin dall'inizio, e il suo valore non dipende dal fatto che un giorno riesca a stare in piedi.
+## La madre
+Sogolon è disprezzata per l'aspetto e per il figlio. È lei a decidere la partenza e a tenere unita la famiglia. Nel racconto la grandezza di Sundiata è legata al rispetto che ha per lei.
+## L'esilio
+Sundiata diventa ciò che è lontano da casa. Alcuni lo scacciano, altri lo aiutano. Quando torna, sono i legami nati in quegli anni a dargli un esercito.
+## La parola
+Senza i griot l'epopea non esisterebbe. Nel racconto Balla Fasséké dà coraggio, ricorda gli antenati, porta messaggi tra i re. La parola conserva la storia, e chi la custodisce ha una responsabilità.
+
+# 7. Il viaggio del racconto fino a noi
+Per secoli l'epopea è vissuta solo nella voce dei griot. Alla fine dell'Ottocento, durante la [[colonizzazione|occupazione e sfruttamento di territori lontani da parte di uno Stato; tra Ottocento e Novecento la Francia occupò gran parte dell'Africa occidentale.]] francese, funzionari e studiosi europei cominciarono a trascriverne delle versioni.
+Nel **1960**, l'anno in cui il Mali e molti altri paesi africani divennero indipendenti, **Djibril Tamsir Niane** pubblicò a Parigi *Soundjata ou l'épopée mandingue*. Il libro fece conoscere al mondo una grande storia africana raccontata da Africani, ed entrò nelle scuole di molti paesi. La traduzione inglese è del **1965**; quella italiana di Federico Bozzini uscì nel **1986** ed è stata ristampata nel 2021.
+Gli studiosi hanno poi registrato e trascritto parola per parola altre versioni, in Mali, Guinea e Gambia. Il confronto mostra che la storia cambia da un griot all'altro, mentre restano le scene principali.
+Nel **2009** l'[[UNESCO|organizzazione delle Nazioni Unite per l'educazione, la scienza e la cultura.]] ha iscritto nel patrimonio culturale immateriale dell'umanità la **Carta del Mandé**, l'insieme di regole che la tradizione collega all'assemblea di Kouroukan Fouga. Vi si parla di pace sociale, del rispetto della persona, dell'istruzione, della sicurezza del cibo. Il testo oggi conosciuto fu messo per iscritto soltanto alla fine del Novecento: gli storici discutono quanto corrisponda alle regole del XIII secolo.
+
+# 8. I diritti umani collegati alla storia
+@@PREMESSA|Nell'Africa occidentale del XIII secolo|ai griot@@
+@@DUDU1|diretto@@
+**Il collegamento.** Sundiata bambino non cammina e per questo è trattato come se valesse meno. L'articolo 1 afferma che la dignità si possiede dalla nascita: non si conquista con la forza o con i risultati.
+@@DUDU2|diretto@@
+**Il collegamento.** Sogolon è disprezzata per l'aspetto e il figlio per il suo corpo. L'articolo 2 dice che i diritti valgono senza distinzioni; le parole «o di altra condizione» lasciano l'elenco aperto e comprendono anche situazioni non nominate, come la disabilità.
+@@DUDU14|diretto@@
+**Il collegamento.** Sogolon fugge con i figli perché la loro vita è in pericolo. Alcuni re chiudono loro la porta, quello di Mema li protegge. L'articolo 14 fa di questa protezione un diritto, che non dovrebbe dipendere dal carattere di chi governa.
+@@COST3|diretto@@
+**Il collegamento.** Tra le condizioni che non possono creare disuguaglianza l'articolo 3 nomina quelle «personali». Il secondo comma aggiunge che lo Stato deve togliere gli ostacoli. Applicato alla storia, il compito non sarebbe far camminare Sundiata a ogni costo, ma fare in modo che possa partecipare alla vita di tutti.
+@@COST38|di contesto@@
+**Il collegamento.** Il terzo comma riconosce alle persone con disabilità il diritto all'educazione e alla formazione al lavoro. Le parole usate nel 1947, «inabili» e «minorati», oggi non si usano più; il principio resta. Nel racconto Sundiata riceve un maestro, Balla Fasséké, quando ancora non cammina: il padre non aspetta che cambi per occuparsi della sua istruzione.
+## Limiti e cautele
+Molte versioni presentano il camminare come un miracolo che risolve tutto: è un'idea legata al suo tempo, da discutere con attenzione. L'epopea esalta guerre e conquiste, e nel Mali medievale esisteva la schiavitù. La Carta del Mandé va presentata come tradizione viva e preziosa, senza farne la prova che i diritti umani moderni esistessero già.
+|Episodio o idea|Riferimento|Tipo
+|Il bambino deriso|DUDU artt. 1 e 2|Diretto
+|L'esilio e l'accoglienza a Mema|DUDU art. 14|Diretto
+|Gli ostacoli da togliere|Costituzione, art. 3|Diretto
+|Il maestro donato dal padre|Costituzione, art. 38|Contesto
+
+# 9. Fonti
+- D. T. Niane, *Sundiata. Epopea mandinga*, traduzione di F. Bozzini, Edizioni Lavoro, 1986 (ristampa 2021); edizione originale Présence Africaine, 1960.
+- UNESCO, «Manden Charter, proclaimed in Kurukan Fuga», lista del patrimonio culturale immateriale, 2009.
+- University of California, Berkeley, ORIAS, riassunto dell'epopea nella versione di Niane.
+- Boston University, African Studies Center, materiali didattici su *Sundiata: An Epic of Old Mali*.
+- A. Cepollaro, *La figura di Sundiata Keita nella tradizione orale e nei documenti scritti*, Le Edizioni Africane, 1967.
+- Wikipedia, voci «Epic of Sundiata», «Sundiata Keita» e «Kouroukan Fouga».
+- @@FONTIDUDU@@
+- Costituzione della Repubblica italiana, artt. 3 e 38.
+NOTA: La mappa è stata disegnata per questo documento e ha valore indicativo. Le date del XIII secolo sono tradizionali. I nomi mandinga sono scritti nella forma usata da Niane, con qualche semplificazione.
+
+# 10. La storia nel gioco Respira
+L'*Epopea di Sundiata* è l'ultima delle sette storie da cui nasce il gioco **Respira**, un'applicazione per smartphone che insegna a rilassarsi e spiega che cosa accade nel corpo e nel cervello. Il livello 7, dal nome provvisorio «Il villaggio del baobab», è ancora da progettare e chiuderà il percorso.
+Il gioco userà l'infanzia, la sbarra di ferro, il baobab, l'esilio e l'accoglienza; lascerà fuori la guerra e la stregoneria. Per arrivare alla fine serviranno le cose imparate nei livelli precedenti: osservare, respirare, riconoscere le emozioni, chiedere aiuto.
+Il collegamento con i diritti umani riprende gli articoli 1 e 2 della Dichiarazione universale: la dignità di una persona non dipende da ciò che il suo corpo sa fare.

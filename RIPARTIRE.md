@@ -33,6 +33,7 @@ Aggiornato al 26 dicembre 2026 (versione 26, su `main`, con i livelli 3 e 4 e la
 | `documentazione/livelli/` | Schede dei 7 livelli | `documentazione/livelli/README.md` |
 | `presentazioni/` | Le tre presentazioni: generatori, file pubblicati, immagini, PDF | `presentazioni/README.md` |
 | `testi/hayy/` | Testo di approfondimento su Ḥayy (PDF 12 pagine) e generatore | `testi/hayy/README.md` |
+| `testi/` (altre cartelle) | Gli altri sei testi antichi riassunti, nello stesso stile, con generatore e mappe | `testi/README.md` |
 | `strumenti/` | Test automatici, preparazione fondali, QR, ambiente | sezione 5 qui sotto |
 
 ## 3. Dove siamo arrivati
@@ -101,6 +102,8 @@ Gli artifact appartengono all'account originale: da un altro account **potrebber
 ### Testo di approfondimento
 `testi/hayy/Hayy ibn Yaqzan - la storia e i diritti umani.pdf`: storia, contesto, temi, fortuna del libro, diritti umani con testo integrale degli articoli, note a piè di pagina; il gioco solo nell'ultimo capitolo.
 
+Dal 26 dicembre 2026 ci sono anche gli altri sei testi (Odissea, Sinuhe, Popol Vuh, Māui, Urashima, Sundiata), con la stessa struttura: `testi/README.md`. Le verifiche e le soluzioni non sono nella repository, che è pubblica.
+
 ## 4. Preferenze e regole stabilite (rispettarle sempre)
 
 ### Presentazioni e testi
@@ -146,7 +149,7 @@ Servono Python 3 con Playwright e Google Chrome in `/usr/bin/google-chrome`.
 
 ## 6. Questioni aperte
 
-- **Edizione italiana** di *Ḥayy ibn Yaqẓān*: da verificare in SBN (nelle slide e nel testo è citato solo il titolo *Il filosofo autodidatta*).
+- **Edizione italiana** di *Ḥayy ibn Yaqẓān*: trovata in SBN il 26/12/2026: *Epistola di Ḥayy ibn Yaqẓān*, a cura di Paola Carusi, Rusconi, 1983. Nelle slide e nel testo è ancora citato solo il titolo *Il filosofo autodidatta*.
 - **Traduzione olandese di Bouwmeester (1672)**: data non confermata da una fonte; nel testo è citata solo «una traduzione olandese».
 - **Testi DUDU** nel PDF: confronto parola per parola con il sito del Senato consigliato prima della distribuzione.
 - **Caratteri dei PDF**: generati con Lora e un carattere senza grazie di sistema (EB Garamond e Public Sans non scaricabili nell'ambiente); per i caratteri esatti esportare dagli artifact.

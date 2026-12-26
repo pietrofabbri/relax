@@ -20,4 +20,4 @@ Carattere: Lora (installato nel sistema, `/usr/share/fonts/truetype/google-fonts
 
 ## Da verificare
 - Testi degli articoli DUDU riportati nella traduzione italiana UNRIC: struttura e frasi controllate in rete; un confronto parola per parola con il sito del Senato è consigliato prima della distribuzione.
-- Edizione italiana dell'opera: citato solo il titolo con cui è nota (*Il filosofo autodidatta*); edizione precisa da cercare in SBN.
+- Edizione italiana dell'opera: citato solo il titolo con cui è nota (*Il filosofo autodidatta*); in SBN risulta *Epistola di Ḥayy ibn Yaqẓān*, a cura di Paola Carusi, Rusconi, 1983 (da aggiungere alle fonti alla prossima rigenerazione).

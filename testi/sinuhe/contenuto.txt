@@ -1,0 +1,131 @@
+TITOLO: Il *Racconto di Sinuhe*
+SOTTO: La storia, il contesto, la fortuna del testo e i collegamenti con i diritti umani
+INDICE: Introduzione; L'autore e il suo tempo; L'opera: titolo, forma, data, fonti; La storia, episodio per episodio; Personaggi, luoghi, oggetti; I temi; Il viaggio del testo fino a noi; I diritti umani collegati alla storia; Fonti; La storia nel gioco Respira
+
+# 1. Introduzione
+Il *Racconto di Sinuhe* è un testo dell'antico Egitto scritto quasi 3900 anni fa. È la storia di un funzionario di corte che, alla morte del re, è preso dal panico e fugge all'estero. Vive per molti anni tra stranieri, diventa ricco e rispettato, ma da vecchio desidera solo tornare nella sua terra.
+Era uno dei racconti più amati dagli Egizi, che lo copiarono per secoli. Molti studiosi lo considerano il capolavoro della letteratura egizia, perché racconta con precisione ciò che il protagonista prova: la paura, la solitudine, la gratitudine, la nostalgia.
+Questo testo riassume l'opera con parole nuove, senza citazioni, e raccoglie gli elementi necessari per capirla. L'ultima parte riporta per intero gli articoli sui diritti umani collegati alla storia, chiarendo i limiti del confronto tra un'opera così antica e testi giuridici moderni, che sarebbe altrimenti un {anacronismo}.
+
+# 2. L'autore e il suo tempo
+## Un autore senza nome
+Il nome dell'autore non è conosciuto, come accade per quasi tutte le opere letterarie egizie. Doveva essere uno [[scriba|persona istruita che sapeva leggere e scrivere e lavorava per il re, per un tempio o per l'amministrazione.]] colto, che conosceva bene la vita di corte, i titoli dei funzionari e il modo di scrivere le lettere ufficiali.
+Non ci sono prove che Sinuhe sia esistito. I due re del racconto, invece, sono personaggi storici: **Amenemhat I** e suo figlio **Senusret I**, i primi sovrani della [[XII dinastia|la serie di re che governò l'Egitto dal XX al XVIII secolo a.C. circa. Gli storici dividono i re d'Egitto in una trentina di dinastie.]].
+!sinuhe-viaggio|L'Egitto e le terre vicine all'epoca di Sinuhe. Il percorso della fuga è ricostruito in modo indicativo.|66
+## Il Medio Regno
+La storia è ambientata all'inizio del [[Medio Regno|periodo della storia egizia che va dal XXI al XVIII secolo a.C. circa, considerato dagli Egizi stessi l'età classica della loro lingua e della loro letteratura.]]. L'Egitto era tornato unito dopo un lungo periodo di divisioni. La capitale si trovava a Itj-tawy, vicino all'attuale el-Lisht, a sud del Cairo.
+La morte di un [[faraone|titolo con cui oggi indichiamo i re dell'antico Egitto; in origine significava «grande casa», cioè il palazzo.]] era un momento pericoloso: il passaggio del potere poteva provocare congiure e disordini. Un altro testo egizio, l'*Insegnamento di Amenemhat*, fa pensare che Amenemhat I sia stato assassinato. Il *Racconto di Sinuhe* parla solo della sua morte, ma descrive un palazzo in lutto e un principe che rientra in tutta fretta e in segreto.
+## Il contesto: che cosa accadeva intanto
+|Periodo (date indicative)|In Egitto|Altrove
+|circa 2550 a.C.|Costruzione della grande piramide di Giza|In Mesopotamia fioriscono le città dei Sumeri
+|circa 1990–1960 a.C.|Regno di Amenemhat I|A Creta nascono i primi palazzi, poco dopo
+|circa 1960–1920 a.C.|Regno di Senusret I; ambientazione del racconto|In Italia, età del bronzo
+|circa 1800 a.C.|Copie più antiche del racconto giunte fino a noi|Poco dopo, a Babilonia, il re Hammurabi fa incidere le sue leggi
+|circa 1295–1070 a.C.|Gli allievi delle scuole copiano ancora il racconto|Epoca in cui i Greci collocavano la guerra di Troia
+
+# 3. L'opera: titolo, forma, data, fonti
+## Il titolo
+Gli Egizi non usavano titoli come i nostri: un testo si riconosceva dalle prime parole. *Racconto di Sinuhe* è il nome dato dagli studiosi moderni. Il nome del protagonista significa «figlio del sicomoro»; il [[sicomoro|grande albero della famiglia del fico, diffuso in Egitto e sacro alla dea Hathor.]] era legato alla dea Hathor, e forse il nome allude al legame con la terra d'Egitto.
+## La forma
+Il testo si presenta come un'[[autobiografia|racconto della propria vita scritto in prima persona.]], simile a quelle che i funzionari facevano incidere nelle loro tombe: il defunto elenca i titoli e racconta le proprie buone azioni. Qui però il modello è cambiato dall'interno, perché Sinuhe racconta anche un errore, la fuga, che non sa giustificare. Dentro il racconto si trovano generi diversi: un inno al re, un duello, due lettere, una preghiera, un canto.
+## La data
+La storia è ambientata alla morte di Amenemhat I e il testo fu composto dopo, durante la XII dinastia. Le copie più antiche conservate risalgono al 1800 a.C. circa. L'originale è perduto.
+## Le fonti
+Il racconto si è conservato su almeno cinque [[papiri|fogli ricavati dal fusto di una pianta palustre, usati in Egitto per scrivere; si conservavano arrotolati.]] e su una trentina di [[ostraca|schegge di pietra o cocci di vaso usati per scrivere appunti ed esercizi, perché il papiro era costoso; al singolare ostrakon.]]. Il papiro più completo è conservato a Berlino con il numero 3022. Un grande ostrakon in pietra calcarea, alto circa novanta centimetri e scritto sulle due facce, appartiene all'Ashmolean Museum di Oxford.
+
+# 4. La storia, episodio per episodio
+## 1. Sinuhe si presenta
+Il racconto comincia come l'iscrizione di una tomba. Sinuhe dice il suo nome, elenca i suoi titoli e ricorda di essere stato al servizio della regina Neferu, moglie di Senusret e figlia del vecchio re.
+## 2. La morte del re
+Nell'anno trentesimo del suo regno Amenemhat muore. Il palazzo è in silenzio, le porte sono chiuse, i cortigiani siedono con la testa sulle ginocchia. Il principe Senusret sta tornando da una spedizione militare in Libia. I messaggeri lo raggiungono di notte e lui parte subito con pochi uomini, senza avvisare l'esercito.
+## 3. Il corpo in allarme
+Un messaggio arriva anche a un altro figlio del re che si trova nell'accampamento. Sinuhe, che è lì vicino, sente per caso le parole. Il cuore gli vacilla, le braccia si aprono da sole, un tremito lo prende in tutto il corpo. Si allontana e si nasconde tra due cespugli, lasciando libera la strada. Pensa che scoppieranno dei disordini e che non riuscirà a sopravvivere.
+## 4. La fuga
+Sinuhe non torna alla capitale. Cammina verso sud, poi attraversa il Nilo su una barca senza timone, spinta dal vento dell'ovest. Raggiunge il confine orientale, dove una linea di fortezze sorveglia il passaggio: si rannicchia in un cespuglio perché le sentinelle non lo vedano e riparte di notte.
+## 5. La sete
+Nel deserto, presso i Laghi Amari, la sete lo assale. La gola brucia e Sinuhe pensa di sentire il sapore della morte. Poi ode i versi del bestiame e vede dei [[nomadi|gruppi che non hanno una casa fissa e si spostano con gli animali in cerca di pascoli e acqua.]]. Il loro capo, che era stato in Egitto, lo riconosce: gli dà acqua, fa bollire del latte per lui e lo porta con la sua gente. Di paese in paese Sinuhe arriva a Biblo, sulla costa dell'attuale Libano, e poi si ferma più all'interno per un anno e mezzo.
+## 6. Amunenshi
+**Amunenshi**, principe del [[Retjenu|nome egizio di una regione che corrisponde a parti degli attuali Siria, Libano, Israele e Palestina.]] superiore, lo invita presso di sé: con lui, gli dice, potrà sentir parlare la sua lingua. Gli chiede perché sia arrivato fin lì. Sinuhe risponde in modo confuso. Nessuno lo aveva accusato né inseguito; la fuga gli sembra il piano di un dio, qualcosa di simile a un sogno. Poi recita una lunga lode del nuovo re d'Egitto.
+Amunenshi gli dà in moglie la figlia maggiore e una terra ricca di fichi, uva, miele, olio e bestiame. Sinuhe vi abita per molti anni. I suoi figli crescono e diventano capi di tribù; lui comanda i soldati del principe. La sua casa è aperta: chi passa si ferma, chi ha sete riceve acqua, chi si è perso viene rimesso sulla strada.
+## 7. Il duello
+Un uomo fortissimo del Retjenu, che ha già battuto tutti, lo sfida per prendergli il bestiame. Sinuhe non lo conosce e non gli ha fatto nulla: capisce di essere invidiato perché è uno straniero che ha avuto fortuna. Di notte prepara l'arco e le armi. All'alba la gente si raduna ed è in ansia per lui. Sinuhe evita i colpi dell'avversario, lo ferisce con una freccia e lo uccide con la sua stessa ascia. Subito dopo, nel momento della vittoria, pensa a casa.
+## 8. La nostalgia
+Sinuhe sente arrivare la vecchiaia: gli occhi sono deboli, le braccia pesanti, le gambe non lo seguono. Prega il dio che ha voluto la sua fuga di riportarlo nel luogo dove abita il suo cuore. Per un egizio morire all'estero significa anche restare senza [[mummificazione|insieme di tecniche con cui gli Egizi conservavano il corpo dei morti, ritenuto necessario per la vita nell'aldilà.]] e senza tomba.
+## 9. La lettera del re
+Il re Senusret viene a sapere delle sue condizioni e gli scrive. Gli ricorda che non ha fatto nulla di male e che nessuno ha parlato contro di lui: è stato il suo cuore a portarlo via. Lo invita a tornare e gli promette una sepoltura degna. Sinuhe riceve la lettera in mezzo alla sua gente, si getta a terra per la gioia e risponde ringraziando. Spiega ancora una volta che non aveva previsto la fuga e che nulla la giustificava.
+## 10. Il ritorno
+Sinuhe lascia i beni ai figli, affida la tribù al maggiore e parte. Al palazzo si stende a terra davanti al re e quasi perde i sensi: la voce gli manca, il cuore non è più nel suo corpo. Il re gli parla con gentilezza e lo fa rialzare. Quando la regina e i figli del re lo vedono, vestito come uno straniero e invecchiato, gridano per la sorpresa; poi cantano per chiedere al sovrano di perdonarlo.
+Sinuhe viene lavato, rasato e pettinato, riceve abiti di lino e dorme di nuovo in un letto. Il re gli dona una casa e fa costruire per lui una tomba di pietra tra quelle dei principi. Il racconto si chiude con la vita serena del protagonista fino al giorno della morte.
+
+# 5. Personaggi, luoghi, oggetti
+|Personaggio|Ruolo nella storia
+|Sinuhe|Funzionario di corte; fugge, vive all'estero, ritorna
+|Amenemhat I|Il vecchio re; la sua morte dà inizio alla vicenda
+|Senusret I|Il nuovo re; perdona Sinuhe e lo richiama
+|La regina Neferu|La signora che Sinuhe serviva; assiste al ritorno
+|Il capo dei nomadi|Salva Sinuhe dalla sete
+|Amunenshi|Principe del Retjenu; lo accoglie e gli dà una famiglia
+|L'uomo forte del Retjenu|Sfida Sinuhe per invidia
+
+|Luogo|Che cosa vi accade
+|L'accampamento|Sinuhe sente la notizia
+|Il Nilo e il confine|La fuga di nascosto
+|Il deserto|La sete e il salvataggio
+|Il Retjenu|La nuova vita
+|Il palazzo del re|Il perdono
+
+|Oggetto|Uso|Che cosa mostra
+|La barca senza timone|Attraversare il fiume|Chi fugge non controlla la direzione
+|L'acqua e il latte|Salvare un assetato|L'aiuto arriva prima delle domande
+|La lettera del re|Richiamare Sinuhe|Le parole possono sciogliere una paura
+|Gli abiti di lino|Vestirsi da egiziano|Ritrovare la propria identità
+|La tomba|Riposare in patria|Essere di nuovo parte della comunità
+
+# 6. I temi
+## La paura
+Il racconto non dice perché Sinuhe sia fuggito, e il protagonista stesso non lo sa spiegare. Gli studiosi hanno proposto più risposte: un impulso di panico, il timore di essere coinvolto in una congiura, il senso di colpa. Ciò che il testo descrive con chiarezza è l'effetto della paura sul corpo, e il fatto che nessuno lo stesse cercando.
+## Lo straniero
+Sinuhe ha successo all'estero: ha terra, figli e onori. Resta però uno straniero, e il duello lo mostra. L'identità nel racconto è fatta di lingua, vestiti, abitudini e del luogo in cui si vuole essere sepolti.
+## L'accoglienza
+I nomadi lo salvano senza chiedergli spiegazioni; Amunenshi gli dà una casa. Sinuhe fa lo stesso con chi passa da lui. L'aiuto ricevuto diventa aiuto dato.
+## Il potere e il perdono
+Il testo è anche un elogio del re, presentato come forte e clemente. Alcuni studiosi vi leggono una forma di [[propaganda|diffusione di idee e notizie allo scopo di convincere le persone a sostenere qualcuno.]] a favore di Senusret I. La storia resta aperta a entrambe le letture: la vicenda di un uomo e l'immagine di un buon sovrano.
+
+# 7. Il viaggio del testo fino a noi
+Per più di sette secoli il racconto fu copiato a mano. Nel Nuovo Regno, soprattutto nella zona di Tebe, serviva da esercizio per imparare a scrivere: molti ostraca contengono solo le prime righe, con gli errori degli allievi. Poi la conoscenza delle antiche scritture si perse, e con essa quella del racconto.
+La lettura tornò possibile dopo il **1822**, quando il francese Jean-François Champollion decifrò i [[geroglifici|segni della scrittura egizia monumentale; sui papiri si usava una forma più rapida, detta ieratico.]] grazie alla stele di Rosetta. I papiri di Berlino furono acquistati nella prima metà dell'Ottocento. Nel **1896** l'archeologo James Quibell trovò altri frammenti in una tomba presso il [[Ramesseum|tempio funerario del re Ramesse II, sulla riva occidentale del Nilo a Tebe, oggi Luxor.]]. Nel **1916** Alan Gardiner pubblicò uno studio che è ancora un punto di riferimento.
+In italiano il racconto fu tradotto da **Giulio Farina** nel 1921; oggi si legge nella raccolta di testi egizi curata da **Edda Bresciani**. Nel **1945** lo scrittore finlandese Mika Waltari pubblicò il romanzo *Sinuhe l'egiziano*, che riprende il nome del protagonista ma racconta una storia del tutto diversa, ambientata molti secoli dopo. Da quel libro fu tratto un film di Hollywood nel 1954.
+
+# 8. I diritti umani collegati alla storia
+@@PREMESSA|Nell'antico Egitto|all'autore@@
+@@DUDU14|diretto@@
+**Il collegamento.** Un uomo in fuga trova protezione in un altro paese: è la situazione di cui parla l'articolo 14. C'è però una differenza da dire con chiarezza. Sinuhe non è perseguitato, e la sua paura si rivela infondata; l'{asilo} riguarda chi corre un pericolo reale. Il racconto aiuta a capire un altro aspetto: chi fugge può essere così spaventato da non riuscire a spiegare che cosa gli è successo.
+@@DUDU13|diretto@@
+**Il collegamento.** Sinuhe può tornare perché il re glielo concede. L'articolo 13 stabilisce che il rientro nel proprio paese è un diritto e non deve dipendere dalla bontà di un sovrano.
+@@DUDU3|di contesto@@
+**Il collegamento.** I nomadi che danno acqua e latte a uno sconosciuto proteggono la sua vita prima di sapere chi sia. L'articolo 3 mette la vita e la sicurezza della persona alla base di tutti gli altri diritti.
+@@COST10|diretto@@
+**Il collegamento.** Il terzo comma contiene il diritto d'asilo italiano. Chi scrisse la Costituzione conosceva bene l'esilio: durante il [[fascismo|regime autoritario guidato da Benito Mussolini, che governò l'Italia dal 1922 al 1943 abolendo le libertà politiche.]] molti oppositori avevano dovuto vivere all'estero, accolti da altri paesi, come accade al protagonista del racconto.
+## Limiti e cautele
+Il racconto non parla di diritti: tutto dipende dalla generosità di un principe e dal perdono di un re. Il motivo della fuga resta discusso e non va presentato come certo. Il duello si conclude con un'uccisione, che nel testo antico è un titolo d'onore e che oggi leggiamo in modo diverso.
+|Episodio o idea|Riferimento|Tipo
+|Amunenshi accoglie un uomo in fuga|DUDU art. 14|Diretto
+|Il ritorno in Egitto|DUDU art. 13|Diretto
+|I nomadi salvano uno sconosciuto|DUDU art. 3|Contesto
+|Il diritto d'asilo in Italia|Costituzione, art. 10|Diretto
+
+# 9. Fonti
+- *Letteratura e poesia dell'antico Egitto*, a cura di E. Bresciani, Einaudi (prima edizione 1969; ultima edizione 2020).
+- *Le avventure di Sinuhe. Racconto di trentanove secoli fa*, traduzione di G. Farina, Aegyptus, 1921.
+- R. B. Parkinson, *The Tale of Sinuhe and Other Ancient Egyptian Poems*, Oxford University Press, 1997.
+- A. H. Gardiner, *Notes on the Story of Sinuhe*, Parigi, 1916.
+- Metropolitan Museum of Art, scheda dell'ostrakon dell'Ashmolean Museum con il *Racconto di Sinuhe*.
+- World History Encyclopedia, voce «The Tale of Sinuhe».
+- @@FONTIDUDU@@
+- Costituzione della Repubblica italiana, art. 10.
+NOTA: La mappa è stata disegnata per questo documento e ha valore indicativo. Le date dell'antico Egitto variano di alcuni decenni a seconda degli studiosi. I nomi egizi sono scritti in una forma semplificata.
+
+# 10. La storia nel gioco Respira
+Il *Racconto di Sinuhe* è la terza delle sette storie da cui nasce il gioco **Respira**, un'applicazione per smartphone che insegna a rilassarsi e spiega che cosa accade nel corpo e nel cervello. È stato scelto perché descrive con grande precisione il corpo di una persona spaventata.
+Il livello 3, «Sinuhe e le ombre», esiste in una versione di prova. Segue la notizia, la fuga nel buio, la sete, l'accoglienza e il ritorno, e mostra che la paura è un allarme utile, che a volte suona anche senza un vero pericolo. Il duello diventa una prova di calma, senza violenza: è un adattamento del gioco.
+Il collegamento con i diritti umani riprende gli articoli 14 e 13 della Dichiarazione universale: chi fugge ha diritto a cercare protezione, e chi è lontano ha diritto a tornare.
