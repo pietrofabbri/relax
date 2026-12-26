@@ -1,6 +1,6 @@
 # La voce del gioco
 
-Prodotto da `strumenti/voci.py` il 2026-12-26 21:37. Voce: kokoro-im_nicola.
+Prodotto da `strumenti/voci.py` il 2026-12-26 23:23. Voce: kokoro-im_nicola.
 
 - Frasi: 2719 (mancano 0).
 - Durata totale: 102 minuti. Peso: 41.6 MB (i file si scaricano solo quando servono).

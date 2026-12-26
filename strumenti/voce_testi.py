@@ -30,6 +30,8 @@ PRONUNCE = {
     # controllate con il fonetizzatore di Piper (espeak-ng): gli altri nomi propri hanno già l'accento giusto
     "Hayy": "Hài",                 # espeak legge «hai-i»; «Hai» senza accento si confonde con il verbo: «Hài» = h aspirata + ai
     "al-Andalus": "al Àndalus",    # espeak unisce le parole e mette l'accento sulla «a» di «dalus»
+    "Xmucane": "Shmucané",         # nome maya: la X si legge «sc» di «scena», accento in fondo
+    "K'iche'": "Kicé",            # popolo maya: «ch» dolce, accento in fondo
     "ms": "millisecondi", "bpm": "battiti al minuto", "OK": "va bene", "NON": "non",
 }
 # nomi da ricontrollare a orecchio (strumenti/voci.py ne stampa la pronuncia)

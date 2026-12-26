@@ -104,3 +104,7 @@ Tutto è sintetizzato con Web Audio: nessun file da scaricare.
 - **Impostazioni:** «Suoni» spegne tutto; «Musica e rumore del mare» spegne solo musica e mare.
 
 Il collaudo misura ogni suono senza altoparlanti (in un `OfflineAudioContext`): nessun suono supera 0 dB, gli effetti stanno entro 18 dB l'uno dall'altro e la musica scende quando parla la voce. Risultati: [collaudo dell'audio](verifica/audio.md).
+
+### Frasi dei livelli 3 e 4 (26 dicembre 2026)
+
+Le 746 frasi nuove sono registrate con la voce predefinita, Nicola. Con Sara e Paola quelle frasi le legge la voce del telefono, finché non si rigenerano. Controllo con un riconoscitore vocale (Whisper small, in italiano): somiglianza media tra testo e trascrizione 97%; le differenze stanno quasi solo nelle parole isolate e corte, che il riconoscitore indovina male anche quando sono dette bene. Il controllo ha trovato due nomi maya letti male, corretti in `strumenti/voce_testi.py`: Xmucane e K'iche'.
