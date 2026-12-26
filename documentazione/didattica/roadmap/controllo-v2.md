@@ -222,6 +222,14 @@ Il controllo automatico confronta ogni catena con le tabelle: un anello è coere
 | 5. Dal buio al sonno e alle emozioni | S3.3 → S3.5: S3.5 richiede S2.2 e B3.2 | Riscrivere: S2.2 → S3.5 → S4.1 |
 | 6. Dai diritti alle politiche | M2.6 → M4.3: M4.3 non richiede M2.6 | Riscrivere: M1.6 → M2.6 → M4.5, con M4.3 → M4.5 |
 
+**Proposta del 25 dicembre 2026 (versione 2.2, da approvare).** Le correzioni 1, 3 e 5 sui prerequisiti erano già nella versione 2.1. Restavano sette anelli. Sono risolti riscrivendo le catene con i rami, senza toccare i 144 passi né i prerequisiti. Tre scelte da guardare:
+
+- la catena 5 ora segue il sonno (S2.1, S2.2, S3.5), perché S4.1 dipende da lì. La luce e l'orologio diventano due rami;
+- R1.6, la tecnica del respiro, resta come ramo della pratica: serve al gioco, ma non è un prerequisito della teoria;
+- la catena 4 arriva anche alle condizioni di vita (M4.3), che poi si incontrano con i diritti nella catena 6.
+
+Il controllo automatico ora legge anche i rami e non trova errori.
+
 **Avvisi senza errore** (dal controllo automatico, da guardare a mano):
 
 - 28 prerequisiti rimandano a un passo dello stesso mondo di un altro filone con numero più alto (per esempio R2.1 richiede B2.2). Non è un problema: i filoni corrono in parallelo e un ordine valido esiste perché non ci sono cicli; in classe B va affrontato prima degli altri filoni nello stesso mondo.
