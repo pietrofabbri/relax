@@ -105,6 +105,15 @@ body.movimento-ridotto #battito .cuore { animation: none; }
 .tondo svg { width: 24px; height: 24px; }
 /* il pulsante della voce: sempre visibile, sopra tutto; acceso = giallo, spento = barrato */
 #btn-voce { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 70; box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+#btn-appunti { position: fixed; top: calc(max(12px, env(safe-area-inset-top)) + 56px); right: max(14px, env(safe-area-inset-right)); z-index: 70; }
+#appunti { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-start; justify-content: center; padding: 10px; background: rgba(10,14,24,.6); overflow-y: auto; }
+#appunti.nascosto { display: none; }
+.appunti-foglio { width: min(94vw, 620px); padding: 12px 16px; border-radius: 18px; background: #fff8e8; color: #2b2240; font: 16px/1.35 var(--gioco); }
+.appunti-foglio p { margin: 0 0 8px; }
+.appunti-dove, .appunti-nota { font-size: 14px; }
+.appunti-foglio textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border-radius: 10px; border: 2px solid #8a7a60; background: #fff; color: inherit; }
+.appunti-bottoni { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.appunti-bottoni .bottone { min-height: 44px; padding: 6px 16px; font-size: 16px; }
 #btn-voce.accesa { background: #ffd27a; color: #2b2240; }
 #btn-voce:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 /* la scelta della voce nelle impostazioni */
@@ -1013,6 +1022,14 @@ body.stile-inchiostro.cultura-greca #velo-carta { background: radial-gradient(el
   .isola-livello { padding: 0.25em 0.6em 0.4em; gap: 0; }
   .il-icona svg { width: 2.4em; height: 2.4em; }
 }
+@media (max-height: 430px), (max-width: 620px) {
+  /* da tre livelli in su: schede basse, con l'icona di lato, così «Indietro» resta sullo schermo */
+  .mappa-livelli.tanti { gap: 10px 3vw; }
+  .mappa-livelli.tanti .isola-livello { position: relative; width: min(40vw, 280px); display: grid; grid-template-columns: auto 1fr; column-gap: 0.6em; text-align: left; justify-items: start; padding: 0.4em 0.9em 0.5em 2.2em; }
+  .mappa-livelli.tanti .il-icona { grid-row: 1 / span 3; align-self: center; }
+  .mappa-livelli.tanti .il-numero { position: absolute; left: 8px; top: 8px; text-align: center; }
+}
+@media (max-width: 620px) and (orientation: portrait) { .mappa-livelli.tanti .isola-livello { width: 74vw; } }
 @media (max-height: 340px) {
   #pannello.titolo .giro-icone { display: none; }
 }

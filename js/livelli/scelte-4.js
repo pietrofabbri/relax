@@ -1,8 +1,7 @@
 /*
- * Livello 4: le dieci scelte del ragazzo (documentazione/livelli/04-popol-vuh-scelte.md).
- * Qui il ragazzo sceglie tra due, tre o quattro varianti già pronte. Finché non ha scelto valgono i valori qui sotto,
- * che servono solo a poter provare il livello: NON sono decisioni.
- * Quando le risposte arrivano: si scrivono in "predefinite" e si mette confermate = true. Solo allora il livello compare nella mappa.
+ * Livello 4: le dieci scelte (documentazione/livelli/04-popol-vuh-scelte.md), decise il 26 dicembre 2026.
+ * Ogni scelta è tra due, tre o quattro varianti già pronte. La guida è il pappagallo: la volpe accompagna già il livello 3.
+ * Con confermate = true il livello compare nella mappa.
  *
  * Per provare altre risposte senza toccare il codice:
  *   prove/popol-vuh-scelte.html oppure index.html?livello=4&scelte=1111111111 (dieci cifre, una per domanda).
@@ -10,7 +9,7 @@
 (function () {
   "use strict";
 
-  var confermate = false;
+  var confermate = true;
   /* nome della scelta e sue varianti, nell'ordine della pagina delle domande */
   var SCELTE = [
     ["guida", ["volpe", "coyote", "pappagallo", "corvo"]],
@@ -24,7 +23,7 @@
     ["prove", ["tre", "due", "una"]],
     ["soffio", ["microfono", "dito"]]
   ];
-  var predefinite = "1111111111", CHIAVE = "respira.scelte4";
+  var predefinite = "3111111111", CHIAVE = "respira.scelte4";
 
   function leggi(codice) {
     if (typeof codice !== "string" || codice.length !== SCELTE.length) return null;

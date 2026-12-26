@@ -55,6 +55,24 @@ window.TESTI = {
     }
   },
 
+  /* gli appunti di chi prova il gioco (js/appunti.js): si vedono solo con ?appunti=1 */
+  appunti: {
+    apri: "Scrivi un appunto",
+    scrivi: "Che cosa miglioreresti qui?",
+    salva: "Salva e gioca",
+    copia: "Copia tutti",
+    chiudi: "Chiudi",
+    titolo: "Schermata iniziale",
+    livello: "Livello",
+    inizio: "inizio",
+    corsa: "corsa a piattaforme",
+    privato: "Gli appunti restano su questo telefono finché non li copi.",
+    quanti: "Appunti salvati: {n}.",
+    copiati: "Copiati: {n}. Ora incollali nella chat.",
+    aMano: "Tieni premuto sul testo e scegli Copia.",
+    pieno: "Non riesco a salvare: copia il testo prima di chiudere.",
+    intestazione: "Appunti su Respira"
+  },
   impostazioni: {
     titolo: "Impostazioni",
     testoGrande: "Testo grande",

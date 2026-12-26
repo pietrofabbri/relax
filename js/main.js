@@ -62,7 +62,7 @@
   var LIVELLI = [
     { n: 1, icona: "fuoco" },
     { n: 2, icona: "barca" },
-    /* i livelli 3 e 4 sono semilavorati: si vedono solo quando il ragazzo ha scelto (js/livelli/scelte-3.js, scelte-4.js) */
+    /* i livelli 3 e 4 si vedono con le scelte confermate (js/livelli/scelte-3.js, scelte-4.js) */
     { n: 3, icona: "sinuhe", pronto: function () { return window.Scelte3.confermate || window.Scelte3.inProva; } },
     { n: 4, icona: "mais", pronto: function () { return window.Scelte4.confermate || window.Scelte4.inProva; } }
   ];
@@ -161,7 +161,7 @@
     var el = P.elementi();
     var I = window.Icone;
     var mappa = document.createElement("div");
-    mappa.className = "mappa-livelli";
+    mappa.className = "mappa-livelli" + (disponibili.length > 2 ? " tanti" : "");
     disponibili.forEach(function (l) {
       var T = window.TESTI["livello" + l.n];
       var pr = window.Salvataggio.progressi("livello" + l.n);
@@ -388,6 +388,8 @@
     window.App.sulTitolo = function () { return suTitolo; };
     window.App.quandoCambia(function () { if (suTitolo && P.aperto()) schermataIniziale(); });
     window.App.registra();
+    window.App.livello = function () { return suTitolo ? 0 : livelloAttivo; };
+    window.Appunti.prepara();
 
     /* Per i test automatici */
     window.RESPIRA = { avvia: avviaLivello, storia: window.Storia, livello: window.Livello1, mondo: window.Mondo, battito: window.Battito, quaderno: window.Quaderno, didascalia: window.Didascalia };

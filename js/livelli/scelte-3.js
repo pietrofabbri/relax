@@ -1,8 +1,7 @@
 /*
- * Livello 3: le 18 scelte del ragazzo (documentazione/livelli/03-sinuhe-scelte.md).
- * Ogni scelta è un interruttore: true = sì, false = no. Finché il ragazzo non ha risposto, valgono i valori qui sotto,
- * che servono solo a poter provare il livello: NON sono decisioni.
- * Quando le risposte arrivano: si scrivono qui e si mette confermate = true. Solo allora il livello compare nella mappa.
+ * Livello 3: le 18 scelte (documentazione/livelli/03-sinuhe-scelte.md), decise il 26 dicembre 2026.
+ * Ogni scelta è un interruttore: true = sì, false = no.
+ * Con confermate = true il livello compare nella mappa.
  *
  * Per provare altre risposte senza toccare il codice:
  *   prove/sinuhe-scelte.html (le domande, una per una) oppure index.html?livello=3&scelte=SSNS… (18 lettere, S o N).
@@ -10,7 +9,7 @@
 (function () {
   "use strict";
 
-  var confermate = false;
+  var confermate = true;
   var predefinite = [
     true,   /*  1  l'ombra più grande è un animale (la volpe) */
     true,   /*  2  nell'onda finale si sente il battito */
