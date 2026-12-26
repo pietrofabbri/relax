@@ -9,10 +9,30 @@
 "testo": "1149",
 "voce": "millecentoquarantanove"
 },
+"00396a04": {
+"da": "livello4.finale.diritto2",
+"testo": "Tutte le persone hanno la stessa dignità.",
+"voce": "Tutte le persone hanno la stessa dignità."
+},
+"008162d8": {
+"da": "livello4.finale.domanda",
+"testo": "Quante persone hanno lavorato per il tuo ultimo pranzo?",
+"voce": "Quante persone hanno lavorato per il tuo ultimo pranzo?"
+},
 "008690a5": {
 "da": "livello2.capitoli.sonno.libro.1",
 "testo": "Ma Ulisse, sfinito, si addormenta.",
 "voce": "Ma Ulisse, sfinito, si addormenta."
+},
+"00872475": {
+"da": "livello4.d.parole.0",
+"testo": "terra",
+"voce": "terra"
+},
+"00a7c863": {
+"da": "livello3.capitoli.onda.libro.0",
+"testo": "Qui finisce il racconto antico.",
+"voce": "Qui finisce il racconto antico."
 },
 "00a88b1f": {
 "da": "livello1.d.oraTocca",
@@ -39,15 +59,50 @@
 "testo": "1148",
 "voce": "millecentoquarantotto"
 },
+"0125d660": {
+"da": "livello3.capitoli.sete.domanda.aiuto",
+"testo": "Che cosa sarebbe successo senza chiedere?",
+"voce": "Che cosa sarebbe successo senza chiedere?"
+},
+"012a13a9": {
+"da": "livello3.spiegazioni.onda.domanda.aiuto",
+"testo": "A che punto dell'onda sei? Che cosa succede dopo?",
+"voce": "A che punto dell'onda sei? Che cosa succede dopo?"
+},
+"013fcaf7": {
+"da": "livello3.spiegazioni.falso.schede.2.testo",
+"testo": "Prima controlla se il pericolo c'è. Se c'è, allontanati e chiama aiuto.",
+"voce": "Prima controlla se il pericolo c'è. Se c'è, allontanati e chiama aiuto."
+},
+"016fb608": {
+"da": "livello3.spiegazioni.dire.domanda.testo",
+"testo": "Sei triste ma non riesci a parlarne. Che cosa puoi provare?",
+"voce": "Sei triste ma non riesci a parlarne. Che cosa puoi provare?"
+},
 "01b43a82": {
 "da": "livello2.d.gestoBattito",
 "testo": "A ogni battito",
 "voce": "A ogni battito"
 },
+"01c24673": {
+"da": "livello3.spiegazioni.nomi.titolo",
+"testo": "Dare un nome",
+"voce": "Dare un nome"
+},
+"01f58218": {
+"da": "livello4.capitoli.vuoto.domanda.opzioni.1",
+"testo": "di una casa",
+"voce": "di una casa"
+},
 "0222fdaf": {
 "da": "numero",
 "testo": "1153",
 "voce": "millecentocinquantatré"
+},
+"029261aa": {
+"da": "livello3.d.risposta",
+"testo": "Il re risponde. «Non hai niente da temere. Torna.»",
+"voce": "Il re risponde. Non hai niente da temere. Torna."
 },
 "0293b1f1": {
 "da": "livello2.capitoli.porto.gioco",
@@ -94,6 +149,16 @@
 "testo": "1151",
 "voce": "millecentocinquantuno"
 },
+"042db8a0": {
+"da": "livello4.capitoli.prove.domanda.perche",
+"testo": "Nel racconto non hanno cuore né memoria. Per i Maya K'iche' una persona sente, ricorda e rispetta gli altri.",
+"voce": "Nel racconto non hanno cuore né memoria. Per i Maya K'iche' una persona sente, ricorda e rispetta gli altri."
+},
+"04567870": {
+"da": "livello4.capitoli.fame.domanda.opzioni.1",
+"testo": "che il cibo è cattivo",
+"voce": "che il cibo è cattivo"
+},
 "047e2e4d": {
 "da": "livello1.capitoli.fuoco.domanda.aiuto",
 "testo": "Il vento forte la spegne. Ma senza aria si spegne lo stesso.",
@@ -119,20 +184,75 @@
 "testo": "Salta",
 "voce": "Salta"
 },
+"05033d87": {
+"da": "livello3.prologo.3.immagine",
+"testo": "luna",
+"voce": "luna"
+},
+"05047332": {
+"da": "livello3.capitoli.ritorno.domanda.perche",
+"testo": "La paura può tornare anche dopo molto tempo. Con qualcuno vicino è più facile farla scendere.",
+"voce": "La paura può tornare anche dopo molto tempo. Con qualcuno vicino è più facile farla scendere."
+},
+"051feae5": {
+"da": "livello4.d.scala.4",
+"testo": "sono troppo pieno",
+"voce": "sono troppo pieno"
+},
+"0529ee81": {
+"da": "livello3.d.parti2",
+"testo": "La lettera parte.",
+"voce": "La lettera parte."
+},
+"056065b0": {
+"da": "livello4.obiettivi.parole",
+"testo": "Tocca le parole dei creatori",
+"voce": "Tocca le parole dei creatori"
+},
 "057411b1": {
 "da": "livello1.spiegazioni.fuocoAria.domanda.opzioni.1",
 "testo": "i muscoli vogliono più ossigeno",
 "voce": "i muscoli vogliono più ossigeno"
+},
+"05872107": {
+"da": "livello3.d.paroleA.0",
+"testo": "Ho paura, ma sono qui",
+"voce": "Ho paura, ma sono qui"
+},
+"05c4c7d8": {
+"da": "livello3.d.cantano",
+"testo": "I figli del re cantano piano.",
+"voce": "I figli del re cantano piano."
 },
 "05ccdc60": {
 "da": "livello1.capitoli.animali.gioco",
 "testo": "Copia gli animali.",
 "voce": "Copia gli animali."
 },
+"05e3d97a": {
+"da": "avventura.intro.altopiano",
+"testo": "In alto c'è vento. Fermati e respira.",
+"voce": "In alto c'è vento. Fermati e respira."
+},
+"0602e0ba": {
+"da": "livello3.d.quasi",
+"testo": "Quasi",
+"voce": "Quasi"
+},
 "06149abe": {
 "da": "livello1.capitoli.calore.libro.1",
 "testo": "gli animali vivi sono caldi.",
 "voce": "gli animali vivi sono caldi."
+},
+"064101dc": {
+"da": "livello3.d.ascolta",
+"testo": "Il re ascolta. I suoi figli restano accanto a Sinuhe.",
+"voce": "Il re ascolta. I suoi figli restano accanto a Sinuhe."
+},
+"065f7e26": {
+"da": "livello3.pagine.aiuto.titolo",
+"testo": "Chiedere aiuto",
+"voce": "Chiedere aiuto"
 },
 "0695a633": {
 "da": "livello1.pagine.ripeti.titolo",
@@ -149,6 +269,16 @@
 "testo": "702",
 "voce": "settecentodue"
 },
+"06e0e2f4": {
+"da": "livello4.spiegazioni.acqua.domanda.opzioni.0",
+"testo": "l'acqua esce anche in altri modi",
+"voce": "l'acqua esce anche in altri modi"
+},
+"0719455a": {
+"da": "livello4.d.villaggio",
+"testo": "Il villaggio ha fame. A ogni piatto manca qualcosa.",
+"voce": "Il villaggio ha fame. A ogni piatto manca qualcosa."
+},
 "072782bc": {
 "da": "numero",
 "testo": "1138",
@@ -159,15 +289,50 @@
 "testo": "Fuori non c'è niente di rotto. Quindi qualcosa si è fermato dentro: il cuore o il respiro.",
 "voce": "Fuori non c'è niente di rotto. Quindi qualcosa si è fermato dentro: il cuore o il respiro."
 },
+"075a29df": {
+"da": "livello4.d.guida.pappagallo",
+"testo": "Un pappagallo arriva in volo.",
+"voce": "Un pappagallo arriva in volo."
+},
+"07784f80": {
+"da": "livello4.d.troppoSvelto",
+"testo": "Troppo svelto, il mais salta via",
+"voce": "Troppo svelto, il mais salta via"
+},
+"07857dbc": {
+"da": "livello4.pagine.fame.testo",
+"testo": "Sono messaggi del corpo. La fame cambia ogni giorno.",
+"voce": "Sono messaggi del corpo. La fame cambia ogni giorno."
+},
+"079cccc2": {
+"da": "livello4.capitoli.persone.domanda.testo",
+"testo": "Il racconto dice che siamo fatti di mais. La scienza che cosa dice?",
+"voce": "Il racconto dice che siamo fatti di mais. La scienza che cosa dice?"
+},
 "079eddd5": {
 "da": "numero",
 "testo": "639",
 "voce": "seicentotrentanove"
 },
+"079f5dc7": {
+"da": "livello4.capitoli.vuoto.gioco",
+"testo": "Tocca le parole e fai nascere il mondo.",
+"voce": "Tocca le parole e fai nascere il mondo."
+},
 "07c73b13": {
 "da": "numero",
 "testo": "703",
 "voce": "settecentotré"
+},
+"07ef78c3": {
+"da": "avventura.piumeFalco",
+"testo": "Con le piume di falco salti due volte",
+"voce": "Con le piume di falco salti due volte"
+},
+"07f1a2c1": {
+"da": "livello3.capitoli.sfida.titolo",
+"testo": "La sfida",
+"voce": "La sfida"
 },
 "07fe9280": {
 "da": "numero",
@@ -234,6 +399,11 @@
 "testo": "701",
 "voce": "settecentouno"
 },
+"09dc9fa4": {
+"da": "livello4.spiegazioni.pasto.domanda.opzioni.0",
+"testo": "pane, uova e un frutto",
+"voce": "pane, uova e un frutto"
+},
 "09fe4f7f": {
 "da": "livello2.spiegazioni.conta.domanda.opzioni.2",
 "testo": "in 10 secondi non batte",
@@ -243,6 +413,16 @@
 "da": "numero",
 "testo": "96",
 "voce": "novantasei"
+},
+"0a17a025": {
+"da": "livello3.d.lento",
+"testo": "Lento",
+"voce": "Lento"
+},
+"0a1e82a8": {
+"da": "livello4.d.troppaAcqua",
+"testo": "Troppa. Aggiungiamo altra farina",
+"voce": "Troppa. Aggiungiamo altra farina"
 },
 "0a23bca2": {
 "da": "livello1.pagine.mioBattito.titolo",
@@ -254,15 +434,30 @@
 "testo": "1143",
 "voce": "millecentoquarantatré"
 },
+"0a2a3a39": {
+"da": "livello3.capitoli.sete.libro.1",
+"testo": "Lo aiutano dei pastori che vivono lì.",
+"voce": "Lo aiutano dei pastori che vivono lì."
+},
 "0a65cd76": {
 "da": "livello1.spiegazioni.insieme.domanda.opzioni.1",
 "testo": "hanno tanto ossigeno",
 "voce": "hanno tanto ossigeno"
 },
+"0a82896a": {
+"da": "livello4.d.ricompensa.ricetta",
+"testo": "La nonna ti insegna una ricetta.",
+"voce": "La nonna ti insegna una ricetta."
+},
 "0a9ee28e": {
 "da": "numero",
 "testo": "634",
 "voce": "seicentotrentaquattro"
+},
+"0ab0e0da": {
+"da": "livello4.d.altri",
+"testo": "Con lei ci sono altri tre animali. Tutti indicano la stessa montagna.",
+"voce": "Con lei ci sono altri tre animali. Tutti indicano la stessa montagna."
 },
 "0ab69a0c": {
 "da": "gioco.quaderno",
@@ -274,6 +469,11 @@
 "testo": "706",
 "voce": "settecentosei"
 },
+"0ad1f9d5": {
+"da": "livello3.capitoli.allarme.domanda.opzioni.1",
+"testo": "ha corso tutto il giorno",
+"voce": "ha corso tutto il giorno"
+},
 "0adf0526": {
 "da": "livello2.d.riposoPremio",
 "testo": "Hai riposato al timone, quindi hai un cuore in più.",
@@ -283,6 +483,16 @@
 "da": "numero",
 "testo": "97",
 "voce": "novantasette"
+},
+"0b11a44a": {
+"da": "livello3.capitoli.notizia.domanda.aiuto",
+"testo": "Ti è mai capitato di sentire una cosa diversa da un tuo amico?",
+"voce": "Ti è mai capitato di sentire una cosa diversa da un tuo amico?"
+},
+"0b12ac89": {
+"da": "livello3.capitoli.buio.libro.0",
+"testo": "Sinuhe cammina di notte nel deserto.",
+"voce": "Sinuhe cammina di notte nel deserto."
 },
 "0b230bda": {
 "da": "numero",
@@ -299,6 +509,11 @@
 "testo": "1134",
 "voce": "millecentotrentaquattro"
 },
+"0b4a2b03": {
+"da": "livello4.d.guida.corvo",
+"testo": "Un corvo arriva in volo.",
+"voce": "Un corvo arriva in volo."
+},
 "0b4cf356": {
 "da": "livello2.pagine.comando.titolo",
 "testo": "Il respiro lo guidi tu",
@@ -309,15 +524,35 @@
 "testo": "Vento calmo",
 "voce": "Vento calmo"
 },
+"0b75d6ed": {
+"da": "livello3.obiettivi.bevi",
+"testo": "Tieni premuto poco, a piccoli sorsi",
+"voce": "Tieni premuto poco, a piccoli sorsi"
+},
+"0b8dadbb": {
+"da": "livello4.spiegazioni.calma.schede.0.testo",
+"testo": "Se mangi piano senti meglio i sapori.",
+"voce": "Se mangi piano senti meglio i sapori."
+},
 "0b9ee421": {
 "da": "numero",
 "testo": "635",
 "voce": "seicentotrentacinque"
 },
+"0badb603": {
+"da": "livello3.d.presa",
+"testo": "La sabbia copre tutto. Ricominciamo con calma.",
+"voce": "La sabbia copre tutto. Ricominciamo con calma."
+},
 "0bc7415f": {
 "da": "numero",
 "testo": "707",
 "voce": "settecentosette"
+},
+"0bed580b": {
+"da": "livello3.d.aiuto",
+"testo": "«Vieni, il pozzo è qui.»",
+"voce": "Vieni, il pozzo è qui."
 },
 "0bfe98cc": {
 "da": "numero",
@@ -349,10 +584,20 @@
 "testo": "trattengo il fiato",
 "voce": "trattengo il fiato"
 },
+"0c4f585c": {
+"da": "livello3.capitoli.allarme.gioco",
+"testo": "Cerca nel corpo la paura, poi resta nascosto.",
+"voce": "Cerca nel corpo la paura, poi resta nascosto."
+},
 "0c612ac8": {
 "da": "livello2.capitoli.rifiuto.ripasso.aiuto",
 "testo": "Ricordi le due strade dei messaggi? Quale dura più a lungo?",
 "voce": "Ricordi le due strade dei messaggi? Quale dura più a lungo?"
+},
+"0c615a4d": {
+"da": "livello3.capitoli.allarme.domanda.perche",
+"testo": "La paura avvisa tutto il corpo. Il cuore accelera per essere pronto, anche se non ti muovi ancora.",
+"voce": "La paura avvisa tutto il corpo. Il cuore accelera per essere pronto, anche se non ti muovi ancora."
 },
 "0c9ee5b4": {
 "da": "numero",
@@ -374,6 +619,16 @@
 "testo": "91",
 "voce": "novantuno"
 },
+"0d032d7d": {
+"da": "livello4.d.cibi.patata",
+"testo": "patata dolce",
+"voce": "patata dolce"
+},
+"0d1839fb": {
+"da": "livello3.d.adulto",
+"testo": "Se una paura dura molti giorni, parlane con un adulto di cui ti fidi.",
+"voce": "Se una paura dura molti giorni, parlane con un adulto di cui ti fidi."
+},
 "0d254d97": {
 "da": "numero",
 "testo": "1144",
@@ -389,6 +644,11 @@
 "testo": "1128",
 "voce": "millecentoventotto"
 },
+"0d5885f7": {
+"da": "livello3.d.alleOasi",
+"testo": "Ora raggiungi l'oasi.",
+"voce": "Ora raggiungi l'oasi."
+},
 "0d9a94cb": {
 "da": "livello2.capitoli.battito.ripasso.opzioni.2",
 "testo": "i messaggi del cervello",
@@ -403,6 +663,11 @@
 "da": "numero",
 "testo": "705",
 "voce": "settecentocinque"
+},
+"0dd44b95": {
+"da": "livello3.d.vinta",
+"testo": "La sfida è vinta. L'altro sorride.",
+"voce": "La sfida è vinta. L'altro sorride."
 },
 "0de8d5a3": {
 "da": "numero",
@@ -459,6 +724,11 @@
 "testo": "Il battito si sente al polso, dal lato del pollice.",
 "voce": "Il battito si sente al polso, dal lato del pollice."
 },
+"0e8bc9fe": {
+"da": "livello4.capitoli.prove.libro.0",
+"testo": "I creatori provano a fare le persone con il fango.",
+"voce": "I creatori provano a fare le persone con il fango."
+},
 "0e9ee8da": {
 "da": "numero",
 "testo": "630",
@@ -469,10 +739,20 @@
 "testo": "Segui le sue orme sulla sabbia.",
 "voce": "Segui le sue orme sulla sabbia."
 },
+"0ea837c8": {
+"da": "livello4.d.segui",
+"testo": "Seguiamo la guida.",
+"voce": "Seguiamo la guida."
+},
 "0eab3300": {
 "da": "numero",
 "testo": "1084",
 "voce": "milleottantaquattro"
+},
+"0ede505a": {
+"da": "livello4.capitoli.animali.domanda.opzioni.1",
+"testo": "la strada è più corta",
+"voce": "la strada è più corta"
 },
 "0edee2b1": {
 "da": "livello2.capitoli.timone.libro.1",
@@ -498,6 +778,11 @@
 "da": "numero",
 "testo": "1126",
 "voce": "millecentoventisei"
+},
+"0f6c1373": {
+"da": "livello3.obiettivi.parole",
+"testo": "Prendi le parole della notizia",
+"voce": "Prendi le parole della notizia"
 },
 "0f707399": {
 "da": "livello1.spiegazioni.parti.domanda.opzioni.1",
@@ -549,10 +834,20 @@
 "testo": "708",
 "voce": "settecentotto"
 },
+"10e84c15": {
+"da": "livello4.prologo.3.immagine",
+"testo": "nonna",
+"voce": "nonna"
+},
 "10ff2857": {
 "da": "livello1.capitoli.cocchi.titolo",
 "testo": "Il cibo dell'isola",
 "voce": "Il cibo dell'isola"
+},
+"110edf6f": {
+"da": "livello4.d.viaggio",
+"testo": "Il villaggio ha bisogno di altro mais. La strada è lunga.",
+"voce": "Il villaggio ha bisogno di altro mais. La strada è lunga."
 },
 "1127927a": {
 "da": "numero",
@@ -563,6 +858,11 @@
 "da": "numero",
 "testo": "1124",
 "voce": "millecentoventiquattro"
+},
+"117569ff": {
+"da": "avventura.nomi.viaggio",
+"testo": "Il luogo del mais",
+"voce": "Il luogo del mais"
 },
 "11ab37b9": {
 "da": "numero",
@@ -579,6 +879,26 @@
 "testo": "Ulisse stanco ha",
 "voce": "Ulisse stanco ha"
 },
+"11ea4f0e": {
+"da": "livello3.spiegazioni.dire.schede.1.testo",
+"testo": "Puoi anche scriverlo, disegnarlo o fare qualche respiro lento.",
+"voce": "Puoi anche scriverlo, disegnarlo o fare qualche respiro lento."
+},
+"11eab29e": {
+"da": "livello3.capitoli.lettera.gioco",
+"testo": "Dai un nome a quello che senti e mandalo al re.",
+"voce": "Dai un nome a quello che senti e mandalo al re."
+},
+"11ee026f": {
+"da": "livello3.spiegazioni.sete.domanda.aiuto",
+"testo": "Che cosa sta chiedendo il corpo?",
+"voce": "Che cosa sta chiedendo il corpo?"
+},
+"11efb361": {
+"da": "avventura.nomi.sentiero",
+"testo": "Il sentiero della guida",
+"voce": "Il sentiero della guida"
+},
 "11f57426": {
 "da": "livello2.capitoli.rifiuto.domanda.opzioni.0",
 "testo": "si calma, poi pensa",
@@ -588,6 +908,11 @@
 "da": "livello1.pagine.parti.testo",
 "testo": "Cuore, polmoni e cervello fanno ognuno il suo lavoro.",
 "voce": "Cuore, polmoni e cervello fanno ognuno il suo lavoro."
+},
+"121ba6f8": {
+"da": "livello4.pagine.potere.titolo",
+"testo": "Mani calme",
+"voce": "Mani calme"
 },
 "1227940d": {
 "da": "numero",
@@ -609,6 +934,16 @@
 "testo": "1080",
 "voce": "milleottanta"
 },
+"12e426f2": {
+"da": "livello3.capitoli.sete.domanda.opzioni.2",
+"testo": "che i pastori hanno paura di lui",
+"voce": "che i pastori hanno paura di lui"
+},
+"12ead4f4": {
+"da": "livello3.capitoli.allarme.ripasso.opzioni.2",
+"testo": "solo il sonno",
+"voce": "solo il sonno"
+},
 "12ee4e73": {
 "da": "livello1.capitoli.calore.domanda.opzioni.2",
 "testo": "il sasso",
@@ -628,6 +963,11 @@
 "da": "numero",
 "testo": "1122",
 "voce": "millecentoventidue"
+},
+"1330389f": {
+"da": "livello4.d.riascolta",
+"testo": "Riascolta il messaggio",
+"voce": "Riascolta il messaggio"
 },
 "13431da1": {
 "da": "livello1.spiegazioni.equilibrio.domanda.opzioni.0",
@@ -649,6 +989,11 @@
 "testo": "1081",
 "voce": "milleottantuno"
 },
+"13b26a67": {
+"da": "livello3.spiegazioni.onda.domanda.testo",
+"testo": "Sei arrabbiato con un amico e vuoi scrivergli una cosa brutta. Che cosa conviene fare?",
+"voce": "Sei arrabbiato con un amico e vuoi scrivergli una cosa brutta. Che cosa conviene fare?"
+},
 "13eb1dac": {
 "da": "numero",
 "testo": "18",
@@ -669,15 +1014,35 @@
 "testo": "Per aprire la carta d'oro trova i 3 pezzi di carta in una prova",
 "voce": "Per aprire la carta d'oro trova i tre pezzi di carta in una prova"
 },
+"147e4ad6": {
+"da": "livello3.capitoli.buio.domanda.aiuto",
+"testo": "Una cosa è il pericolo, un'altra è quello che senti.",
+"voce": "Una cosa è il pericolo, un'altra è quello che senti."
+},
 "14957623": {
 "da": "numero",
 "testo": "1078",
 "voce": "millesettantotto"
 },
+"14a6e8f2": {
+"da": "livello3.capitoli.accoglienza.domanda.opzioni.1",
+"testo": "no, sta mentendo",
+"voce": "no, sta mentendo"
+},
 "14ab3c72": {
 "da": "numero",
 "testo": "1082",
 "voce": "milleottantadue"
+},
+"14b876b6": {
+"da": "livello3.pagine.ritorno.titolo",
+"testo": "Tornare nel proprio paese",
+"voce": "Tornare nel proprio paese"
+},
+"14b9b5ea": {
+"da": "avventura.intro.dune",
+"testo": "Se ti agiti la luce si stringe. Vicino alle ombre fermati e respira.",
+"voce": "Se ti agiti la luce si stringe. Vicino alle ombre fermati e respira."
 },
 "14c2d25c": {
 "da": "numero",
@@ -719,6 +1084,11 @@
 "testo": "corto e veloce",
 "voce": "corto e veloce"
 },
+"1566466a": {
+"da": "livello4.d.segnali.2",
+"testo": "sono stanco",
+"voce": "sono stanco"
+},
 "1567bc1e": {
 "da": "livello2.capitoli.otre.domanda.opzioni.0",
 "testo": "soffia verso Itaca",
@@ -744,6 +1114,11 @@
 "testo": "729",
 "voce": "settecentoventinove"
 },
+"15dcf850": {
+"da": "livello3.capitoli.allarme.domanda.aiuto",
+"testo": "Che cosa ha appena sentito Sinuhe?",
+"voce": "Che cosa ha appena sentito Sinuhe?"
+},
 "15e32155": {
 "da": "gioco.ricomincia",
 "testo": "Ricomincia",
@@ -753,6 +1128,26 @@
 "da": "numero",
 "testo": "60",
 "voce": "sessanta"
+},
+"15fb992a": {
+"da": "livello4.d.scala.0",
+"testo": "ho molta fame",
+"voce": "ho molta fame"
+},
+"163720b1": {
+"da": "livello4.spiegazioni.calma.schede.1.testo",
+"testo": "E hai il tempo di sentire quando la fame è passata.",
+"voce": "E hai il tempo di sentire quando la fame è passata."
+},
+"16d84f54": {
+"da": "livello4.spiegazioni.pasto.schede.0.testo",
+"testo": "In un pasto completo ci sono cibi diversi. Insieme danno energia che dura.",
+"voce": "In un pasto completo ci sono cibi diversi. Insieme danno energia che dura."
+},
+"16e4cc46": {
+"da": "livello3.d.buio",
+"testo": "La luce è grande quanto la calma.",
+"voce": "La luce è grande quanto la calma."
 },
 "16e8e3ce": {
 "da": "numero",
@@ -793,6 +1188,11 @@
 "da": "numero",
 "testo": "14",
 "voce": "quattordici"
+},
+"17eeba08": {
+"da": "livello4.spiegazioni.fame.titolo",
+"testo": "Fame e sazietà",
+"voce": "Fame e sazietà"
 },
 "17fdedff": {
 "da": "livello1.spiegazioni.fuocoAria.schede.1.testo",
@@ -838,6 +1238,11 @@
 "da": "numero",
 "testo": "15",
 "voce": "quindici"
+},
+"19078235": {
+"da": "livello3.d.figli",
+"testo": "I figli del re gli vanno vicino.",
+"voce": "I figli del re gli vanno vicino."
 },
 "19258176": {
 "da": "livello1.obiettivi.calore",
@@ -894,6 +1299,11 @@
 "testo": "la regina",
 "voce": "la regina"
 },
+"1a22226a": {
+"da": "livello3.capitoli.fiume.titolo",
+"testo": "Il fiume",
+"voce": "Il fiume"
+},
 "1a286a66": {
 "da": "numero",
 "testo": "432",
@@ -908,6 +1318,11 @@
 "da": "numero",
 "testo": "480",
 "voce": "quattrocentottanta"
+},
+"1a649778": {
+"da": "livello3.capitoli.sfida.libro.0",
+"testo": "Un uomo molto forte sfida Sinuhe.",
+"voce": "Un uomo molto forte sfida Sinuhe."
 },
 "1a97be2c": {
 "da": "numero",
@@ -964,6 +1379,11 @@
 "testo": "483",
 "voce": "quattrocentottantatre"
 },
+"1b5c7653": {
+"da": "livello4.capitoli.pasto.gioco",
+"testo": "Usa tutto quello che hai imparato.",
+"voce": "Usa tutto quello che hai imparato."
+},
 "1b958128": {
 "da": "numero",
 "testo": "1071",
@@ -994,6 +1414,11 @@
 "testo": "Non lo sento",
 "voce": "Non lo sento"
 },
+"1bc973f6": {
+"da": "livello4.d.ancoraFame",
+"testo": "La pancia chiede ancora",
+"voce": "La pancia chiede ancora"
+},
 "1be8ebad": {
 "da": "numero",
 "testo": "66",
@@ -1003,6 +1428,21 @@
 "da": "numero",
 "testo": "10",
 "voce": "dieci"
+},
+"1bfd0e6d": {
+"da": "livello4.d.cibi.miele",
+"testo": "miele",
+"voce": "miele"
+},
+"1c031107": {
+"da": "livello3.d.aiutaA",
+"testo": "Che cosa dici al re?",
+"voce": "Che cosa dici al re?"
+},
+"1c070a28": {
+"da": "livello3.d.sorso",
+"testo": "Un sorso",
+"voce": "Un sorso"
 },
 "1c286d8c": {
 "da": "numero",
@@ -1039,6 +1479,11 @@
 "testo": "736",
 "voce": "settecentotrentasei"
 },
+"1cdaeccf": {
+"da": "livello4.d.domande.0",
+"testo": "Come stai?",
+"voce": "Come stai?"
+},
 "1ce39ca2": {
 "da": "livello2.spiegazioni.comando.schede.1.testo",
 "testo": "Il battito non lo comandi direttamente. Cambia con il movimento e le emozioni.",
@@ -1058,6 +1503,11 @@
 "da": "quaderno.nuovaPagina",
 "testo": "Carta nuova",
 "voce": "Carta nuova"
+},
+"1d1af3e3": {
+"da": "livello3.pagine.corpo.testo",
+"testo": "Cuore, mani, pancia, gambe. Ognuno la sente in punti diversi.",
+"voce": "Cuore, mani, pancia, gambe. Ognuno la sente in punti diversi."
 },
 "1d286f1f": {
 "da": "numero",
@@ -1083,6 +1533,11 @@
 "da": "numero",
 "testo": "485",
 "voce": "quattrocentottantacinque"
+},
+"1d7e7482": {
+"da": "livello4.capitoli.fame.libro.1",
+"testo": "Questa scena l'ha inventata il gioco.",
+"voce": "Questa scena l'ha inventata il gioco."
 },
 "1d95844e": {
 "da": "numero",
@@ -1129,6 +1584,11 @@
 "testo": "484",
 "voce": "quattrocentottantaquattro"
 },
+"1e89d5bc": {
+"da": "livello4.d.messaggi.4.t",
+"testo": "Penso solo al pranzo",
+"voce": "Penso solo al pranzo"
+},
 "1e922a38": {
 "da": "livello1.misura.conta",
 "testo": "Conta i battiti al polso",
@@ -1143,6 +1603,11 @@
 "da": "numero",
 "testo": "1004",
 "voce": "millequattro"
+},
+"1e9840be": {
+"da": "livello4.capitoli.fame.ripasso.opzioni.1",
+"testo": "hai bevuto troppo",
+"voce": "hai bevuto troppo"
 },
 "1ec2e21a": {
 "da": "numero",
@@ -1159,6 +1624,11 @@
 "testo": "13",
 "voce": "tredici"
 },
+"1eeb5e40": {
+"da": "livello4.d.fango",
+"testo": "Prima prova. Una persona di fango.",
+"voce": "Prima prova. Una persona di fango."
+},
 "1f287245": {
 "da": "numero",
 "testo": "437",
@@ -1169,6 +1639,11 @@
 "testo": "457",
 "voce": "quattrocentocinquantasette"
 },
+"1f387f50": {
+"da": "livello4.d.cibi.pomodoro",
+"testo": "pomodori",
+"voce": "pomodori"
+},
 "1f39bb66": {
 "da": "numero",
 "testo": "447",
@@ -1178,6 +1653,26 @@
 "da": "numero",
 "testo": "487",
 "voce": "quattrocentottantasette"
+},
+"1f69068e": {
+"da": "livello4.d.messaggi.2.r",
+"testo": "basta",
+"voce": "basta"
+},
+"1f715095": {
+"da": "livello4.prologo.3.testo",
+"testo": "La nonna Xmucane è molto saggia. Il suo nome si legge Shmucané.",
+"voce": "La nonna Xmucane è molto saggia. Il suo nome si legge Shmucané."
+},
+"1f887456": {
+"da": "livello3.capitoli.lettera.domanda.opzioni.0",
+"testo": "si possono sentire due cose insieme",
+"voce": "si possono sentire due cose insieme"
+},
+"1f8cec5e": {
+"da": "livello4.obiettivi.versa",
+"testo": "Tieni premuto e versa l'acqua",
+"voce": "Tieni premuto e versa l'acqua"
 },
 "1f958774": {
 "da": "numero",
@@ -1194,6 +1689,11 @@
 "testo": "1019",
 "voce": "millediciannove"
 },
+"1fa8c452": {
+"da": "livello4.capitoli.persone.libro.1",
+"testo": "L'acqua diventa il loro sangue.",
+"voce": "L'acqua diventa il loro sangue."
+},
 "1fc2e3ad": {
 "da": "numero",
 "testo": "723",
@@ -1208,6 +1708,11 @@
 "da": "numero",
 "testo": "733",
 "voce": "settecentotrentatre"
+},
+"1fd87b05": {
+"da": "livello4.spiegazioni.calma.domanda.opzioni.0",
+"testo": "mangiare piano almeno i primi bocconi",
+"voce": "mangiare piano almeno i primi bocconi"
 },
 "201e1e9c": {
 "da": "livello1.tappe.cerva",
@@ -1229,10 +1734,25 @@
 "testo": "446",
 "voce": "quattrocentoquarantasei"
 },
+"2040fdfe": {
+"da": "livello3.obiettivi.miraggi",
+"testo": "Guarda bene. Quale acqua è vera?",
+"voce": "Guarda bene. Quale acqua è vera?"
+},
 "20444a55": {
 "da": "numero",
 "testo": "486",
 "voce": "quattrocentottantasei"
+},
+"206a5426": {
+"da": "livello3.capitoli.sete.domanda.perche",
+"testo": "Da solo non trovava l'acqua. Chiedere aiuto è un modo per risolvere un problema.",
+"voce": "Da solo non trovava l'acqua. Chiedere aiuto è un modo per risolvere un problema."
+},
+"208b0818": {
+"da": "livello3.pagine.aiuto.testo",
+"testo": "Anche chi è forte ha bisogno degli altri.",
+"voce": "Anche chi è forte ha bisogno degli altri."
 },
 "20958907": {
 "da": "numero",
@@ -1279,6 +1799,11 @@
 "testo": "489",
 "voce": "quattrocentottantanove"
 },
+"2169c639": {
+"da": "livello3.d.frasiB.0",
+"testo": "Mi manca casa",
+"voce": "Mi manca casa"
+},
 "21958a9a": {
 "da": "numero",
 "testo": "1077",
@@ -1293,6 +1818,11 @@
 "da": "numero",
 "testo": "1017",
 "voce": "millediciassette"
+},
+"21b34580": {
+"da": "livello3.spiegazioni.falso.domanda.opzioni.0",
+"testo": "sì, ti ha fatto controllare",
+"voce": "sì, ti ha fatto controllare"
 },
 "21c5256a": {
 "da": "numero",
@@ -1309,10 +1839,20 @@
 "testo": "è il più buono e lo lasciano a Hayy",
 "voce": "è il più buono e lo lasciano a Hài"
 },
+"21f9c3c7": {
+"da": "livello3.obiettivi.arrotola",
+"testo": "Arrotola il papiro",
+"voce": "Arrotola il papiro"
+},
 "22009690": {
 "da": "livello1.spiegazioni.ripeti.domanda.opzioni.1",
 "testo": "un tempo vicino a 250, un po' più o un po' meno",
 "voce": "un tempo vicino a duecentocinquanta, un po' più o un po' meno"
+},
+"22340380": {
+"da": "livello3.pagine.oroOasi.testo",
+"testo": "Tre pezzi trovati tra acqua, palme e falchi.",
+"voce": "Tre pezzi trovati tra acqua, palme e falchi."
 },
 "22385f2c": {
 "da": "paroleNuove.zuccheri.parola",
@@ -1354,6 +1894,11 @@
 "testo": "I polmoni caricano l'ossigeno, il cuore lo porta ai muscoli.",
 "voce": "I polmoni caricano l'ossigeno, il cuore lo porta ai muscoli."
 },
+"2279982b": {
+"da": "livello3.pagine.oroDune.testo",
+"testo": "Tre pezzi trovati di notte, tra ombre e scorpioni.",
+"voce": "Tre pezzi trovati di notte, tra ombre e scorpioni."
+},
 "22958c2d": {
 "da": "numero",
 "testo": "1076",
@@ -1379,6 +1924,11 @@
 "testo": "Il corpo ha tanti organi. Ognuno fa un lavoro.",
 "voce": "Il corpo ha tanti organi. Ognuno fa un lavoro."
 },
+"22f2cb9f": {
+"da": "livello4.capitoli.fame.domanda.opzioni.0",
+"testo": "che per ora basta",
+"voce": "che per ora basta"
+},
 "2339c1b2": {
 "da": "numero",
 "testo": "443",
@@ -1388,6 +1938,11 @@
 "da": "livello2.obiettivi.fiducia",
 "testo": "Tocca chi ti guarda",
 "voce": "Tocca chi ti guarda"
+},
+"23457805": {
+"da": "livello3.capitoli.lettera.titolo",
+"testo": "La lettera",
+"voce": "La lettera"
 },
 "2397cc57": {
 "da": "numero",
@@ -1414,6 +1969,21 @@
 "testo": "Hai paura dei lampi? Respira. Stai vicino alle lanterne.",
 "voce": "Hai paura dei lampi? Respira. Stai vicino alle lanterne."
 },
+"247dc14c": {
+"da": "livello3.capitoli.sfida.ripasso.aiuto",
+"testo": "Ricordi i messaggi lenti, quelli che viaggiano nel sangue?",
+"voce": "Ricordi i messaggi lenti, quelli che viaggiano nel sangue?"
+},
+"2494aaf7": {
+"da": "livello4.capitoli.fame.domanda.opzioni.2",
+"testo": "che non dovevi mangiare",
+"voce": "che non dovevi mangiare"
+},
+"24958fc6": {
+"da": "livello3.capitoli.fiume.domanda.aiuto",
+"testo": "Ricordi il freno del respiro, nel mare dei venti?",
+"voce": "Ricordi il freno del respiro, nel mare dei venti?"
+},
 "2497cdea": {
 "da": "numero",
 "testo": "1002",
@@ -1423,6 +1993,11 @@
 "da": "numero",
 "testo": "1014",
 "voce": "millequattordici"
+},
+"24a04f05": {
+"da": "livello3.d.frasiC.2",
+"testo": "Aiutami a tornare",
+"voce": "Aiutami a tornare"
 },
 "24a75c82": {
 "da": "livello1.d.uccello",
@@ -1434,10 +2009,25 @@
 "testo": "Il respiro lo puoi cambiare quando vuoi.",
 "voce": "Il respiro lo puoi cambiare quando vuoi."
 },
+"24cebc28": {
+"da": "livello4.d.strada",
+"testo": "Ora si cammina. Quanto dura l'energia?",
+"voce": "Ora si cammina. Quanto dura l'energia?"
+},
+"24f75af2": {
+"da": "livello3.d.luceBassa",
+"testo": "La luce si è spenta. Ricominciamo. Questa volta soffia più piano.",
+"voce": "La luce si è spenta. Ricominciamo. Questa volta soffia più piano."
+},
 "25077a75": {
 "da": "livello1.d.ripara",
 "testo": "Copri il fuoco",
 "voce": "Copri il fuoco"
+},
+"250836db": {
+"da": "livello3.capitoli.lettera.domanda.aiuto",
+"testo": "Hai mai sentito due emozioni nello stesso momento?",
+"voce": "Hai mai sentito due emozioni nello stesso momento?"
 },
 "250918d3": {
 "da": "livello1.spiegazioni.veloci.schede.1.testo",
@@ -1449,10 +2039,25 @@
 "testo": "Pronto",
 "voce": "Pronto"
 },
+"2514bb78": {
+"da": "livello3.obiettivi.gara",
+"testo": "Respira più piano di lui",
+"voce": "Respira più piano di lui"
+},
 "25378641": {
 "da": "numero",
 "testo": "459",
 "voce": "quattrocentocinquantanove"
+},
+"253d3a96": {
+"da": "livello3.capitoli.sete.gioco",
+"testo": "Trova l'acqua vera e bevi a piccoli sorsi.",
+"voce": "Trova l'acqua vera e bevi a piccoli sorsi."
+},
+"25825ef0": {
+"da": "livello3.d.puntoSuo",
+"testo": "Lui è stato più lento",
+"voce": "Lui è stato più lento"
 },
 "2597cf7d": {
 "da": "numero",
@@ -1464,6 +2069,11 @@
 "testo": "1013",
 "voce": "milletredici"
 },
+"25c419cf": {
+"da": "livello3.capitoli.accoglienza.domanda.aiuto",
+"testo": "Sinuhe quella notte ha pensato, o è corso via subito?",
+"voce": "Sinuhe quella notte ha pensato, o è corso via subito?"
+},
 "25cbd800": {
 "da": "livello1.spiegazioni.cuore.schede.1.testo",
 "testo": "Più di 100.000 battiti al giorno. Anche quando dormi.",
@@ -1474,10 +2084,25 @@
 "testo": "250",
 "voce": "duecentocinquanta"
 },
+"26203c88": {
+"da": "livello4.capitoli.vuoto.domanda.opzioni.0",
+"testo": "di acqua e di energia",
+"voce": "di acqua e di energia"
+},
+"26319285": {
+"da": "livello3.d.viaggiatore",
+"testo": "Arriva un viaggiatore stanco.",
+"voce": "Arriva un viaggiatore stanco."
+},
 "2633b5fb": {
 "da": "livello2.spiegazioni.sempre.domanda.testo",
 "testo": "Di notte il cuore rallenta. Perché può?",
 "voce": "Di notte il cuore rallenta. Perché può?"
+},
+"265e1ded": {
+"da": "livello3.d.parti.testa",
+"testo": "la testa pensa in fretta",
+"voce": "la testa pensa in fretta"
 },
 "2697cc43": {
 "da": "livello2.finale.diritto",
@@ -1494,15 +2119,30 @@
 "testo": "Dopo un litigio, quale respiro ti calma?",
 "voce": "Dopo un litigio, quale respiro ti calma?"
 },
+"26cdd8ee": {
+"da": "livello3.capitoli.ritorno.libro.1",
+"testo": "Davanti a lui Sinuhe trema di nuovo.",
+"voce": "Davanti a lui Sinuhe trema di nuovo."
+},
 "26db2743": {
 "da": "numero",
 "testo": "251",
 "voce": "duecentocinquantuno"
 },
+"26f4c440": {
+"da": "livello4.obiettivi.messaggi",
+"testo": "Che cosa chiede il corpo?",
+"voce": "Che cosa chiede il corpo?"
+},
 "273555c3": {
 "da": "livello1.d.acceso",
 "testo": "Portalo alla grotta.",
 "voce": "Portalo alla grotta."
+},
+"2768f337": {
+"da": "livello4.finale.diritto",
+"testo": "Ognuno ha diritto al cibo e a quello che serve per vivere in salute.",
+"voce": "Ognuno ha diritto al cibo e a quello che serve per vivere in salute."
 },
 "279a113a": {
 "da": "numero",
@@ -1519,15 +2159,30 @@
 "testo": "232",
 "voce": "duecentotrentadue"
 },
+"27f2902a": {
+"da": "paroleNuove.papiro.frase",
+"testo": "Il papiro è una pianta che cresce nell'acqua. Gli Egizi ne facevano fogli per scrivere.",
+"voce": "Il papiro è una pianta che cresce nell'acqua. Gli Egizi ne facevano fogli per scrivere."
+},
 "280bad8d": {
 "da": "livello1.spiegazioni.ripeti.domanda.opzioni.0",
 "testo": "esattamente 250",
 "voce": "esattamente duecentocinquanta"
 },
+"283d8960": {
+"da": "livello3.d.letta",
+"testo": "Hai detto quello che senti.",
+"voce": "Hai detto quello che senti."
+},
 "28454a8a": {
 "da": "livello2.spiegazioni.cambia.titolo",
 "testo": "Il battito cambia",
 "voce": "Il battito cambia"
+},
+"287e2e02": {
+"da": "livello3.d.paroleB.1",
+"testo": "Resto vicino ai tuoi figli",
+"voce": "Resto vicino ai tuoi figli"
 },
 "289a12cd": {
 "da": "numero",
@@ -1538,6 +2193,11 @@
 "da": "livello1.spiegazioni.veloci.domanda.opzioni.0",
 "testo": "nei nervi",
 "voce": "nei nervi"
+},
+"28d50c9b": {
+"da": "livello3.obiettivi.corda",
+"testo": "Tira giù la corda",
+"voce": "Tira giù la corda"
 },
 "28db2a69": {
 "da": "numero",
@@ -1574,6 +2234,21 @@
 "testo": "449",
 "voce": "quattrocentoquarantanove"
 },
+"2962eb20": {
+"da": "livello3.d.letteraBreve",
+"testo": "Sinuhe scrive che ha nostalgia di casa e chiede di tornare.",
+"voce": "Sinuhe scrive che ha nostalgia di casa e chiede di tornare."
+},
+"2996bb22": {
+"da": "livello4.obiettivi.pazienza",
+"testo": "Nove giri lenti di macina",
+"voce": "Nove giri lenti di macina"
+},
+"2996df47": {
+"da": "livello3.d.nomadi",
+"testo": "Arrivano dei pastori con le capre.",
+"voce": "Arrivano dei pastori con le capre."
+},
 "29bb5001": {
 "da": "quaderno.bloccata",
 "testo": "Ancora da scoprire",
@@ -1594,6 +2269,11 @@
 "testo": "242",
 "voce": "duecentoquarantadue"
 },
+"29df6344": {
+"da": "livello3.pagine.asilo.titolo",
+"testo": "Un posto sicuro",
+"voce": "Un posto sicuro"
+},
 "29e5f77e": {
 "da": "livello2.d.sinistra",
 "testo": "sinistra",
@@ -1608,6 +2288,16 @@
 "da": "numero",
 "testo": "294",
 "voce": "duecentonovantaquattro"
+},
+"2a0094b0": {
+"da": "livello3.d.corpoTu",
+"testo": "E tu dove senti la paura? Puoi toccare più punti.",
+"voce": "E tu dove senti la paura? Puoi toccare più punti."
+},
+"2a145cd0": {
+"da": "livello4.d.forma",
+"testo": "Quattro figure aspettano l'impasto.",
+"voce": "Quattro figure aspettano l'impasto."
 },
 "2a25de98": {
 "da": "livello2.spiegazioni.freno.schede.0.testo",
@@ -1624,6 +2314,11 @@
 "testo": "448",
 "voce": "quattrocentoquarantotto"
 },
+"2a8bc55c": {
+"da": "paroleNuove.nomadi.frase",
+"testo": "I nomadi non vivono sempre nello stesso posto. Si spostano con le tende e gli animali.",
+"voce": "I nomadi non vivono sempre nello stesso posto. Si spostano con le tende e gli animali."
+},
 "2a8df1eb": {
 "da": "livello2.pagine.casa.titolo",
 "testo": "Tornare a casa",
@@ -1633,6 +2328,16 @@
 "da": "avventura.tempo",
 "testo": "il tuo tempo",
 "voce": "il tuo tempo"
+},
+"2aa1e2bf": {
+"da": "livello3.d.sinuhe",
+"testo": "SINUHE",
+"voce": "Sinuhe"
+},
+"2aabed76": {
+"da": "livello4.capitoli.fame.domanda.testo",
+"testo": "Hai mangiato e la pancia è piena, ma nel piatto c'è ancora qualcosa. Che cosa ti dice il corpo?",
+"voce": "Hai mangiato e la pancia è piena, ma nel piatto c'è ancora qualcosa. Che cosa ti dice il corpo?"
 },
 "2ac7c9c0": {
 "da": "livello2.capitoli.battito.titolo",
@@ -1689,10 +2394,20 @@
 "testo": "500",
 "voce": "cinquecento"
 },
+"2ba0d9b1": {
+"da": "livello4.d.nonnaArriva",
+"testo": "«Vieni, ho bisogno di aiuto.»",
+"voce": "Vieni, ho bisogno di aiuto."
+},
 "2bcdeb53": {
 "da": "livello2.spiegazioni.conta.domanda.opzioni.0",
 "testo": "anche l'errore diventa 6 volte più grande",
 "voce": "anche l'errore diventa sei volte più grande"
+},
+"2bdafced": {
+"da": "livello4.d.altopiano",
+"testo": "Bisogna portarlo in cima all'altopiano.",
+"voce": "Bisogna portarlo in cima all'altopiano."
 },
 "2bdb2f22": {
 "da": "numero",
@@ -1719,10 +2434,20 @@
 "testo": "224",
 "voce": "duecentoventiquattro"
 },
+"2bf573a2": {
+"da": "livello4.d.tu",
+"testo": "TU",
+"voce": "Tu"
+},
 "2bf94436": {
 "da": "numero",
 "testo": "296",
 "voce": "duecentonovantasei"
+},
+"2c27ed53": {
+"da": "livello4.capitoli.animali.domanda.perche",
+"testo": "Quando più voci dicono la stessa cosa è più facile fidarsi. E ognuno ha visto un pezzo di strada.",
+"voce": "Quando più voci dicono la stessa cosa è più facile fidarsi. E ognuno ha visto un pezzo di strada."
 },
 "2c6bd867": {
 "da": "livello2.spiegazioni.conta.titolo",
@@ -1774,6 +2499,16 @@
 "testo": "287",
 "voce": "duecentottantasette"
 },
+"2d16e863": {
+"da": "livello4.d.mancaEnergia",
+"testo": "manca l'energia",
+"voce": "manca l'energia"
+},
+"2d24fc89": {
+"da": "livello3.d.giu",
+"testo": "Nascosto",
+"voce": "Nascosto"
+},
 "2d355442": {
 "da": "numero",
 "testo": "469",
@@ -1808,6 +2543,11 @@
 "da": "numero",
 "testo": "562",
 "voce": "cinquecentosessantadue"
+},
+"2dcf5458": {
+"da": "livello4.d.pocaVarieta",
+"testo": "La fame è tornata presto. Prova cibi più diversi.",
+"voce": "La fame è tornata presto. Prova cibi più diversi."
 },
 "2ddb3248": {
 "da": "numero",
@@ -1854,6 +2594,16 @@
 "testo": "c'è solo anidride carbonica",
 "voce": "c'è solo anidride carbonica"
 },
+"2e8055f3": {
+"da": "livello4.d.ascolta",
+"testo": "Il corpo manda messaggi. Rispondi tu.",
+"voce": "Il corpo manda messaggi. Rispondi tu."
+},
+"2e8f4a48": {
+"da": "livello3.capitoli.buio.ripasso.opzioni.0",
+"testo": "aria dentro piano, fuori più piano",
+"voce": "aria dentro piano, fuori più piano"
+},
 "2e8fef46": {
 "da": "livello2.spiegazioni.freno.domanda.aiuto",
 "testo": "Che cosa fa da freno, l'aria che entra o quella che esce piano?",
@@ -1888,6 +2638,11 @@
 "da": "numero",
 "testo": "245",
 "voce": "duecentoquarantacinque"
+},
+"2ede1ea3": {
+"da": "livello3.obiettivi.fiume",
+"testo": "Respira piano, la barca va dritta",
+"voce": "Respira piano, la barca va dritta"
 },
 "2eea3e65": {
 "da": "numero",
@@ -1959,6 +2714,11 @@
 "testo": "244",
 "voce": "duecentoquarantaquattro"
 },
+"2fe0e93e": {
+"da": "livello4.capitoli.prove.domanda.opzioni.2",
+"testo": "un vestito",
+"voce": "un vestito"
+},
 "2fea9da5": {
 "da": "paroleNuove.alMinuto.parola",
 "testo": "battiti al minuto",
@@ -1968,6 +2728,11 @@
 "da": "numero",
 "testo": "220",
 "voce": "duecentoventi"
+},
+"2ff3e9ba": {
+"da": "livello4.d.scala.3",
+"testo": "sono sazio",
+"voce": "sono sazio"
 },
 "2ff94a82": {
 "da": "numero",
@@ -1984,6 +2749,16 @@
 "testo": "5",
 "voce": "cinque"
 },
+"3031e620": {
+"da": "livello4.d.cibi.uova",
+"testo": "uova",
+"voce": "uova"
+},
+"3033397d": {
+"da": "livello4.capitoli.pancia.gioco",
+"testo": "Aiuta le farfalle a posarsi.",
+"voce": "Aiuta le farfalle a posarsi."
+},
 "303558fb": {
 "da": "numero",
 "testo": "466",
@@ -1993,6 +2768,11 @@
 "da": "livello2.spiegazioni.freno.domanda.opzioni.0",
 "testo": "aria dentro piano e fuori più piano",
 "voce": "aria dentro piano e fuori più piano"
+},
+"3087a537": {
+"da": "livello3.d.onda",
+"testo": "Un'onda di sabbia copre il sole.",
+"voce": "Un'onda di sabbia copre il sole."
 },
 "3098aa8f": {
 "da": "numero",
@@ -2004,6 +2784,11 @@
 "testo": "511",
 "voce": "cinquecentoundici"
 },
+"309bda70": {
+"da": "livello3.capitoli.lettera.libro.1",
+"testo": "Scrive al nuovo re.",
+"voce": "Scrive al nuovo re."
+},
 "30a7b519": {
 "da": "numero",
 "testo": "561",
@@ -2013,6 +2798,11 @@
 "da": "numero",
 "testo": "575",
 "voce": "cinquecentosettantacinque"
+},
+"30e3f37e": {
+"da": "livello3.spiegazioni.dire.domanda.opzioni.2",
+"testo": "arrabbiarmi con chi mi è vicino",
+"voce": "arrabbiarmi con chi mi è vicino"
 },
 "30ec8022": {
 "da": "numero",
@@ -2044,10 +2834,20 @@
 "testo": "Resta fermo…",
 "voce": "Resta fermo..."
 },
+"312ca4e0": {
+"da": "avventura.intro.api",
+"testo": "Le api difendono il miele. Passa sotto o salta.",
+"voce": "Le api difendono il miele. Passa sotto o salta."
+},
 "31355a8e": {
 "da": "numero",
 "testo": "465",
 "voce": "quattrocentosessantacinque"
+},
+"3166f16e": {
+"da": "livello3.d.persa",
+"testo": "Vince lui. Ridono tutti e due, poi riprovano.",
+"voce": "Vince lui. Ridono tutti e due, poi riprovano."
 },
 "317c2012": {
 "da": "avventura.nomi.bosco",
@@ -2104,6 +2904,16 @@
 "testo": "7",
 "voce": "sette"
 },
+"3222698b": {
+"da": "livello4.d.nostro",
+"testo": "Vicino a noi c'è anche il corpo. Questo collegamento lo fa il gioco.",
+"voce": "Vicino a noi c'è anche il corpo. Questo collegamento lo fa il gioco."
+},
+"32339aed": {
+"da": "livello4.capitoli.fame.domanda.aiuto",
+"testo": "Come ti senti quando la pancia è piena?",
+"voce": "Come ti senti quando la pancia è piena?"
+},
 "32355c21": {
 "da": "numero",
 "testo": "464",
@@ -2118,6 +2928,11 @@
 "da": "livello2.capitoli.sonno.ripasso.perche",
 "testo": "Il corpo è fatto di cellule molto piccole. Anche di notte usano ossigeno, ma meno.",
 "voce": "Il corpo è fatto di cellule molto piccole. Anche di notte usano ossigeno, ma meno."
+},
+"327bf8ad": {
+"da": "livello4.obiettivi.macinaMusica",
+"testo": "Macina quando il cerchio arriva",
+"voce": "Macina quando il cerchio arriva"
 },
 "3298adb5": {
 "da": "numero",
@@ -2154,6 +2969,11 @@
 "testo": "239",
 "voce": "duecentotrentanove"
 },
+"32f05b4d": {
+"da": "livello3.d.forte",
+"testo": "È molto forte. Anche Sinuhe sente la paura.",
+"voce": "È molto forte. Anche Sinuhe sente la paura."
+},
 "32fb8dd2": {
 "da": "numero",
 "testo": "281",
@@ -2174,6 +2994,21 @@
 "testo": "463",
 "voce": "quattrocentosessantatre"
 },
+"3347a6b2": {
+"da": "livello3.capitoli.lettera.domanda.testo",
+"testo": "Sinuhe sta bene, ha una famiglia e degli amici. Eppure gli manca casa. Come mai?",
+"voce": "Sinuhe sta bene, ha una famiglia e degli amici. Eppure gli manca casa. Come mai?"
+},
+"336893ec": {
+"da": "livello4.spiegazioni.pasto.schede.1.testo",
+"testo": "Il miele e i dolci non sono cattivi. Ma da soli non bastano a lungo.",
+"voce": "Il miele e i dolci non sono cattivi. Ma da soli non bastano a lungo."
+},
+"337e5a12": {
+"da": "livello3.capitoli.sfida.gioco",
+"testo": "Qui la sfida si vince con la calma.",
+"voce": "Qui la sfida si vince con la calma."
+},
 "338de420": {
 "da": "numero",
 "testo": "870",
@@ -2183,6 +3018,11 @@
 "da": "numero",
 "testo": "508",
 "voce": "cinquecentotto"
+},
+"3398ebc1": {
+"da": "livello3.d.chiedi",
+"testo": "Che cosa senti?",
+"voce": "Che cosa senti?"
 },
 "339aeddf": {
 "da": "numero",
@@ -2229,6 +3069,21 @@
 "testo": "462",
 "voce": "quattrocentosessantadue"
 },
+"343b1a48": {
+"da": "livello3.prologo.1.testo",
+"testo": "Un racconto molto antico parla di un uomo di nome Sinuhe.",
+"voce": "Un racconto molto antico parla di un uomo di nome Sinuhe."
+},
+"343e4573": {
+"da": "livello4.obiettivi.tasche",
+"testo": "Metti ogni cibo nella sua tasca",
+"voce": "Metti ogni cibo nella sua tasca"
+},
+"34420409": {
+"da": "livello3.capitoli.sfida.domanda.opzioni.2",
+"testo": "devi andare a casa",
+"voce": "devi andare a casa"
+},
 "348de5b3": {
 "da": "numero",
 "testo": "871",
@@ -2269,6 +3124,11 @@
 "testo": "0",
 "voce": "zero"
 },
+"35273c17": {
+"da": "livello3.d.palazzo",
+"testo": "Il palazzo è grande. Il cuore corre di nuovo.",
+"voce": "Il palazzo è grande. Il cuore corre di nuovo."
+},
 "353560da": {
 "da": "numero",
 "testo": "461",
@@ -2288,6 +3148,11 @@
 "da": "numero",
 "testo": "812",
 "voce": "ottocentododici"
+},
+"35a65eea": {
+"da": "livello3.d.passo",
+"testo": "Un pezzo di strada",
+"voce": "Un pezzo di strada"
 },
 "35a6fdc6": {
 "da": "livello2.finale.domanda",
@@ -2314,10 +3179,20 @@
 "testo": "3",
 "voce": "tre"
 },
+"360e8acc": {
+"da": "livello4.capitoli.pancia.domanda.opzioni.2",
+"testo": "hai smesso di crescere",
+"voce": "hai smesso di crescere"
+},
 "3635626d": {
 "da": "numero",
 "testo": "460",
 "voce": "quattrocentosessanta"
+},
+"367cb50c": {
+"da": "livello4.capitoli.fame.ripasso.opzioni.2",
+"testo": "sei malato",
+"voce": "sei malato"
 },
 "368de8d9": {
 "da": "numero",
@@ -2344,10 +3219,20 @@
 "testo": "le metti le mani intorno, ma lasci passare un po' d'aria",
 "voce": "le metti le mani intorno, ma lasci passare un po' d'aria"
 },
+"36e5bcaa": {
+"da": "livello3.capitoli.allarme.ripasso.opzioni.0",
+"testo": "il movimento e le emozioni",
+"voce": "il movimento e le emozioni"
+},
 "36ec8994": {
 "da": "numero",
 "testo": "229",
 "voce": "duecentoventinove"
+},
+"36f44bd3": {
+"da": "livello3.spiegazioni.prepara.domanda.opzioni.1",
+"testo": "«allora andrà male»",
+"voce": "allora andrà male"
 },
 "36f95587": {
 "da": "numero",
@@ -2409,6 +3294,11 @@
 "testo": "572",
 "voce": "cinquecentosettantadue"
 },
+"37c803bf": {
+"da": "livello4.d.piano",
+"testo": "«Piano. Il mais non ha fretta.»",
+"voce": "Piano. Il mais non ha fretta."
+},
 "37eab837": {
 "da": "livello2.d.noveGiorni",
 "testo": "Nove giorni di mare.",
@@ -2418,6 +3308,11 @@
 "da": "numero",
 "testo": "228",
 "voce": "duecentoventotto"
+},
+"3847a335": {
+"da": "livello3.spiegazioni.sete.schede.0.testo",
+"testo": "Con il caldo il corpo perde acqua con il sudore.",
+"voce": "Con il caldo il corpo perde acqua con il sudore."
 },
 "388debff": {
 "da": "numero",
@@ -2459,6 +3354,11 @@
 "testo": "ulisse",
 "voce": "ulisse"
 },
+"3949cdd5": {
+"da": "livello4.d.nato.piante",
+"testo": "Le piante",
+"voce": "Le piante"
+},
 "394b6120": {
 "da": "numero",
 "testo": "320",
@@ -2493,6 +3393,11 @@
 "da": "numero",
 "testo": "804",
 "voce": "ottocentoquattro"
+},
+"3a0af771": {
+"da": "livello3.spiegazioni.nomi.domanda.opzioni.2",
+"testo": "«Perché non smetti?»",
+"voce": "Perché non smetti?"
 },
 "3a4b62b3": {
 "da": "numero",
@@ -2529,10 +3434,20 @@
 "testo": "807",
 "voce": "ottocentosette"
 },
+"3ad62044": {
+"da": "livello3.capitoli.lettera.libro.0",
+"testo": "Sinuhe è vecchio e pensa sempre a casa.",
+"voce": "Sinuhe è vecchio e pensa sempre a casa."
+},
 "3afb9a6a": {
 "da": "numero",
 "testo": "289",
 "voce": "duecentottantanove"
+},
+"3afccf56": {
+"da": "livello3.d.tesa",
+"testo": "Tesa",
+"voce": "Tesa"
 },
 "3b175c8b": {
 "da": "livello2.capitoli.tempesta.domanda.testo",
@@ -2608,6 +3523,11 @@
 "da": "numero",
 "testo": "9",
 "voce": "nove"
+},
+"3c1e9573": {
+"da": "livello3.spiegazioni.onda.domanda.opzioni.0",
+"testo": "aspetto che la rabbia scenda, poi scrivo",
+"voce": "aspetto che la rabbia scenda, poi scrivo"
 },
 "3c4b65d9": {
 "da": "numero",
@@ -2709,6 +3629,11 @@
 "testo": "340",
 "voce": "trecentoquaranta"
 },
+"3d6560f7": {
+"da": "livello3.d.sete",
+"testo": "Il sole è alto. Sinuhe ha la bocca secca.",
+"voce": "Il sole è alto. Sinuhe ha la bocca secca."
+},
 "3d87db15": {
 "da": "livello2.spiegazioni.fiducia.schede.0.testo",
 "testo": "Quando hai paura, il cuore batte forte.",
@@ -2718,6 +3643,11 @@
 "da": "numero",
 "testo": "864",
 "voce": "ottocentosessantaquattro"
+},
+"3d920681": {
+"da": "livello3.spiegazioni.falso.domanda.perche",
+"testo": "Un allarme che suona per niente è normale. Meglio controllare una volta in più che non accorgersi di un pericolo.",
+"voce": "Un allarme che suona per niente è normale. Meglio controllare una volta in più che non accorgersi di un pericolo."
 },
 "3d92710c": {
 "da": "numero",
@@ -2738,6 +3668,16 @@
 "da": "numero",
 "testo": "582",
 "voce": "cinquecentottantadue"
+},
+"3dc568dc": {
+"da": "livello4.d.farfalle",
+"testo": "Nella pancia si muove qualcosa. Sembrano farfalle.",
+"voce": "Nella pancia si muove qualcosa. Sembrano farfalle."
+},
+"3dfdf6c6": {
+"da": "livello4.capitoli.animali.titolo",
+"testo": "Gli animali guida",
+"voce": "Gli animali guida"
 },
 "3e2866ed": {
 "da": "livello2.spiegazioni.freno.domanda.opzioni.2",
@@ -2774,6 +3714,11 @@
 "testo": "355",
 "voce": "trecentocinquantacinque"
 },
+"3e682015": {
+"da": "livello3.capitoli.buio.ripasso.aiuto",
+"testo": "Ricordi la vela di Ulisse? Quale soffio la teneva gonfia più a lungo?",
+"voce": "Ricordi la vela di Ulisse? Quale soffio la teneva gonfia più a lungo?"
+},
 "3e92729f": {
 "da": "numero",
 "testo": "853",
@@ -2793,6 +3738,11 @@
 "da": "numero",
 "testo": "583",
 "voce": "cinquecentottantatre"
+},
+"3ebe5dee": {
+"da": "livello3.finale.diritto2",
+"testo": "Tutti hanno diritto di tornare nel proprio paese.",
+"voce": "Tutti hanno diritto di tornare nel proprio paese."
 },
 "3f4b6a92": {
 "da": "numero",
@@ -2844,6 +3794,11 @@
 "testo": "898",
 "voce": "ottocentonovantotto"
 },
+"40204f11": {
+"da": "livello4.d.molta",
+"testo": "L'energia è durata fino a sera.",
+"voce": "L'energia è durata fino a sera."
+},
 "4042397e": {
 "da": "livello1.capitoli.cerva.domanda.testo",
 "testo": "La gazzella è ferma. Fuori non ha ferite. Che cosa ha smesso di funzionare, secondo te?",
@@ -2894,6 +3849,11 @@
 "testo": "851",
 "voce": "ottocentocinquantuno"
 },
+"409595ac": {
+"da": "livello4.spiegazioni.cibo.domanda.opzioni.2",
+"testo": "con il cerotto",
+"voce": "con il cerotto"
+},
 "409d0321": {
 "da": "numero",
 "testo": "819",
@@ -2909,10 +3869,30 @@
 "testo": "899",
 "voce": "ottocentonovantanove"
 },
+"40c1d38b": {
+"da": "livello3.spiegazioni.prepara.domanda.opzioni.0",
+"testo": "«il mio corpo si prepara»",
+"voce": "il mio corpo si prepara"
+},
 "40f6e563": {
 "da": "livello1.d.accelera",
 "testo": "accelera",
 "voce": "accelera"
+},
+"411de21d": {
+"da": "livello4.spiegazioni.pancia.schede.0.testo",
+"testo": "La pancia e il cervello si mandano messaggi tutto il giorno.",
+"voce": "La pancia e il cervello si mandano messaggi tutto il giorno."
+},
+"41202392": {
+"da": "livello4.capitoli.macina.ripasso.testo",
+"testo": "Ripasso. Quale respiro aiuta il cuore a rallentare un po'?",
+"voce": "Ripasso. Quale respiro aiuta il cuore a rallentare un po'?"
+},
+"4138be14": {
+"da": "livello4.capitoli.pancia.domanda.perche",
+"testo": "L'emozione cambia quello che senti nella pancia. Quando l'emozione scende, la fame può tornare.",
+"voce": "L'emozione cambia quello che senti nella pancia. Quando l'emozione scende, la fame può tornare."
 },
 "414b6db8": {
 "da": "numero",
@@ -2924,10 +3904,20 @@
 "testo": "336",
 "voce": "trecentotrentasei"
 },
+"414fd094": {
+"da": "livello3.pagine.asilo.testo",
+"testo": "Chi scappa da un pericolo vero ha diritto di chiedere protezione in un altro paese. Dichiarazione universale, articolo 14. Sinuhe non era in pericolo, ma non lo sapeva.",
+"voce": "Chi scappa da un pericolo vero ha diritto di chiedere protezione in un altro paese. Dichiarazione universale, articolo quattordici. Sinuhe non era in pericolo, ma non lo sapeva."
+},
 "414feae6": {
 "da": "numero",
 "testo": "304",
 "voce": "trecentoquattro"
+},
+"415378cc": {
+"da": "livello3.capitoli.buio.domanda.opzioni.2",
+"testo": "no, il pericolo non c'è",
+"voce": "no, il pericolo non c'è"
 },
 "415a7842": {
 "da": "numero",
@@ -2958,6 +3948,11 @@
 "da": "numero",
 "testo": "586",
 "voce": "cinquecentottantasei"
+},
+"41ac7f8a": {
+"da": "livello3.d.paroleB.0",
+"testo": "Grazie della tua lettera",
+"voce": "Grazie della tua lettera"
 },
 "42399dee": {
 "da": "gioco.gesti.trascina",
@@ -3003,6 +3998,11 @@
 "da": "livello2.capitoli.otre.domanda.opzioni.2",
 "testo": "non c'era posto",
 "voce": "non c'era posto"
+},
+"427f6acc": {
+"da": "livello4.spiegazioni.fame.domanda.opzioni.0",
+"testo": "il corpo chiede altra energia",
+"voce": "il corpo chiede altra energia"
 },
 "4284ed2b": {
 "da": "livello2.capitoli.eolo.libro.0",
@@ -3054,6 +4054,11 @@
 "testo": "Tocca l'orma",
 "voce": "Tocca l'orma"
 },
+"4426fa35": {
+"da": "livello3.d.parti.gola",
+"testo": "la gola si chiude",
+"voce": "la gola si chiude"
+},
 "4434c4ee": {
 "da": "avventura.riprova",
 "testo": "Riprova",
@@ -3079,6 +4084,11 @@
 "testo": "353",
 "voce": "trecentocinquantatre"
 },
+"44641c92": {
+"da": "livello3.capitoli.notizia.libro.1",
+"testo": "Dice al principe che il vecchio re è morto.",
+"voce": "Dice al principe che il vecchio re è morto."
+},
 "449f4804": {
 "da": "numero",
 "testo": "809",
@@ -3094,6 +4104,11 @@
 "testo": "Sfida di classe. Guidate la nave tutti insieme.",
 "voce": "Sfida di classe. Guidate la nave tutti insieme."
 },
+"450888d3": {
+"da": "livello4.capitoli.macina.libro.1",
+"testo": "Con il mais e l'acqua si faranno le persone.",
+"voce": "Con il mais e l'acqua si faranno le persone."
+},
 "454ff132": {
 "da": "numero",
 "testo": "300",
@@ -3108,6 +4123,11 @@
 "da": "numero",
 "testo": "352",
 "voce": "trecentocinquantadue"
+},
+"458939c0": {
+"da": "paroleNuove.miraggio.parola",
+"testo": "miraggio",
+"voce": "miraggio"
 },
 "459f4997": {
 "da": "numero",
@@ -3133,6 +4153,16 @@
 "da": "numero",
 "testo": "940",
 "voce": "novecentoquaranta"
+},
+"45c26cf8": {
+"da": "livello4.capitoli.prove.domanda.opzioni.0",
+"testo": "il cuore e la memoria",
+"voce": "il cuore e la memoria"
+},
+"45e6eb22": {
+"da": "livello4.d.cibi.fagioli",
+"testo": "fagioli",
+"voce": "fagioli"
 },
 "46283563": {
 "da": "livello1.parole.1.tr",
@@ -3189,6 +4219,16 @@
 "testo": "Due strade per i messaggi",
 "voce": "Due strade per i messaggi"
 },
+"46d542aa": {
+"da": "livello3.d.gestoLascia",
+"testo": "Lascia",
+"voce": "Lascia"
+},
+"47298754": {
+"da": "livello4.spiegazioni.cibo.domanda.aiuto",
+"testo": "Da dove prende i mattoni il corpo?",
+"voce": "Da dove prende i mattoni il corpo?"
+},
 "473fcbc3": {
 "da": "livello1.obiettivi.cocchi",
 "testo": "Tocca appena cade un cocco",
@@ -3214,6 +4254,11 @@
 "testo": "858",
 "voce": "ottocentocinquantotto"
 },
+"47a39d05": {
+"da": "livello4.d.nonDurano",
+"testo": "Le persone di legno non durarono.",
+"voce": "Le persone di legno non durarono."
+},
 "47b095de": {
 "da": "numero",
 "testo": "890",
@@ -3223,6 +4268,11 @@
 "da": "numero",
 "testo": "942",
 "voce": "novecentoquarantadue"
+},
+"47e9a8e3": {
+"da": "livello3.emozioni.5.nome",
+"testo": "tristezza",
+"voce": "tristezza"
 },
 "47ef3adb": {
 "da": "livello1.finale.domanda",
@@ -3238,6 +4288,11 @@
 "da": "numero",
 "testo": "859",
 "voce": "ottocentocinquantanove"
+},
+"48983e80": {
+"da": "livello4.capitoli.prove.gioco",
+"testo": "Costruisci le figure e guarda se funzionano.",
+"voce": "Costruisci le figure e guarda se funzionano."
 },
 "48ad7ba8": {
 "da": "livello2.obiettivi.respira",
@@ -3304,6 +4359,11 @@
 "testo": "Grecia, circa 2700 anni fa.",
 "voce": "Grecia, circa duemilasettecento anni fa."
 },
+"4a1886c8": {
+"da": "livello3.spiegazioni.onda.domanda.opzioni.2",
+"testo": "non gli parlo mai più",
+"voce": "non gli parlo mai più"
+},
 "4a3866f8": {
 "da": "livello1.pagine.oroNotte.titolo",
 "testo": "Carta d'oro: i fuochi",
@@ -3313,6 +4373,16 @@
 "da": "numero",
 "testo": "359",
 "voce": "trecentocinquantanove"
+},
+"4a6c2412": {
+"da": "livello4.d.ricompensa.potere",
+"testo": "La nonna ti insegna le mani calme. Nelle prove avrai un cuore in più.",
+"voce": "La nonna ti insegna le mani calme. Nelle prove avrai un cuore in più."
+},
+"4a741052": {
+"da": "livello3.capitoli.accoglienza.gioco",
+"testo": "Monta la tua tenda. Poi guarda passare gli anni.",
+"voce": "Monta la tua tenda. Poi guarda passare gli anni."
 },
 "4a8aeaa2": {
 "da": "quaderno.vuoto",
@@ -3349,10 +4419,30 @@
 "testo": "Il sangue porta in giro quello che entra nei polmoni. Se ne entra poco, il cuore lo fa girare più in fretta.",
 "voce": "Il sangue porta in giro quello che entra nei polmoni. Se ne entra poco, il cuore lo fa girare più in fretta."
 },
+"4b423cc7": {
+"da": "livello3.d.bisogni.acqua",
+"testo": "ho sete",
+"voce": "ho sete"
+},
 "4b5cc697": {
 "da": "numero",
 "testo": "358",
 "voce": "trecentocinquantotto"
+},
+"4b79284e": {
+"da": "livello4.capitoli.pasto.domanda.perche",
+"testo": "Il cibo è un diritto di ogni persona. Quando ce n'è abbastanza il problema è come si divide.",
+"voce": "Il cibo è un diritto di ogni persona. Quando ce n'è abbastanza il problema è come si divide."
+},
+"4b902f5d": {
+"da": "livello3.obiettivi.ospite",
+"testo": "Dagli quello che gli serve",
+"voce": "Dagli quello che gli serve"
+},
+"4b94914f": {
+"da": "livello4.obiettivi.fango",
+"testo": "Metti il fango al suo posto",
+"voce": "Metti il fango al suo posto"
 },
 "4baf3a75": {
 "da": "livello2.capitoli.sonno.ripasso.opzioni.1",
@@ -3379,6 +4469,11 @@
 "testo": "946",
 "voce": "novecentoquarantasei"
 },
+"4bc2747b": {
+"da": "livello4.obiettivi.farfalle",
+"testo": "Respira e posa le farfalle",
+"voce": "Respira e posa le farfalle"
+},
 "4bc33319": {
 "da": "numero",
 "testo": "950",
@@ -3399,6 +4494,16 @@
 "testo": "934",
 "voce": "novecentotrentaquattro"
 },
+"4c0271f5": {
+"da": "livello3.d.corda",
+"testo": "Su",
+"voce": "Su"
+},
+"4c4557e2": {
+"da": "livello3.d.tu",
+"testo": "tu",
+"voce": "tu"
+},
 "4c5223d5": {
 "da": "gioco.domandeFinale (parte)",
 "testo": "su",
@@ -3418,6 +4523,11 @@
 "da": "numero",
 "testo": "881",
 "voce": "ottocentottantuno"
+},
+"4cb5ef13": {
+"da": "livello3.d.bisogni.pane",
+"testo": "ho fame",
+"voce": "ho fame"
 },
 "4cb7f7e2": {
 "da": "livello2.d.camDito",
@@ -3444,6 +4554,16 @@
 "testo": "937",
 "voce": "novecentotrentasette"
 },
+"4cda30de": {
+"da": "livello3.capitoli.sfida.ripasso.opzioni.2",
+"testo": "tutta la vita",
+"voce": "tutta la vita"
+},
+"4ce0266a": {
+"da": "livello4.capitoli.persone.libro.0",
+"testo": "Il mais diventa la carne delle prime quattro persone.",
+"voce": "Il mais diventa la carne delle prime quattro persone."
+},
 "4ce3239d": {
 "da": "livello1.capitoli.animali.libro.1",
 "testo": "Allora copia gli animali.",
@@ -3458,6 +4578,11 @@
 "da": "numero",
 "testo": "308",
 "voce": "trecentotto"
+},
+"4d8e9075": {
+"da": "livello3.d.spegne",
+"testo": "si spegne",
+"voce": "si spegne"
 },
 "4da1edc6": {
 "da": "livello2.d.perDue (parte)",
@@ -3498,6 +4623,16 @@
 "da": "avventura.senzaFiato",
 "testo": "Senza fiato. Fermati un attimo",
 "voce": "Senza fiato. Fermati un attimo"
+},
+"4e2c8180": {
+"da": "livello3.capitoli.onda.domanda.opzioni.1",
+"testo": "corro senza guardare",
+"voce": "corro senza guardare"
+},
+"4e2ed010": {
+"da": "livello3.pagine.sete.titolo",
+"testo": "La sete è un segnale",
+"voce": "La sete è un segnale"
 },
 "4e4fff5d": {
 "da": "numero",
@@ -3549,6 +4684,16 @@
 "testo": "931",
 "voce": "novecentotrentuno"
 },
+"4f2cd5bf": {
+"da": "livello3.prologo.4.immagine",
+"testo": "sinuhe",
+"voce": "sinuhe"
+},
+"4f777c78": {
+"da": "livello3.emozioni.8.nome",
+"testo": "curiosità",
+"voce": "curiosità"
+},
 "4f77e850": {
 "da": "livello1.d.spento",
 "testo": "Si è spento. Riaccendilo.",
@@ -3584,15 +4729,35 @@
 "testo": "Gli animali dell'isola sanno che cosa si mangia da molto prima di Hayy.",
 "voce": "Gli animali dell'isola sanno che cosa si mangia da molto prima di Hài."
 },
+"507cf6d6": {
+"da": "livello3.capitoli.ritorno.gioco",
+"testo": "Questa volta i figli del re ti aiutano.",
+"voce": "Questa volta i figli del re ti aiutano."
+},
 "50849908": {
 "da": "livello1.obiettivi.spiaggia",
 "testo": "Vai verso la spiaggia",
 "voce": "Vai verso la spiaggia"
 },
+"5086dfc4": {
+"da": "livello3.emozioni.0.nome",
+"testo": "paura",
+"voce": "paura"
+},
 "50b2c936": {
 "da": "livello1.capitoli.cocchi.libro.0",
 "testo": "Hayy mangia i frutti dell'isola.",
 "voce": "Hài mangia i frutti dell'isola."
+},
+"50b6d207": {
+"da": "livello3.capitoli.notizia.domanda.opzioni.1",
+"testo": "chi ha paura",
+"voce": "chi ha paura"
+},
+"50befffb": {
+"da": "livello4.pagine.oroSentiero.titolo",
+"testo": "Carta d'oro: il sentiero",
+"voce": "Carta d'oro: il sentiero"
 },
 "50c5798f": {
 "da": "numero",
@@ -3603,6 +4768,16 @@
 "da": "numero",
 "testo": "933",
 "voce": "novecentotrentatre"
+},
+"510668bc": {
+"da": "livello4.capitoli.animali.domanda.aiuto",
+"testo": "Se un solo amico ti dice una cosa strana ci credi subito? E se te la dicono in quattro?",
+"voce": "Se un solo amico ti dice una cosa strana ci credi subito? E se te la dicono in quattro?"
+},
+"51226af7": {
+"da": "livello3.spiegazioni.onda.schede.1.testo",
+"testo": "Può durare pochi minuti o di più. Poi un'altra onda può tornare.",
+"voce": "Può durare pochi minuti o di più. Poi un'altra onda può tornare."
 },
 "512a17c4": {
 "da": "livello2.capitoli.porto.domanda.opzioni.1",
@@ -3624,15 +4799,65 @@
 "testo": "932",
 "voce": "novecentotrentadue"
 },
+"51fdd0e0": {
+"da": "livello3.spiegazioni.nomi.schede.1.testo",
+"testo": "Trovare il nome giusto per te aiuta a capire che cosa succede.",
+"voce": "Trovare il nome giusto per te aiuta a capire che cosa succede."
+},
 "520728ab": {
 "da": "livello1.d.alba",
 "testo": "All'alba arriva una barca.",
 "voce": "All'alba arriva una barca."
 },
+"521f4526": {
+"da": "livello4.d.messaggi.0.r",
+"testo": "mangia",
+"voce": "mangia"
+},
+"52227955": {
+"da": "livello4.d.mancaAcqua",
+"testo": "manca l'acqua",
+"voce": "manca l'acqua"
+},
+"5225687c": {
+"da": "livello3.d.paroleA.1",
+"testo": "Sono contento di tornare",
+"voce": "Sono contento di tornare"
+},
+"523e4959": {
+"da": "livello3.capitoli.accoglienza.domanda.testo",
+"testo": "Il principe chiede «perché sei scappato?». Sinuhe risponde «non lo so». È possibile?",
+"voce": "Il principe chiede perché sei scappato?. Sinuhe risponde non lo so. È possibile?"
+},
+"5275fd1f": {
+"da": "livello4.capitoli.animali.libro.1",
+"testo": "Lì crescono il mais giallo e il mais bianco.",
+"voce": "Lì crescono il mais giallo e il mais bianco."
+},
+"5286db5e": {
+"da": "livello4.d.mancaProteggere",
+"testo": "manca il cibo che protegge",
+"voce": "manca il cibo che protegge"
+},
+"5287e232": {
+"da": "livello3.d.paroleA.2",
+"testo": "Mi serve un momento",
+"voce": "Mi serve un momento"
+},
+"52a0bdd0": {
+"da": "livello3.d.primoAnno",
+"testo": "Il primo anno la paura è alta.",
+"voce": "Il primo anno la paura è alta."
+},
 "52ab0d0b": {
 "da": "livello1.d.bene",
 "testo": "Nella media",
 "voce": "Nella media"
+},
+"52aff699": {
+"da": "livello4.capitoli.persone.domanda.aiuto",
+"testo": "Che cosa usa il corpo per fare cellule nuove?",
+"voce": "Che cosa usa il corpo per fare cellule nuove?"
 },
 "52c33e1e": {
 "da": "numero",
@@ -3644,10 +4869,20 @@
 "testo": "961",
 "voce": "novecentosessantuno"
 },
+"52e94329": {
+"da": "livello3.d.arrivaLuce",
+"testo": "Il messaggero passa con la lanterna.",
+"voce": "Il messaggero passa con la lanterna."
+},
 "5303ef2b": {
 "da": "livello2.capitoli.piano.domanda.opzioni.2",
 "testo": "il respiro non c'entra",
 "voce": "il respiro non c'entra"
+},
+"5322e93f": {
+"da": "livello3.prologo.2.testo",
+"testo": "Sinuhe lavora nel palazzo del re. Ora è in viaggio con il principe.",
+"voce": "Sinuhe lavora nel palazzo del re. Ora è in viaggio con il principe."
 },
 "536e50b8": {
 "da": "livello2.capitoli.tempesta.domanda.opzioni.1",
@@ -3679,6 +4914,26 @@
 "testo": "che l'acqua toglie la sete",
 "voce": "che l'acqua toglie la sete"
 },
+"540b77fe": {
+"da": "livello4.capitoli.fame.ripasso.testo",
+"testo": "Ripasso. Che cosa vuol dire quando hai sete?",
+"voce": "Ripasso. Che cosa vuol dire quando hai sete?"
+},
+"541ce1bf": {
+"da": "livello4.capitoli.fame.libro.0",
+"testo": "Il viaggio è stato lungo.",
+"voce": "Il viaggio è stato lungo."
+},
+"54315b2a": {
+"da": "livello3.capitoli.fiume.libro.0",
+"testo": "Sinuhe scappa e arriva a un grande fiume.",
+"voce": "Sinuhe scappa e arriva a un grande fiume."
+},
+"5449331d": {
+"da": "livello3.spiegazioni.falso.domanda.opzioni.1",
+"testo": "no, la paura è sempre inutile",
+"voce": "no, la paura è sempre inutile"
+},
 "544f35ab": {
 "da": "livello2.capitoli.tempesta.domanda.perche",
 "testo": "Avevano un dubbio, ma non hanno chiesto. Chiedere avrebbe evitato il disastro.",
@@ -3689,6 +4944,11 @@
 "testo": "Se sbagli di un battito, poi moltiplichi anche l'errore.",
 "voce": "Se sbagli di un battito, poi moltiplichi anche l'errore."
 },
+"5453d268": {
+"da": "livello4.d.legno",
+"testo": "Seconda prova. Una persona di legno.",
+"voce": "Seconda prova. Una persona di legno."
+},
 "54569be9": {
 "da": "paroleNuove.zuccheri.frase",
 "testo": "Nel cibo ci sono gli zuccheri. Danno energia al corpo, come la legna al fuoco.",
@@ -3698,6 +4958,11 @@
 "da": "livello1.spiegazioni.parti.schede.1.testo",
 "testo": "Guarda lo schema. Chi fa che cosa?",
 "voce": "Guarda lo schema. Chi fa che cosa?"
+},
+"5517f245": {
+"da": "livello4.capitoli.macina.libro.0",
+"testo": "La nonna Xmucane macina il mais nove volte.",
+"voce": "La nonna Xmucane macina il mais nove volte."
 },
 "55443bac": {
 "da": "livello2.capitoli.sonno.domanda.opzioni.0",
@@ -3713,6 +4978,31 @@
 "da": "livello2.spiegazioni.fiducia.domanda.opzioni.0",
 "testo": "gli sto vicino",
 "voce": "gli sto vicino"
+},
+"55921b49": {
+"da": "livello3.d.lui",
+"testo": "lui",
+"voce": "lui"
+},
+"55bcd994": {
+"da": "livello3.spiegazioni.falso.domanda.aiuto",
+"testo": "Che cosa hai fatto grazie a quella paura?",
+"voce": "Che cosa hai fatto grazie a quella paura?"
+},
+"55e381db": {
+"da": "livello4.d.tutti",
+"testo": "Oggi mangiano tutti.",
+"voce": "Oggi mangiano tutti."
+},
+"55eaa6c8": {
+"da": "livello3.capitoli.allarme.ripasso.testo",
+"testo": "Ripasso. Che cosa fa salire il battito?",
+"voce": "Ripasso. Che cosa fa salire il battito?"
+},
+"5633b641": {
+"da": "livello3.spiegazioni.sete.domanda.opzioni.0",
+"testo": "mi fermo e bevo",
+"voce": "mi fermo e bevo"
 },
 "564ff0dd": {
 "da": "livello2.capitoli.sonno.ripasso.aiuto",
@@ -3744,20 +5034,55 @@
 "testo": "Eolo",
 "voce": "Eolo"
 },
+"5708f0d8": {
+"da": "livello3.capitoli.buio.ripasso.perche",
+"testo": "Quando butti fuori l'aria il cuore rallenta un po'. Se lo fai piano, lo aiuti.",
+"voce": "Quando butti fuori l'aria il cuore rallenta un po'. Se lo fai piano, lo aiuti."
+},
 "5730d17e": {
 "da": "livello2.capitoli.sonno.libro.0",
 "testo": "Si vedono i fuochi di Itaca.",
 "voce": "Si vedono i fuochi di Itaca."
+},
+"57a47e1d": {
+"da": "livello4.spiegazioni.fame.domanda.testo",
+"testo": "Ieri hai corso tanto e oggi hai più fame del solito. Che cosa vuol dire?",
+"voce": "Ieri hai corso tanto e oggi hai più fame del solito. Che cosa vuol dire?"
+},
+"57c37866": {
+"da": "livello3.prologo.0.testo",
+"testo": "Egitto, circa 3900 anni fa.",
+"voce": "Egitto, circa tremilanovecento anni fa."
+},
+"57c4aa39": {
+"da": "livello4.nome",
+"testo": "Il campo di mais",
+"voce": "Il campo di mais"
 },
 "57c7c32b": {
 "da": "numero",
 "testo": "970",
 "voce": "novecentosettanta"
 },
+"57c7d5ae": {
+"da": "livello3.d.pocoSorso",
+"testo": "Ancora un po'",
+"voce": "Ancora un po'"
+},
 "57d25087": {
 "da": "numero",
 "testo": "938",
 "voce": "novecentotrentotto"
+},
+"58284b28": {
+"da": "livello3.capitoli.sfida.ripasso.perche",
+"testo": "Gli ormoni come l'adrenalina restano nel sangue per minuti. Per questo la calma torna piano.",
+"voce": "Gli ormoni come l'adrenalina restano nel sangue per minuti. Per questo la calma torna piano."
+},
+"5831d03e": {
+"da": "livello3.capitoli.notizia.domanda.testo",
+"testo": "Due amici sentono la stessa notizia. Uno ha paura, l'altro è solo sorpreso. Chi sbaglia?",
+"voce": "Due amici sentono la stessa notizia. Uno ha paura, l'altro è solo sorpreso. Chi sbaglia?"
 },
 "58c7c4be": {
 "da": "numero",
@@ -3769,6 +5094,11 @@
 "testo": "Nel soccorso si soffia aria in bocca. Perché aiuta?",
 "voce": "Nel soccorso si soffia aria in bocca. Perché aiuta?"
 },
+"5921af91": {
+"da": "livello4.obiettivi.scodella",
+"testo": "Mangia piano e fermati quando sei sazio",
+"voce": "Mangia piano e fermati quando sei sazio"
+},
 "592ac6f1": {
 "da": "livello2.capitoli.rifiuto.gioco",
 "testo": "Torna alla nave tra gli scogli.",
@@ -3778,6 +5108,26 @@
 "da": "avventura.record (parte)",
 "testo": "record",
 "voce": "record"
+},
+"5943209b": {
+"da": "livello4.d.mancaCostruire",
+"testo": "manca il cibo che costruisce",
+"voce": "manca il cibo che costruisce"
+},
+"596ab2df": {
+"da": "avventura.svelate.tenda",
+"testo": "Una tenda strappata",
+"voce": "Una tenda strappata"
+},
+"59a8e76e": {
+"da": "livello4.capitoli.pasto.titolo",
+"testo": "Il cibo per tutti",
+"voce": "Il cibo per tutti"
+},
+"59aded37": {
+"da": "livello3.spiegazioni.corpo.schede.0.testo",
+"testo": "La paura si sente anche nel corpo.",
+"voce": "La paura si sente anche nel corpo."
 },
 "59c587ba": {
 "da": "numero",
@@ -3789,10 +5139,25 @@
 "testo": "972",
 "voce": "novecentosettantadue"
 },
+"59d2a3da": {
+"da": "livello4.obiettivi.villaggio",
+"testo": "Dai a ognuno quello che manca",
+"voce": "Dai a ognuno quello che manca"
+},
 "5a0cb6b0": {
 "da": "livello2.capitoli.piano.domanda.opzioni.0",
 "testo": "è normale, l'effetto è piccolo",
 "voce": "è normale, l'effetto è piccolo"
+},
+"5a321346": {
+"da": "livello3.spiegazioni.prepara.titolo",
+"testo": "La paura prepara",
+"voce": "La paura prepara"
+},
+"5a51cae0": {
+"da": "livello3.capitoli.fiume.gioco",
+"testo": "Con respiri lenti la barca resta dritta.",
+"voce": "Con respiri lenti la barca resta dritta."
 },
 "5a666656": {
 "da": "livello2.d.micSilenzio",
@@ -3829,6 +5194,11 @@
 "testo": "Aria dentro, aria fuori",
 "voce": "Aria dentro, aria fuori"
 },
+"5b574486": {
+"da": "livello3.d.gestoCorda",
+"testo": "Trascina giù",
+"voce": "Trascina giù"
+},
 "5ba49316": {
 "da": "gioco.capito",
 "testo": "Ho capito",
@@ -3849,15 +5219,45 @@
 "testo": "destra",
 "voce": "destra"
 },
+"5be55894": {
+"da": "livello4.spiegazioni.fame.domanda.aiuto",
+"testo": "Che cosa hai usato correndo?",
+"voce": "Che cosa hai usato correndo?"
+},
+"5c092b0a": {
+"da": "paroleNuove.altopiano.parola",
+"testo": "altopiano",
+"voce": "altopiano"
+},
+"5c138248": {
+"da": "livello4.capitoli.pancia.domanda.aiuto",
+"testo": "Che cosa è cambiato tra prima e dopo?",
+"voce": "Che cosa è cambiato tra prima e dopo?"
+},
+"5c1f54e4": {
+"da": "livello4.d.azioni.mangia",
+"testo": "mangio",
+"voce": "mangio"
+},
 "5c260099": {
 "da": "livello1.pagine.veloci.titolo",
 "testo": "Neuroni e riflessi",
 "voce": "Neuroni e riflessi"
 },
+"5cc3778f": {
+"da": "livello3.spiegazioni.corpo.domanda.aiuto",
+"testo": "Guarda lo schema. Dove arriva la paura?",
+"voce": "Guarda lo schema. Dove arriva la paura?"
+},
 "5cc7cb0a": {
 "da": "numero",
 "testo": "977",
 "voce": "novecentosettantasette"
+},
+"5cdd95cc": {
+"da": "livello4.capitoli.prove.domanda.opzioni.1",
+"testo": "le gambe",
+"voce": "le gambe"
 },
 "5d490a14": {
 "da": "livello1.spiegazioni.insieme.titolo",
@@ -3869,20 +5269,70 @@
 "testo": "Batte anche di notte",
 "voce": "Batte anche di notte"
 },
+"5dbde540": {
+"da": "livello3.d.frasiA.2",
+"testo": "Al re, scusami se scrivo",
+"voce": "Al re, scusami se scrivo"
+},
 "5dc7cc9d": {
 "da": "numero",
 "testo": "976",
 "voce": "novecentosettantasei"
+},
+"5e675cb0": {
+"da": "livello3.d.pozzo",
+"testo": "Un pozzo. Bisogna tirare la corda.",
+"voce": "Un pozzo. Bisogna tirare la corda."
 },
 "5ef921e4": {
 "da": "paroleNuove.evapora.parola",
 "testo": "evaporare",
 "voce": "evaporare"
 },
+"5f183728": {
+"da": "livello4.spiegazioni.cibo.schede.1.testo",
+"testo": "Il cibo ci dà anche i materiali per crescere e riparare il corpo.",
+"voce": "Il cibo ci dà anche i materiali per crescere e riparare il corpo."
+},
+"5f317cd3": {
+"da": "livello3.finale.diritto",
+"testo": "Chi scappa da un pericolo ha diritto di chiedere protezione.",
+"voce": "Chi scappa da un pericolo ha diritto di chiedere protezione."
+},
+"5f42686e": {
+"da": "livello4.pagine.cibo.testo",
+"testo": "Il cibo dà energia e materiali per crescere e riparare il corpo.",
+"voce": "Il cibo dà energia e materiali per crescere e riparare il corpo."
+},
+"5f566473": {
+"da": "livello3.d.gestoBevi",
+"testo": "Tieni poco",
+"voce": "Tieni poco"
+},
+"5f741cb7": {
+"da": "livello4.spiegazioni.acqua.titolo",
+"testo": "L'acqua nel corpo",
+"voce": "L'acqua nel corpo"
+},
 "5fa529b1": {
 "da": "livello2.spiegazioni.fiducia.domanda.aiuto",
 "testo": "Che cosa ha fatto Eolo con Ulisse?",
 "voce": "Che cosa ha fatto Eolo con Ulisse?"
+},
+"5fd5e034": {
+"da": "paroleNuove.miraggio.frase",
+"testo": "Con il caldo l'aria può ingannare gli occhi. Vedi acqua dove non c'è. È un miraggio.",
+"voce": "Con il caldo l'aria può ingannare gli occhi. Vedi acqua dove non c'è. È un miraggio."
+},
+"5ff98885": {
+"da": "livello4.spiegazioni.calma.domanda.opzioni.2",
+"testo": "mangiare tutto in un minuto",
+"voce": "mangiare tutto in un minuto"
+},
+"600e85bf": {
+"da": "livello3.spiegazioni.dire.titolo",
+"testo": "Che cosa aiuta",
+"voce": "Che cosa aiuta"
 },
 "60156f7d": {
 "da": "livello2.capitoli.battito.ripasso.testo",
@@ -3929,6 +5379,11 @@
 "testo": "Che cosa c'è nell'otre?",
 "voce": "Che cosa c'è nell'otre?"
 },
+"61afaad0": {
+"da": "livello4.prologo.0.testo",
+"testo": "Guatemala, in America Centrale. Qui vivono i Maya K'iche'.",
+"voce": "Guatemala, in America Centrale. Qui vivono i Maya K'iche'."
+},
 "61e6be1a": {
 "da": "livello1.d.sbagliato",
 "testo": "No",
@@ -3943,6 +5398,21 @@
 "da": "livello2.prologo.3.immagine",
 "testo": "nave-venti",
 "voce": "nave-venti"
+},
+"62a7d272": {
+"da": "livello3.d.stagioni.0",
+"testo": "primo anno",
+"voce": "primo anno"
+},
+"62ad53d7": {
+"da": "livello4.d.pazienza",
+"testo": "Il villaggio aspetta la farina. La macina vuole calma.",
+"voce": "Il villaggio aspetta la farina. La macina vuole calma."
+},
+"62b0315e": {
+"da": "livello4.d.lontano",
+"testo": "All'inizio vedono tutto, anche le cose più lontane.",
+"voce": "All'inizio vedono tutto, anche le cose più lontane."
 },
 "63250d75": {
 "da": "gioco.prova.fatto",
@@ -3969,20 +5439,40 @@
 "testo": "Vento",
 "voce": "Vento"
 },
+"636d87f6": {
+"da": "livello3.pagine.nomi.testo",
+"testo": "Le emozioni sono tante. Dare un nome a quello che senti aiuta a capirlo.",
+"voce": "Le emozioni sono tante. Dare un nome a quello che senti aiuta a capirlo."
+},
 "6372d37f": {
 "da": "livello1.pagine.oroBosco.testo",
 "testo": "Tre pezzi trovati. Hai corso, saltato e ripreso fiato.",
 "voce": "Tre pezzi trovati. Hai corso, saltato e ripreso fiato."
+},
+"6388c49d": {
+"da": "livello4.pagine.oroAltopiano.titolo",
+"testo": "Carta d'oro: l'altopiano",
+"voce": "Carta d'oro: l'altopiano"
 },
 "63d6f9ee": {
 "da": "livello2.d.gestoRitmo",
 "testo": "Quando il cerchio arriva",
 "voce": "Quando il cerchio arriva"
 },
+"63feffb1": {
+"da": "livello4.capitoli.animali.domanda.testo",
+"testo": "Quattro animali diversi portano la stessa notizia. Che cosa cambia rispetto a uno solo?",
+"voce": "Quattro animali diversi portano la stessa notizia. Che cosa cambia rispetto a uno solo?"
+},
 "6433cfe3": {
 "da": "numero",
 "testo": "105",
 "voce": "centocinque"
+},
+"64488674": {
+"da": "livello4.spiegazioni.pancia.domanda.opzioni.0",
+"testo": "parlarne con un adulto di cui si fida",
+"voce": "parlarne con un adulto di cui si fida"
 },
 "6459de11": {
 "da": "avventura.semi",
@@ -3994,6 +5484,11 @@
 "testo": "Quanto sei veloce a reagire?",
 "voce": "Quanto sei veloce a reagire?"
 },
+"64898a79": {
+"da": "livello3.pagine.onda.testo",
+"testo": "Salgono, arrivano in alto e poi scendono, come un'onda.",
+"voce": "Salgono, arrivano in alto e poi scendono, come un'onda."
+},
 "65037d18": {
 "da": "livello2.spiegazioni.cambia.domanda.opzioni.1",
 "testo": "ha sempre dormito",
@@ -4003,6 +5498,26 @@
 "da": "numero",
 "testo": "106",
 "voce": "centosei"
+},
+"653bdcec": {
+"da": "livello3.d.parti.gambe",
+"testo": "le gambe sono pronte a correre",
+"voce": "le gambe sono pronte a correre"
+},
+"65637b4c": {
+"da": "livello3.d.fiume",
+"testo": "La barca non ha il timone. La guida il tuo respiro.",
+"voce": "La barca non ha il timone. La guida il tuo respiro."
+},
+"65848ca0": {
+"da": "livello3.capitoli.sfida.ripasso.testo",
+"testo": "Ripasso. Con la paura arriva l'adrenalina nel sangue. Quanto dura?",
+"voce": "Ripasso. Con la paura arriva l'adrenalina nel sangue. Quanto dura?"
+},
+"65bead45": {
+"da": "livello4.spiegazioni.fame.domanda.opzioni.1",
+"testo": "stai sbagliando qualcosa",
+"voce": "stai sbagliando qualcosa"
 },
 "65ed3c9c": {
 "da": "livello2.obiettivi.polso",
@@ -4024,6 +5539,11 @@
 "testo": "I polmoni passano l'ossigeno al sangue.",
 "voce": "I polmoni passano l'ossigeno al sangue."
 },
+"6671e052": {
+"da": "livello4.d.risposte.2",
+"testo": "Niente.",
+"voce": "Niente."
+},
 "66a2f6a6": {
 "da": "avventura.nomi.notte",
 "testo": "La notte dei fuochi",
@@ -4044,6 +5564,11 @@
 "testo": "Trova i 3 pezzi di carta.",
 "voce": "Trova i tre pezzi di carta."
 },
+"6707cb3a": {
+"da": "livello4.capitoli.prove.libro.1",
+"testo": "Poi provano con il legno.",
+"voce": "Poi provano con il legno."
+},
 "67294740": {
 "da": "numero",
 "testo": "148",
@@ -4058,6 +5583,16 @@
 "da": "numero",
 "testo": "116",
 "voce": "centosedici"
+},
+"67cf7758": {
+"da": "livello3.d.bisogni.riparo",
+"testo": "ho freddo",
+"voce": "ho freddo"
+},
+"67d8aa29": {
+"da": "livello4.d.farina",
+"testo": "La farina è fine come polvere.",
+"voce": "La farina è fine come polvere."
 },
 "682948d3": {
 "da": "numero",
@@ -4074,10 +5609,20 @@
 "testo": "115",
 "voce": "centoquindici"
 },
+"683d37b3": {
+"da": "paroleNuove.nomadi.parola",
+"testo": "nomadi",
+"voce": "nomadi"
+},
 "6863a687": {
 "da": "avventura.usaBastone",
 "testo": "Usa il bastone",
 "voce": "Usa il bastone"
+},
+"688eab14": {
+"da": "livello4.d.completo",
+"testo": "Completo",
+"voce": "Completo"
 },
 "68db25c3": {
 "da": "livello1.finale.titolo",
@@ -4094,6 +5639,16 @@
 "testo": "Prossima storia: in arrivo",
 "voce": "Prossima storia: in arrivo"
 },
+"68eb5373": {
+"da": "livello3.d.versata",
+"testo": "Un po' d'acqua è caduta",
+"voce": "Un po' d'acqua è caduta"
+},
+"69107281": {
+"da": "livello4.d.grazie",
+"testo": "Per prima cosa dicono grazie.",
+"voce": "Per prima cosa dicono grazie."
+},
 "6933d7c2": {
 "da": "numero",
 "testo": "102",
@@ -4109,30 +5664,80 @@
 "testo": "Si misura più volte e si fa la media.",
 "voce": "Si misura più volte e si fa la media."
 },
+"69509015": {
+"da": "livello4.capitoli.macina.domanda.opzioni.2",
+"testo": "i video fanno venire fame",
+"voce": "i video fanno venire fame"
+},
+"698b0fc7": {
+"da": "livello4.capitoli.macina.ripasso.aiuto",
+"testo": "Ricordi il soffio che teneva gonfia la vela?",
+"voce": "Ricordi il soffio che teneva gonfia la vela?"
+},
 "698e6810": {
 "da": "livello1.capitoli.cerva.domanda.aiuto",
 "testo": "Quando la gazzella correva, che cosa sentivi battere?",
 "voce": "Quando la gazzella correva, che cosa sentivi battere?"
+},
+"699f7e62": {
+"da": "livello3.spiegazioni.nomi.schede.0.testo",
+"testo": "Le emozioni sono tante. Ognuna ha un nome.",
+"voce": "Le emozioni sono tante. Ognuna ha un nome."
 },
 "69d80293": {
 "da": "livello1.tappe.segui",
 "testo": "Segui la gazzella",
 "voce": "Segui la gazzella"
 },
+"69d8c713": {
+"da": "livello3.spiegazioni.onda.domanda.opzioni.1",
+"testo": "scrivo subito",
+"voce": "scrivo subito"
+},
+"6a06bf1e": {
+"da": "livello3.d.parole.3",
+"testo": "non dirlo",
+"voce": "non dirlo"
+},
+"6a0b765b": {
+"da": "livello3.pagine.prepara.testo",
+"testo": "Il cuore corre e i muscoli sono pronti. Un po' di paura aiuta.",
+"voce": "Il cuore corre e i muscoli sono pronti. Un po' di paura aiuta."
+},
 "6a33d955": {
 "da": "numero",
 "testo": "103",
 "voce": "centotré"
+},
+"6a34a692": {
+"da": "livello3.d.nessunaSbagliata",
+"testo": "Nessuna carta è sbagliata",
+"voce": "Nessuna carta è sbagliata"
 },
 "6a3617ec": {
 "da": "numero",
 "testo": "113",
 "voce": "centotredici"
 },
+"6a6c22d4": {
+"da": "livello4.pagine.potere.testo",
+"testo": "Un ritmo lento e uguale. Nelle prove hai un cuore in più.",
+"voce": "Un ritmo lento e uguale. Nelle prove hai un cuore in più."
+},
+"6aa69329": {
+"da": "livello3.d.svela.volpe",
+"testo": "Era una volpe del deserto. E ora ti segue.",
+"voce": "Era una volpe del deserto. E ora ti segue."
+},
 "6b017491": {
 "da": "livello1.d.capra",
 "testo": "Le corna servono a difendersi.",
 "voce": "Le corna servono a difendersi."
+},
+"6b1abb9a": {
+"da": "livello3.emozioni.2.nome",
+"testo": "preoccupazione",
+"voce": "preoccupazione"
 },
 "6b36197f": {
 "da": "numero",
@@ -4159,6 +5764,16 @@
 "testo": "L'adrenalina resta nel sangue per qualche minuto. Per questo la calma torna piano.",
 "voce": "L'adrenalina resta nel sangue per qualche minuto. Per questo la calma torna piano."
 },
+"6bf8bf84": {
+"da": "livello3.d.vecchio",
+"testo": "I capelli di Sinuhe sono diventati bianchi.",
+"voce": "I capelli di Sinuhe sono diventati bianchi."
+},
+"6c19eb85": {
+"da": "livello3.spiegazioni.corpo.domanda.opzioni.2",
+"testo": "la pancia non sente le emozioni",
+"voce": "la pancia non sente le emozioni"
+},
 "6c315dc4": {
 "da": "avventura.perso",
 "testo": "Hai perso",
@@ -4174,6 +5789,41 @@
 "testo": "129",
 "voce": "centoventinove"
 },
+"6c3e6cf2": {
+"da": "livello3.capitoli.ritorno.libro.0",
+"testo": "Il re risponde che può tornare.",
+"voce": "Il re risponde che può tornare."
+},
+"6c789bdd": {
+"da": "livello3.d.viaggio",
+"testo": "La strada passa in mezzo alla sabbia.",
+"voce": "La strada passa in mezzo alla sabbia."
+},
+"6c885335": {
+"da": "livello4.d.altraTasca",
+"testo": "Prova un'altra tasca",
+"voce": "Prova un'altra tasca"
+},
+"6cdec8fc": {
+"da": "livello3.d.treRespiri",
+"testo": "Ora tre respiri lenti.",
+"voce": "Ora tre respiri lenti."
+},
+"6cf7cb7a": {
+"da": "livello3.obiettivi.corde",
+"testo": "Tira le corde fino ai paletti",
+"voce": "Tira le corde fino ai paletti"
+},
+"6cf964c5": {
+"da": "livello4.spiegazioni.pancia.domanda.perche",
+"testo": "Può essere un'emozione oppure altro. Un adulto può aiutare a capirlo.",
+"voce": "Può essere un'emozione oppure altro. Un adulto può aiutare a capirlo."
+},
+"6d23be76": {
+"da": "livello3.pagine.falso.testo",
+"testo": "La paura è un allarme utile. A volte suona anche quando il pericolo non c'è.",
+"voce": "La paura è un allarme utile. A volte suona anche quando il pericolo non c'è."
+},
 "6d2af233": {
 "da": "livello1.capitoli.corsa.gioco",
 "testo": "Corri nel bosco.",
@@ -4184,15 +5834,55 @@
 "testo": "110",
 "voce": "centodieci"
 },
+"6da2eb5b": {
+"da": "livello4.pagine.acqua.testo",
+"testo": "Metà del corpo, o anche di più, è acqua. La sete ti avvisa quando bere.",
+"voce": "Metà del corpo, o anche di più, è acqua. La sete ti avvisa quando bere."
+},
+"6dac44f8": {
+"da": "livello4.obiettivi.libero",
+"testo": "Scegli tre cibi per il viaggio",
+"voce": "Scegli tre cibi per il viaggio"
+},
+"6dc2bc82": {
+"da": "livello4.capitoli.animali.domanda.opzioni.2",
+"testo": "non cambia niente",
+"voce": "non cambia niente"
+},
+"6e20f16a": {
+"da": "livello4.d.impasto",
+"testo": "L'impasto è pronto.",
+"voce": "L'impasto è pronto."
+},
 "6e8229f7": {
 "da": "livello2.d.classe2",
 "testo": "Annusate un fiore per 4 secondi, soffiate piano per 6.",
 "voce": "Annusate un fiore per quattro secondi, soffiate piano per sei."
 },
+"6ec54042": {
+"da": "livello4.capitoli.vuoto.libro.1",
+"testo": "I creatori parlano tra loro, e il mondo nasce.",
+"voce": "I creatori parlano tra loro, e il mondo nasce."
+},
 "6ecb0680": {
 "da": "livello2.spiegazioni.comando.domanda.aiuto",
 "testo": "Delle due cose, quale riesci a comandare?",
 "voce": "Delle due cose, quale riesci a comandare?"
+},
+"6ee0d161": {
+"da": "livello3.spiegazioni.sete.domanda.opzioni.1",
+"testo": "aspetto fino a sera",
+"voce": "aspetto fino a sera"
+},
+"6ee34aec": {
+"da": "livello4.d.messaggi.1.t",
+"testo": "La bocca è secca",
+"voce": "La bocca è secca"
+},
+"6ee8f3ab": {
+"da": "livello3.spiegazioni.prepara.domanda.aiuto",
+"testo": "A che cosa serve il sangue che arriva ai muscoli?",
+"voce": "A che cosa serve il sangue che arriva ai muscoli?"
 },
 "6f052986": {
 "da": "livello2.capitoli.piano.titolo",
@@ -4213,6 +5903,11 @@
 "da": "livello2.d.polso",
 "testo": "Due dita sul polso, lato pollice. Lo senti?",
 "voce": "Due dita sul polso, lato pollice. Lo senti?"
+},
+"6f49ea4c": {
+"da": "livello3.d.sentito",
+"testo": "Il re è morto. Sinuhe ha sentito tutto.",
+"voce": "Il re è morto. Sinuhe ha sentito tutto."
 },
 "6f85b5fb": {
 "da": "avventura.catena",
@@ -4259,10 +5954,35 @@
 "testo": "cartina-grecia",
 "voce": "cartina-grecia"
 },
+"70547291": {
+"da": "livello3.d.svela.tenda",
+"testo": "Era una tenda strappata.",
+"voce": "Era una tenda strappata."
+},
+"707a8131": {
+"da": "livello3.d.casa",
+"testo": "Il re gli dona una casa.",
+"voce": "Il re gli dona una casa."
+},
+"70c899ea": {
+"da": "livello3.emozioni.3.nome",
+"testo": "agitazione",
+"voce": "agitazione"
+},
 "70dd11d6": {
 "da": "livello1.d.uccelloFatto",
 "testo": "Le foglie ti fanno da piume.",
 "voce": "Le foglie ti fanno da piume."
+},
+"70e25b76": {
+"da": "livello4.spiegazioni.pancia.schede.1.testo",
+"testo": "Per questo un'emozione si può sentire come farfalle o come un nodo.",
+"voce": "Per questo un'emozione si può sentire come farfalle o come un nodo."
+},
+"70ec9798": {
+"da": "livello3.d.nonOra",
+"testo": "Non è quello che gli serve",
+"voce": "Non è quello che gli serve"
 },
 "70ef6d68": {
 "da": "livello1.d.rallenta",
@@ -4294,15 +6014,35 @@
 "testo": "138",
 "voce": "centotrentotto"
 },
+"71a5eb11": {
+"da": "livello4.capitoli.fame.domanda.perche",
+"testo": "La sazietà è il messaggio che per ora basta. Quello che avanza si può tenere per dopo.",
+"voce": "La sazietà è il messaggio che per ora basta. Quello che avanza si può tenere per dopo."
+},
+"71bdc9bb": {
+"da": "livello4.pagine.pancia.testo",
+"testo": "Le emozioni si sentono anche nella pancia. Se fa male spesso, dillo a un adulto.",
+"voce": "Le emozioni si sentono anche nella pancia. Se fa male spesso, dillo a un adulto."
+},
 "71e211ea": {
 "da": "livello1.spiegazioni.cuore.domanda.testo",
 "testo": "Hai 10 anni. Più o meno quante volte ha già battuto il tuo cuore?",
 "voce": "Hai dieci anni. Più o meno quante volte ha già battuto il tuo cuore?"
 },
+"71ecdc86": {
+"da": "livello3.capitoli.sfida.ripasso.opzioni.0",
+"testo": "qualche minuto",
+"voce": "qualche minuto"
+},
 "71ff4540": {
 "da": "livello2.capitoli.otre.domanda.aiuto",
 "testo": "Dove deve andare Ulisse?",
 "voce": "Dove deve andare Ulisse?"
+},
+"720b00a1": {
+"da": "livello3.emozioni.9.nome",
+"testo": "solitudine",
+"voce": "solitudine"
 },
 "72295891": {
 "da": "numero",
@@ -4319,15 +6059,30 @@
 "testo": "Il poeta Omero racconta il viaggio di Ulisse nell'Odissea.",
 "voce": "Il poeta Omero racconta il viaggio di Ulisse nell'Odissea."
 },
+"72822d10": {
+"da": "livello3.spiegazioni.corpo.domanda.testo",
+"testo": "Prima di un'interrogazione hai mal di pancia, ma non sei malato. Che cosa può essere?",
+"voce": "Prima di un'interrogazione hai mal di pancia, ma non sei malato. Che cosa può essere?"
+},
 "7285ee60": {
 "da": "numero",
 "testo": "690",
 "voce": "seicentonovanta"
 },
+"728ae3f1": {
+"da": "livello4.d.vuota",
+"testo": "Non ricorda e non sente. Non ha cuore.",
+"voce": "Non ricorda e non sente. Non ha cuore."
+},
 "72a3918e": {
 "da": "livello1.spiegazioni.cuore.domanda.perche",
 "testo": "Più di 100.000 battiti al giorno, per 365 giorni, per 10 anni: fanno più di 350 milioni.",
 "voce": "Più di centomila battiti al giorno, per trecentosessantacinque giorni, per dieci anni: fanno più di trecentocinquanta milioni."
+},
+"72ddb04d": {
+"da": "livello3.d.stagioni.4",
+"testo": "dopo tanti anni",
+"voce": "dopo tanti anni"
 },
 "72e2ae2a": {
 "da": "gioco.gesti.tieni",
@@ -4344,6 +6099,11 @@
 "testo": "La fotocamera conta",
 "voce": "La fotocamera conta"
 },
+"73169c31": {
+"da": "livello4.d.emozioni.2.1",
+"testo": "entusiasmo",
+"voce": "entusiasmo"
+},
 "73295a24": {
 "da": "numero",
 "testo": "144",
@@ -4359,15 +6119,55 @@
 "testo": "691",
 "voce": "seicentonovantuno"
 },
+"7392ae16": {
+"da": "livello3.capitoli.buio.ripasso.testo",
+"testo": "Ripasso. Quale respiro fa da freno al cuore?",
+"voce": "Ripasso. Quale respiro fa da freno al cuore?"
+},
+"739e9cba": {
+"da": "livello3.capitoli.fiume.domanda.opzioni.1",
+"testo": "fa sparire la paura",
+"voce": "fa sparire la paura"
+},
 "73b45235": {
 "da": "livello2.d.micTesto",
 "testo": "Il telefono può sentire il tuo soffio leggero. Non registra niente e non manda niente. Se preferisci, usi il dito.",
 "voce": "Il telefono può sentire il tuo soffio leggero. Non registra niente e non manda niente. Se preferisci, usi il dito."
 },
+"73c2ea7a": {
+"da": "livello3.capitoli.ritorno.domanda.opzioni.0",
+"testo": "ora Sinuhe non è solo",
+"voce": "ora Sinuhe non è solo"
+},
+"73c573ea": {
+"da": "livello4.d.campo",
+"testo": "Il campo è pieno di cose da mangiare.",
+"voce": "Il campo è pieno di cose da mangiare."
+},
+"73f875b3": {
+"da": "livello4.capitoli.prove.ripasso.aiuto",
+"testo": "Ricordi i mattoncini del corpo?",
+"voce": "Ricordi i mattoncini del corpo?"
+},
+"7414189f": {
+"da": "livello3.obiettivi.nascosto",
+"testo": "Tieni premuto quando arriva la luce",
+"voce": "Tieni premuto quando arriva la luce"
+},
 "74295bb7": {
 "da": "numero",
 "testo": "145",
 "voce": "centoquarantacinque"
+},
+"74320d87": {
+"da": "livello3.d.stagioni.3",
+"testo": "dopo dieci anni",
+"voce": "dopo dieci anni"
+},
+"7432f7ca": {
+"da": "livello4.obiettivi.vicino",
+"testo": "Cerca vicino a te i messaggi del corpo",
+"voce": "Cerca vicino a te i messaggi del corpo"
 },
 "743627aa": {
 "da": "numero",
@@ -4384,6 +6184,11 @@
 "testo": "135",
 "voce": "centotrentacinque"
 },
+"7448449e": {
+"da": "livello3.spiegazioni.sete.domanda.opzioni.2",
+"testo": "corro di più",
+"voce": "corro di più"
+},
 "7485f186": {
 "da": "numero",
 "testo": "692",
@@ -4394,15 +6199,30 @@
 "testo": "nella mano",
 "voce": "nella mano"
 },
+"74b41bd3": {
+"da": "livello4.spiegazioni.fame.schede.1.testo",
+"testo": "La fame cambia ogni giorno. Cresce se corri, se cresci, se fa freddo.",
+"voce": "La fame cambia ogni giorno. Cresce se corri, se cresci, se fa freddo."
+},
 "74e47bc8": {
 "da": "livello2.spiegazioni.fiducia.domanda.opzioni.2",
 "testo": "lo lascio solo",
 "voce": "lo lascio solo"
 },
+"74e47f4a": {
+"da": "livello3.d.parole.2",
+"testo": "questa notte",
+"voce": "questa notte"
+},
 "75044361": {
 "da": "gioco.voceTogli",
 "testo": "Spegni la voce",
 "voce": "Spegni la voce"
+},
+"751a4225": {
+"da": "livello3.capitoli.onda.gioco",
+"testo": "Usa tutto quello che hai imparato per fermare l'onda.",
+"voce": "Usa tutto quello che hai imparato per fermare l'onda."
 },
 "752460ab": {
 "da": "livello2.d.piuPiano",
@@ -4444,6 +6264,11 @@
 "testo": "683",
 "voce": "seicentottantatre"
 },
+"76075222": {
+"da": "livello4.capitoli.macina.domanda.opzioni.0",
+"testo": "non hai sentito il messaggio in tempo",
+"voce": "non hai sentito il messaggio in tempo"
+},
 "76295edd": {
 "da": "numero",
 "testo": "147",
@@ -4469,10 +6294,20 @@
 "testo": "682",
 "voce": "seicentottantadue"
 },
+"76a20f6a": {
+"da": "livello3.d.scriviC",
+"testo": "Che cosa chiedi?",
+"voce": "Che cosa chiedi?"
+},
 "76b06d17": {
 "da": "livello2.capitoli.respiro.domanda.opzioni.0",
 "testo": "lungo e lento",
 "voce": "lungo e lento"
+},
+"76db0ee9": {
+"da": "livello3.spiegazioni.falso.domanda.opzioni.2",
+"testo": "no, dovevi restare al buio",
+"voce": "no, dovevi restare al buio"
 },
 "7709c79c": {
 "da": "livello1.spiegazioni.cuore.titolo",
@@ -4499,6 +6334,11 @@
 "testo": "Cuore, respiro e calore salgono insieme.",
 "voce": "Cuore, respiro e calore salgono insieme."
 },
+"7771ee20": {
+"da": "livello3.emozioni.7.nome",
+"testo": "vergogna",
+"voce": "vergogna"
+},
 "7785f63f": {
 "da": "numero",
 "testo": "695",
@@ -4514,10 +6354,20 @@
 "testo": "Tocca le orme prima che spariscano",
 "voce": "Tocca le orme prima che spariscano"
 },
+"77fa70cb": {
+"da": "livello3.d.fiumeBreve",
+"testo": "Sinuhe attraversa il fiume ed entra nel deserto.",
+"voce": "Sinuhe attraversa il fiume ed entra nel deserto."
+},
 "781da743": {
 "da": "numero",
 "testo": "1171",
 "voce": "millecentosettantuno"
+},
+"783259b5": {
+"da": "livello3.obiettivi.carta",
+"testo": "Scegli la carta di ciò che senti",
+"voce": "Scegli la carta di ciò che senti"
 },
 "78386c8d": {
 "da": "numero",
@@ -4528,6 +6378,11 @@
 "da": "numero",
 "testo": "131",
 "voce": "centotrentuno"
+},
+"784e316a": {
+"da": "livello3.spiegazioni.prepara.schede.1.testo",
+"testo": "Un po' di paura ti tiene attento. Troppa invece ti blocca.",
+"voce": "Un po' di paura ti tiene attento. Troppa invece ti blocca."
 },
 "7885f7d2": {
 "da": "numero",
@@ -4543,6 +6398,11 @@
 "da": "livello1.capitoli.corsa.domanda.opzioni.2",
 "testo": "uguale, si corre allo stesso modo",
 "voce": "uguale, si corre allo stesso modo"
+},
+"78af7bcd": {
+"da": "livello3.d.scesa",
+"testo": "La paura è scesa. A volte ne arriva una piccola, poi passa.",
+"voce": "La paura è scesa. A volte ne arriva una piccola, poi passa."
 },
 "78b872cc": {
 "da": "livello1.capitoli.calore.gioco",
@@ -4594,10 +6454,20 @@
 "testo": "687",
 "voce": "seicentottantasette"
 },
+"7999c93f": {
+"da": "livello4.d.posata",
+"testo": "Posata",
+"voce": "Posata"
+},
 "79a64d10": {
 "da": "numero",
 "testo": "647",
 "voce": "seicentoquarantasette"
+},
+"79e03ec2": {
+"da": "livello4.pagine.oroSentiero.testo",
+"testo": "Tre pezzi trovati seguendo la guida.",
+"voce": "Tre pezzi trovati seguendo la guida."
 },
 "7a11514b": {
 "da": "livello2.spiegazioni.conta.domanda.perche",
@@ -4628,6 +6498,16 @@
 "da": "numero",
 "testo": "133",
 "voce": "centotrentatre"
+},
+"7a4c9d92": {
+"da": "livello4.d.azioni.basta",
+"testo": "mi fermo",
+"voce": "mi fermo"
+},
+"7a6e8677": {
+"da": "livello3.d.frasiC.0",
+"testo": "Posso tornare?",
+"voce": "Posso tornare?"
 },
 "7a85faf8": {
 "da": "numero",
@@ -4674,10 +6554,20 @@
 "testo": "1110",
 "voce": "millecentodieci"
 },
+"7b389b3f": {
+"da": "livello3.capitoli.notizia.domanda.perche",
+"testo": "Davanti alla stessa cosa ognuno può sentire un'emozione diversa. Nessuna è sbagliata.",
+"voce": "Davanti alla stessa cosa ognuno può sentire un'emozione diversa. Nessuna è sbagliata."
+},
 "7b3aafdd": {
 "da": "numero",
 "testo": "132",
 "voce": "centotrentadue"
+},
+"7b77d015": {
+"da": "livello4.pagine.creatura.testo",
+"testo": "Vola quando sei emozionato. Se respiri piano si posa.",
+"voce": "Vola quando sei emozionato. Se respiri piano si posa."
 },
 "7b85fc8b": {
 "da": "numero",
@@ -4688,6 +6578,11 @@
 "da": "numero",
 "testo": "685",
 "voce": "seicentottantacinque"
+},
+"7b99002c": {
+"da": "livello4.d.cammina",
+"testo": "Cammina. E sa anche parlare.",
+"voce": "Cammina. E sa anche parlare."
 },
 "7b998443": {
 "da": "numero",
@@ -4714,6 +6609,11 @@
 "testo": "La fotocamera non va, usiamo il polso.",
 "voce": "La fotocamera non va, usiamo il polso."
 },
+"7bfea8bd": {
+"da": "livello3.d.ferma",
+"testo": "L'onda si posa. Era sabbia.",
+"voce": "L'onda si posa. Era sabbia."
+},
 "7c1dad8f": {
 "da": "numero",
 "testo": "1175",
@@ -4734,6 +6634,16 @@
 "testo": "1105",
 "voce": "millecentocinque"
 },
+"7c4d10a6": {
+"da": "livello4.d.nonManca",
+"testo": "Questo c'è già",
+"voce": "Questo c'è già"
+},
+"7c7e2833": {
+"da": "livello3.spiegazioni.onda.domanda.perche",
+"testo": "Quando l'onda è in alto si decide male. Se aspetti che scenda, scegli meglio le parole.",
+"voce": "Quando l'onda è in alto si decide male. Se aspetti che scenda, scegli meglio le parole."
+},
 "7c883cb5": {
 "da": "numero",
 "testo": "684",
@@ -4743,6 +6653,11 @@
 "da": "numero",
 "testo": "644",
 "voce": "seicentoquarantaquattro"
+},
+"7cc439fb": {
+"da": "livello3.spiegazioni.nomi.domanda.opzioni.1",
+"testo": "«Quanto sei alto?»",
+"voce": "Quanto sei alto?"
 },
 "7cecf0f3": {
 "da": "livello2.d.occupato",
@@ -4779,6 +6694,16 @@
 "testo": "Il cuore spinge quel sangue ai muscoli. Poi il sangue torna, e ricomincia.",
 "voce": "Il cuore spinge quel sangue ai muscoli. Poi il sangue torna, e ricomincia."
 },
+"7d75d5aa": {
+"da": "livello4.capitoli.macina.titolo",
+"testo": "La nonna macina il mais",
+"voce": "La nonna macina il mais"
+},
+"7da1c506": {
+"da": "livello4.d.adulto",
+"testo": "Se la pancia fa male spesso, dillo a un adulto.",
+"voce": "Se la pancia fa male spesso, dillo a un adulto."
+},
 "7da6535c": {
 "da": "numero",
 "testo": "643",
@@ -4788,6 +6713,16 @@
 "da": "livello1.finale.torna",
 "testo": "Torna all'inizio",
 "voce": "Torna all'inizio"
+},
+"7ded6f54": {
+"da": "livello3.finale.domanda",
+"testo": "E se quella notte Sinuhe avesse parlato con il principe?",
+"voce": "E se quella notte Sinuhe avesse parlato con il principe?"
+},
+"7e10918b": {
+"da": "livello4.finale.adulto",
+"testo": "Il Popol Vuh parla della nascita del mondo e non di diritti. Questo collegamento lo fa il gioco.",
+"voce": "Il Popol Vuh parla della nascita del mondo e non di diritti. Questo collegamento lo fa il gioco."
 },
 "7e1db0b5": {
 "da": "numero",
@@ -4824,10 +6759,20 @@
 "testo": "Un amico trema prima di una gara. Come lo aiuti?",
 "voce": "Un amico trema prima di una gara. Come lo aiuti?"
 },
+"7e45a230": {
+"da": "livello3.d.andato",
+"testo": "Il messaggero non cercava nessuno.",
+"voce": "Il messaggero non cercava nessuno."
+},
 "7e6340b7": {
 "da": "gioco.impostazioni",
 "testo": "Impostazioni",
 "voce": "Impostazioni"
+},
+"7e7b2e40": {
+"da": "livello3.emozioni.1.nome",
+"testo": "sorpresa",
+"voce": "sorpresa"
 },
 "7e7f5155": {
 "da": "avventura.nomi.scogliera",
@@ -4848,6 +6793,11 @@
 "da": "numero",
 "testo": "678",
 "voce": "seicentosettantotto"
+},
+"7ee4ffe7": {
+"da": "livello4.d.risposte.0",
+"testo": "Io cammino.",
+"voce": "Io cammino."
 },
 "7f1db248": {
 "da": "numero",
@@ -4889,6 +6839,11 @@
 "testo": "679",
 "voce": "seicentosettantanove"
 },
+"7ffba8e7": {
+"da": "livello3.spiegazioni.corpo.titolo",
+"testo": "La paura nel corpo",
+"voce": "La paura nel corpo"
+},
 "801db3db": {
 "da": "numero",
 "testo": "1179",
@@ -4914,6 +6869,11 @@
 "testo": "Ripasso. Dopo uno spavento il cuore corre ancora per un po'. Perché?",
 "voce": "Ripasso. Dopo uno spavento il cuore corre ancora per un po'. Perché?"
 },
+"804e7972": {
+"da": "livello4.prologo.2.testo",
+"testo": "Ancora oggi molti Maya coltivano il mais e raccontano questa storia.",
+"voce": "Ancora oggi molti Maya coltivano il mais e raccontano questa storia."
+},
 "80884301": {
 "da": "numero",
 "testo": "688",
@@ -4928,6 +6888,16 @@
 "da": "numero",
 "testo": "640",
 "voce": "seicentoquaranta"
+},
+"80b5852a": {
+"da": "livello4.d.silenzio",
+"testo": "Il mare è fermo. Non c'è nessuno.",
+"voce": "Il mare è fermo. Non c'è nessuno."
+},
+"80ba541e": {
+"da": "livello3.capitoli.accoglienza.titolo",
+"testo": "Accolto da straniero",
+"voce": "Accolto da straniero"
 },
 "80dd8cb3": {
 "da": "avventura.comandiBastone",
@@ -4949,6 +6919,16 @@
 "testo": "1100",
 "voce": "millecento"
 },
+"815f056d": {
+"da": "livello4.spiegazioni.calma.titolo",
+"testo": "Mangiare con calma",
+"voce": "Mangiare con calma"
+},
+"818a5f36": {
+"da": "livello3.capitoli.sete.domanda.opzioni.1",
+"testo": "che è un debole",
+"voce": "che è un debole"
+},
 "81eace7d": {
 "da": "livello2.spiegazioni.cambia.domanda.aiuto",
 "testo": "Che cosa fa salire il battito? Che cosa lo fa scendere?",
@@ -4958,6 +6938,11 @@
 "da": "livello2.capitoli.timone.ripasso.testo",
 "testo": "Ripasso. Come viaggiano i messaggi nei nervi?",
 "voce": "Ripasso. Come viaggiano i messaggi nei nervi?"
+},
+"822915ba": {
+"da": "livello3.obiettivi.ciotola",
+"testo": "Respira piano, l'acqua resta ferma",
+"voce": "Respira piano, l'acqua resta ferma"
 },
 "822f0022": {
 "da": "numero",
@@ -4979,6 +6964,11 @@
 "testo": "la chiudi in una scatola senza buchi",
 "voce": "la chiudi in una scatola senza buchi"
 },
+"8308d570": {
+"da": "livello3.d.scappa",
+"testo": "Ma Sinuhe non lo sa, e scappa.",
+"voce": "Ma Sinuhe non lo sa, e scappa."
+},
 "832cc31e": {
 "da": "numero",
 "testo": "1118",
@@ -4994,10 +6984,20 @@
 "testo": "1198",
 "voce": "millecentonovantotto"
 },
+"834809fd": {
+"da": "livello4.spiegazioni.cibo.domanda.opzioni.1",
+"testo": "con l'aria",
+"voce": "con l'aria"
+},
 "8376e71e": {
 "da": "livello1.spiegazioni.equilibrio.domanda.testo",
 "testo": "Esci dal mare bagnato e c'è vento. Hai freddo anche se è estate. Perché?",
 "voce": "Esci dal mare bagnato e c'è vento. Hai freddo anche se è estate. Perché?"
+},
+"83861cb1": {
+"da": "livello4.d.messaggi.1.r",
+"testo": "bevi",
+"voce": "bevi"
 },
 "839990db": {
 "da": "numero",
@@ -5064,6 +7064,11 @@
 "testo": "760",
 "voce": "settecentosessanta"
 },
+"84baacbd": {
+"da": "livello3.obiettivi.insieme",
+"testo": "Respira con i figli del re",
+"voce": "Respira con i figli del re"
+},
 "84c16c1e": {
 "da": "livello1.capitoli.fuoco.libro.1",
 "testo": "e prendono fuoco. Hayy lo porta nella grotta.",
@@ -5079,6 +7084,26 @@
 "testo": "1168",
 "voce": "millecentosessantotto"
 },
+"8540cd29": {
+"da": "livello4.d.viva",
+"testo": "Eccomi",
+"voce": "Eccomi"
+},
+"8542ee6c": {
+"da": "livello4.capitoli.pasto.domanda.testo",
+"testo": "In un villaggio il cibo basta per tutti, ma alcuni non ne ricevono. Che cosa bisogna cambiare?",
+"voce": "In un villaggio il cibo basta per tutti, ma alcuni non ne ricevono. Che cosa bisogna cambiare?"
+},
+"8579432c": {
+"da": "livello4.capitoli.vuoto.domanda.perche",
+"testo": "Tutti gli esseri viventi hanno bisogno di acqua e di energia. Le piante prendono l'energia dalla luce, gli animali e le persone dal cibo.",
+"voce": "Tutti gli esseri viventi hanno bisogno di acqua e di energia. Le piante prendono l'energia dalla luce, gli animali e le persone dal cibo."
+},
+"85861fd7": {
+"da": "livello4.d.azioni.bevi",
+"testo": "bevo",
+"voce": "bevo"
+},
 "85999401": {
 "da": "numero",
 "testo": "613",
@@ -5088,6 +7113,11 @@
 "da": "numero",
 "testo": "603",
 "voce": "seicentotré"
+},
+"859f98d3": {
+"da": "avventura.svelate.cespuglio",
+"testo": "Un cespuglio",
+"voce": "Un cespuglio"
 },
 "85a89e8b": {
 "da": "numero",
@@ -5104,10 +7134,20 @@
 "testo": "52",
 "voce": "cinquantadue"
 },
+"85e2eb9b": {
+"da": "livello4.capitoli.pasto.domanda.opzioni.2",
+"testo": "il colore del mais",
+"voce": "il colore del mais"
+},
 "85e4b82f": {
 "da": "livello1.misura.conferma",
 "testo": "OK",
 "voce": "va bene"
+},
+"85edd738": {
+"da": "livello3.pagine.oroOasi.titolo",
+"testo": "Carta d'oro: l'oasi",
+"voce": "Carta d'oro: l'oasi"
 },
 "85f04e50": {
 "da": "numero",
@@ -5124,6 +7164,11 @@
 "testo": "Ahi. Sul riccio non si salta",
 "voce": "Ahi. Sul riccio non si salta"
 },
+"867de837": {
+"da": "livello3.spiegazioni.prepara.domanda.testo",
+"testo": "Prima di salire sul palco il cuore corre. Quale pensiero ti aiuta?",
+"voce": "Prima di salire sul palco il cuore corre. Quale pensiero ti aiuta?"
+},
 "868f184e": {
 "da": "livello1.pagine.cuore.titolo",
 "testo": "Il cuore non si ferma",
@@ -5139,10 +7184,20 @@
 "testo": "602",
 "voce": "seicentodue"
 },
+"86a8363c": {
+"da": "livello4.capitoli.pasto.libro.1",
+"testo": "La sfida finale è un'idea del gioco.",
+"voce": "La sfida finale è un'idea del gioco."
+},
 "86a8a01e": {
 "da": "numero",
 "testo": "670",
 "voce": "seicentosettanta"
+},
+"86b6eb03": {
+"da": "livello3.spiegazioni.corpo.domanda.opzioni.0",
+"testo": "può essere la paura che si sente nella pancia",
+"voce": "può essere la paura che si sente nella pancia"
 },
 "86b8f876": {
 "da": "numero",
@@ -5168,6 +7223,11 @@
 "da": "numero",
 "testo": "33",
 "voce": "trentatré"
+},
+"87887ccd": {
+"da": "livello3.capitoli.buio.libro.1",
+"testo": "Ha paura che qualcuno lo segua.",
+"voce": "Ha paura che qualcuno lo segua."
 },
 "8792c514": {
 "da": "livello1.spiegazioni.lenti.domanda.aiuto",
@@ -5314,15 +7374,35 @@
 "testo": "25",
 "voce": "venticinque"
 },
+"88f2f6b9": {
+"da": "livello3.d.nonSo",
+"testo": "«Non lo so.»",
+"voce": "Non lo so."
+},
+"88f99ee4": {
+"da": "livello3.d.falso",
+"testo": "Un falso allarme. Ti ha fatto controllare, e va bene così.",
+"voce": "Un falso allarme. Ti ha fatto controllare, e va bene così."
+},
 "8909890a": {
 "da": "livello1.prologo.4.testo",
 "testo": "Si chiama Hayy. Ora Hayy sei tu.",
 "voce": "Si chiama Hài. Ora Hài sei tu."
 },
+"8925d74e": {
+"da": "livello3.d.acquaVera",
+"testo": "Acqua vera",
+"voce": "Acqua vera"
+},
 "892f0b27": {
 "da": "numero",
 "testo": "1108",
 "voce": "millecentotto"
+},
+"89341158": {
+"da": "livello4.spiegazioni.pasto.domanda.perche",
+"testo": "Pane, uova e frutta insieme danno energia che dura e materiali per il corpo.",
+"voce": "Pane, uova e frutta insieme danno energia che dura e materiali per il corpo."
 },
 "89405448": {
 "da": "numero",
@@ -5339,6 +7419,11 @@
 "testo": "Accendi la voce",
 "voce": "Accendi la voce"
 },
+"895ac473": {
+"da": "livello3.capitoli.accoglienza.domanda.perche",
+"testo": "A volte la paura arriva prima del ragionamento. Il corpo scappa e il perché si capisce dopo.",
+"voce": "A volte la paura arriva prima del ragionamento. Il corpo scappa e il perché si capisce dopo."
+},
 "897a02dc": {
 "da": "livello2.d.leggero",
 "testo": "Respira lento e leggero, non più forte del solito.",
@@ -5353,6 +7438,11 @@
 "da": "numero",
 "testo": "607",
 "voce": "seicentosette"
+},
+"899d3a5c": {
+"da": "livello3.d.regolaCiotola",
+"testo": "Arriva il vento. Tieni ferma l'acqua nella ciotola.",
+"voce": "Arriva il vento. Tieni ferma l'acqua nella ciotola."
 },
 "89a841bf": {
 "da": "livello1.spiegazioni.equilibrio.schede.3.testo",
@@ -5378,6 +7468,11 @@
 "da": "numero",
 "testo": "771",
 "voce": "settecentosettantuno"
+},
+"89bbb429": {
+"da": "livello4.spiegazioni.pancia.domanda.opzioni.2",
+"testo": "non mangiare più",
+"voce": "non mangiare più"
 },
 "89c301c7": {
 "da": "gioco.prova.inizia",
@@ -5419,6 +7514,11 @@
 "testo": "24",
 "voce": "ventiquattro"
 },
+"8a16cf3e": {
+"da": "livello4.spiegazioni.pasto.domanda.aiuto",
+"testo": "Quale colazione ha cibi diversi?",
+"voce": "Quale colazione ha cibi diversi?"
+},
 "8a272d0b": {
 "da": "livello1.spiegazioni.cuore.domanda.opzioni.0",
 "testo": "circa 3 milioni",
@@ -5443,6 +7543,11 @@
 "da": "livello1.spiegazioni.fuocoAria.domanda.aiuto",
 "testo": "Che cosa serve al fuoco, e ai muscoli, per bruciare?",
 "voce": "Che cosa serve al fuoco, e ai muscoli, per bruciare?"
+},
+"8a831444": {
+"da": "livello4.capitoli.prove.titolo",
+"testo": "Fango e legno",
+"voce": "Fango e legno"
 },
 "8a85f677": {
 "da": "livello2.capitoli.sonno.titolo",
@@ -5489,6 +7594,11 @@
 "testo": "746",
 "voce": "settecentoquarantasei"
 },
+"8ac47eb2": {
+"da": "livello4.spiegazioni.cibo.domanda.perche",
+"testo": "Il corpo ripara la pelle con i materiali che arrivano dal cibo.",
+"voce": "Il corpo ripara la pelle con i materiali che arrivano dal cibo."
+},
 "8aca47e3": {
 "da": "numero",
 "testo": "714",
@@ -5529,15 +7639,35 @@
 "testo": "I polmoni vanno veloci. Il cuore invece resta lento. Che cosa succede ai muscoli?",
 "voce": "I polmoni vanno veloci. Il cuore invece resta lento. Che cosa succede ai muscoli?"
 },
+"8b3ffc5d": {
+"da": "livello3.d.campo",
+"testo": "Una voce parla piano nella tenda.",
+"voce": "Una voce parla piano nella tenda."
+},
 "8b40576e": {
 "da": "numero",
 "testo": "1190",
 "voce": "millecentonovanta"
 },
+"8b622f9c": {
+"da": "livello3.capitoli.sete.libro.0",
+"testo": "Nel deserto Sinuhe ha tanta sete.",
+"voce": "Nel deserto Sinuhe ha tanta sete."
+},
+"8b70ed3c": {
+"da": "livello3.d.ricevuto",
+"testo": "Quello che hai ricevuto, ora lo dai tu.",
+"voce": "Quello che hai ricevuto, ora lo dai tu."
+},
 "8b7754bf": {
 "da": "livello1.capitoli.animali.libro.0",
 "testo": "Hayy non ha corna, né pelo, né guscio.",
 "voce": "Hài non ha corna, né pelo, né guscio."
+},
+"8b86cd6c": {
+"da": "livello3.d.vicinissima",
+"testo": "È vicina, ma tu sei ancora in piedi.",
+"voce": "È vicina, ma tu sei ancora in piedi."
 },
 "8b8d4a38": {
 "da": "livello1.obiettivi.ascolta",
@@ -5594,6 +7724,11 @@
 "testo": "58",
 "voce": "cinquantotto"
 },
+"8be37582": {
+"da": "livello3.d.frasiB.2",
+"testo": "Ho ancora un po' paura",
+"voce": "Ho ancora un po' paura"
+},
 "8be38bcf": {
 "da": "numero",
 "testo": "46",
@@ -5603,6 +7738,11 @@
 "da": "numero",
 "testo": "74",
 "voce": "settantaquattro"
+},
+"8befaaba": {
+"da": "livello3.capitoli.accoglienza.domanda.opzioni.0",
+"testo": "sì, a volte si scappa prima di pensare",
+"voce": "sì, a volte si scappa prima di pensare"
 },
 "8bf057c2": {
 "da": "numero",
@@ -5628,6 +7768,11 @@
 "da": "livello1.capitoli.animali.domanda.aiuto",
 "testo": "Hayy non ha corna, piume e guscio. Come se li è procurati?",
 "voce": "Hài non ha corna, piume e guscio. Come se li è procurati?"
+},
+"8c3556cf": {
+"da": "livello4.capitoli.macina.gioco",
+"testo": "Macina piano, con un ritmo che non cambia.",
+"voce": "Macina piano, con un ritmo che non cambia."
 },
 "8c405901": {
 "da": "numero",
@@ -5658,6 +7803,11 @@
 "da": "numero",
 "testo": "660",
 "voce": "seicentosessanta"
+},
+"8cb3927b": {
+"da": "livello4.capitoli.prove.domanda.aiuto",
+"testo": "Camminare lo sanno fare. Che cosa non sanno fare?",
+"voce": "Camminare lo sanno fare. Che cosa non sanno fare?"
 },
 "8cb901e8": {
 "da": "numero",
@@ -5719,6 +7869,11 @@
 "testo": "1184",
 "voce": "millecentottantaquattro"
 },
+"8d4c59d8": {
+"da": "livello4.spiegazioni.cibo.domanda.testo",
+"testo": "Ti sei sbucciato un ginocchio. Dopo qualche giorno la pelle è tornata. Con che cosa l'ha rifatta il corpo?",
+"voce": "Ti sei sbucciato un ginocchio. Dopo qualche giorno la pelle è tornata. Con che cosa l'ha rifatta il corpo?"
+},
 "8d8de5d9": {
 "da": "numero",
 "testo": "1043",
@@ -5734,6 +7889,11 @@
 "testo": "1023",
 "voce": "milleventitre"
 },
+"8da8006f": {
+"da": "livello4.pagine.creatura.titolo",
+"testo": "La farfalla della pancia",
+"voce": "La farfalla della pancia"
+},
 "8daae9ba": {
 "da": "numero",
 "testo": "663",
@@ -5743,6 +7903,11 @@
 "da": "numero",
 "testo": "769",
 "voce": "settecentosessantanove"
+},
+"8dba2e5b": {
+"da": "livello4.capitoli.macina.domanda.testo",
+"testo": "Mangi un panino di corsa, mentre guardi un video. Dopo ti accorgi di essere troppo pieno. Che cosa è successo?",
+"voce": "Mangi un panino di corsa, mentre guardi un video. Dopo ti accorgi di essere troppo pieno. Che cosa è successo?"
 },
 "8dbb4212": {
 "da": "numero",
@@ -5809,6 +7974,11 @@
 "testo": "Lo aprono ed escono tutti i venti.",
 "voce": "Lo aprono ed escono tutti i venti."
 },
+"8e4f0814": {
+"da": "livello4.d.nato.terra",
+"testo": "La terra",
+"voce": "La terra"
+},
 "8e84a0af": {
 "da": "livello1.d.cocchiRisultato (parte)",
 "testo": "ms. Alla tua età di solito si sta tra 300 e 600 ms. Crescendo si diventa più veloci.",
@@ -5818,6 +7988,11 @@
 "da": "numero",
 "testo": "1044",
 "voce": "millequarantaquattro"
+},
+"8e8e4eed": {
+"da": "livello3.capitoli.sete.titolo",
+"testo": "La sete",
+"voce": "La sete"
 },
 "8e902603": {
 "da": "numero",
@@ -5859,6 +8034,11 @@
 "testo": "710",
 "voce": "settecentodieci"
 },
+"8ee565e0": {
+"da": "livello3.nome",
+"testo": "Sinuhe e le ombre",
+"voce": "Sinuhe e le ombre"
+},
 "8ee5cf1f": {
 "da": "numero",
 "testo": "73",
@@ -5899,6 +8079,11 @@
 "testo": "1051",
 "voce": "millecinquantuno"
 },
+"8f99fafe": {
+"da": "livello3.spiegazioni.falso.titolo",
+"testo": "L'allarme",
+"voce": "L'allarme"
+},
 "8f9cf389": {
 "da": "numero",
 "testo": "1021",
@@ -5924,6 +8109,11 @@
 "testo": "Hayy e l'isola",
 "voce": "Hài e l'isola"
 },
+"8fd6fd44": {
+"da": "livello4.d.posate",
+"testo": "Le farfalle si sono posate. Qualcuna è rimasta, e va bene così.",
+"voce": "Le farfalle si sono posate. Qualcuna è rimasta, e va bene così."
+},
 "8fe22d2b": {
 "da": "livello2.d.dorme",
 "testo": "Ulisse dorme, il cuore rallenta.",
@@ -5948,6 +8138,11 @@
 "da": "numero",
 "testo": "82",
 "voce": "ottantadue"
+},
+"901cd4d0": {
+"da": "livello3.capitoli.sete.domanda.testo",
+"testo": "Sinuhe è forte, ma chiede aiuto a chi non conosce. Che cosa ha capito?",
+"voce": "Sinuhe è forte, ma chiede aiuto a chi non conosce. Che cosa ha capito?"
 },
 "90405f4d": {
 "da": "numero",
@@ -6034,6 +8229,16 @@
 "testo": "Il cuore di notte",
 "voce": "Il cuore di notte"
 },
+"91595dfd": {
+"da": "livello4.capitoli.persone.titolo",
+"testo": "Le persone di mais",
+"voce": "Le persone di mais"
+},
+"917be0f3": {
+"da": "livello3.d.stagioni.1",
+"testo": "dopo due anni",
+"voce": "dopo due anni"
+},
 "918dec25": {
 "da": "numero",
 "testo": "1047",
@@ -6094,6 +8299,11 @@
 "testo": "solo dopo tanti anni.",
 "voce": "solo dopo tanti anni."
 },
+"91fd7a4b": {
+"da": "livello3.capitoli.onda.domanda.aiuto",
+"testo": "Che cosa faceva crescere la luce nel deserto?",
+"voce": "Che cosa faceva crescere la luce nel deserto?"
+},
 "9201aa55": {
 "da": "livello2.capitoli.battito.domanda.opzioni.0",
 "testo": "80",
@@ -6113,6 +8323,16 @@
 "da": "numero",
 "testo": "1183",
 "voce": "millecentottantatré"
+},
+"9248f455": {
+"da": "livello3.capitoli.allarme.ripasso.aiuto",
+"testo": "Ricordi Ulisse nella tempesta? Il suo cuore correva anche da fermo.",
+"voce": "Ricordi Ulisse nella tempesta? Il suo cuore correva anche da fermo."
+},
+"928268ee": {
+"da": "livello3.capitoli.notizia.titolo",
+"testo": "La notizia",
+"voce": "La notizia"
 },
 "928dedb8": {
 "da": "numero",
@@ -6174,6 +8394,11 @@
 "testo": "1182",
 "voce": "millecentottantadue"
 },
+"934e2198": {
+"da": "livello4.spiegazioni.pasto.domanda.opzioni.1",
+"testo": "solo caramelle",
+"voce": "solo caramelle"
+},
 "936709a8": {
 "da": "livello1.obiettivi.accendi",
 "testo": "Tocca il bastone",
@@ -6229,6 +8454,16 @@
 "testo": "ordino al cuore di fermarsi",
 "voce": "ordino al cuore di fermarsi"
 },
+"9419c0bf": {
+"da": "livello3.spiegazioni.nomi.domanda.perche",
+"testo": "«Sto male» può voler dire tante cose. Cercare un nome più preciso aiuta a capire che cosa serve.",
+"voce": "Sto male può voler dire tante cose. Cercare un nome più preciso aiuta a capire che cosa serve."
+},
+"94738176": {
+"da": "livello3.capitoli.allarme.titolo",
+"testo": "Il corpo in allarme",
+"voce": "Il corpo in allarme"
+},
 "94902f75": {
 "da": "numero",
 "testo": "1054",
@@ -6249,6 +8484,16 @@
 "testo": "1094",
 "voce": "millenovantaquattro"
 },
+"94b13378": {
+"da": "livello3.capitoli.fiume.domanda.opzioni.0",
+"testo": "aiuta il cuore a rallentare un po'",
+"voce": "aiuta il cuore a rallentare un po'"
+},
+"94beb00a": {
+"da": "livello3.emozioni.10.nome",
+"testo": "sollievo",
+"voce": "sollievo"
+},
 "94d1dac5": {
 "da": "livello2.capitoli.otre.libro.0",
 "testo": "Eolo chiude i venti contrari in un otre,",
@@ -6264,10 +8509,20 @@
 "testo": "qārib",
 "voce": "qārib"
 },
+"952cb45d": {
+"da": "avventura.svelate.sasso",
+"testo": "Un sasso",
+"voce": "Un sasso"
+},
 "9542e384": {
 "da": "livello1.d.spentoBreve",
 "testo": "Spento",
 "voce": "Spento"
+},
+"958e9ad6": {
+"da": "livello3.d.riva",
+"testo": "L'altra riva",
+"voce": "L'altra riva"
 },
 "95926f9f": {
 "da": "numero",
@@ -6319,6 +8574,11 @@
 "testo": "28",
 "voce": "ventotto"
 },
+"9632d322": {
+"da": "livello4.d.bosco",
+"testo": "Per il villaggio si passa dal bosco delle api.",
+"voce": "Per il villaggio si passa dal bosco delle api."
+},
 "96927132": {
 "da": "numero",
 "testo": "1060",
@@ -6353,6 +8613,11 @@
 "da": "numero",
 "testo": "718",
 "voce": "settecentodicotto"
+},
+"96caa0f2": {
+"da": "livello4.d.parole.2",
+"testo": "piante",
+"voce": "piante"
 },
 "96ceb411": {
 "da": "livello1.capitoli.alba.libro.0",
@@ -6394,6 +8659,11 @@
 "testo": "Conta per 30 secondi, poi moltiplica per 2.",
 "voce": "Conta per trenta secondi, poi moltiplica per due."
 },
+"97b92ba8": {
+"da": "livello3.emozioni.11.nome",
+"testo": "allegria",
+"voce": "allegria"
+},
 "97bfcefe": {
 "da": "numero",
 "testo": "753",
@@ -6404,6 +8674,11 @@
 "testo": "le corna",
 "voce": "le corna"
 },
+"97d3ba59": {
+"da": "livello3.d.chiedo",
+"testo": "chiedo aiuto",
+"voce": "chiedo aiuto"
+},
 "97dba57b": {
 "da": "numero",
 "testo": "783",
@@ -6413,6 +8688,11 @@
 "da": "numero",
 "testo": "78",
 "voce": "settantotto"
+},
+"98352210": {
+"da": "livello3.spiegazioni.corpo.domanda.perche",
+"testo": "Le emozioni si sentono anche nella pancia. Se il dolore continua, però, bisogna dirlo a un adulto.",
+"voce": "Le emozioni si sentono anche nella pancia. Se il dolore continua, però, bisogna dirlo a un adulto."
 },
 "983ab32d": {
 "da": "livello1.spiegazioni.fuocoAria.domanda.opzioni.2",
@@ -6474,6 +8754,11 @@
 "testo": "89",
 "voce": "ottantanove"
 },
+"992454b2": {
+"da": "livello3.obiettivi.anni",
+"testo": "Segui l'onda con il dito",
+"voce": "Segui l'onda con il dito"
+},
 "993084f2": {
 "da": "avventura.agitato",
 "testo": "Sei agitato. Fermati e respira",
@@ -6514,6 +8799,11 @@
 "testo": "795",
 "voce": "settecentonovantacinque"
 },
+"99e4adf0": {
+"da": "livello3.d.frasiA.0",
+"testo": "Al re, da uno che è partito tanto tempo fa",
+"voce": "Al re, da uno che è partito tanto tempo fa"
+},
 "9a01b6ed": {
 "da": "numero",
 "testo": "88",
@@ -6529,15 +8819,45 @@
 "testo": "Finito",
 "voce": "Finito"
 },
+"9a5d68a8": {
+"da": "livello3.d.perche",
+"testo": "«Perché sei scappato?»",
+"voce": "Perché sei scappato?"
+},
+"9a67fcd1": {
+"da": "livello3.capitoli.ritorno.titolo",
+"testo": "Il ritorno",
+"voce": "Il ritorno"
+},
+"9a79af71": {
+"da": "livello3.d.nome (parte)",
+"testo": "Hai scelto",
+"voce": "Hai scelto"
+},
 "9a7b1540": {
 "da": "livello1.prologo.3.testo",
 "testo": "Un neonato è solo. Una gazzella lo cresce.",
 "voce": "Un neonato è solo. Una gazzella lo cresce."
 },
+"9a8ac52c": {
+"da": "livello4.spiegazioni.calma.domanda.testo",
+"testo": "La mensa è rumorosa e hai solo dieci minuti. Quale cosa puoi provare?",
+"voce": "La mensa è rumorosa e hai solo dieci minuti. Quale cosa puoi provare?"
+},
+"9aa23ddc": {
+"da": "livello3.spiegazioni.dire.domanda.aiuto",
+"testo": "Che cosa ha fatto Sinuhe quando aveva nostalgia?",
+"voce": "Che cosa ha fatto Sinuhe quando aveva nostalgia?"
+},
 "9abfd3b7": {
 "da": "numero",
 "testo": "754",
 "voce": "settecentocinquantaquattro"
+},
+"9ac44eab": {
+"da": "livello4.capitoli.persone.domanda.perche",
+"testo": "Il corpo usa il cibo per crescere e per ripararsi. Il racconto lo dice con un'immagine.",
+"voce": "Il corpo usa il cibo per crescere e per ripararsi. Il racconto lo dice con un'immagine."
 },
 "9ad0bcfd": {
 "da": "livello1.obiettivi.animali",
@@ -6554,10 +8874,20 @@
 "testo": "794",
 "voce": "settecentonovantaquattro"
 },
+"9af77632": {
+"da": "livello4.capitoli.persone.gioco",
+"testo": "Dai forma alle quattro persone.",
+"voce": "Dai forma alle quattro persone."
+},
 "9b07b1d2": {
 "da": "livello1.spiegazioni.veloci.domanda.testo",
 "testo": "Un amico distratto prende il cocco 100 ms dopo di te. Dove perde tempo?",
 "voce": "Un amico distratto prende il cocco cento millisecondi dopo di te. Dove perde tempo?"
+},
+"9b13cd58": {
+"da": "livello4.spiegazioni.pancia.domanda.opzioni.1",
+"testo": "non dirlo a nessuno",
+"voce": "non dirlo a nessuno"
 },
 "9b2b7410": {
 "da": "numero",
@@ -6578,6 +8908,11 @@
 "da": "livello1.d.hayy",
 "testo": "Hayy ha 37 gradi.",
 "voce": "Hài ha trentasette gradi."
+},
+"9b8f66dd": {
+"da": "livello3.spiegazioni.falso.domanda.testo",
+"testo": "Di notte senti un rumore in cucina. Accendi la luce. È il frigorifero. La paura è servita a qualcosa?",
+"voce": "Di notte senti un rumore in cucina. Accendi la luce. È il frigorifero. La paura è servita a qualcosa?"
 },
 "9b9f4504": {
 "da": "numero",
@@ -6604,6 +8939,11 @@
 "testo": "422",
 "voce": "quattrocentoventidue"
 },
+"9c363203": {
+"da": "livello4.capitoli.prove.ripasso.opzioni.1",
+"testo": "di aria",
+"voce": "di aria"
+},
 "9c5c74cc": {
 "da": "livello1.prologo.4.immagine",
 "testo": "bimbo",
@@ -6614,6 +8954,11 @@
 "testo": "un figlio",
 "voce": "un figlio"
 },
+"9c9d4ffc": {
+"da": "livello4.spiegazioni.calma.domanda.opzioni.1",
+"testo": "saltare il pranzo",
+"voce": "saltare il pranzo"
+},
 "9c9f4697": {
 "da": "numero",
 "testo": "1038",
@@ -6623,6 +8968,11 @@
 "da": "numero",
 "testo": "756",
 "voce": "settecentocinquantasei"
+},
+"9cc8b60d": {
+"da": "livello3.d.parole.1",
+"testo": "è morto",
+"voce": "è morto"
 },
 "9cd8c819": {
 "da": "livello1.spiegazioni.ripeti.domanda.opzioni.2",
@@ -6664,6 +9014,26 @@
 "testo": "416",
 "voce": "quattrocentosedici"
 },
+"9e2fa0ea": {
+"da": "livello4.obiettivi.forma",
+"testo": "Porta l'impasto sulle figure",
+"voce": "Porta l'impasto sulle figure"
+},
+"9e4a67ee": {
+"da": "livello4.obiettivi.chiama",
+"testo": "Chiedi qualcosa alla persona di legno",
+"voce": "Chiedi qualcosa alla persona di legno"
+},
+"9e5e1875": {
+"da": "livello3.d.parti.petto",
+"testo": "il cuore corre",
+"voce": "il cuore corre"
+},
+"9e64ec80": {
+"da": "livello3.spiegazioni.corpo.domanda.opzioni.1",
+"testo": "è per forza una malattia",
+"voce": "è per forza una malattia"
+},
 "9e927dca": {
 "da": "numero",
 "testo": "1068",
@@ -6684,6 +9054,11 @@
 "testo": "790",
 "voce": "settecentonovanta"
 },
+"9f0327b2": {
+"da": "livello4.capitoli.pasto.domanda.opzioni.0",
+"testo": "il modo in cui si divide",
+"voce": "il modo in cui si divide"
+},
 "9f07ada9": {
 "da": "livello2.capitoli.eolo.domanda.opzioni.2",
 "testo": "uguale, parlare non serve",
@@ -6694,6 +9069,11 @@
 "testo": "Carta d'oro: il porto",
 "voce": "Carta d'oro: il porto"
 },
+"9f1bcba2": {
+"da": "avventura.ombra",
+"testo": "Che cos'è? Fermati e respira",
+"voce": "Che cos'è? Fermati e respira"
+},
 "9f2b7a5c": {
 "da": "numero",
 "testo": "427",
@@ -6703,6 +9083,11 @@
 "da": "numero",
 "testo": "417",
 "voce": "quattrocentodiciassette"
+},
+"9f57b077": {
+"da": "livello4.capitoli.prove.domanda.testo",
+"testo": "Le persone di legno camminano e parlano, ma non ricordano e non sentono niente. Che cosa manca?",
+"voce": "Le persone di legno camminano e parlano, ma non ricordano e non sentono niente. Che cosa manca?"
 },
 "9f927f5d": {
 "da": "numero",
@@ -6719,10 +9104,25 @@
 "testo": "1099",
 "voce": "millenovantanove"
 },
+"9fb3a1fe": {
+"da": "livello3.d.bevuto",
+"testo": "Il corpo sta meglio.",
+"voce": "Il corpo sta meglio."
+},
+"9fd0c7c8": {
+"da": "livello3.d.scriviA",
+"testo": "Come cominci?",
+"voce": "Come cominci?"
+},
 "9fddf0aa": {
 "da": "numero",
 "testo": "793",
 "voce": "settecentonovantatre"
+},
+"a0285bee": {
+"da": "livello4.pagine.diritto.titolo",
+"testo": "Il cibo è un diritto",
+"voce": "Il cibo è un diritto"
 },
 "a02b7bef": {
 "da": "numero",
@@ -6734,15 +9134,35 @@
 "testo": "414",
 "voce": "quattrocentoquattordici"
 },
+"a03504ea": {
+"da": "livello3.capitoli.notizia.domanda.opzioni.0",
+"testo": "nessuno dei due",
+"voce": "nessuno dei due"
+},
+"a07a9b4c": {
+"da": "livello4.d.tasche.0",
+"testo": "energia",
+"voce": "energia"
+},
 "a07d68d3": {
 "da": "avventura.frammento",
 "testo": "Pezzo di carta",
 "voce": "Pezzo di carta"
 },
+"a09a382c": {
+"da": "livello4.capitoli.macina.domanda.aiuto",
+"testo": "Dove era la tua attenzione?",
+"voce": "Dove era la tua attenzione?"
+},
 "a0ae576d": {
 "da": "numero",
 "testo": "1098",
 "voce": "millenovantotto"
+},
+"a0b81403": {
+"da": "livello4.pagine.oroViaggio.testo",
+"testo": "Tre pezzi trovati nell'ultimo viaggio.",
+"voce": "Tre pezzi trovati nell'ultimo viaggio."
 },
 "a0d021c9": {
 "da": "livello2.d.classeFine (parte)",
@@ -6753,6 +9173,11 @@
 "da": "numero",
 "testo": "792",
 "voce": "settecentonovantadue"
+},
+"a0ebb90e": {
+"da": "livello3.capitoli.lettera.domanda.opzioni.1",
+"testo": "allora non sta bene davvero",
+"voce": "allora non sta bene davvero"
 },
 "a12b7d82": {
 "da": "numero",
@@ -6789,6 +9214,16 @@
 "testo": "Le cose si scoprono provando. Ma i nomi chi li inventa?",
 "voce": "Le cose si scoprono provando. Ma i nomi chi li inventa?"
 },
+"a17a8f99": {
+"da": "livello3.capitoli.fiume.libro.1",
+"testo": "Trova una barca senza timone.",
+"voce": "Trova una barca senza timone."
+},
+"a19351a9": {
+"da": "livello3.d.aiutaB",
+"testo": "E poi?",
+"voce": "E poi?"
+},
 "a1a22d7d": {
 "da": "livello1.d.subito",
 "testo": "subito",
@@ -6798,6 +9233,11 @@
 "da": "livello2.finale.fonte2",
 "testo": "Dichiarazione universale dei diritti umani, articolo 13",
 "voce": "Dichiarazione universale dei diritti umani, articolo tredici"
+},
+"a2050a1f": {
+"da": "livello4.spiegazioni.acqua.domanda.opzioni.1",
+"testo": "la sete arriva a caso",
+"voce": "la sete arriva a caso"
 },
 "a22b7f15": {
 "da": "numero",
@@ -6819,20 +9259,60 @@
 "testo": "Nuovo record",
 "voce": "Nuovo record"
 },
+"a285646c": {
+"da": "livello4.capitoli.macina.ripasso.opzioni.0",
+"testo": "quello con l'aria che esce piano",
+"voce": "quello con l'aria che esce piano"
+},
 "a292e421": {
 "da": "avventura.raffica",
 "testo": "Arriva una raffica. Fermati e respira",
 "voce": "Arriva una raffica. Fermati e respira"
+},
+"a2bb6f1c": {
+"da": "livello3.finale.fonte",
+"testo": "Dichiarazione universale dei diritti umani, articolo 14",
+"voce": "Dichiarazione universale dei diritti umani, articolo quattordici"
+},
+"a2ced691": {
+"da": "livello4.d.tasche.1",
+"testo": "costruire",
+"voce": "costruire"
+},
+"a2f9c9a4": {
+"da": "livello4.d.ascoltato",
+"testo": "Il corpo ringrazia",
+"voce": "Il corpo ringrazia"
 },
 "a32dbf3f": {
 "da": "numero",
 "testo": "413",
 "voce": "quattrocentotredici"
 },
+"a3553736": {
+"da": "livello4.d.giro",
+"testo": "giro",
+"voce": "giro"
+},
+"a3998f24": {
+"da": "livello4.pagine.oroApi.testo",
+"testo": "Tre pezzi trovati tra api e armadilli.",
+"voce": "Tre pezzi trovati tra api e armadilli."
+},
+"a3c08e77": {
+"da": "livello3.emozioni.6.nome",
+"testo": "nostalgia",
+"voce": "nostalgia"
+},
 "a41dfcf1": {
 "da": "livello2.d.oro",
 "testo": "oro",
 "voce": "oro"
+},
+"a426557f": {
+"da": "livello3.capitoli.buio.ripasso.opzioni.2",
+"testo": "trattenere l'aria",
+"voce": "trattenere l'aria"
 },
 "a42dc0d2": {
 "da": "numero",
@@ -6853,6 +9333,11 @@
 "da": "paroleNuove.timone.frase",
 "testo": "Il timone è il grande remo dietro la nave. Chi lo tiene decide dove va la nave.",
 "voce": "Il timone è il grande remo dietro la nave. Chi lo tiene decide dove va la nave."
+},
+"a4daf8bb": {
+"da": "livello4.obiettivi.legno",
+"testo": "Metti il legno al suo posto",
+"voce": "Metti il legno al suo posto"
 },
 "a4f9173a": {
 "da": "livello2.spiegazioni.cambia.domanda.testo",
@@ -6879,10 +9364,60 @@
 "testo": "428",
 "voce": "quattrocentoventotto"
 },
+"a6438382": {
+"da": "livello3.capitoli.buio.domanda.perche",
+"testo": "Il pericolo non c'è, ma la paura si sente davvero. Non serve vergognarsi.",
+"voce": "Il pericolo non c'è, ma la paura si sente davvero. Non serve vergognarsi."
+},
+"a654105f": {
+"da": "livello4.spiegazioni.acqua.domanda.aiuto",
+"testo": "Soffia su un vetro freddo. Che cosa ci resta sopra?",
+"voce": "Soffia su un vetro freddo. Che cosa ci resta sopra?"
+},
+"a65f8a28": {
+"da": "paroleNuove.macina.frase",
+"testo": "La macina è una pietra che schiaccia i chicchi. Così il mais diventa farina.",
+"voce": "La macina è una pietra che schiaccia i chicchi. Così il mais diventa farina."
+},
+"a6694a55": {
+"da": "livello3.d.gambeScommessa",
+"testo": "Prima della prova il corpo di Sinuhe…",
+"voce": "Prima della prova il corpo di Sinuhe..."
+},
+"a69474f6": {
+"da": "livello4.spiegazioni.acqua.domanda.perche",
+"testo": "Il corpo perde acqua anche con la pipì e con il respiro. La sete ti avvisa quando serve bere.",
+"voce": "Il corpo perde acqua anche con la pipì e con il respiro. La sete ti avvisa quando serve bere."
+},
+"a6a425d8": {
+"da": "livello3.d.luceMinima",
+"testo": "La luce è piccola, ma resta accesa.",
+"voce": "La luce è piccola, ma resta accesa."
+},
+"a6d5b46d": {
+"da": "avventura.nomi.dune",
+"testo": "Le dune di notte",
+"voce": "Le dune di notte"
+},
 "a6d7c827": {
 "da": "livello2.capitoli.respiro.domanda.aiuto",
 "testo": "Pensa a una candela. Con quale soffio la fiamma resta piegata più a lungo?",
 "voce": "Pensa a una candela. Con quale soffio la fiamma resta piegata più a lungo?"
+},
+"a6fa3656": {
+"da": "livello4.capitoli.vuoto.domanda.testo",
+"testo": "Una pianta, una volpe e una persona sono molto diverse. Di che cosa hanno bisogno tutte e tre?",
+"voce": "Una pianta, una volpe e una persona sono molto diverse. Di che cosa hanno bisogno tutte e tre?"
+},
+"a703cee7": {
+"da": "livello3.capitoli.notizia.domanda.opzioni.2",
+"testo": "chi è sorpreso",
+"voce": "chi è sorpreso"
+},
+"a733a9a7": {
+"da": "livello4.spiegazioni.acqua.schede.0.testo",
+"testo": "Metà del corpo, o anche di più, è acqua. Sta nel sangue e in tutte le cellule.",
+"voce": "Metà del corpo, o anche di più, è acqua. Sta nel sangue e in tutte le cellule."
 },
 "a73e88ec": {
 "da": "livello2.capitoli.eolo.libro.1",
@@ -6909,6 +9444,11 @@
 "testo": "battiti.",
 "voce": "battiti."
 },
+"a80da715": {
+"da": "livello4.capitoli.animali.domanda.opzioni.0",
+"testo": "è più facile fidarsi e trovare la strada",
+"voce": "è più facile fidarsi e trovare la strada"
+},
 "a81b91c6": {
 "da": "livello1.capitoli.corsa.domanda.opzioni.1",
 "testo": "dopo, perché il sasso dà la spinta",
@@ -6928,6 +9468,11 @@
 "da": "livello2.obiettivi.classe",
 "testo": "Seguite il cerchio tutti insieme",
 "voce": "Seguite il cerchio tutti insieme"
+},
+"a8c2354a": {
+"da": "livello3.capitoli.sete.domanda.opzioni.0",
+"testo": "che da solo non ce la fa, e può chiedere",
+"voce": "che da solo non ce la fa, e può chiedere"
 },
 "a8c96e28": {
 "da": "gioco.obiettivi",
@@ -6954,10 +9499,30 @@
 "testo": "479",
 "voce": "quattrocentosettantanove"
 },
+"a956dd65": {
+"da": "livello3.d.acquaIndizio",
+"testo": "Dove c'è acqua ci sono animali e piante.",
+"voce": "Dove c'è acqua ci sono animali e piante."
+},
 "a98be66e": {
 "da": "livello2.capitoli.battito.libro.0",
 "testo": "Ulisse è stanchissimo",
 "voce": "Ulisse è stanchissimo"
+},
+"a9efd05d": {
+"da": "livello4.spiegazioni.pasto.domanda.opzioni.2",
+"testo": "niente, così sei più leggero",
+"voce": "niente, così sei più leggero"
+},
+"a9f2b668": {
+"da": "livello3.capitoli.ritorno.domanda.opzioni.1",
+"testo": "niente",
+"voce": "niente"
+},
+"aa19018e": {
+"da": "livello3.capitoli.buio.domanda.testo",
+"testo": "Nessuno sta cercando Sinuhe, ma lui non lo sa. La sua paura è vera?",
+"voce": "Nessuno sta cercando Sinuhe, ma lui non lo sa. La sua paura è vera?"
 },
 "aa3008db": {
 "da": "numero",
@@ -6979,6 +9544,11 @@
 "testo": "Tre pezzi trovati tra ondate e meduse.",
 "voce": "Tre pezzi trovati tra ondate e meduse."
 },
+"ab2c15f6": {
+"da": "livello4.d.domande.1",
+"testo": "Ti ricordi di me?",
+"voce": "Ti ricordi di me?"
+},
 "ab300a6e": {
 "da": "numero",
 "testo": "403",
@@ -6989,10 +9559,30 @@
 "testo": "E il tuo cuore? Contalo per 30 secondi.",
 "voce": "E il tuo cuore? Contalo per trenta secondi."
 },
+"ab5cfc6d": {
+"da": "livello4.d.scala.2",
+"testo": "sto bene",
+"voce": "sto bene"
+},
+"ab724ce2": {
+"da": "livello3.pagine.oroSabbia.testo",
+"testo": "Tre pezzi trovati nel vento, respirando piano.",
+"voce": "Tre pezzi trovati nel vento, respirando piano."
+},
+"aba0918c": {
+"da": "livello4.d.acqua",
+"testo": "Ora ci vuole l'acqua.",
+"voce": "Ora ci vuole l'acqua."
+},
 "abd77f2d": {
 "da": "livello2.capitoli.sonno.ripasso.opzioni.0",
 "testo": "di cellule, unite come mattoncini",
 "voce": "di cellule, unite come mattoncini"
+},
+"abddc06a": {
+"da": "livello3.capitoli.accoglienza.libro.0",
+"testo": "Un principe di un altro paese lo accoglie.",
+"voce": "Un principe di un altro paese lo accoglie."
 },
 "abe075d0": {
 "da": "numero",
@@ -7003,6 +9593,16 @@
 "da": "livello2.capitoli.porto.titolo",
 "testo": "Al porto",
 "voce": "Al porto"
+},
+"ac0f1d35": {
+"da": "livello4.pagine.oroAltopiano.testo",
+"testo": "Tre pezzi trovati dove l'aria è più sottile.",
+"voce": "Tre pezzi trovati dove l'aria è più sottile."
+},
+"ac127ce5": {
+"da": "livello3.capitoli.sfida.domanda.opzioni.0",
+"testo": "il corpo si sta preparando",
+"voce": "il corpo si sta preparando"
 },
 "ac1c5762": {
 "da": "livello2.d.tristi",
@@ -7028,6 +9628,26 @@
 "da": "numero",
 "testo": "498",
 "voce": "quattrocentonovantotto"
+},
+"ac6cdc12": {
+"da": "livello3.prologo.0.immagine",
+"testo": "cartina-egitto",
+"voce": "cartina-egitto"
+},
+"ac8e3fce": {
+"da": "livello4.obiettivi.macinaDito",
+"testo": "Avanti e indietro, piano",
+"voce": "Avanti e indietro, piano"
+},
+"acbe9086": {
+"da": "livello4.d.domani",
+"testo": "Domani devi parlare davanti a tutti.",
+"voce": "Domani devi parlare davanti a tutti."
+},
+"accacf1c": {
+"da": "livello3.pagine.oroSabbia.titolo",
+"testo": "Carta d'oro: la tempesta di sabbia",
+"voce": "Carta d'oro: la tempesta di sabbia"
 },
 "ace07763": {
 "da": "numero",
@@ -7074,10 +9694,25 @@
 "testo": "499",
 "voce": "quattrocentonovantanove"
 },
+"ad41d7c2": {
+"da": "livello3.d.rumori.0",
+"testo": "fruscio",
+"voce": "fruscio"
+},
+"ad639164": {
+"da": "livello3.capitoli.sfida.domanda.aiuto",
+"testo": "A che cosa serve un corpo sveglio e pronto?",
+"voce": "A che cosa serve un corpo sveglio e pronto?"
+},
 "ad7bad23": {
 "da": "livello2.capitoli.sonno.gioco",
 "testo": "Batti il tempo del cuore che dorme.",
 "voce": "Batti il tempo del cuore che dorme."
+},
+"ad9a4c09": {
+"da": "livello4.d.manca",
+"testo": "Il mondo è bello, ma manca qualcuno che sappia parlare e ricordare.",
+"voce": "Il mondo è bello, ma manca qualcuno che sappia parlare e ricordare."
 },
 "ad9ec9ea": {
 "da": "livello1.d.cocchiRisultato (parte)",
@@ -7093,6 +9728,11 @@
 "da": "livello1.finale.stelle",
 "testo": "stelle",
 "voce": "stelle"
+},
+"adef6b96": {
+"da": "livello4.d.pietra",
+"testo": "Questa è la pietra per macinare.",
+"voce": "Questa è la pietra per macinare."
 },
 "adfb527f": {
 "da": "gioco.indietro",
@@ -7113,6 +9753,11 @@
 "da": "numero",
 "testo": "496",
 "voce": "quattrocentonovantasei"
+},
+"ae723df6": {
+"da": "avventura.svelate.palma",
+"testo": "Una palma",
+"voce": "Una palma"
 },
 "ae8ca742": {
 "da": "livello1.spiegazioni.parti.domanda.opzioni.2",
@@ -7164,6 +9809,11 @@
 "testo": "268",
 "voce": "duecentosessantotto"
 },
+"b02215ed": {
+"da": "livello4.d.ricompensa.creatura",
+"testo": "Una farfalla del campo resta con te.",
+"voce": "Una farfalla del campo resta con te."
+},
 "b030124d": {
 "da": "numero",
 "testo": "406",
@@ -7178,6 +9828,11 @@
 "da": "numero",
 "testo": "494",
 "voce": "quattrocentonovantaquattro"
+},
+"b080d67c": {
+"da": "livello3.d.allarmi.2",
+"testo": "Due punti brillano nel buio.",
+"voce": "Due punti brillano nel buio."
 },
 "b093fee6": {
 "da": "livello2.d.classeFine (parte)",
@@ -7234,6 +9889,21 @@
 "testo": "270",
 "voce": "duecentosettanta"
 },
+"b1ec9e2c": {
+"da": "livello4.prologo.4.immagine",
+"testo": "stella",
+"voce": "stella"
+},
+"b1f99701": {
+"da": "livello3.capitoli.ritorno.domanda.aiuto",
+"testo": "Chi c'era nel deserto? E chi c'è adesso?",
+"voce": "Chi c'era nel deserto? E chi c'è adesso?"
+},
+"b1fd47b6": {
+"da": "livello3.d.allarmeTre",
+"testo": "L'ombra più grande di tutte.",
+"voce": "L'ombra più grande di tutte."
+},
 "b209c11a": {
 "da": "livello1.capitoli.calore.libro.0",
 "testo": "Hayy nota una cosa:",
@@ -7284,6 +9954,11 @@
 "testo": "271",
 "voce": "duecentosettantuno"
 },
+"b2ea1903": {
+"da": "livello3.d.calma",
+"testo": "Il vento cala.",
+"voce": "Il vento cala."
+},
 "b2ff87ee": {
 "da": "livello1.parole.2.it",
 "testo": "barca",
@@ -7309,6 +9984,11 @@
 "testo": "Soffia piano, come su una candela lontana",
 "voce": "Soffia piano, come su una candela lontana"
 },
+"b3629178": {
+"da": "livello4.d.scodella",
+"testo": "La nonna ti dà una scodella calda.",
+"voce": "La nonna ti dà una scodella calda."
+},
 "b3659a7c": {
 "da": "livello2.d.compagni",
 "testo": "I compagni guardano l'otre…",
@@ -7328,6 +10008,16 @@
 "da": "numero",
 "testo": "524",
 "voce": "cinquecentoventiquattro"
+},
+"b3b1b5dc": {
+"da": "livello3.capitoli.onda.domanda.opzioni.2",
+"testo": "faccio finta di niente",
+"voce": "faccio finta di niente"
+},
+"b3c245a4": {
+"da": "livello4.finale.fonte",
+"testo": "Dichiarazione universale dei diritti umani, articolo 25",
+"voce": "Dichiarazione universale dei diritti umani, articolo venticinque"
 },
 "b3c71740": {
 "da": "livello1.spiegazioni.lenti.domanda.opzioni.2",
@@ -7374,10 +10064,30 @@
 "testo": "Dichiarazione universale dei diritti umani, articolo 24",
 "voce": "Dichiarazione universale dei diritti umani, articolo ventiquattro"
 },
+"b4d9aea9": {
+"da": "livello3.capitoli.buio.ripasso.opzioni.1",
+"testo": "respiri corti e veloci",
+"voce": "respiri corti e veloci"
+},
+"b4e936d4": {
+"da": "avventura.nomi.sabbia",
+"testo": "La tempesta di sabbia",
+"voce": "La tempesta di sabbia"
+},
+"b525a0ff": {
+"da": "livello4.capitoli.pasto.domanda.aiuto",
+"testo": "Il cibo c'è. Allora che cosa non funziona?",
+"voce": "Il cibo c'è. Allora che cosa non funziona?"
+},
 "b541634d": {
 "da": "numero",
 "testo": "491",
 "voce": "quattrocentonovantuno"
+},
+"b54276e9": {
+"da": "livello3.d.frasiC.1",
+"testo": "Mi vuoi ancora?",
+"voce": "Mi vuoi ancora?"
 },
 "b59df91c": {
 "da": "numero",
@@ -7399,6 +10109,11 @@
 "testo": "Come viaggiano i messaggi nei nervi",
 "voce": "Come viaggiano i messaggi nei nervi"
 },
+"b6198828": {
+"da": "livello4.capitoli.vuoto.titolo",
+"testo": "Il mondo vuoto",
+"voce": "Il mondo vuoto"
+},
 "b6300006": {
 "da": "livello2.spiegazioni.cambia.schede.0.parola",
 "testo": "alMinuto",
@@ -7408,6 +10123,11 @@
 "da": "paroleNuove.cellula.frase",
 "testo": "Il corpo è fatto di cellule. Sono pezzi molto piccoli, uniti come mattoncini.",
 "voce": "Il corpo è fatto di cellule. Sono pezzi molto piccoli, uniti come mattoncini."
+},
+"b664d968": {
+"da": "livello4.pagine.ricetta.testo",
+"testo": "Farina di mais, acqua e un pizzico di sale. Si fanno dischi sottili e si cuociono su una piastra calda, insieme a un adulto. Sono le tortillas.",
+"voce": "Farina di mais, acqua e un pizzico di sale. Si fanno dischi sottili e si cuociono su una piastra calda, insieme a un adulto. Sono le tortillas."
 },
 "b67abaf8": {
 "da": "livello2.d.micNegato",
@@ -7419,10 +10139,20 @@
 "testo": "523",
 "voce": "cinquecentoventitre"
 },
+"b6bf07a8": {
+"da": "avventura.piumePappagallo",
+"testo": "Ora salti due volte",
+"voce": "Ora salti due volte"
+},
 "b6c24a5d": {
 "da": "livello1.finale.fonte",
 "testo": "Dichiarazione universale dei diritti umani, articolo 26",
 "voce": "Dichiarazione universale dei diritti umani, articolo ventisei"
+},
+"b6d862aa": {
+"da": "livello4.obiettivi.macinaRespiro",
+"testo": "Un respiro lento, un giro di macina",
+"voce": "Un respiro lento, un giro di macina"
 },
 "b6e2c5b8": {
 "da": "numero",
@@ -7434,10 +10164,20 @@
 "testo": "219",
 "voce": "duecentodiciannove"
 },
+"b6f4fbdb": {
+"da": "livello3.capitoli.allarme.domanda.testo",
+"testo": "Sinuhe è fermo, eppure il cuore corre. Perché?",
+"voce": "Sinuhe è fermo, eppure il cuore corre. Perché?"
+},
 "b6f8fbcb": {
 "da": "livello2.d.fotocamera",
 "testo": "Con la fotocamera",
 "voce": "Con la fotocamera"
+},
+"b7384368": {
+"da": "livello3.d.storta",
+"testo": "La barca gira",
+"voce": "La barca gira"
 },
 "b7707883": {
 "da": "livello2.capitoli.battito.ripasso.aiuto",
@@ -7448,6 +10188,11 @@
 "da": "livello2.nome",
 "testo": "Ulisse e i venti",
 "voce": "Ulisse e i venti"
+},
+"b788c65a": {
+"da": "livello3.capitoli.fiume.domanda.opzioni.2",
+"testo": "fa andare via la notte",
+"voce": "fa andare via la notte"
 },
 "b79dfc42": {
 "da": "numero",
@@ -7489,10 +10234,25 @@
 "testo": "Di notte i muscoli sono fermi e usano poco ossigeno. Il cuore può andare più piano.",
 "voce": "Di notte i muscoli sono fermi e usano poco ossigeno. Il cuore può andare più piano."
 },
+"b811f59d": {
+"da": "livello4.spiegazioni.pancia.titolo",
+"testo": "La pancia sente",
+"voce": "La pancia sente"
+},
 "b82d899e": {
 "da": "paroleNuove.evapora.frase",
 "testo": "Quando un panno si asciuga al sole, l'acqua evapora. Mentre evapora porta via calore.",
 "voce": "Quando un panno si asciuga al sole, l'acqua evapora. Mentre evapora porta via calore."
+},
+"b82dcbba": {
+"da": "livello4.spiegazioni.acqua.domanda.testo",
+"testo": "D'inverno non sudi, ma ogni tanto hai sete lo stesso. Perché?",
+"voce": "D'inverno non sudi, ma ogni tanto hai sete lo stesso. Perché?"
+},
+"b8452172": {
+"da": "livello4.capitoli.prove.ripasso.opzioni.0",
+"testo": "di cellule",
+"voce": "di cellule"
 },
 "b89dfdd5": {
 "da": "numero",
@@ -7504,10 +10264,25 @@
 "testo": "599",
 "voce": "cinquecentonovantanove"
 },
+"b8d0dcfe": {
+"da": "livello4.capitoli.pancia.libro.0",
+"testo": "Domani parlerai davanti a tutto il villaggio.",
+"voce": "Domani parlerai davanti a tutto il villaggio."
+},
 "b8e2c8de": {
 "da": "numero",
 "testo": "263",
 "voce": "duecentosessantatre"
+},
+"b8f62a17": {
+"da": "livello3.pagine.sete.testo",
+"testo": "Il corpo chiede acqua. Bevi quando hai sete.",
+"voce": "Il corpo chiede acqua. Bevi quando hai sete."
+},
+"b979dfb2": {
+"da": "livello4.capitoli.persone.domanda.opzioni.2",
+"testo": "il cibo non c'entra con il corpo",
+"voce": "il cibo non c'entra con il corpo"
 },
 "b97d947b": {
 "da": "livello1.spiegazioni.lenti.domanda.opzioni.1",
@@ -7518,6 +10293,11 @@
 "da": "numero",
 "testo": "598",
 "voce": "cinquecentonovantotto"
+},
+"b9d1c49c": {
+"da": "livello3.spiegazioni.nomi.domanda.testo",
+"testo": "Un amico dice solo «sto male». Quale domanda lo aiuta a capirsi?",
+"voce": "Un amico dice solo sto male. Quale domanda lo aiuta a capirsi?"
 },
 "b9e08bda": {
 "da": "numero",
@@ -7539,6 +10319,21 @@
 "testo": "214",
 "voce": "duecentoquattordici"
 },
+"b9ecc13b": {
+"da": "livello3.capitoli.sfida.libro.1",
+"testo": "Prima della prova Sinuhe si prepara con calma.",
+"voce": "Prima della prova Sinuhe si prepara con calma."
+},
+"ba17db3a": {
+"da": "livello3.d.daSolo",
+"testo": "vado avanti da solo",
+"voce": "vado avanti da solo"
+},
+"ba28a1d5": {
+"da": "livello3.d.cresce",
+"testo": "L'onda si avvicina.",
+"voce": "L'onda si avvicina."
+},
 "ba5b7326": {
 "da": "livello2.pagine.riposo.testo",
 "testo": "Anche gli eroi devono riposare. Dichiarazione universale, articolo 24.",
@@ -7548,6 +10343,11 @@
 "da": "numero",
 "testo": "391",
 "voce": "trecentonovantuno"
+},
+"ba7d6dd1": {
+"da": "livello3.prologo.2.immagine",
+"testo": "corona",
+"voce": "corona"
 },
 "bae08d6d": {
 "da": "numero",
@@ -7569,6 +10369,11 @@
 "testo": "209",
 "voce": "duecentonove"
 },
+"bae9e3e3": {
+"da": "livello3.d.visto",
+"testo": "Ti ha quasi visto. Torna indietro",
+"voce": "Ti ha quasi visto. Torna indietro"
+},
 "baf1afc8": {
 "da": "gioco.scoperta",
 "testo": "scoperte",
@@ -7579,10 +10384,25 @@
 "testo": "Il cuore batte sempre, anche quando dormi.",
 "voce": "Il cuore batte sempre, anche quando dormi."
 },
+"bb1852ee": {
+"da": "livello3.capitoli.allarme.libro.1",
+"testo": "Si nasconde tra i cespugli.",
+"voce": "Si nasconde tra i cespugli."
+},
 "bb424038": {
 "da": "livello2.obiettivi.venti",
 "testo": "Chiudi chi non va verso Itaca",
 "voce": "Chiudi chi non va verso Itaca"
+},
+"bb474235": {
+"da": "livello3.capitoli.ritorno.domanda.testo",
+"testo": "Dopo tanti anni la paura torna. Che cosa è cambiato?",
+"voce": "Dopo tanti anni la paura torna. Che cosa è cambiato?"
+},
+"bb4ed98a": {
+"da": "livello4.d.vive",
+"testo": "Le persone di mais parlano, ascoltano e ricordano.",
+"voce": "Le persone di mais parlano, ascoltano e ricordano."
 },
 "bb510508": {
 "da": "livello2.obiettivi.ritmo",
@@ -7593,6 +10413,11 @@
 "da": "numero",
 "testo": "390",
 "voce": "trecentonovanta"
+},
+"bb6f0dec": {
+"da": "livello4.pagine.oroApi.titolo",
+"testo": "Carta d'oro: il bosco delle api",
+"voce": "Carta d'oro: il bosco delle api"
 },
 "bba27fbc": {
 "da": "numero",
@@ -7609,6 +10434,11 @@
 "testo": "c'è meno aria",
 "voce": "c'è meno aria"
 },
+"bbd74cf6": {
+"da": "livello3.d.stagioni.2",
+"testo": "dopo cinque anni",
+"voce": "dopo cinque anni"
+},
 "bbe2cd97": {
 "da": "numero",
 "testo": "264",
@@ -7623,6 +10453,11 @@
 "da": "numero",
 "testo": "208",
 "voce": "duecentotto"
+},
+"bc052323": {
+"da": "livello3.d.allarmi.0",
+"testo": "Un fruscio dietro la duna.",
+"voce": "Un fruscio dietro la duna."
 },
 "bc6672d6": {
 "da": "numero",
@@ -7664,10 +10499,25 @@
 "testo": "207",
 "voce": "duecentosette"
 },
+"bcfd5cf5": {
+"da": "livello4.capitoli.pancia.titolo",
+"testo": "Le farfalle nella pancia",
+"voce": "Le farfalle nella pancia"
+},
+"bd03e6a1": {
+"da": "livello4.capitoli.macina.ripasso.perche",
+"testo": "Quando l'aria esce piano il cuore rallenta un po'. L'effetto è piccolo e cambia da persona a persona.",
+"voce": "Quando l'aria esce piano il cuore rallenta un po'. L'effetto è piccolo e cambia da persona a persona."
+},
 "bd2288e3": {
 "da": "livello2.capitoli.tempesta.domanda.opzioni.2",
 "testo": "il cibo",
 "voce": "il cibo"
+},
+"bd33886b": {
+"da": "livello4.spiegazioni.fame.schede.0.testo",
+"testo": "La fame dice che serve cibo. La sazietà dice che per ora basta.",
+"voce": "La fame dice che serve cibo. La sazietà dice che per ora basta."
 },
 "bd410efd": {
 "da": "livello2.d.lascia",
@@ -7679,10 +10529,20 @@
 "testo": "392",
 "voce": "trecentonovantadue"
 },
+"bd70e591": {
+"da": "livello3.d.avanza",
+"testo": "Troppo veloce, l'onda avanza",
+"voce": "Troppo veloce, l'onda avanza"
+},
 "bd957923": {
 "da": "numero",
 "testo": "848",
 "voce": "ottocentoquarantotto"
+},
+"bd987a23": {
+"da": "livello3.d.rumori.1",
+"testo": "vento",
+"voce": "vento"
 },
 "bda0444b": {
 "da": "numero",
@@ -7749,10 +10609,20 @@
 "testo": "394",
 "voce": "trecentonovantaquattro"
 },
+"bf6923af": {
+"da": "livello3.d.paroleB.2",
+"testo": "Ho fatto tanta strada",
+"voce": "Ho fatto tanta strada"
+},
 "bf856d02": {
 "da": "avventura.persoSotto",
 "testo": "Era difficile. Adesso conosci la strada, riprova.",
 "voce": "Era difficile. Adesso conosci la strada, riprova."
+},
+"bf9dc2e5": {
+"da": "livello4.d.guida.volpe",
+"testo": "Una volpe arriva di corsa.",
+"voce": "Una volpe arriva di corsa."
 },
 "bf9e08da": {
 "da": "numero",
@@ -7778,6 +10648,11 @@
 "da": "livello2.spiegazioni.fiducia.schede.1.testo",
 "testo": "Stare con una persona di fiducia aiuta la paura a scendere.",
 "voce": "Stare con una persona di fiducia aiuta la paura a scendere."
+},
+"bfcba7d1": {
+"da": "livello3.d.dune",
+"testo": "Ora attraversa le dune.",
+"voce": "Ora attraversa le dune."
 },
 "bfd0dae1": {
 "da": "livello1.spiegazioni.equilibrio.schede.1.parola",
@@ -7813,6 +10688,11 @@
 "da": "numero",
 "testo": "397",
 "voce": "trecentonovantasette"
+},
+"c07c5dad": {
+"da": "livello3.d.cuoreScommessa",
+"testo": "Sinuhe resta fermo e nascosto. Il cuore…",
+"voce": "Sinuhe resta fermo e nascosto. Il cuore..."
 },
 "c085adf8": {
 "da": "livello2.d.altraStrada",
@@ -7864,10 +10744,20 @@
 "testo": "203",
 "voce": "duecentotré"
 },
+"c0eef4c4": {
+"da": "avventura.intro.oasi",
+"testo": "Attento ai falchi. Salta sugli scorpioni.",
+"voce": "Attento ai falchi. Salta sugli scorpioni."
+},
 "c1667ab5": {
 "da": "numero",
 "testo": "396",
 "voce": "trecentonovantasei"
+},
+"c18c08e9": {
+"da": "livello4.d.servono",
+"testo": "Servono i materiali giusti.",
+"voce": "Servono i materiali giusti."
 },
 "c1a04a97": {
 "da": "numero",
@@ -7899,6 +10789,16 @@
 "testo": "202",
 "voce": "duecentodue"
 },
+"c20fe87f": {
+"da": "avventura.intro.viaggio",
+"testo": "È la strada più lunga. Usa il fiato con calma.",
+"voce": "È la strada più lunga. Usa il fiato con calma."
+},
+"c21643d6": {
+"da": "livello3.spiegazioni.dire.domanda.perche",
+"testo": "Non c'è un solo modo. Se le parole non escono, si può scrivere o disegnare. Oppure si chiede a qualcuno di stare vicino.",
+"voce": "Non c'è un solo modo. Se le parole non escono, si può scrivere o disegnare. Oppure si chiede a qualcuno di stare vicino."
+},
 "c220b68b": {
 "da": "livello2.obiettivi.tempesta",
 "testo": "Premi dal lato che si alza",
@@ -7923,6 +10823,11 @@
 "da": "numero",
 "testo": "399",
 "voce": "trecentonovantanove"
+},
+"c26ae5ea": {
+"da": "livello3.spiegazioni.dire.schede.0.testo",
+"testo": "Dire a qualcuno quello che senti aiuta molte persone.",
+"voce": "Dire a qualcuno quello che senti aiuta molte persone."
 },
 "c2a04c2a": {
 "da": "numero",
@@ -7949,6 +10854,11 @@
 "testo": "Ogni misura cambia un po', per questo si ripete e si fa la media.",
 "voce": "Ogni misura cambia un po', per questo si ripete e si fa la media."
 },
+"c2b79dc4": {
+"da": "livello3.pagine.dire.testo",
+"testo": "Parlare, scrivere o respirare piano può aiutare. Non funziona uguale per tutti.",
+"voce": "Parlare, scrivere o respirare piano può aiutare. Non funziona uguale per tutti."
+},
 "c2b866c6": {
 "da": "livello2.obiettivi.camera",
 "testo": "Dito fermo sulla fotocamera",
@@ -7958,6 +10868,11 @@
 "da": "livello1.capitoli.segui.libro.1",
 "testo": "e lo allatta.",
 "voce": "e lo allatta."
+},
+"c2e2ef05": {
+"da": "livello3.spiegazioni.sete.domanda.perche",
+"testo": "La sete è un segnale utile. Si beve quando arriva, e con il caldo si beve più spesso.",
+"voce": "La sete è un segnale utile. Si beve quando arriva, e con il caldo si beve più spesso."
 },
 "c2e755ca": {
 "da": "numero",
@@ -7969,6 +10884,11 @@
 "testo": "Absal",
 "voce": "Absal"
 },
+"c34bfdea": {
+"da": "livello4.d.altriLui",
+"testo": "Con lui ci sono altri tre animali. Tutti indicano la stessa montagna.",
+"voce": "Con lui ci sono altri tre animali. Tutti indicano la stessa montagna."
+},
 "c352f623": {
 "da": "numero",
 "testo": "318",
@@ -7979,6 +10899,16 @@
 "testo": "398",
 "voce": "trecentonovantotto"
 },
+"c37c67d8": {
+"da": "livello3.d.regola",
+"testo": "Vince chi respira più piano.",
+"voce": "Vince chi respira più piano."
+},
+"c3825f37": {
+"da": "livello3.spiegazioni.onda.schede.0.testo",
+"testo": "Un'emozione è come un'onda. Sale, arriva in alto, poi scende.",
+"voce": "Un'emozione è come un'onda. Sale, arriva in alto, poi scende."
+},
 "c397c12c": {
 "da": "numero",
 "testo": "838",
@@ -7988,6 +10918,11 @@
 "da": "livello2.d.venti",
 "testo": "venti",
 "voce": "venti"
+},
+"c399192d": {
+"da": "livello3.spiegazioni.prepara.domanda.perche",
+"testo": "Il cuore che corre non vuol dire che andrà male. Vuol dire che il corpo si sta preparando.",
+"voce": "Il cuore che corre non vuol dire che andrà male. Vuol dire che il corpo si sta preparando."
 },
 "c3a04dbd": {
 "da": "numero",
@@ -8009,6 +10944,16 @@
 "testo": "596",
 "voce": "cinquecentonovantasei"
 },
+"c3c92d23": {
+"da": "livello4.spiegazioni.fame.domanda.opzioni.2",
+"testo": "devi resistere",
+"voce": "devi resistere"
+},
+"c3dc215e": {
+"da": "livello3.d.nomeNo",
+"testo": "Con questo nome la luce non cresce. Prova con un'altra carta.",
+"voce": "Con questo nome la luce non cresce. Prova con un'altra carta."
+},
 "c3e7575d": {
 "da": "numero",
 "testo": "200",
@@ -8023,6 +10968,11 @@
 "da": "livello2.capitoli.sonno.domanda.opzioni.1",
 "testo": "perché sogni",
 "voce": "perché sogni"
+},
+"c43e5bef": {
+"da": "livello3.spiegazioni.onda.titolo",
+"testo": "Le emozioni passano",
+"voce": "Le emozioni passano"
 },
 "c46504b8": {
 "da": "livello2.prologo.2.immagine",
@@ -8059,10 +11009,20 @@
 "testo": "fuoco",
 "voce": "fuoco"
 },
+"c56d8e65": {
+"da": "livello3.capitoli.onda.titolo",
+"testo": "L'onda di sabbia",
+"voce": "L'onda di sabbia"
+},
 "c57d045f": {
 "da": "livello2.spiegazioni.sempre.domanda.opzioni.2",
 "testo": "il cuore dorme",
 "voce": "il cuore dorme"
+},
+"c5893d1c": {
+"da": "livello3.capitoli.lettera.domanda.opzioni.2",
+"testo": "si è sbagliato",
+"voce": "si è sbagliato"
 },
 "c59585bb": {
 "da": "numero",
@@ -8094,6 +11054,11 @@
 "testo": "594",
 "voce": "cinquecentonovantaquattro"
 },
+"c5dd7988": {
+"da": "livello3.d.parti.pancia",
+"testo": "la pancia si stringe",
+"voce": "la pancia si stringe"
+},
 "c5f02e67": {
 "da": "livello1.d.indovinaCalore",
 "testo": "Chi è più caldo?",
@@ -8118,6 +11083,21 @@
 "da": "numero",
 "testo": "553",
 "voce": "cinquecentocinquantatre"
+},
+"c6b06090": {
+"da": "livello3.d.allarmi.1",
+"testo": "Qualcosa si muove.",
+"voce": "Qualcosa si muove."
+},
+"c6cb40af": {
+"da": "livello3.spiegazioni.prepara.schede.0.testo",
+"testo": "Con la paura il cuore manda più sangue ai muscoli.",
+"voce": "Con la paura il cuore manda più sangue ai muscoli."
+},
+"c70aeb5a": {
+"da": "livello4.d.sazio",
+"testo": "Sono sazio",
+"voce": "Sono sazio"
 },
 "c76d62d3": {
 "da": "livello2.spiegazioni.freno.titolo",
@@ -8149,15 +11129,30 @@
 "testo": "922",
 "voce": "novecentoventidue"
 },
+"c7f2d2fd": {
+"da": "livello3.d.fatto",
+"testo": "Fatto",
+"voce": "Fatto"
+},
 "c8501a74": {
 "da": "livello2.capitoli.tempesta.domanda.aiuto",
 "testo": "Avevano un dubbio. A chi potevano chiedere?",
 "voce": "Avevano un dubbio. A chi potevano chiedere?"
 },
+"c85935b3": {
+"da": "livello3.d.pari",
+"testo": "Pari",
+"voce": "Pari"
+},
 "c860b8cc": {
 "da": "livello1.spiegazioni.insieme.domanda.opzioni.2",
 "testo": "niente, il cuore non c'entra",
 "voce": "niente, il cuore non c'entra"
+},
+"c8743f62": {
+"da": "livello4.capitoli.fame.ripasso.aiuto",
+"testo": "Pensa a quando giochi al sole.",
+"voce": "Pensa a quando giochi al sole."
 },
 "c8958a74": {
 "da": "numero",
@@ -8178,6 +11173,11 @@
 "da": "numero",
 "testo": "551",
 "voce": "cinquecentocinquantuno"
+},
+"c8b64249": {
+"da": "livello4.pagine.diritto.testo",
+"testo": "Ognuno ha diritto a quello che serve per vivere in salute, anche al cibo. Dichiarazione universale, articolo 25.",
+"voce": "Ognuno ha diritto a quello che serve per vivere in salute, anche al cibo. Dichiarazione universale, articolo venticinque."
 },
 "c8cdd1a2": {
 "da": "gioco.voceAccesa",
@@ -8219,6 +11219,11 @@
 "testo": "550",
 "voce": "cinquecentocinquanta"
 },
+"c9ab229b": {
+"da": "livello4.capitoli.vuoto.domanda.opzioni.2",
+"testo": "di parlare",
+"voce": "di parlare"
+},
 "c9cf3266": {
 "da": "numero",
 "testo": "920",
@@ -8249,10 +11254,20 @@
 "testo": "Un frutto è rosso e lucido, ma nessun animale lo mangia mai. Che cosa conviene pensare?",
 "voce": "Un frutto è rosso e lucido, ma nessun animale lo mangia mai. Che cosa conviene pensare?"
 },
+"ca804bf8": {
+"da": "livello3.d.frasiA.1",
+"testo": "Al re, da Sinuhe",
+"voce": "Al re, da Sinuhe"
+},
 "ca8989d3": {
 "da": "avventura.colpo",
 "testo": "Colpito",
 "voce": "Colpito"
+},
+"ca8f15a7": {
+"da": "livello3.capitoli.ritorno.domanda.opzioni.2",
+"testo": "Sinuhe non sente più paura",
+"voce": "Sinuhe non sente più paura"
 },
 "ca958d9a": {
 "da": "numero",
@@ -8294,6 +11309,11 @@
 "testo": "Eolo ha un dono.",
 "voce": "Eolo ha un dono."
 },
+"cb36433a": {
+"da": "livello3.pagine.dire.titolo",
+"testo": "Dirlo a qualcuno",
+"voce": "Dirlo a qualcuno"
+},
 "cb5302bb": {
 "da": "numero",
 "testo": "310",
@@ -8308,6 +11328,11 @@
 "da": "numero",
 "testo": "846",
 "voce": "ottocentoquarantasei"
+},
+"cb976d00": {
+"da": "livello4.prologo.2.immagine",
+"testo": "mano",
+"voce": "mano"
 },
 "cb97cdc4": {
 "da": "numero",
@@ -8334,15 +11359,35 @@
 "testo": "986",
 "voce": "novecentottantasei"
 },
+"cbf05fae": {
+"da": "avventura.salvatoLanterna",
+"testo": "Lanterna accesa",
+"voce": "Lanterna accesa"
+},
+"cbf8f674": {
+"da": "livello3.capitoli.sfida.ripasso.opzioni.1",
+"testo": "un attimo",
+"voce": "un attimo"
+},
 "cbfb9a5d": {
 "da": "livello2.d.resistito",
 "testo": "Hai tenuto dritta la nave.",
 "voce": "Hai tenuto dritta la nave."
 },
+"cc2586d2": {
+"da": "livello3.obiettivi.luce",
+"testo": "Tre respiri lenti",
+"voce": "Tre respiri lenti"
+},
 "cc53044e": {
 "da": "numero",
 "testo": "313",
 "voce": "trecentotredici"
+},
+"cc6cb5e7": {
+"da": "livello4.d.messaggi.0.t",
+"testo": "La pancia brontola",
+"voce": "La pancia brontola"
 },
 "cc97cf57": {
 "da": "numero",
@@ -8373,6 +11418,11 @@
 "da": "numero",
 "testo": "997",
 "voce": "novecentonovantasette"
+},
+"ccec4d4d": {
+"da": "livello4.pagine.calma.testo",
+"testo": "Se mangi piano senti i sapori e senti quando sei sazio.",
+"voce": "Se mangi piano senti i sapori e senti quando sei sazio."
 },
 "cd43953d": {
 "da": "livello2.spiegazioni.scambio.domanda.opzioni.0",
@@ -8414,6 +11464,11 @@
 "testo": "924",
 "voce": "novecentoventiquattro"
 },
+"cdd6f161": {
+"da": "livello3.capitoli.sfida.domanda.perche",
+"testo": "Il corpo manda più sangue ai muscoli. Un po' di paura prima di una prova è normale e ti prepara.",
+"voce": "Il corpo manda più sangue ai muscoli. Un po' di paura prima di una prova è normale e ti prepara."
+},
 "cdde433c": {
 "da": "numero",
 "testo": "980",
@@ -8428,6 +11483,11 @@
 "da": "livello2.obiettivi.treRespiri",
 "testo": "Prima tre respiri lenti",
 "voce": "Prima tre respiri lenti"
+},
+"ce2dcb98": {
+"da": "livello4.capitoli.prove.ripasso.opzioni.2",
+"testo": "di fili",
+"voce": "di fili"
 },
 "ce530774": {
 "da": "numero",
@@ -8479,6 +11539,11 @@
 "testo": "995",
 "voce": "novecentonovantacinque"
 },
+"cf1edd28": {
+"da": "livello3.d.anni",
+"testo": "Passano molti anni. La paura scende, piano.",
+"voce": "Passano molti anni. La paura scende, piano."
+},
 "cf530907": {
 "da": "numero",
 "testo": "314",
@@ -8503,6 +11568,11 @@
 "da": "livello2.capitoli.tempesta.gioco",
 "testo": "Tieni dritta la nave premendo, o inclinando il telefono.",
 "voce": "Tieni dritta la nave premendo, o inclinando il telefono."
+},
+"cf6beb31": {
+"da": "livello4.pagine.pasto.testo",
+"testo": "Cibi diversi insieme danno energia che dura. Nessun cibo è cattivo.",
+"voce": "Cibi diversi insieme danno energia che dura. Nessun cibo è cattivo."
 },
 "cf6e36b3": {
 "da": "gioco.sottotitolo",
@@ -8554,6 +11624,11 @@
 "testo": "387",
 "voce": "trecentottantasette"
 },
+"d0654803": {
+"da": "livello4.capitoli.macina.domanda.opzioni.1",
+"testo": "il panino era cattivo",
+"voce": "il panino era cattivo"
+},
 "d09a143a": {
 "da": "numero",
 "testo": "821",
@@ -8589,6 +11664,11 @@
 "testo": "376",
 "voce": "trecentosettantasei"
 },
+"d158c9b1": {
+"da": "livello3.d.pensaCasa",
+"testo": "Guarda sempre verso l'Egitto.",
+"voce": "Guarda sempre verso l'Egitto."
+},
 "d164554e": {
 "da": "numero",
 "testo": "384",
@@ -8608,6 +11688,16 @@
 "da": "numero",
 "testo": "992",
 "voce": "novecentonovantadue"
+},
+"d1f718da": {
+"da": "livello4.d.ritardo",
+"testo": "Il messaggio della sazietà arriva piano. Tra un boccone e l'altro aspetta un po'.",
+"voce": "Il messaggio della sazietà arriva piano. Tra un boccone e l'altro aspetta un po'."
+},
+"d20fb5c0": {
+"da": "livello4.finale.fonte2",
+"testo": "Dichiarazione universale dei diritti umani, articolo 1",
+"voce": "Dichiarazione universale dei diritti umani, articolo uno"
 },
 "d2554c57": {
 "da": "numero",
@@ -8629,6 +11719,11 @@
 "testo": "forse fa male, meglio non rischiare",
 "voce": "forse fa male, meglio non rischiare"
 },
+"d273efb5": {
+"da": "livello3.d.finita",
+"testo": "L'acqua è finita. Riempi la ciotola e riprova.",
+"voce": "L'acqua è finita. Riempi la ciotola e riprova."
+},
 "d2cf4091": {
 "da": "numero",
 "testo": "929",
@@ -8643,6 +11738,21 @@
 "da": "livello2.spiegazioni.sempre.domanda.aiuto",
 "testo": "Per chi lavora il cuore? Per i muscoli che si muovono…",
 "voce": "Per chi lavora il cuore? Per i muscoli che si muovono..."
+},
+"d330ef8c": {
+"da": "livello3.d.tenda",
+"testo": "Ora hai un posto dove stare.",
+"voce": "Ora hai un posto dove stare."
+},
+"d3380414": {
+"da": "paroleNuove.altopiano.frase",
+"testo": "Un altopiano è una pianura in alto, in mezzo alle montagne.",
+"voce": "Un altopiano è una pianura in alto, in mezzo alle montagne."
+},
+"d340807d": {
+"da": "livello4.d.boccone",
+"testo": "Un boccone",
+"voce": "Un boccone"
 },
 "d3554dea": {
 "da": "numero",
@@ -8663,6 +11773,11 @@
 "da": "livello1.d.tuoCuore",
 "testo": "Il cuore si calma piano piano.",
 "voce": "Il cuore si calma piano piano."
+},
+"d3a2b0b8": {
+"da": "livello3.obiettivi.onda",
+"testo": "Respira piano, l'onda si ferma",
+"voce": "Respira piano, l'onda si ferma"
 },
 "d3d330da": {
 "da": "livello2.capitoli.battito.domanda.testo",
@@ -8699,10 +11814,25 @@
 "testo": "383",
 "voce": "trecentottantatre"
 },
+"d492eb40": {
+"da": "livello3.spiegazioni.falso.schede.1.testo",
+"testo": "A volte suona anche senza pericolo. È un falso allarme.",
+"voce": "A volte suona anche senza pericolo. È un falso allarme."
+},
+"d4b8faa2": {
+"da": "livello4.d.tuttoUtile",
+"testo": "Ogni cibo fa più di una cosa. Le tasche dicono quella che fa di più.",
+"voce": "Ogni cibo fa più di una cosa. Le tasche dicono quella che fa di più."
+},
 "d4bb5c2c": {
 "da": "livello1.spiegazioni.equilibrio.schede.2.testo",
 "testo": "Quando hai caldo sudi, e il sudore evaporando ti rinfresca.",
 "voce": "Quando hai caldo sudi, e il sudore evaporando ti rinfresca."
+},
+"d530dda7": {
+"da": "livello4.d.vicino",
+"testo": "Da quel giorno le persone vedono bene solo quello che è vicino.",
+"voce": "Da quel giorno le persone vedono bene solo quello che è vicino."
 },
 "d53f6697": {
 "da": "livello1.spiegazioni.veloci.schede.3.testo",
@@ -8718,6 +11848,16 @@
 "da": "numero",
 "testo": "380",
 "voce": "trecentottanta"
+},
+"d57a0472": {
+"da": "livello4.d.parole.1",
+"testo": "monti",
+"voce": "monti"
+},
+"d57dc64c": {
+"da": "livello3.d.corre",
+"testo": "corre lo stesso",
+"voce": "corre lo stesso"
 },
 "d5cac81c": {
 "da": "numero",
@@ -8744,10 +11884,20 @@
 "testo": "Chiudi",
 "voce": "Chiudi"
 },
+"d62ffd2f": {
+"da": "livello4.capitoli.prove.ripasso.testo",
+"testo": "Ripasso. Di che cosa sono fatti i muscoli, il cuore e la pelle?",
+"voce": "Ripasso. Di che cosa sono fatti i muscoli, il cuore e la pelle?"
+},
 "d657913a": {
 "da": "numero",
 "testo": "371",
 "voce": "trecentosettantuno"
+},
+"d661ae36": {
+"da": "livello3.emozioni.4.nome",
+"testo": "rabbia",
+"voce": "rabbia"
 },
 "d6645d2d": {
 "da": "numero",
@@ -8779,10 +11929,35 @@
 "testo": "Un'isola deserta, vicino all'India.",
 "voce": "Un'isola deserta, vicino all'India."
 },
+"d71dd0dc": {
+"da": "livello4.capitoli.fame.ripasso.opzioni.0",
+"testo": "il corpo chiede acqua",
+"voce": "il corpo chiede acqua"
+},
 "d75792cd": {
 "da": "numero",
 "testo": "370",
 "voce": "trecentosettanta"
+},
+"d77ddb8e": {
+"da": "livello3.d.ognuno",
+"testo": "Ognuno la sente in punti diversi.",
+"voce": "Ognuno la sente in punti diversi."
+},
+"d790c41f": {
+"da": "livello4.prologo.0.immagine",
+"testo": "mais",
+"voce": "mais"
+},
+"d7c00055": {
+"da": "avventura.nomi.altopiano",
+"testo": "L'altopiano",
+"voce": "L'altopiano"
+},
+"d7c69aea": {
+"da": "livello4.capitoli.fame.gioco",
+"testo": "Ascolta che cosa chiede il corpo.",
+"voce": "Ascolta che cosa chiede il corpo."
 },
 "d7e56c2a": {
 "da": "livello1.spiegazioni.insieme.schede.4.testo",
@@ -8794,15 +11969,65 @@
 "testo": "Le carte del quaderno aiutano a ripassare.",
 "voce": "Le carte del quaderno aiutano a ripassare."
 },
+"d8423f8e": {
+"da": "livello3.d.parole.0",
+"testo": "il vecchio re",
+"voce": "il vecchio re"
+},
+"d84632e8": {
+"da": "livello4.spiegazioni.cibo.domanda.opzioni.0",
+"testo": "con i materiali del cibo",
+"voce": "con i materiali del cibo"
+},
+"d8487fa6": {
+"da": "livello4.capitoli.macina.ripasso.opzioni.1",
+"testo": "quello più veloce",
+"voce": "quello più veloce"
+},
+"d88953eb": {
+"da": "avventura.intro.sentiero",
+"testo": "Corri e salta. Se il fiato finisce, fermati.",
+"voce": "Corri e salta. Se il fiato finisce, fermati."
+},
+"d8e958d9": {
+"da": "livello3.spiegazioni.nomi.domanda.opzioni.0",
+"testo": "«È più paura o più tristezza?»",
+"voce": "È più paura o più tristezza?"
+},
+"d8fb416e": {
+"da": "livello3.d.svela.sasso",
+"testo": "Era solo un sasso.",
+"voce": "Era solo un sasso."
+},
 "d94e2ff2": {
 "da": "livello2.spiegazioni.conta.domanda.opzioni.1",
 "testo": "10 secondi sono troppi",
 "voce": "dieci secondi sono troppi"
 },
+"d96f5292": {
+"da": "livello3.d.prepara",
+"testo": "si prepara",
+"voce": "si prepara"
+},
+"d98193eb": {
+"da": "livello4.capitoli.macina.domanda.perche",
+"testo": "La sazietà arriva con qualche minuto di ritardo. Se mangi con calma riesci a sentirla.",
+"voce": "La sazietà arriva con qualche minuto di ritardo. Se mangi con calma riesci a sentirla."
+},
+"d9a1c224": {
+"da": "livello4.d.nebbia",
+"testo": "Allora i creatori mettono un po' di nebbia davanti ai loro occhi.",
+"voce": "Allora i creatori mettono un po' di nebbia davanti ai loro occhi."
+},
 "d9cace68": {
 "da": "numero",
 "testo": "904",
 "voce": "novecentoquattro"
+},
+"d9cd5ceb": {
+"da": "livello4.d.troppoPieno",
+"testo": "Ora sei un po' troppo pieno. Passa da solo. Succede a tutti.",
+"voce": "Ora sei un po' troppo pieno. Passa da solo. Succede a tutti."
 },
 "da0351af": {
 "da": "paroleNuove.inspirare.parola",
@@ -8813,6 +12038,16 @@
 "da": "livello1.capitoli.alba.gioco",
 "testo": "Impara le parole con Absal.",
 "voce": "Impara le parole con Absal."
+},
+"dab33c70": {
+"da": "livello4.spiegazioni.pasto.titolo",
+"testo": "Un pasto completo",
+"voce": "Un pasto completo"
+},
+"dac56364": {
+"da": "livello3.d.corpo",
+"testo": "Il corpo di Sinuhe è in allarme.",
+"voce": "Il corpo di Sinuhe è in allarme."
 },
 "dacacffb": {
 "da": "numero",
@@ -8829,6 +12064,21 @@
 "testo": "999",
 "voce": "novecentonovantanove"
 },
+"db1a6ba7": {
+"da": "livello3.pagine.ritorno.testo",
+"testo": "Ognuno ha diritto di lasciare un paese e di tornare nel proprio. Dichiarazione universale, articolo 13.",
+"voce": "Ognuno ha diritto di lasciare un paese e di tornare nel proprio. Dichiarazione universale, articolo tredici."
+},
+"db23d684": {
+"da": "livello3.obiettivi.sagoma",
+"testo": "Tocca dove si sente la paura",
+"voce": "Tocca dove si sente la paura"
+},
+"db54e412": {
+"da": "livello3.capitoli.buio.domanda.opzioni.0",
+"testo": "sì, la sente davvero",
+"voce": "sì, la sente davvero"
+},
 "db5e3516": {
 "da": "livello2.d.indovinaCompagni",
 "testo": "«Scusa, Ulisse.» E lui…",
@@ -8843,6 +12093,11 @@
 "da": "livello2.capitoli.timone.libro.0",
 "testo": "Per nove giorni Ulisse guida la nave.",
 "voce": "Per nove giorni Ulisse guida la nave."
+},
+"db9c3cf0": {
+"da": "livello4.d.messaggi.2.t",
+"testo": "La pancia è piena",
+"voce": "La pancia è piena"
 },
 "dbac0eda": {
 "da": "livello1.spiegazioni.parti.titolo",
@@ -8864,6 +12119,11 @@
 "testo": "918",
 "voce": "novecentodicotto"
 },
+"dbd38cb1": {
+"da": "livello3.capitoli.onda.domanda.opzioni.0",
+"testo": "do un nome a ciò che sento",
+"voce": "do un nome a ciò che sento"
+},
 "dbe097dd": {
 "da": "numero",
 "testo": "998",
@@ -8884,6 +12144,11 @@
 "testo": "Trascina la nave. Stanco? Riposa",
 "voce": "Trascina la nave. Stanco? Riposa"
 },
+"dcb31f2f": {
+"da": "livello3.pagine.falso.titolo",
+"testo": "Il falso allarme",
+"voce": "Il falso allarme"
+},
 "dccad321": {
 "da": "numero",
 "testo": "907",
@@ -8894,10 +12159,30 @@
 "testo": "917",
 "voce": "novecentodiciassette"
 },
+"dd084fe9": {
+"da": "livello4.spiegazioni.acqua.schede.1.testo",
+"testo": "Un po' ne esce con il sudore, con la pipì e con il respiro.",
+"voce": "Un po' ne esce con il sudore, con la pipì e con il respiro."
+},
 "dd4241a7": {
 "da": "livello2.spiegazioni.fiducia.titolo",
 "testo": "Persone di fiducia",
 "voce": "Persone di fiducia"
+},
+"dd4d0fc5": {
+"da": "livello3.capitoli.buio.domanda.opzioni.1",
+"testo": "no, fa finta",
+"voce": "no, fa finta"
+},
+"dd514724": {
+"da": "avventura.nomi.api",
+"testo": "Il bosco delle api",
+"voce": "Il bosco delle api"
+},
+"dd9e9c63": {
+"da": "livello3.capitoli.onda.libro.1",
+"testo": "L'ultima sfida è un'idea del gioco.",
+"voce": "L'ultima sfida è un'idea del gioco."
 },
 "dda94b66": {
 "da": "livello2.capitoli.respiro.domanda.opzioni.2",
@@ -8929,6 +12214,11 @@
 "testo": "Se Hayy corre, il cuore…",
 "voce": "Se Hài corre, il cuore..."
 },
+"de1ad2c1": {
+"da": "livello3.d.puntoTuo",
+"testo": "Più lento di lui",
+"voce": "Più lento di lui"
+},
 "de2f2458": {
 "da": "livello2.capitoli.rifiuto.ripasso.opzioni.2",
 "testo": "ha mangiato troppo",
@@ -8938,6 +12228,11 @@
 "da": "livello1.d.ottimo",
 "testo": "Veloce",
 "voce": "Veloce"
+},
+"de6ab365": {
+"da": "livello4.d.nato.monti",
+"testo": "I monti",
+"voce": "I monti"
 },
 "dea0b5c4": {
 "da": "livello2.capitoli.rifiuto.domanda.testo",
@@ -8974,6 +12269,11 @@
 "testo": "Tocca per saltare",
 "voce": "Tocca per saltare"
 },
+"df922412": {
+"da": "livello4.capitoli.pasto.domanda.opzioni.1",
+"testo": "il numero delle persone",
+"voce": "il numero delle persone"
+},
 "dfcad7da": {
 "da": "numero",
 "testo": "902",
@@ -8983,6 +12283,11 @@
 "da": "numero",
 "testo": "914",
 "voce": "novecentoquattordici"
+},
+"dffd06d6": {
+"da": "livello3.d.nome (parte)",
+"testo": ". Ora ha un nome.",
+"voce": ". Ora ha un nome."
 },
 "e030c180": {
 "da": "numero",
@@ -9019,6 +12324,11 @@
 "testo": "Domande giuste al primo colpo:",
 "voce": "Domande giuste al primo colpo:"
 },
+"e119f7c4": {
+"da": "livello4.spiegazioni.calma.domanda.perche",
+"testo": "Non sempre si può mangiare con calma. Anche solo i primi bocconi piano aiutano a sentire il corpo.",
+"voce": "Non sempre si può mangiare con calma. Anche solo i primi bocconi piano aiutano a sentire il corpo."
+},
 "e130c313": {
 "da": "numero",
 "testo": "170",
@@ -9029,10 +12339,25 @@
 "testo": "Gli ormoni sono messaggi lenti nel sangue. Con la paura arriva l'adrenalina.",
 "voce": "Gli ormoni sono messaggi lenti nel sangue. Con la paura arriva l'adrenalina."
 },
+"e1578943": {
+"da": "livello3.capitoli.buio.gioco",
+"testo": "Dai un nome a ciò che senti e respira piano. La luce cresce.",
+"voce": "Dai un nome a ciò che senti e respira piano. La luce cresce."
+},
+"e17f5459": {
+"da": "livello4.capitoli.prove.ripasso.perche",
+"testo": "Tutto il corpo è fatto di cellule. Per farne di nuove servono i materiali del cibo.",
+"voce": "Tutto il corpo è fatto di cellule. Per farne di nuove servono i materiali del cibo."
+},
 "e1cd1997": {
 "da": "numero",
 "testo": "912",
 "voce": "novecentododici"
+},
+"e1f1ed38": {
+"da": "livello4.capitoli.persone.domanda.opzioni.1",
+"testo": "dentro di noi crescono pannocchie",
+"voce": "dentro di noi crescono pannocchie"
 },
 "e230c4a6": {
 "da": "numero",
@@ -9049,6 +12374,11 @@
 "testo": "911",
 "voce": "novecentoundici"
 },
+"e2da73c9": {
+"da": "livello3.d.latte",
+"testo": "I pastori offrono anche latte caldo.",
+"voce": "I pastori offrono anche latte caldo."
+},
 "e301662a": {
 "da": "livello2.capitoli.rifiuto.domanda.perche",
 "testo": "Con il cuore agitato si pensa male. Prima ci si calma, poi si decide.",
@@ -9064,15 +12394,30 @@
 "testo": "Absal insegna a Hayy le parole.",
 "voce": "Absal insegna a Hài le parole."
 },
+"e3600fed": {
+"da": "livello4.spiegazioni.acqua.domanda.opzioni.2",
+"testo": "il freddo asciuga il sangue",
+"voce": "il freddo asciuga il sangue"
+},
 "e373fec2": {
 "da": "livello2.d.mai",
 "testo": "Non trattenere il fiato. Lento e leggero.",
 "voce": "Non trattenere il fiato. Lento e leggero."
 },
+"e3ac65f9": {
+"da": "livello3.d.fermo",
+"testo": "si calma subito",
+"voce": "si calma subito"
+},
 "e3b00795": {
 "da": "livello1.spiegazioni.cuore.domanda.opzioni.2",
 "testo": "circa 35.000",
 "voce": "circa trentacinquemila"
+},
+"e3bf92e9": {
+"da": "livello4.capitoli.pancia.domanda.testo",
+"testo": "Prima di uno spettacolo hai lo stomaco chiuso. Dopo ti torna l'appetito. Come mai?",
+"voce": "Prima di uno spettacolo hai lo stomaco chiuso. Dopo ti torna l'appetito. Come mai?"
 },
 "e3bfc015": {
 "da": "livello1.spiegazioni.lenti.domanda.perche",
@@ -9084,6 +12429,11 @@
 "testo": "910",
 "voce": "novecentodieci"
 },
+"e3ea4e67": {
+"da": "livello4.pagine.oroViaggio.titolo",
+"testo": "Carta d'oro: il luogo del mais",
+"voce": "Carta d'oro: il luogo del mais"
+},
 "e40979e1": {
 "da": "livello1.d.indovinaCuore",
 "testo": "Dopo una grande emozione, il cuore si calma…",
@@ -9094,10 +12444,45 @@
 "testo": "175",
 "voce": "centosettantacinque"
 },
+"e43885d1": {
+"da": "livello4.capitoli.pancia.libro.1",
+"testo": "Anche questa scena l'ha inventata il gioco.",
+"voce": "Anche questa scena l'ha inventata il gioco."
+},
+"e4410c8d": {
+"da": "livello4.d.tasche.2",
+"testo": "proteggere",
+"voce": "proteggere"
+},
+"e4448b05": {
+"da": "livello3.capitoli.allarme.ripasso.opzioni.1",
+"testo": "solo il movimento",
+"voce": "solo il movimento"
+},
 "e46095f7": {
 "da": "livello2.d.perfetto",
 "testo": "A tempo",
 "voce": "A tempo"
+},
+"e4ad4f03": {
+"da": "livello4.d.pioggia",
+"testo": "Comincia a piovere.",
+"voce": "Comincia a piovere."
+},
+"e4c24825": {
+"da": "livello3.capitoli.fiume.domanda.testo",
+"testo": "Prima di attraversare Sinuhe respira piano. A che cosa gli serve?",
+"voce": "Prima di attraversare Sinuhe respira piano. A che cosa gli serve?"
+},
+"e4fa7bf2": {
+"da": "livello4.capitoli.persone.domanda.opzioni.0",
+"testo": "il corpo si costruisce con quello che mangiamo",
+"voce": "il corpo si costruisce con quello che mangiamo"
+},
+"e5041b47": {
+"da": "livello4.spiegazioni.pasto.domanda.testo",
+"testo": "Hai una gita di tutta la mattina. Quale colazione ti accompagna più a lungo?",
+"voce": "Hai una gita di tutta la mattina. Quale colazione ti accompagna più a lungo?"
 },
 "e506fc84": {
 "da": "livello1.spiegazioni.equilibrio.domanda.opzioni.1",
@@ -9109,25 +12494,60 @@
 "testo": "174",
 "voce": "centosettantaquattro"
 },
+"e5542260": {
+"da": "livello4.capitoli.fame.titolo",
+"testo": "La fame e la sazietà",
+"voce": "La fame e la sazietà"
+},
 "e5c7c785": {
 "da": "gioco.gesti.gira",
 "testo": "Gira il dito",
 "voce": "Gira il dito"
+},
+"e62a3a49": {
+"da": "livello3.capitoli.accoglienza.libro.1",
+"testo": "Gli chiede perché è scappato. Sinuhe non lo sa.",
+"voce": "Gli chiede perché è scappato. Sinuhe non lo sa."
 },
 "e630caf2": {
 "da": "numero",
 "testo": "177",
 "voce": "centosettantasette"
 },
+"e639883d": {
+"da": "livello3.spiegazioni.dire.domanda.opzioni.1",
+"testo": "tenere tutto dentro per sempre",
+"voce": "tenere tutto dentro per sempre"
+},
+"e66c3c8c": {
+"da": "livello4.d.messaggi.3.t",
+"testo": "Dopo la corsa ho sete",
+"voce": "Dopo la corsa ho sete"
+},
+"e66f6c6a": {
+"da": "livello3.capitoli.sfida.domanda.testo",
+"testo": "Prima di una gara ti tremano un po' le gambe. Che cosa vuol dire?",
+"voce": "Prima di una gara ti tremano un po' le gambe. Che cosa vuol dire?"
+},
 "e68e2775": {
 "da": "livello1.capitoli.animali.titolo",
 "testo": "Hayy è diverso",
 "voce": "Hài è diverso"
 },
+"e6ad8fad": {
+"da": "livello3.capitoli.buio.titolo",
+"testo": "La fuga nel buio",
+"voce": "La fuga nel buio"
+},
 "e6ae2a96": {
 "da": "livello2.spiegazioni.scambio.domanda.perche",
 "testo": "L'aria che espiri ha ancora molto ossigeno. Per questo può aiutare chi non respira.",
 "voce": "L'aria che espiri ha ancora molto ossigeno. Per questo può aiutare chi non respira."
+},
+"e6cbebce": {
+"da": "livello4.capitoli.vuoto.domanda.aiuto",
+"testo": "Pensa a che cosa succede se una pianta resta al buio e senza acqua.",
+"voce": "Pensa a che cosa succede se una pianta resta al buio e senza acqua."
 },
 "e7019fc4": {
 "da": "livello1.capitoli.calore.domanda.aiuto",
@@ -9139,15 +12559,40 @@
 "testo": "176",
 "voce": "centosettantasei"
 },
+"e77f29c0": {
+"da": "livello3.spiegazioni.prepara.domanda.opzioni.2",
+"testo": "«devo sentire zero paura»",
+"voce": "devo sentire zero paura"
+},
+"e7896ea4": {
+"da": "livello3.capitoli.notizia.gioco",
+"testo": "Prendi le parole che escono dalla tenda.",
+"voce": "Prendi le parole che escono dalla tenda."
+},
+"e7cea2a2": {
+"da": "livello3.d.ancoraSete",
+"testo": "Da solo non trovi il pozzo. La gola è sempre più secca.",
+"voce": "Da solo non trovi il pozzo. La gola è sempre più secca."
+},
 "e830ce18": {
 "da": "numero",
 "testo": "179",
 "voce": "centosettantanove"
 },
+"e83834db": {
+"da": "livello3.capitoli.onda.domanda.testo",
+"testo": "L'onda si avvicina e il cuore corre. Che cosa fai per primo?",
+"voce": "L'onda si avvicina e il cuore corre. Che cosa fai per primo?"
+},
 "e83b8c3f": {
 "da": "livello2.d.tuttiChiusi",
 "testo": "Tutti dentro. Ora lega l'otre.",
 "voce": "Tutti dentro. Ora lega l'otre."
+},
+"e87a71bd": {
+"da": "livello3.capitoli.notizia.libro.0",
+"testo": "Di notte arriva un messaggero.",
+"voce": "Di notte arriva un messaggero."
 },
 "e8fd774c": {
 "da": "livello1.capitoli.calore.domanda.opzioni.0",
@@ -9164,6 +12609,16 @@
 "testo": "più di 350 milioni",
 "voce": "più di trecentocinquanta milioni"
 },
+"e91e4eca": {
+"da": "livello3.capitoli.accoglienza.domanda.opzioni.2",
+"testo": "no, si sa sempre perché",
+"voce": "no, si sa sempre perché"
+},
+"e92f566b": {
+"da": "livello4.spiegazioni.cibo.titolo",
+"testo": "A che cosa serve il cibo",
+"voce": "A che cosa serve il cibo"
+},
 "e930cfab": {
 "da": "numero",
 "testo": "178",
@@ -9173,6 +12628,11 @@
 "da": "livello1.finale.prossimo",
 "testo": "Prossima storia: Ulisse e il mare dei venti",
 "voce": "Prossima storia: Ulisse e il mare dei venti"
+},
+"e96e2af5": {
+"da": "livello3.prologo.3.testo",
+"testo": "È notte. L'accampamento dorme.",
+"voce": "È notte. L'accampamento dorme."
 },
 "e9870ced": {
 "da": "livello1.d.fiori",
@@ -9184,10 +12644,30 @@
 "testo": "Senza errori",
 "voce": "Senza errori"
 },
+"e9a3babd": {
+"da": "livello3.d.miraggio",
+"testo": "Era un miraggio",
+"voce": "Era un miraggio"
+},
+"ea0c2333": {
+"da": "livello4.capitoli.fame.ripasso.perche",
+"testo": "La sete è un buon segnale. Quando arriva, bevi.",
+"voce": "La sete è un buon segnale. Quando arriva, bevi."
+},
 "ea0e3fe9": {
 "da": "gioco.gesti.tocca",
 "testo": "Tocca",
 "voce": "Tocca"
+},
+"ea7fb965": {
+"da": "livello4.pagine.campo.titolo",
+"testo": "Mais, fagioli e zucca",
+"voce": "Mais, fagioli e zucca"
+},
+"ea96f763": {
+"da": "livello4.spiegazioni.pancia.domanda.testo",
+"testo": "Marta ha mal di pancia ogni lunedì prima di scuola. Che cosa conviene fare?",
+"voce": "Marta ha mal di pancia ogni lunedì prima di scuola. Che cosa conviene fare?"
 },
 "ea97db2a": {
 "da": "livello1.capitoli.cerva.libro.0",
@@ -9199,10 +12679,25 @@
 "testo": "Sì, col soffio",
 "voce": "Sì, col soffio"
 },
+"eb3671a1": {
+"da": "livello4.d.guida.coyote",
+"testo": "Un coyote arriva di corsa.",
+"voce": "Un coyote arriva di corsa."
+},
+"eb58cdac": {
+"da": "livello3.capitoli.allarme.libro.0",
+"testo": "Sinuhe trema e il cuore gli batte forte.",
+"voce": "Sinuhe trema e il cuore gli batte forte."
+},
 "eb9f12f9": {
 "da": "livello2.spiegazioni.scambio.schede.2.parola",
 "testo": "anidride",
 "voce": "anidride"
+},
+"ebc57ee2": {
+"da": "livello4.d.sciolta",
+"testo": "Il fango è molle. Con l'acqua si scioglie.",
+"voce": "Il fango è molle. Con l'acqua si scioglie."
 },
 "ec2c5736": {
 "da": "numero",
@@ -9234,6 +12729,11 @@
 "testo": "158",
 "voce": "centocinquantotto"
 },
+"edbcc077": {
+"da": "livello3.d.svela.cespuglio",
+"testo": "Era un cespuglio mosso dal vento.",
+"voce": "Era un cespuglio mosso dal vento."
+},
 "ee2c5ddf": {
 "da": "livello1.spiegazioni.veloci.domanda.aiuto",
 "testo": "Guarda la barra: quale pezzo è il più lungo?",
@@ -9243,6 +12743,11 @@
 "da": "livello2.pagine.sempre.testo",
 "testo": "Il cuore non si ferma mai. Di notte va più piano.",
 "voce": "Il cuore non si ferma mai. Di notte va più piano."
+},
+"eee02ba8": {
+"da": "livello3.spiegazioni.corpo.schede.1.testo",
+"testo": "Il cuore corre, le mani sudano, la pancia si stringe.",
+"voce": "Il cuore corre, le mani sudano, la pancia si stringe."
 },
 "eef7c1ff": {
 "da": "gioco.ruota",
@@ -9294,6 +12799,11 @@
 "testo": "189",
 "voce": "centottantanove"
 },
+"f09108c9": {
+"da": "livello3.spiegazioni.nomi.domanda.aiuto",
+"testo": "Quale domanda lo aiuta a cercare un nome?",
+"voce": "Quale domanda lo aiuta a cercare un nome?"
+},
 "f0a1781a": {
 "da": "livello2.d.lettura",
 "testo": "Il respiro è un'idea del gioco.",
@@ -9309,15 +12819,35 @@
 "testo": "Ecco i fuochi di Itaca.",
 "voce": "Ecco i fuochi di Itaca."
 },
+"f0f77645": {
+"da": "livello3.spiegazioni.sete.schede.1.testo",
+"testo": "Allora arriva la sete. È il corpo che chiede acqua.",
+"voce": "Allora arriva la sete. È il corpo che chiede acqua."
+},
+"f0fa11f0": {
+"da": "livello3.pagine.oroDune.titolo",
+"testo": "Carta d'oro: le dune",
+"voce": "Carta d'oro: le dune"
+},
 "f129c0c9": {
 "da": "livello2.d.micDebole",
 "testo": "Ti sento poco, avvicinati un po'.",
 "voce": "Ti sento poco, avvicinati un po'."
 },
+"f1a76a5a": {
+"da": "livello3.capitoli.sfida.domanda.opzioni.1",
+"testo": "non sei capace",
+"voce": "non sei capace"
+},
 "f1ac52e6": {
 "da": "livello1.d.parata",
 "testo": "Parato",
 "voce": "Parato"
+},
+"f1f8c216": {
+"da": "livello3.capitoli.allarme.ripasso.perche",
+"testo": "Il battito sale quando ti muovi e quando ti emozioni. Poi scende con il riposo.",
+"voce": "Il battito sale quando ti muovi e quando ti emozioni. Poi scende con il riposo."
 },
 "f20bc81e": {
 "da": "livello1.spiegazioni.insieme.domanda.aiuto",
@@ -9328,6 +12858,11 @@
 "da": "livello1.spiegazioni.parti.domanda.opzioni.0",
 "testo": "lo stomaco",
 "voce": "lo stomaco"
+},
+"f22b1bd6": {
+"da": "livello4.d.nato.animali",
+"testo": "Gli animali",
+"voce": "Gli animali"
 },
 "f22c60a8": {
 "da": "numero",
@@ -9344,6 +12879,11 @@
 "testo": "Guida Euriloco.",
 "voce": "Guida Euriloco."
 },
+"f29ee0e2": {
+"da": "livello4.capitoli.animali.libro.0",
+"testo": "Quattro animali conoscono un posto pieno di cibo.",
+"voce": "Quattro animali conoscono un posto pieno di cibo."
+},
 "f2b0fb77": {
 "da": "livello1.capitoli.segui.domanda.perche",
 "testo": "Come funzionano le cose si scopre provando. I nomi invece li inventano le persone, e si imparano da qualcuno.",
@@ -9359,6 +12899,11 @@
 "testo": "3 scoperte",
 "voce": "tre scoperte"
 },
+"f30082fb": {
+"da": "livello3.prologo.4.testo",
+"testo": "Ora Sinuhe sei tu.",
+"voce": "Ora Sinuhe sei tu."
+},
 "f31f9648": {
 "da": "numero",
 "testo": "184",
@@ -9373,6 +12918,16 @@
 "da": "numero",
 "testo": "168",
 "voce": "centosessantotto"
+},
+"f34af7cd": {
+"da": "livello3.d.troppo",
+"testo": "Troppo in fretta, tossisci",
+"voce": "Troppo in fretta, tossisci"
+},
+"f388f1dc": {
+"da": "livello4.d.parole.3",
+"testo": "animali",
+"voce": "animali"
 },
 "f390f6a6": {
 "da": "livello1.d.sasso",
@@ -9439,6 +12994,11 @@
 "testo": "Soffia piano e un vento si calma.",
 "voce": "Soffia piano e un vento si calma."
 },
+"f4f7c3fa": {
+"da": "avventura.intro.sabbia",
+"testo": "Nel vento fermati e respira. Salta le onde di sabbia.",
+"voce": "Nel vento fermati e respira. Salta le onde di sabbia."
+},
 "f4fa12e6": {
 "da": "livello2.capitoli.eolo.titolo",
 "testo": "L'isola di Eolo",
@@ -9473,6 +13033,11 @@
 "da": "numero",
 "testo": "166",
 "voce": "centosessantasei"
+},
+"f5364913": {
+"da": "livello4.spiegazioni.fame.domanda.perche",
+"testo": "Il corpo ha usato più energia e ne chiede altra. È un messaggio giusto da ascoltare.",
+"voce": "Il corpo ha usato più energia e ne chiede altra. È un messaggio giusto da ascoltare."
 },
 "f56bff00": {
 "da": "gioco.iosPasso1",
@@ -9549,6 +13114,11 @@
 "testo": "Poi «Aggiungi alla schermata Home».",
 "voce": "Poi Aggiungi alla schermata Home."
 },
+"f6c4dd7a": {
+"da": "livello4.capitoli.animali.gioco",
+"testo": "Segui la tua guida e riempi lo zaino.",
+"voce": "Segui la tua guida e riempi lo zaino."
+},
 "f712d423": {
 "da": "livello2.spiegazioni.cambia.schede.1.testo",
 "testo": "Il battito sale quando ti muovi o ti emozioni.",
@@ -9574,6 +13144,16 @@
 "testo": "164",
 "voce": "centosessantaquattro"
 },
+"f732e80b": {
+"da": "livello4.spiegazioni.pancia.domanda.aiuto",
+"testo": "Succede spesso. Chi può aiutarla a capire?",
+"voce": "Succede spesso. Chi può aiutarla a capire?"
+},
+"f773512f": {
+"da": "livello4.d.aggiunta",
+"testo": "Nel racconto ci sono mais, frutti e miele. Il resto lo aggiunge il gioco.",
+"voce": "Nel racconto ci sono mais, frutti e miele. Il resto lo aggiunge il gioco."
+},
 "f77505b6": {
 "da": "livello2.d.corri",
 "testo": "Presto, alla nave.",
@@ -9583,6 +13163,11 @@
 "da": "livello2.d.legato",
 "testo": "Legato",
 "voce": "Legato"
+},
+"f79458b5": {
+"da": "livello3.capitoli.lettera.domanda.perche",
+"testo": "Si possono sentire due emozioni insieme. Si può essere contenti e avere nostalgia.",
+"voce": "Si possono sentire due emozioni insieme. Si può essere contenti e avere nostalgia."
 },
 "f7a1033c": {
 "da": "numero",
@@ -9594,6 +13179,11 @@
 "testo": "655",
 "voce": "seicentocinquantacinque"
 },
+"f7c11cee": {
+"da": "paroleNuove.papiro.parola",
+"testo": "papiro",
+"voce": "papiro"
+},
 "f7c4dab7": {
 "da": "avventura.intro.scogliera",
 "testo": "Se ti colpiscono ti agiti. Fermati e respira.",
@@ -9603,6 +13193,11 @@
 "da": "livello2.capitoli.porto.domanda.opzioni.2",
 "testo": "correre controvento",
 "voce": "correre controvento"
+},
+"f7d1c13d": {
+"da": "livello3.spiegazioni.dire.domanda.opzioni.0",
+"testo": "scriverlo o disegnarlo",
+"voce": "scriverlo o disegnarlo"
 },
 "f7e45837": {
 "da": "livello2.capitoli.battito.domanda.perche",
@@ -9639,6 +13234,11 @@
 "testo": "Tocca chi è libero e guarda Ulisse.",
 "voce": "Tocca chi è libero e guarda Ulisse."
 },
+"f86942d4": {
+"da": "livello3.d.principe",
+"testo": "«Resta con noi. Qui sei al sicuro.»",
+"voce": "Resta con noi. Qui sei al sicuro."
+},
 "f8a104cf": {
 "da": "numero",
 "testo": "624",
@@ -9648,6 +13248,16 @@
 "da": "numero",
 "testo": "656",
 "voce": "seicentocinquantasei"
+},
+"f8bf66c2": {
+"da": "livello4.pagine.ricetta.titolo",
+"testo": "La ricetta della nonna",
+"voce": "La ricetta della nonna"
+},
+"f8d78397": {
+"da": "livello3.d.frasiB.1",
+"testo": "Sto bene qui, ma ho nostalgia",
+"voce": "Sto bene qui, ma ho nostalgia"
 },
 "f91f9fba": {
 "da": "numero",
@@ -9684,6 +13294,16 @@
 "testo": "657",
 "voce": "seicentocinquantasette"
 },
+"f9c926b2": {
+"da": "livello3.d.parti.mani",
+"testo": "le mani tremano e sudano",
+"voce": "le mani tremano e sudano"
+},
+"f9e0912b": {
+"da": "livello4.spiegazioni.calma.domanda.aiuto",
+"testo": "Quale scelta ti lascia sentire la fame e la sazietà?",
+"voce": "Quale scelta ti lascia sentire la fame e la sazietà?"
+},
 "f9feae8c": {
 "da": "livello1.pagine.lenti.testo",
 "testo": "Gli ormoni, come l'adrenalina, viaggiano nel sangue e durano minuti.",
@@ -9714,6 +13334,11 @@
 "testo": "163",
 "voce": "centosessantatre"
 },
+"fa739865": {
+"da": "livello4.capitoli.pasto.libro.0",
+"testo": "Ora nel villaggio ci sono persone vere.",
+"voce": "Ora nel villaggio ci sono persone vere."
+},
 "faa107f5": {
 "da": "numero",
 "testo": "626",
@@ -9729,10 +13354,25 @@
 "testo": "La gazzella muore",
 "voce": "La gazzella muore"
 },
+"fadf7195": {
+"da": "livello4.d.cibi.zucca",
+"testo": "zucca",
+"voce": "zucca"
+},
 "faeb9b3f": {
 "da": "livello2.d.eoloNo",
 "testo": "Eolo non li aiuta più.",
 "voce": "Eolo non li aiuta più."
+},
+"faebc292": {
+"da": "paroleNuove.macina.parola",
+"testo": "macina",
+"voce": "macina"
+},
+"fb0cf695": {
+"da": "livello4.pagine.campo.testo",
+"testo": "In America Centrale crescono insieme da migliaia di anni. Il fagiolo si arrampica sul mais e la zucca copre la terra.",
+"voce": "In America Centrale crescono insieme da migliaia di anni. Il fagiolo si arrampica sul mais e la zucca copre la terra."
 },
 "fb21e177": {
 "da": "numero",
@@ -9769,6 +13409,26 @@
 "testo": "651",
 "voce": "seicentocinquantuno"
 },
+"fbaa983b": {
+"da": "livello4.prologo.1.testo",
+"testo": "Il loro libro sacro si chiama Popol Vuh. Racconta come sono nate le persone.",
+"voce": "Il loro libro sacro si chiama Popol Vuh. Racconta come sono nate le persone."
+},
+"fbbe1e90": {
+"da": "avventura.nomi.oasi",
+"testo": "L'oasi",
+"voce": "L'oasi"
+},
+"fbf9d83b": {
+"da": "livello4.d.giusto",
+"testo": "Hai sentito il messaggio.",
+"voce": "Hai sentito il messaggio."
+},
+"fc1fcf2a": {
+"da": "livello4.capitoli.pancia.domanda.opzioni.1",
+"testo": "il cibo era finito",
+"voce": "il cibo era finito"
+},
 "fc21e30a": {
 "da": "numero",
 "testo": "191",
@@ -9779,6 +13439,11 @@
 "testo": "161",
 "voce": "centosessantuno"
 },
+"fc974aa1": {
+"da": "livello4.prologo.4.testo",
+"testo": "Nel racconto tu non ci sei. Nel gioco aiuti la nonna.",
+"voce": "Nel racconto tu non ci sei. Nel gioco aiuti la nonna."
+},
 "fca10b1b": {
 "da": "numero",
 "testo": "628",
@@ -9788,6 +13453,11 @@
 "da": "numero",
 "testo": "652",
 "voce": "seicentocinquantadue"
+},
+"fcc15eb6": {
+"da": "livello3.capitoli.allarme.domanda.opzioni.0",
+"testo": "la paura prepara il corpo",
+"voce": "la paura prepara il corpo"
 },
 "fd21e49d": {
 "da": "numero",
@@ -9804,35 +13474,85 @@
 "testo": "non batte di notte",
 "voce": "non batte di notte"
 },
+"fd3d9705": {
+"da": "livello4.capitoli.vuoto.libro.0",
+"testo": "All'inizio ci sono solo il cielo e il mare.",
+"voce": "All'inizio ci sono solo il cielo e il mare."
+},
+"fd555504": {
+"da": "livello3.capitoli.onda.domanda.perche",
+"testo": "Prima capisci che cosa senti. Poi respiri piano. Poi decidi che cosa fare.",
+"voce": "Prima capisci che cosa senti. Poi respiri piano. Poi decidi che cosa fare."
+},
+"fd6b4f7d": {
+"da": "livello3.d.dato",
+"testo": "Grazie",
+"voce": "Grazie"
+},
+"fd7044e2": {
+"da": "livello3.d.chiediAiuto",
+"testo": "Che cosa fai?",
+"voce": "Che cosa fai?"
+},
 "fda34b45": {
 "da": "numero",
 "testo": "653",
 "voce": "seicentocinquantatre"
+},
+"fdac45dc": {
+"da": "livello3.spiegazioni.sete.domanda.testo",
+"testo": "Giochi al sole da un'ora e hai sete. Che cosa fai?",
+"voce": "Giochi al sole da un'ora e hai sete. Che cosa fai?"
 },
 "fdcc937d": {
 "da": "paroleNuove.nastro",
 "testo": "Parola nuova",
 "voce": "Parola nuova"
 },
+"fde1984b": {
+"da": "avventura.svelate.volpe",
+"testo": "Una volpe",
+"voce": "Una volpe"
+},
 "fde4a565": {
 "da": "livello2.obiettivi.piano",
 "testo": "Soffia piano sui venti",
 "voce": "Soffia piano sui venti"
+},
+"fe20b1ef": {
+"da": "livello4.d.risposte.1",
+"testo": "Io parlo.",
+"voce": "Io parlo."
 },
 "fe22f763": {
 "da": "numero",
 "testo": "1157",
 "voce": "millecentocinquantasette"
 },
+"fe3fc6d2": {
+"da": "livello3.spiegazioni.falso.schede.0.testo",
+"testo": "La paura è come un allarme. Avvisa quando c'è un pericolo.",
+"voce": "La paura è come un allarme. Avvisa quando c'è un pericolo."
+},
 "fe790500": {
 "da": "livello2.capitoli.piano.gioco",
 "testo": "Qui invece calmi i venti con il respiro.",
 "voce": "Qui invece calmi i venti con il respiro."
 },
+"fe97cdaf": {
+"da": "livello3.capitoli.fiume.domanda.perche",
+"testo": "Quando butti fuori l'aria piano, il cuore rallenta un po'. L'effetto è piccolo e non è uguale per tutti.",
+"voce": "Quando butti fuori l'aria piano, il cuore rallenta un po'. L'effetto è piccolo e non è uguale per tutti."
+},
 "ff0a187b": {
 "da": "livello2.spiegazioni.cambia.schede.2.testo",
 "testo": "Scende quando riposi.",
 "voce": "Scende quando riposi."
+},
+"ff11ac49": {
+"da": "livello3.d.gestoVai",
+"testo": "Lascia e vai",
+"voce": "Lascia e vai"
 },
 "ff11d45d": {
 "da": "livello1.capitoli.corsa.domanda.perche",
@@ -9849,6 +13569,11 @@
 "testo": "1154",
 "voce": "millecentocinquantaquattro"
 },
+"ff85e317": {
+"da": "livello4.capitoli.pancia.domanda.opzioni.0",
+"testo": "la pancia sentiva l'emozione",
+"voce": "la pancia sentiva l'emozione"
+},
 "ff9f915a": {
 "da": "livello2.capitoli.rifiuto.ripasso.opzioni.0",
 "testo": "l'adrenalina resta nel sangue",
@@ -9858,6 +13583,11 @@
 "da": "numero",
 "testo": "1200",
 "voce": "milleduecento"
+},
+"ffc73cc6": {
+"da": "livello4.spiegazioni.cibo.schede.0.testo",
+"testo": "Il cibo ci dà energia. Serve per muoversi, pensare e stare caldi.",
+"voce": "Il cibo ci dà energia. Serve per muoversi, pensare e stare caldi."
 },
 "ffec398d": {
 "da": "livello2.capitoli.sonno.domanda.aiuto",
