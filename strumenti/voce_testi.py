@@ -22,8 +22,8 @@ from num2words import num2words
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(QUI)
 
-# chiavi dei testi che non si leggono: etichette degli schemi, impostazioni, codici interni
-SALTA = re.compile(r"^(schemi|impostazioni)\.|\.(roadmap|schema|icona|id|stile|colore|suono)$|^avventura\.comandi$")
+# chiavi dei testi che non si leggono: etichette degli schemi, impostazioni, appunti di chi prova, codici interni
+SALTA = re.compile(r"^(schemi|impostazioni|appunti)\.|\.(roadmap|schema|icona|id|stile|colore|suono)$|^avventura\.comandi$")
 
 # nomi propri: come si pronunciano (accento sulla sillaba giusta)
 PRONUNCE = {
