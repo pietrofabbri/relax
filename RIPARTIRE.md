@@ -32,7 +32,7 @@ Aggiornato al 26 dicembre 2026 (versione 26, su `main`, con i livelli 3 e 4 e la
 | `documentazione/didattica/` | Storie, diritti, **roadmap disciplinare v2.1** (144 passi) | `documentazione/didattica/README.md` |
 | `documentazione/livelli/` | Schede dei 7 livelli | `documentazione/livelli/README.md` |
 | `presentazioni/` | Le tre presentazioni: generatori, file pubblicati, immagini, PDF | `presentazioni/README.md` |
-| `testi/hayy/` | Testo di approfondimento su Ḥayy (PDF 12 pagine) e generatore | `testi/hayy/README.md` |
+| `testi/hayy/` | Testo di approfondimento su Ḥayy (PDF 11 pagine) e generatore | `testi/hayy/README.md` |
 | `testi/` (altre cartelle) | Gli altri sei testi antichi riassunti, nello stesso stile, con generatore e mappe | `testi/README.md` |
 | `strumenti/` | Test automatici, preparazione fondali, QR, ambiente | sezione 5 qui sotto |
 
@@ -102,7 +102,7 @@ Gli artifact appartengono all'account originale: da un altro account **potrebber
 ### Testo di approfondimento
 `testi/hayy/Hayy ibn Yaqzan - la storia e i diritti umani.pdf`: storia, contesto, temi, fortuna del libro, diritti umani con testo integrale degli articoli, note a piè di pagina; il gioco solo nell'ultimo capitolo.
 
-Dal 26 dicembre 2026 ci sono anche gli altri sei testi (Odissea, Sinuhe, Popol Vuh, Māui, Urashima, Sundiata), con la stessa struttura: `testi/README.md`. Le verifiche e le soluzioni non sono nella repository, che è pubblica.
+Dal 26 dicembre 2026 ci sono anche gli altri sei testi (Odissea, Sinuhe, Popol Vuh, Māui, Urashima, Sundiata), con la stessa struttura: `testi/README.md`. Il 27 dicembre tutti e sette sono stati rivisti, togliendo ciò che non aveva conferma. Le verifiche e la guida per il docente non sono nella repository, che è pubblica.
 
 ## 4. Preferenze e regole stabilite (rispettarle sempre)
 

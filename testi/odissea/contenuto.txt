@@ -9,44 +9,43 @@ Questo testo riassume l'intera opera con parole nuove, senza citazioni, e si sof
 
 # 2. L'autore e il suo tempo
 ## Chi era Omero
-Di Omero non si sa quasi nulla di certo. Gli antichi lo immaginavano come un cantore cieco e diverse città si vantavano di averlo visto nascere, tra cui Smirne e l'isola di Chio. A lui erano attribuiti due grandi poemi, l'*Iliade* e l'*Odissea*.
-Gli studiosi discutono da più di due secoli se sia esistito davvero un solo autore, se i due poemi siano di mano diversa e quanto abbiano contribuito generazioni di cantori. Questo insieme di domande si chiama [[questione omerica|la discussione tra gli studiosi su chi abbia composto l'Iliade e l'Odissea, quando e in che modo.]]. Oggi molti pensano che i poemi abbiano preso forma alla fine di una lunga tradizione orale.
-!odissea-grecia|La Grecia e l'Egeo: Itaca, Troia e due delle città che si dicevano patria di Omero.|58
+Di Omero non si sa quasi nulla di certo. Gli antichi lo immaginavano come un cantore cieco e lo dicevano originario di luoghi diversi, tra cui Smirne e l'isola di Chio. A lui erano attribuiti due grandi poemi, l'*Iliade* e l'*Odissea*.
+Gli studiosi discutono da molto tempo se sia esistito davvero un solo autore, se i due poemi siano di mano diversa e quanto abbiano contribuito generazioni di cantori. Questo insieme di domande si chiama [[questione omerica|la discussione tra gli studiosi su chi abbia composto l'Iliade e l'Odissea, quando e in che modo.]]. Oggi molti pensano che i poemi abbiano preso forma alla fine di una lunga tradizione orale.
+!odissea-grecia|La Grecia e l'Egeo: Itaca, Troia e due dei luoghi indicati come patria di Omero.|58
 ## I cantori
-Prima di essere scritte, storie come questa erano cantate a memoria da poeti chiamati [[aedi|cantori della Grecia antica che componevano ed eseguivano racconti in versi, accompagnandosi con uno strumento a corde.]]. Per ricordare e improvvisare migliaia di versi usavano espressioni fisse, ripetute ogni volta che servivano: l'aurora, per esempio, è descritta quasi sempre con le stesse parole. Negli anni Trenta del Novecento lo studioso americano Milman Parry dimostrò quanto questa tecnica fosse regolare, confrontandola con quella dei cantori ancora attivi nei Balcani. Nell'*Odissea* stessa compaiono due aedi, Demodoco e Femio, che cantano durante i banchetti.
+Prima di essere scritte, storie come questa erano cantate a memoria da poeti chiamati [[aedi|cantori della Grecia antica che componevano ed eseguivano racconti in versi, accompagnandosi con uno strumento a corde.]]. Per ricordare e improvvisare migliaia di versi usavano espressioni fisse, ripetute ogni volta che servivano: l'aurora, per esempio, è descritta quasi sempre con le stesse parole. Nel Novecento lo studioso americano Milman Parry mostrò l'importanza di questa tecnica, anche grazie allo studio dei cantori ancora attivi nei Balcani. Nell'*Odissea* stessa compare un aedo, Demodoco, che canta durante un banchetto.
 ## Il contesto: che cosa accadeva intanto
 |Periodo|Nel mondo greco|In Italia
 |XIII–XII sec. a.C.|Fine dei regni [[micenei|abitanti della Grecia nella tarda età del bronzo (circa 1600–1100 a.C.), così chiamati dalla città di Micene; costruivano grandi palazzi fortificati.]]; epoca in cui gli antichi collocavano la guerra di Troia|Età del bronzo
 |XI–IX sec. a.C.|Scomparsa della scrittura; i racconti si tramandano a voce|Inizio dell'età del ferro
 |VIII sec. a.C.|Nasce l'alfabeto greco; 776 a.C.: data tradizionale dei primi giochi di Olimpia|753 a.C.: data tradizionale della fondazione di Roma; prime colonie greche al Sud
 |VIII–VII sec. a.C.|L'*Iliade* e l'*Odissea* prendono la forma che conosciamo|Civiltà etrusca
-|VI sec. a.C.|Recitazioni pubbliche dei poemi ad Atene|Roma sotto i re
 
 # 3. L'opera: titolo, forma, data, fonti
 ## Il titolo
 *Odýsseia* significa «la storia di Odisseo». È un titolo costruito sul nome del protagonista, mentre l'*Iliade* prende il nome dalla città: Ilio era un altro nome di Troia.
 ## La forma
-Il poema conta circa dodicimila versi, tutti nello stesso ritmo, l'[[esametro|verso della poesia epica greca e latina, formato da sei unità ritmiche dette piedi.]], ed è diviso in 24 libri. La divisione in libri è successiva alla composizione ed è attribuita agli studiosi di Alessandria d'Egitto.
-Il racconto non segue l'ordine dei fatti. Comincia quando il viaggio è quasi finito; le avventure più famose sono narrate a metà del poema dallo stesso Ulisse, con un lungo [[flashback|parte di un racconto in cui si torna indietro nel tempo; in italiano si dice anche analessi.]]. L'azione in senso stretto copre soltanto una quarantina di giorni.
+Il poema conta circa dodicimila versi, tutti nello stesso ritmo, l'[[esametro|verso della poesia epica greca e latina, formato da sei unità ritmiche dette piedi.]], ed è diviso in 24 libri. La divisione in libri è probabilmente successiva alla composizione: molti la attribuiscono agli studiosi di Alessandria d'Egitto.
+Il racconto non segue l'ordine dei fatti. Comincia quando il viaggio è quasi finito; le avventure più famose sono narrate a metà del poema dallo stesso Ulisse, con un lungo [[flashback|parte di un racconto in cui si torna indietro nel tempo; in italiano si dice anche analessi.]].
 ## La data
 La maggior parte degli studiosi colloca la composizione tra la fine dell'VIII e il VII secolo a.C. L'*Odissea* è ritenuta di solito un poco più recente dell'*Iliade*.
 ## Le fonti
-Dietro il poema ci sono racconti popolari diffusi in molte culture, come quello del gigante accecato o del marito che torna quando la moglie sta per risposarsi. Il poeta li raccoglie intorno a un solo personaggio e a un solo tema: il ritorno a casa, in greco [[nóstos|parola greca che significa «ritorno»; da essa, unita ad álgos, «dolore», è stata formata nel Seicento la parola nostalgia.]].
+Non conosciamo un testo precedente da cui il poema derivi. Gli studiosi pensano che nasca dalla tradizione orale, cioè da racconti cantati e trasformati per generazioni.
 
 # 4. La storia, episodio per episodio
 ## 1. Un'isola senza re (libri 1–4)
 Sono passati dieci anni dalla fine della guerra di Troia e Ulisse non è tornato. A Itaca più di cento nobili, i [[Proci|i pretendenti che vogliono sposare Penelope; la parola viene dal latino e significa «coloro che chiedono in sposa».]], si sono stabiliti nel suo palazzo: consumano i suoi beni e chiedono alla moglie Penelope di scegliere uno di loro. Lei prende tempo: dice che deciderà quando avrà finito di tessere una tela, che di notte disfa in segreto. Il figlio Telemaco, che era neonato quando il padre è partito, si mette in viaggio per cercare notizie, aiutato dalla dea Atena.
 ## 2. Da Calipso ai Feaci (libri 5–8)
-Ulisse è da sette anni sull'isola della ninfa Calipso, che lo ama e gli promette l'immortalità. Lui passa le giornate sulla riva a guardare il mare. Gli dei ordinano di lasciarlo partire: Ulisse costruisce una zattera, ma Poseidone, dio del mare, scatena una tempesta. Il naufrago arriva nella terra dei Feaci, dove la principessa Nausicaa lo trova sulla spiaggia e gli indica la strada del palazzo. Il re Alcinoo lo accoglie prima ancora di chiedergli il nome. Durante il banchetto un aedo canta la guerra di Troia e Ulisse piange: è allora che rivela chi è e comincia a raccontare.
+Ulisse è da anni sull'isola della ninfa Calipso, che lo ama e gli promette l'immortalità. Lui passa le giornate sulla riva a guardare il mare. Gli dei ordinano di lasciarlo partire: Ulisse costruisce una zattera, ma Poseidone, dio del mare, scatena una tempesta. Il naufrago arriva nella terra dei Feaci, dove la principessa Nausicaa lo trova sulla spiaggia e gli indica la strada del palazzo. Il re Alcinoo lo accoglie prima ancora di chiedergli il nome. Durante il banchetto un aedo canta la guerra di Troia e Ulisse piange: è allora che rivela chi è e comincia a raccontare.
 !odissea-viaggio|I luoghi del viaggio secondo le identificazioni proposte fin dall'antichità. Sono ipotesi: molti luoghi del poema sono immaginari.|56
 ## 3. I Lotofagi e il Ciclope (libro 9)
-Lasciata Troia con dodici navi, i Greci arrivano dai Lotofagi, che offrono un frutto capace di far dimenticare il ritorno: Ulisse deve riportare a forza sulle navi chi lo ha assaggiato. Poi approdano nella terra dei Ciclopi. Il gigante Polifemo li chiude nella sua grotta e divora alcuni compagni. Ulisse dice di chiamarsi Nessuno, lo fa bere, lo acceca con un palo rovente e fa uscire gli uomini aggrappati al ventre delle pecore. Dalla nave, però, grida il suo vero nome: Polifemo è figlio di Poseidone, che da quel momento lo perseguita.
+Lasciata Troia con dodici navi, i Greci arrivano dai Lotofagi, che offrono un frutto capace di far dimenticare il ritorno: Ulisse deve riportare a forza sulle navi chi lo ha assaggiato. Poi approdano nella terra dei Ciclopi. Il gigante Polifemo li chiude nella sua grotta e divora alcuni compagni. Ulisse dice di chiamarsi Nessuno, lo fa bere, lo acceca con un palo rovente e fa uscire gli uomini nascosti sotto il ventre dei montoni. Dalla nave, però, grida il suo vero nome: Polifemo è figlio di Poseidone, che da quel momento lo perseguita.
 ## 4. L'isola di Eolo (libro 10)
 La flotta raggiunge un'isola che galleggia sul mare, circondata da un muro di bronzo. Vi abita Eolo, a cui Zeus ha affidato la custodia dei venti, insieme ai suoi dodici figli. Eolo ospita Ulisse e i compagni per un mese intero, li tratta da amici e vuole sapere tutto della guerra e del viaggio.
 ## 5. Il dono dell'otre
 Al momento della partenza Eolo chiude tutti i venti contrari in un [[otre|sacco fatto con la pelle intera di un animale, usato per conservare e trasportare liquidi.]] di pelle di bue e lo lega nella stiva con un filo d'argento, perché non ne esca nemmeno un soffio. Lascia libero solo [[Zefiro|il vento che soffia da ovest; per chi navigava verso Itaca da occidente era il vento favorevole.]], il vento dell'ovest, che deve spingere le navi verso casa.
 ## 6. Nove giorni al timone
-Per nove giorni e nove notti Ulisse tiene il timone senza cedere il posto a nessuno, perché vuole arrivare prima possibile. Non spiega ai compagni che cosa contenga l'otre. Al decimo giorno Itaca è così vicina che si distinguono i fuochi accesi sulla terra. A quel punto, sfinito, si addormenta.
+Per nove giorni e nove notti Ulisse governa la nave senza cedere il posto a nessuno, perché vuole arrivare prima possibile. Al decimo giorno Itaca è così vicina che si distinguono i fuochi accesi sulla terra. A quel punto, sfinito, si addormenta.
 ## 7. L'otre aperto
 I compagni parlano tra loro: pensano che nel sacco ci siano oro e argento, che Ulisse torni ricco mentre loro rientrano a mani vuote. Sciolgono il nodo. I venti escono tutti insieme e la tempesta trascina le navi lontano dalla patria. Ulisse si sveglia, pensa per un momento di gettarsi in mare, poi decide di resistere e resta disteso sulla nave, avvolto nel mantello.
 ## 8. Il rifiuto
@@ -73,7 +72,7 @@ Penelope annuncia che sposerà chi saprà tendere l'arco di Ulisse e far passare
 
 |Luogo|Che cosa vi accade
 |Itaca|La casa da ritrovare; vi si svolge metà del poema
-|L'isola di Calipso|Sette anni di attesa
+|L'isola di Calipso|La lunga attesa
 |La terra dei Feaci|L'accoglienza e il racconto delle avventure
 |L'isola di Eolo|Il dono dell'otre e, dopo l'errore, il rifiuto
 
@@ -87,17 +86,17 @@ Penelope annuncia che sposerà chi saprà tendere l'arco di Ulisse e far passare
 ## Il ritorno
 Calipso offre a Ulisse una vita senza vecchiaia e senza morte. Lui sceglie di tornare in un'isola povera, da una moglie che invecchierà. Il poema presenta la casa come il luogo in cui una persona ha un nome, una storia e dei legami.
 ## La fatica e il limite
-Nell'episodio di Eolo il disastro nasce da due errori che si sommano. Ulisse non chiede il cambio e crolla quando manca pochissimo; i compagni, tenuti all'oscuro, sospettano di lui. La stanchezza e la mancanza di fiducia fanno più danni dei mostri.
+Nell'episodio di Eolo il disastro nasce da due errori che si sommano. Ulisse non chiede il cambio e crolla quando manca pochissimo; i compagni non sanno che cosa contenga l'otre e sospettano di lui. La stanchezza e la mancanza di fiducia fanno più danni dei mostri.
 ## L'ospitalità
 Accogliere lo straniero era per i Greci un dovere sacro, la [[xenía|l'ospitalità della Grecia antica: chi accoglie offre cibo e riparo prima di fare domande, chi è accolto rispetta la casa. Era protetta da Zeus.]]. Ogni tappa del viaggio può essere letta come una prova di questa regola: i Feaci ed Eumeo la rispettano, Polifemo la rovescia, i Proci la violano da ospiti.
 ## L'astuzia e la violenza
 Ulisse vince spesso con l'intelligenza e la parola. Il finale, però, è una strage. Il testo antico la presenta come una vendetta giusta; un lettore di oggi può chiedersi se ci fosse un'altra strada, e il poema stesso si chiude con una pace imposta per fermare altre vendette.
 
 # 7. Il viaggio del poema fino a noi
-Nel VI secolo a.C. i poemi omerici venivano recitati in pubblico ad Atene durante le feste cittadine. Per secoli furono il libro su cui i ragazzi greci imparavano a leggere. Nel III e nel II secolo a.C. gli studiosi della [[Biblioteca di Alessandria|la più grande biblioteca del mondo antico, fondata in Egitto dai re Tolomei nel III secolo a.C.]] confrontarono le copie esistenti per stabilire il testo migliore.
-A Roma l'*Odissea* fu tradotta nel III secolo a.C. da **Livio Andronico**: è una delle prime opere della letteratura latina. Nel Medioevo occidentale il greco era quasi dimenticato e Omero si conosceva solo attraverso riassunti e autori latini. **Dante**, che non poteva leggerlo, mise Ulisse nell'*Inferno* (canto XXVI) e inventò per lui un ultimo viaggio oltre lo stretto di Gibilterra.
-I manoscritti greci continuarono a essere copiati a [[Bisanzio|altro nome di Costantinopoli, oggi Istanbul, capitale dell'Impero romano d'Oriente fino al 1453.]]. Intorno al 1360 il calabrese **Leonzio Pilato** tradusse Omero in latino a Firenze, su richiesta di Petrarca e Boccaccio. La prima edizione a stampa in greco uscì a Firenze nel **1488**. In italiano la versione più letta dell'Ottocento fu quella di **Ippolito Pindemonte** (1822); tra quelle moderne si ricorda la traduzione di G. Aurelio Privitera per la Fondazione Lorenzo Valla.
-Nel 1922 lo scrittore irlandese **James Joyce** intitolò *Ulisse* un romanzo che trasporta il viaggio in una sola giornata a Dublino.
+Nel VI secolo a.C. i poemi omerici erano probabilmente recitati ad Atene durante le grandi feste cittadine. Nel mondo di lingua greca furono a lungo testi di scuola. In seguito gli studiosi della [[Biblioteca di Alessandria|la più grande biblioteca del mondo antico, fondata in Egitto dai re Tolomei.]] studiarono e commentarono i due poemi.
+L'*Odissea* fu tradotta in latino da **Livio Andronico**, uno dei primi autori della letteratura romana. **Dante** mise Ulisse nell'*Inferno* (canto XXVI) e raccontò per lui una fine diversa: un ultimo viaggio, senza ritorno a Itaca.
+Nel Trecento **Leonzio Pilato** tradusse Omero in prosa latina, su invito di Boccaccio. La prima edizione a stampa del testo greco risale al **1488**. Tra le traduzioni italiane moderne si ricorda quella di G. Aurelio Privitera per la Fondazione Lorenzo Valla.
+Nel 1922 lo scrittore irlandese **James Joyce** intitolò *Ulisse* un romanzo ispirato all'*Odissea* e ambientato a Dublino.
 
 # 8. I diritti umani collegati alla storia
 @@PREMESSA|Nel mondo di Omero|al poeta@@
@@ -106,7 +105,7 @@ Nel 1922 lo scrittore irlandese **James Joyce** intitolò *Ulisse* un romanzo ch
 @@DUDU13|diretto@@
 **Il collegamento.** Tutto il poema è lo sforzo di un uomo per rientrare nella sua terra. Il ritorno di Ulisse dipende dal favore o dall'ira degli dei; il paragrafo 2 dell'articolo 13 lo riconosce invece come un diritto di ogni persona.
 @@DUDU4|di contesto@@
-**Il collegamento.** Nell'*Odissea* la schiavitù è considerata normale: Eumeo ed Euriclea sono stati comprati, e le serve vengono uccise senza che nessuno le ascolti. Qui il confronto serve per contrasto. Il poema mostra un mondo in cui alcune persone appartenevano ad altre, cioè quello che l'articolo 4 proibisce.
+**Il collegamento.** Nell'*Odissea* la schiavitù è considerata normale: nella casa di Ulisse lavorano persone che appartengono al padrone, e le serve vengono uccise senza che nessuno le ascolti. Qui il confronto serve per contrasto. Il poema mostra un mondo in cui alcune persone appartenevano ad altre, cioè quello che l'articolo 4 proibisce.
 @@COST36|di contesto@@
 **Il collegamento.** L'articolo 36 stabilisce che al riposo settimanale e alle ferie non si può rinunciare, nemmeno volendo. È una regola che avrebbe protetto anche Ulisse, che rinuncia a riposare per sua scelta.
 @@COST16|di contesto@@
@@ -116,15 +115,15 @@ Nel poema il riposo non è un diritto: è un bisogno che il protagonista trascur
 |Episodio o idea|Riferimento|Tipo
 |Nove giorni al timone senza riposo|DUDU art. 24|Diretto
 |Il desiderio di tornare a Itaca|DUDU art. 13|Diretto
-|I servi comprati e le serve uccise|DUDU art. 4|Contesto
+|I servi e le serve uccise|DUDU art. 4|Contesto
 |Il riposo a cui non si può rinunciare|Costituzione, art. 36|Contesto
 |Uscire dal proprio paese e rientrarvi|Costituzione, art. 16|Contesto
 
 # 9. Fonti
 - Omero, *Odissea*, traduzione di G. A. Privitera, Fondazione Lorenzo Valla, Mondadori; per l'episodio di Eolo, libro 10, versi 1–79.
-- G. A. Privitera, *Il ritorno del guerriero. Lettura dell'Odissea*, Einaudi, 2005.
-- M. Parry, *The Making of Homeric Verse*, Oxford University Press, 1971.
-- Encyclopaedia Britannica, voci «Homer» e «Odyssey».
+- Homer, *The Odyssey*, traduzione inglese di A. T. Murray, in rete su theoi.com (libri 5, 9, 10, 12 e 13).
+- Wikipedia in inglese, voci «Odyssey», «Homer», «Homeric Question» e «Xenia».
+- Columbia University Libraries, mostra in rete «Literature Humanities: Homer».
 - @@FONTIDUDU@@
 - Costituzione della Repubblica italiana, artt. 16 e 36.
 NOTA: Le mappe sono state disegnate per questo documento e hanno valore indicativo. I luoghi del viaggio di Ulisse sono identificazioni tradizionali e discusse. Le date dei poemi omerici variano tra gli studiosi.

@@ -9,10 +9,10 @@ Questo testo la riassume con parole nuove, senza citazioni, e confronta le versi
 
 # 2. Gli autori e il loro tempo
 ## Una storia di molti autori
-La leggenda non ha un unico autore. Nacque probabilmente tra i pescatori della provincia di **Tango**, sulla costa del mar del Giappone, a nord di Kyoto. Fu poi scritta da funzionari, poeti, monaci, narratori, autori di libri per bambini. Il primo nome legato al racconto è quello di Iyobe no Umakai, un funzionario della fine del VII secolo, la cui versione è perduta.
+La leggenda non ha un unico autore. È legata alla provincia di **Tango**, sulla costa del mar del Giappone, a nord di Kyoto. Fu poi riscritta da funzionari, poeti e autori di libri per bambini. Il primo nome legato al racconto è quello di Iyobe no Umakai, autore di una versione più antica citata nelle fonti dell'VIII secolo.
 !urashima-giappone|Il Giappone centrale, con i luoghi legati alla leggenda.|64
 ## Il Giappone dell'epoca Nara
-Le versioni più antiche furono scritte nell'[[epoca Nara|periodo della storia giapponese che va dal 710 al 794, quando la corte dell'imperatore risiedeva nella città di Nara.]]. La corte guardava alla Cina come a un modello: ne aveva preso la scrittura, le leggi, il calendario e molte idee religiose. Tra queste c'era la credenza [[taoista|del taoismo, antica corrente religiosa e filosofica cinese che cerca l'armonia con la natura e, in alcune forme, l'immortalità.]] in isole lontane abitate da esseri che non invecchiano. Nella leggenda si riconosce questa influenza.
+Le versioni più antiche furono scritte nell'[[epoca Nara|periodo della storia giapponese che va dal 710 al 794, quando la corte dell'imperatore risiedeva nella città di Nara.]]. La corte guardava alla Cina come a un modello: ne aveva preso anche la scrittura.
 La corte ordinò anche di raccogliere notizie su ogni provincia: nomi dei luoghi, prodotti, racconti degli anziani. Queste raccolte si chiamano [[fudoki|descrizioni delle province giapponesi, compilate per ordine della corte a partire dal 713.]], e in quella di Tango si trovava la storia di Urashima.
 ## Il contesto: che cosa accadeva intanto
 |Anno|In Giappone|In Europa e in Italia
@@ -22,17 +22,17 @@ La corte ordinò anche di raccogliere notizie su ogni provincia: nomi dei luoghi
 |dopo il 759|È completata l'antologia *Man'yōshū*|800: Carlo Magno è incoronato imperatore
 |XV–XVII sec.|Racconti illustrati (*otogizōshi*)|Rinascimento
 |1868|Inizio dell'epoca Meiji: il Giappone si apre all'Occidente|1861: Regno d'Italia
-|1910|La fiaba entra nei libri di lettura delle scuole|
+|dal 1910|La fiaba entra nei libri di lettura delle scuole|
 
 # 3. L'opera: titolo, forma, data, fonti
 ## Il titolo
-Nelle fonti antiche il protagonista si chiama **Urashimako**, o Shimako di Mizunoe. Il nome **Urashima Tarō** compare nel Medioevo: Tarō è un nome maschile molto comune, dato di solito al primo figlio, come per dire una persona qualunque.
+Nelle fonti antiche il protagonista si chiama **Urashimako**, o Shimako di Mizunoe. Il nome **Urashima Tarō** compare soltanto dal XV secolo.
 ## La forma
 La stessa storia è stata scritta come notizia di cronaca, come poesia, come racconto illustrato e come fiaba. Ogni forma sceglie che cosa mettere in evidenza: la cronaca registra un fatto strano, la poesia il dolore, il racconto illustrato la ricompensa per una buona azione, la fiaba scolastica l'ubbidienza e la gentilezza.
 ## La data
-La cronaca *Nihon shoki*, del 720, colloca la partenza di Urashima nel 478. È una data leggendaria. Il racconto più ampio, quello del *fudoki* di Tango, fu scritto pochi anni dopo il 713.
+La cronaca *Nihon shoki*, del 720, colloca la partenza di Urashima nel 478. È una data leggendaria. Il racconto più ampio, quello del *fudoki* di Tango, fu scritto poco dopo il 713.
 ## Le fonti
-Le fonti antiche principali sono tre. Il *Nihon shoki* dedica alla vicenda poche righe. Il [[Man'yōshū|la più antica raccolta di poesia giapponese, con circa 4500 componimenti.]] contiene una lunga poesia di Takahashi no Mushimaro, la numero 1740. Il *fudoki* di Tango è perduto, ma il brano su Urashima si è salvato perché citato in un'opera successiva.
+Le fonti antiche principali sono tre. Il *Nihon shoki* dedica alla vicenda poche righe. Il [[Man'yōshū|la più antica raccolta di poesia giapponese, con circa 4500 componimenti.]] contiene una lunga poesia di Takahashi no Mushimaro, la numero 1740. Del *fudoki* di Tango restano solo alcuni brani, tra cui quello su Urashima.
 
 # 4. La storia, episodio per episodio
 Si riassume qui la versione moderna, quella che i bambini giapponesi conoscono oggi. Le differenze delle versioni antiche sono spiegate subito dopo.
@@ -52,9 +52,9 @@ Rimasto solo, Urashima apre la scatola. Ne esce un fumo bianco che lo avvolge. I
 |Epoca e fonte|Che cosa succede
 |VIII secolo, *Nihon shoki*|Urashimako pesca una grande tartaruga, che si trasforma in una donna. La sposa e va con lei in una terra di immortali
 |VIII secolo, *fudoki* di Tango|La tartaruga ha cinque colori; la donna viene dal cielo. Passano tre anni, che sulla terra sono trecento. Aperta la scatola, la giovinezza vola via; i due si scambiano poesie da lontano
-|VIII secolo, *Man'yōshū*|La donna è la figlia del dio del mare. Il poeta chiama sciocco l'uomo che poteva vivere per sempre e scelse di tornare; dopo aver aperto la scatola, egli invecchia e muore
+|VIII secolo, *Man'yōshū*|La donna è la figlia del dio del mare. Dopo aver aperto la scatola, egli invecchia e muore
 |XV–XVII secolo, *otogizōshi*|Urashima pesca la tartaruga e la lascia andare; lei torna come donna per ricambiare. Passano settecento anni. Alla fine egli diventa una [[gru|grande uccello migratore che in Giappone è simbolo di lunga vita e di fortuna.]] e i due vivono insieme come divinità
-|Dalla fine dell'Ottocento, libri per ragazzi e scolastici|Compaiono i ragazzi che maltrattano la tartaruga. Scompare il matrimonio. Il finale è la vecchiaia improvvisa
+|Dall'epoca Meiji, libri per bambini e scolastici|Compaiono i ragazzi che maltrattano la tartaruga. Scompare il matrimonio. Il finale è la vecchiaia improvvisa
 In origine, dunque, Urashima non è premiato per una buona azione: è scelto da una donna divina. La gentilezza verso l'animale, che oggi sembra il cuore della storia, è un'aggiunta successiva.
 
 # 5. Personaggi, luoghi, oggetti
@@ -79,7 +79,7 @@ In origine, dunque, Urashima non è premiato per una buona azione: è scelto da 
 
 # 6. I temi
 ## Il tempo
-Nel palazzo e nel villaggio il tempo scorre in modo diverso. Storie simili si trovano in molte culture: in Irlanda Oisín torna dalla terra della giovinezza dopo trecento anni. In Giappone la differenza tra il tempo di chi viaggia e quello di chi resta, prevista dalla [[teoria della relatività|teoria di Albert Einstein (1905 e 1915); tra le altre cose prevede che un orologio in viaggio a velocità altissima segni meno tempo di uno rimasto fermo.]], è chiamata anche «effetto Urashima».
+Nel palazzo e nel villaggio il tempo scorre in modo diverso. Storie simili si trovano in molte culture lontane tra loro. In Giappone la differenza tra il tempo di chi viaggia e quello di chi resta, prevista dalla [[teoria della relatività|teoria di Albert Einstein (1905 e 1915); tra le altre cose prevede che un orologio in viaggio a velocità altissima segni meno tempo di uno rimasto fermo.]], è chiamata anche «effetto Urashima».
 ## Il piacere e la vita di ogni giorno
 Il palazzo offre tutto, tranne ciò che Urashima ha lasciato. La storia non condanna il divertimento, ma ne mostra il prezzo quando fa dimenticare il resto.
 ## Il divieto
@@ -88,10 +88,10 @@ Come in altri racconti, per esempio il mito greco di Pandora, un oggetto chiuso 
 Urashima, come Ulisse e Sinuhe, vuole tornare a casa. A differenza loro non trova nessuno ad aspettarlo: una casa è fatta di persone, oltre che di un luogo.
 
 # 7. Il viaggio del racconto nel tempo
-Nella penisola di Tango, a Ine, si trova un santuario dedicato a Urashima. Secondo la tradizione fu fondato nell'**825**, l'anno in cui il pescatore sarebbe tornato. Conserva un rotolo dipinto medievale con le scene della leggenda. Anche in altre zone del Giappone, come Yokohama, si mostravano tombe e oggetti che si dicevano appartenuti a lui.
-Tra il Quattrocento e il Seicento la storia circolò negli [[otogizōshi|brevi racconti illustrati, molto letti in Giappone tra il XIV e il XVII secolo.]], poi nei libri stampati, nelle stampe a colori e nel teatro.
-Alla fine dell'Ottocento lo scrittore **Iwaya Sazanami** la riscrisse per l'infanzia. Dal **1910**, e per circa trentacinque anni, fece parte dei libri di lettura delle scuole elementari di Stato, e una canzone del **1911** è cantata ancora oggi. È così che si fissò la versione moderna: alcune parti furono tolte perché giudicate poco adatte ai bambini.
-In Occidente la storia arrivò con le traduzioni inglesi di **Basil Hall Chamberlain** (1886) e con un racconto di **Lafcadio Hearn** (1895). In Giappone lo scrittore Dazai Osamu ne diede una versione nel **1945**, durante i bombardamenti, immaginando la vecchiaia finale come una consolazione. In italiano esistono diverse edizioni per ragazzi e una raccolta con testo a fronte, *Urashima e altri racconti giapponesi* (2020).
+Nella penisola di Tango, a Ine, si trova un santuario dedicato a Urashima. Secondo la tradizione fu fondato nell'**825**, l'anno in cui il pescatore sarebbe tornato. Conserva rotoli dipinti con le scene della leggenda. Anche a Yokohama esisteva un tempio legato a Urashima.
+Tra il Quattrocento e il Seicento la storia circolò negli [[otogizōshi|brevi racconti illustrati, molto letti in Giappone tra il XIV e il XVII secolo.]], poi anche nelle stampe a colori.
+In epoca Meiji lo scrittore **Iwaya Sazanami** la riscrisse per l'infanzia. Dal **1910**, e per circa trentacinque anni, fece parte dei libri di lettura delle scuole elementari di Stato, e nel **1911** ne fu pubblicata anche una canzone scolastica. È così che si fissò la versione moderna: alcune parti furono tolte perché giudicate poco adatte ai bambini.
+In Occidente la storia arrivò con le traduzioni inglesi di **Basil Hall Chamberlain** (1886) e con un racconto di **Lafcadio Hearn**, alla fine dell'Ottocento. In Giappone lo scrittore Dazai Osamu ne diede una versione nel **1945**. In italiano esistono diverse edizioni per ragazzi e una raccolta con testo a fronte, *Urashima e altri racconti giapponesi* (2020).
 
 # 8. I diritti umani collegati alla storia
 @@PREMESSA|Nel Giappone dell'VIII secolo|ai narratori@@
@@ -112,17 +112,11 @@ La fiaba non parla di diritti: parla del tempo e della distanza tra due mondi. I
 |La tartaruga difesa|Costituzione, art. 9|Contesto
 
 # 9. Fonti
-- *Fiabe giapponesi*, a cura di M. T. Orsi, Einaudi, 1998 (nuova edizione 2021).
-- *Urashima e altri racconti giapponesi*, a cura di A. M. Crinò, La vita felice, 2020.
-- *Nihongi*, traduzione inglese di W. G. Aston, 1896, anno 22 dell'imperatore Yūryaku.
-- *Man'yōshū*, libro 9, poesia 1740.
-- B. H. Chamberlain, *The Fisher-boy Urashima*, 1886.
-- Columbia University, JAANUS, voce «Urashima»; Wikipedia, voce «Urashima Tarō».
+- Edizioni italiane: *Fiabe giapponesi*, a cura di M. T. Orsi, Einaudi, 1998; *Urashima e altri racconti giapponesi*, a cura di A. M. Crinò, La vita felice, 2020.
+- Columbia University, JAANUS, voce «Urashima»; Wikipedia in inglese, voci «Urashima Tarō» e «Fudoki»; Japanese Wiki Corpus, voce «Urashima Taro».
 - @@FONTIDUDU@@
 - Costituzione della Repubblica italiana, art. 9; legge costituzionale 11 febbraio 2022, n. 1.
-NOTA: La mappa è stata disegnata per questo documento e ha valore indicativo. Gli anni trascorsi nel palazzo cambiano secondo le versioni: trecento, quattrocento o settecento. I nomi giapponesi sono scritti con il cognome prima del nome.
+NOTA: La mappa è stata disegnata per questo documento e ha valore indicativo. Gli anni trascorsi nel palazzo cambiano secondo le versioni: trecento o settecento. I nomi giapponesi sono scritti con il cognome prima del nome.
 
 # 10. La storia nel gioco Respira
-*Urashima Tarō* è la sesta delle sette storie da cui nasce il gioco **Respira**, un'applicazione per smartphone che insegna a rilassarsi e spiega che cosa accade nel corpo e nel cervello. È stata scelta per parlare di ciò che arriva dal mondo esterno: suoni, luci, persone, distrazioni.
-Il livello 6, dal nome provvisorio «Il palazzo sotto il mare», è ancora da progettare. Gli argomenti sono i sensi, gli stimoli troppo numerosi, il movimento e le persone di fiducia. Il finale non sarà una punizione: chi gioca sceglie quando tornare.
-Il collegamento con i diritti umani riprende l'articolo 24 della Dichiarazione universale. Lo svago è un diritto, e comprende la possibilità di smettere.
+*Urashima Tarō* è la sesta delle sette storie da cui nasce il gioco **Respira**, un'applicazione per smartphone che insegna a rilassarsi. È stata scelta per parlare di suoni, luci, persone e distrazioni. Il collegamento con i diritti umani riprende l'articolo 24 della Dichiarazione universale: lo svago comprende la possibilità di smettere.

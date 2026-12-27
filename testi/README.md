@@ -4,12 +4,12 @@ Sette testi antichi riassunti in PDF, uno per ogni livello di Respira, tutti con
 
 | Cartella | Testo | Pagine |
 | --- | --- | --- |
-| `hayy/` | Ḥayy ibn Yaqẓān | 12 |
+| `hayy/` | Ḥayy ibn Yaqẓān | 11 |
 | `odissea/` | Odissea | 10 |
 | `sinuhe/` | Racconto di Sinuhe | 9 |
-| `popol-vuh/` | Popol Vuh | 10 |
-| `maui/` | Māui e il sole | 9 |
-| `urashima/` | Urashima Tarō | 9 |
+| `popol-vuh/` | Popol Vuh | 9 |
+| `maui/` | Māui e il sole | 8 |
+| `urashima/` | Urashima Tarō | 8 |
 | `sundiata/` | Epopea di Sundiata | 10 |
 
 ## Come si rigenerano
@@ -32,13 +32,14 @@ Servono Python 3 con Playwright, Google Chrome in `/usr/bin/google-chrome` e il 
 Si usano solo la Dichiarazione universale e la Costituzione italiana, come per Ḥayy. Ogni collegamento è dichiarato diretto, indiretto o di contesto, con la premessa che a quei tempi i diritti umani non esistevano.
 
 - Dichiarazione universale: ogni articolo citato confrontato in automatico con il testo italiano del pacchetto npm `udhr@6.0.0`.
-- Costituzione: articoli 3, 6, 10, 16, 32, 36 e 38 confrontati in automatico con una copia del 2019. Il terzo comma dell'articolo 9 è del 2022 e lì manca: la prima frase è confermata su un'altra copia, l'ultima (sugli animali) è da verificare parola per parola sul sito del Senato o su Normattiva.
+- Costituzione: articoli 3, 6, 10, 16, 32, 36 e 38 confrontati in automatico con una copia del 2019. Il terzo comma dell'articolo 9 (2022) è confermato sulla Gazzetta Ufficiale.
 
-## Da verificare
+## Attendibilità
 
-- Fatti e date principali sono stati controllati in rete, non tutti. Restano da riscontrare su un'edizione: alcune date del «viaggio del testo», alcuni particolari della trama di Sinuhe e del Popol Vuh, la parte di storia hawaiana.
-- L'Odissea è riassunta dalle schede della repository, senza un confronto con una traduzione.
+Il 27 dicembre 2026 tutti e sette i testi sono stati riletti: ciò che non trovava conferma in una fonte consultata è stato tolto o reso più prudente. Le fonti effettivamente lette sono nel capitolo 9 di ogni testo; le edizioni italiane sono indicate per chi vuole leggere l'opera e non sono state usate per il confronto.
+
+Non riscontrati uno per uno: le righe di storia generale nelle tabelle «che cosa accadeva intanto» e i particolari dei libri 14-24 dell'Odissea, controllati solo su un riassunto.
 
 ## Verifiche
 
-Le verifiche da cinque minuti e la guida con le soluzioni **non stanno qui**, perché questa repository è pubblica.
+Le verifiche da cinque minuti (domande aperte di riflessione) e la guida per il docente **non stanno qui**, perché questa repository è pubblica.

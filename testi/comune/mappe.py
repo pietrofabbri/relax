@@ -88,7 +88,7 @@ if __name__ == "__main__":
         etichette=[(19, 35.2, "Mar Mediterraneo", 34, 1), (16.3, 40.7, "ITALIA", 28, 0)])
     nilo = [(31.1, 31.45), (30.95, 30.6), (31.2, 30.1), (31.25, 29.4), (30.8, 28.4), (30.8, 27.7), (31.2, 27.2), (31.8, 26.5), (32.3, 26.1), (32.75, 26.1), (32.65, 25.7), (32.5, 25.3), (32.9, 24.8), (32.9, 24.05)]
     mappa("sinuhe-viaggio", F, (25, 34.9, 39.5, 28.3), [
-        (31.22, 29.57, "Itj-tawy", "la capitale", "d", 1), (32.4, 30.33, "Laghi Amari", "la sete", "d"),
+        (31.22, 29.57, "Itj-tawy", "la capitale", "d", 1),
         (35.65, 34.12, "Biblo", "", "s"), (28.6, 30.6, "L'accampamento", "la notizia", "su", 0, B)],
         rotte=[[(28.6, 30.6), (30.4, 30.1), (31.2, 29.95), (32.4, 30.33), (33.6, 31), (34.7, 31.9), (35.4, 33.2), (35.65, 34.12), (36.3, 33.6)]],
         etichette=[(28.4, 33.2, "Mar Mediterraneo", 32, 1), (26.4, 29.4, "LIBIA", 34, 0), (29, 28.8, "EGITTO", 38, 0), (37.6, 33, "RETJENU", 34, 0), (33.8, 29.4, "Sinai", 26, 0)], fiumi=[nilo])
@@ -106,7 +106,7 @@ if __name__ == "__main__":
         (184.8, -21.2, "Tonga", "", "giu"), (188, -13.8, "Samoa", "", "su"), (200.2, -21.2, "Isole Hervey", "oggi Isole Cook", "giu")],
         etichette=[(200, 3, "Oceano Pacifico", 50, 1), (178, 1.5, "equatore", 28, 1)], rotte=[[(160, 0), (232, 0)]])
     mappa("maui-isola", F, (-157.05, 21.32, -155.75, 20.42), [
-        (-156.25, 20.71, "Haleakalā", "la casa del sole", "su", 1), (-156.13, 20.64, "Kaupō", "l'albero e la nonna", "giu"), (-156.55, 20.88, "Valle di ʻĪao", "da qui Māui osserva il sole", "su", 0, B)],
+        (-156.25, 20.71, "Haleakalā", "la casa del sole", "su", 1), (-156.13, 20.64, "Kaupō", "l'albero e la nonna", "giu")],
         etichette=[(-156.36, 21.12, "Oceano Pacifico", 34, 1), (-156.86, 20.68, "Lānaʻi", 26, 1), (-156.93, 21.22, "Molokaʻi", 26, 0), (-156.64, 20.47, "Kahoʻolawe", 26, 1)])
     mappa("urashima-giappone", F, (131.5, 38.2, 142, 32.8), [
         (135.25, 35.75, "Tango", "la patria della leggenda", "su", 1), (135.83, 34.68, "Nara", "capitale dal 710", "d", 1, B), (135.77, 35.01, "Kyoto", "", "s", 0, B), (139.64, 35.44, "Yokohama", "", "giu")],
