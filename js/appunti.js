@@ -72,13 +72,13 @@
     var riga = crea("div", "appunti-bottoni");
 
     /* vero quando nel riquadro c'è l'elenco da copiare a mano, che non è un appunto nuovo */
-    var daCopiare = false;
+    var daCopiare = false, eraFermo = false;
 
     function conta() { var n = leggi().length; nota.textContent = n ? T.quanti.replace("{n}", n) : T.privato; }
     function chiudi() {
       if (daCopiare) { area.value = ""; daCopiare = false; }
       f.classList.add("nascosto");
-      window.Mondo.pausa(false);
+      window.Mondo.pausa(eraFermo);
       b.focus();
     }
     /* salva quello che è scritto; se non c'è niente di scritto non fa nulla */
@@ -118,7 +118,7 @@
     f.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudi(); });
     b.addEventListener("click", function () {
       dove.textContent = punto();
-      window.Mondo.pausa(true);
+      eraFermo = window.Mondo.pausa(true);
       conta();
       f.classList.remove("nascosto");
       area.focus();

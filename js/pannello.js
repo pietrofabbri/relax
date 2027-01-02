@@ -42,6 +42,7 @@
   function chiudi() {
     radice.classList.add("nascosto");
     aperto = false;
+    window.Mondo.pausa(false);
     window.Voce.zitto();
   }
 

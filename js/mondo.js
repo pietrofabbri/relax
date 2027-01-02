@@ -945,7 +945,8 @@
     },
     caricaScena: function (s) { scena = s; ridimensiona(); },
     attivita: function (a) { attivita = a; },
-    pausa: function (si) { inPausa = !!si; },
+    /* restituisce com'era prima, così chi ferma il mondo sopra un'altra pausa la può rimettere */
+    pausa: function (si) { var prima = inPausa; inPausa = !!si; return prima; },
     camera: camera,
     vista: function () { return vw; },
     tempo: function () { return tempo; },

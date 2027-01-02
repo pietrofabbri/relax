@@ -33,8 +33,12 @@
     }));
     if (giaIniziato) {
       el.azioni.appendChild(P.bottone(G.ricomincia, "secondario", function () {
-        window.Salvataggio.azzera();
-        window.location.reload();
+        /* un tocco per sbaglio non deve cancellare ore di gioco */
+        P.scegli(G.cancellaTitolo, [G.cancellaTesto], [G.cancellaSi, G.cancellaNo]).then(function (i) {
+          if (i === 1) return schermataIniziale();
+          window.Salvataggio.azzera();
+          window.location.reload();
+        });
       }));
     }
     var come = window.App.comeInstallare();
@@ -92,7 +96,7 @@
     suTitolo = false;
     P.chiudi();
     document.getElementById("barra").classList.remove("nascosto");
-    if (n !== livelloAttivo) { L.carica(); livelloAttivo = n; }
+    if (n !== livelloAttivo || window.Capitoli.saltato()) { L.carica(); livelloAttivo = n; }
     return L;
   }
 
@@ -172,7 +176,12 @@
         '<span class="il-nome">' + T.nome + '</span>' +
         '<span class="il-stato">' + (pr.completato ? "★ " + (pr.stelle || 0) : pr.tappa ? G.continua : G.nuovo) + "</span>" +
         '<span class="il-obiettivi">✓ ' + contaObiettivi(pr) + " / " + window["Livello" + l.n].obiettiviTotali() + " " + G.obiettivi + "</span>";
-      b.addEventListener("click", function () { window.Suoni.sblocca(); avviaLivello(l.n); });
+      b.addEventListener("click", function () {
+        window.Suoni.sblocca();
+        window.App.schermoIntero();
+        var daDove = window.Capitoli.scegli(l.n, scegliLivello, avviaLivello);
+        if (!daDove) avviaLivello(l.n);
+      });
       mappa.appendChild(b);
     });
     el.testo.appendChild(mappa);
@@ -354,16 +363,16 @@
     window.Livello1.carica();
 
     document.getElementById("btn-storia").addEventListener("click", function () {
-      if (!P.aperto()) window.Storia.mostraFilo();
+      if (!P.aperto()) { window.Mondo.pausa(true); window.Storia.mostraFilo(); }
     });
     document.querySelectorAll("#inventario .slot").forEach(function (sl) {
       sl.innerHTML = window.Icone.svg(sl.getAttribute("data-oggetto"));
     });
     document.getElementById("btn-quaderno").addEventListener("click", function () {
-      if (!P.aperto()) window.Quaderno.mostra();
+      if (!P.aperto()) { window.Mondo.pausa(true); window.Quaderno.mostra(); }
     });
     document.getElementById("btn-impostazioni").addEventListener("click", function () {
-      if (!P.aperto()) impostazioni();
+      if (!P.aperto()) { window.Mondo.pausa(true); impostazioni(); }
     });
     var bv = document.getElementById("btn-voce");
     /* non deve far avanzare il gioco né contare come tocco nella scena */
@@ -382,7 +391,9 @@
     window.Voce.elenco().then(function (e) { vociDelGioco = e; });
 
     var mp = window.Salvataggio.modoProva();
-    if (mp) pannelloProva(mp); else schermataIniziale();
+    if (mp) pannelloProva(mp);
+    else if (window.Capitoli.versoLaMappa()) { suTitolo = true; scegliLivello(); }
+    else schermataIniziale();
 
     /* App sul telefono: aggiornamenti da GitHub Pages e uso senza rete */
     window.App.sulTitolo = function () { return suTitolo; };

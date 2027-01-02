@@ -17,6 +17,22 @@
   var archivio = null;   /* i progressi del livello: ci si salvano anche gli obiettivi raggiunti */
   var hud, numero, salva = function () {};
 
+  /*
+   * Le stelle di un capitolo valgono una volta sola: se lo si rigioca resta il risultato migliore.
+   * vecchie: le stelle prese prima che si tenesse il conto per capitolo.
+   */
+  function contaStelle(n) {
+    if (!archivio || !stato.tappa) { stato.stelleTot += n; stato.stelleMax += 3; return; }
+    if (!archivio.stelleCapitoli) { archivio.stelleCapitoli = {}; archivio.vecchie = [stato.stelleTot, stato.stelleMax]; }
+    var per = archivio.stelleCapitoli, prima = per[stato.tappa], v = archivio.vecchie || [0, 0], quanti = archivio.obiettivi || {};
+    /* un capitolo già finito prima del conto: le sue stelle sono già tra le vecchie */
+    if (prima === undefined && v[1] && quanti[stato.tappa]) { v[0] -= Math.round(v[0] * 3 / v[1]); v[1] -= 3; }
+    per[stato.tappa] = Math.max(prima || 0, n);
+    archivio.vecchie = v;
+    stato.stelleTot = v[0]; stato.stelleMax = v[1];
+    Object.keys(per).forEach(function (k) { stato.stelleTot += per[k]; stato.stelleMax += 3; });
+  }
+
   function aggiornaHud(salta) {
     numero.textContent = stato.totale;
     if (salta) {
@@ -100,8 +116,7 @@
     stelle: function () {
       var r = stato.presi / stato.max;
       var n = r >= 0.8 ? 3 : r >= 0.45 ? 2 : 1;
-      stato.stelleTot += n;
-      stato.stelleMax += 3;
+      contaStelle(n);
       salva();
       var box = document.getElementById("stelle");
       var figli = box.querySelectorAll(".stella");

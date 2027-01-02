@@ -346,6 +346,11 @@
         testo.innerHTML = "<b>" + formatta(c.titolo) + "</b><br>" + c.libro.map(formatta).join(" ");
         el.testo.appendChild(d.firstChild);
         el.testo.appendChild(testo);
+        /* ricarica la pagina: i progressi sono già salvati a ogni capitolo */
+        if (!window.Salvataggio.modoProva()) {
+          el.testo.appendChild(P.paragrafo(window.TESTI.gioco.aiLivelliNota, "piccolo"));
+          el.azioni.appendChild(P.bottone(window.TESTI.gioco.aiLivelli, "secondario", function () { window.Capitoli.tornaAllaMappa(); }));
+        }
         var b = P.bottone(window.TESTI.gioco.chiudi, "principale", function () { P.chiudi(); r(); });
         el.azioni.appendChild(b);
       });

@@ -777,6 +777,8 @@
       }, inizio).catch(function (e) { if (window.console) console.error(e); });
     },
 
+    ordine: function () { return ORDINE.slice(); },
+
     obiettiviTotali: function () { return ORDINE.length * 3; },
 
     /* solo una prova a piattaforme */

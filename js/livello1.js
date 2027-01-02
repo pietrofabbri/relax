@@ -1619,6 +1619,8 @@
       }, inizio).catch(function (e) { if (window.console) console.error(e); });
     },
 
+    ordine: function () { return ["segui", "animali", "corsa", "cocchi", "cerva", "fuoco", "calore", "misura", "alba"]; },
+
     obiettiviTotali: function () { return Object.keys(MASSIMI).length * 3; },
 
     /* solo una prova platform, per provarla con calma */
