@@ -23,7 +23,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "Una pianta, una volpe e una persona sono molto diverse. Di che cosa hanno bisogno tutte e tre?",
         perche: "Tutti gli esseri viventi hanno bisogno di acqua e di energia. Le piante prendono l'energia dalla luce, gli animali e le persone dal cibo.",
-        opzioni: ["di acqua e di energia", "di una casa", "di parlare"],
+        opzioni: ["di acqua e di energia", "di terra e di una tana", "di dormire tutta la notte"],
         giusta: 0, aiuto: "Pensa a che cosa succede se una pianta resta al buio e senza acqua."
       }
     },
@@ -31,11 +31,11 @@ window.TESTI.livello4 = {
       icona: "mano", titolo: "Fango e legno",
       libro: ["I creatori provano a fare le persone con il fango.", "Poi provano con il legno."],
       gioco: "Costruisci le figure e guarda se funzionano.",
-      ripasso: { testo: "*Ripasso.* Di che cosa sono fatti i muscoli, il cuore e la pelle?", opzioni: ["di cellule", "di aria", "di fili"], giusta: 0, aiuto: "Ricordi i mattoncini del corpo?", perche: "Tutto il corpo è fatto di cellule. Per farne di nuove servono i materiali del cibo." },
+      ripasso: { testo: "*Ripasso.* Di che cosa sono fatti i muscoli, il cuore e la pelle?", opzioni: ["di cellule", "di sangue", "di ossa"], giusta: 0, aiuto: "Ricordi i mattoncini del corpo?", perche: "Tutto il corpo è fatto di cellule. Per farne di nuove servono i materiali del cibo." },
       domanda: {
         testo: "Le persone di legno camminano e parlano, ma non ricordano e non sentono niente. Che cosa manca?",
         perche: "Nel racconto non hanno cuore né memoria. Per i Maya K'iche' una persona sente, ricorda e rispetta gli altri.",
-        opzioni: ["il cuore e la memoria", "le gambe", "un vestito"],
+        opzioni: ["il cuore e la memoria", "le gambe e le braccia", "la bocca e le parole"],
         giusta: 0, aiuto: "Camminare lo sanno fare. Che cosa non sanno fare?"
       }
     },
@@ -46,7 +46,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "Quattro animali diversi portano la stessa notizia. Che cosa cambia rispetto a uno solo?",
         perche: "Quando più voci dicono la stessa cosa è più facile fidarsi. E ognuno ha visto un pezzo di strada.",
-        opzioni: ["è più facile fidarsi e trovare la strada", "la strada è più corta", "non cambia niente"],
+        opzioni: ["è più facile fidarsi", "la strada diventa più corta", "la notizia diventa più vecchia"],
         giusta: 0, aiuto: "Se un solo amico ti dice una cosa strana ci credi subito? E se te la dicono in quattro?"
       }
     },
@@ -54,11 +54,11 @@ window.TESTI.livello4 = {
       icona: "cuore", titolo: "La fame e la sazietà",
       libro: ["Il viaggio è stato lungo.", "Questa scena l'ha inventata il gioco."],
       gioco: "Ascolta che cosa chiede il corpo.",
-      ripasso: { testo: "*Ripasso.* Che cosa vuol dire quando hai sete?", opzioni: ["il corpo chiede acqua", "hai bevuto troppo", "sei malato"], giusta: 0, aiuto: "Pensa a quando giochi al sole.", perche: "La sete è un buon segnale. Quando arriva, bevi." },
+      ripasso: { testo: "*Ripasso.* Che cosa vuol dire quando hai sete?", opzioni: ["il corpo chiede acqua", "il corpo chiede cibo", "il corpo ha bevuto troppo"], giusta: 0, aiuto: "Pensa a quando giochi al sole.", perche: "La sete è un buon segnale. Quando arriva, bevi." },
       domanda: {
         testo: "Hai mangiato e la pancia è piena, ma nel piatto c'è ancora qualcosa. Che cosa ti dice il corpo?",
         perche: "La sazietà è il messaggio che per ora basta. Quello che avanza si può tenere per dopo.",
-        opzioni: ["che per ora basta", "che il cibo è cattivo", "che non dovevi mangiare"],
+        opzioni: ["che per ora basta", "che il cibo è cattivo", "che devo finire tutto"],
         giusta: 0, aiuto: "Come ti senti quando la pancia è piena?"
       }
     },
@@ -69,7 +69,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "Prima di uno spettacolo hai lo stomaco chiuso. Dopo ti torna l'appetito. Come mai?",
         perche: "L'emozione cambia quello che senti nella pancia. Quando l'emozione scende, la fame può tornare.",
-        opzioni: ["la pancia sentiva l'emozione", "il cibo era finito", "hai smesso di crescere"],
+        opzioni: ["la pancia sentiva l'emozione", "prima il cibo era meno buono", "la pancia era ancora piena"],
         giusta: 0, aiuto: "Che cosa è cambiato tra prima e dopo?"
       }
     },
@@ -77,11 +77,11 @@ window.TESTI.livello4 = {
       icona: "ingranaggi", titolo: "La nonna macina il mais",
       libro: ["La nonna Xmucane macina il mais nove volte.", "Con il mais e l'acqua si faranno le persone."],
       gioco: "Macina piano, con un ritmo che non cambia.",
-      ripasso: { testo: "*Ripasso.* Quale respiro aiuta il cuore a rallentare un po'?", opzioni: ["quello con l'aria che esce piano", "quello più veloce", "nessuno"], giusta: 0, aiuto: "Ricordi il soffio che teneva gonfia la vela?", perche: "Quando l'aria esce piano il cuore rallenta un po'. L'effetto è piccolo e cambia da persona a persona." },
+      ripasso: { testo: "*Ripasso.* Quale respiro aiuta il cuore a rallentare un po'?", opzioni: ["quello con l'aria che esce piano", "quello veloce, come dopo la corsa", "quello che si ferma a metà"], giusta: 0, aiuto: "Ricordi il soffio che teneva gonfia la vela?", perche: "Quando l'aria esce piano il cuore rallenta un po'. L'effetto è piccolo e cambia da persona a persona." },
       domanda: {
         testo: "Mangi un panino di corsa, mentre guardi un video. Dopo ti accorgi di essere troppo pieno. Che cosa è successo?",
         perche: "La sazietà arriva con qualche minuto di ritardo. Se mangi con calma riesci a sentirla.",
-        opzioni: ["non hai sentito il messaggio in tempo", "il panino era cattivo", "i video fanno venire fame"],
+        opzioni: ["non hai sentito il messaggio in tempo", "i panini riempiono più degli altri cibi", "la pancia si è ristretta per il video"],
         giusta: 0, aiuto: "Dove era la tua attenzione?"
       }
     },
@@ -92,7 +92,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "Il racconto dice che siamo fatti di mais. La scienza che cosa dice?",
         perche: "Il corpo usa il cibo per crescere e per ripararsi. Il racconto lo dice con un'immagine.",
-        opzioni: ["il corpo si costruisce con quello che mangiamo", "dentro di noi crescono pannocchie", "il cibo non c'entra con il corpo"],
+        opzioni: ["il cibo serve a costruire il corpo", "nel corpo ci sono davvero chicchi", "il cibo dà energia e nient'altro"],
         giusta: 0, aiuto: "Che cosa usa il corpo per fare cellule nuove?"
       }
     },
@@ -103,7 +103,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "In un villaggio il cibo basta per tutti, ma alcuni non ne ricevono. Che cosa bisogna cambiare?",
         perche: "Il cibo è un diritto di ogni persona. Quando ce n'è abbastanza il problema è come si divide.",
-        opzioni: ["il modo in cui si divide", "il numero delle persone", "il colore del mais"],
+        opzioni: ["il modo in cui si divide", "il numero delle persone", "la quantità di mais nei campi"],
         giusta: 0, aiuto: "Il cibo c'è. Allora che cosa non funziona?"
       }
     }
@@ -234,7 +234,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "Ti sei sbucciato un ginocchio. Dopo qualche giorno la pelle è tornata. Con che cosa l'ha rifatta il corpo?",
         perche: "Il corpo ripara la pelle con i materiali che arrivano dal cibo.",
-        opzioni: ["con i materiali del cibo", "con l'aria", "con il cerotto"],
+        opzioni: ["con i materiali del cibo", "con l'aria che la asciuga", "con il materiale del cerotto"],
         giusta: 0, aiuto: "Da dove prende i mattoni il corpo?"
       }
     },
@@ -247,7 +247,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "Hai una gita di tutta la mattina. Quale colazione ti accompagna più a lungo?",
         perche: "Pane, uova e frutta insieme danno energia che dura e materiali per il corpo.",
-        opzioni: ["pane, uova e un frutto", "solo caramelle", "niente, così sei più leggero"],
+        opzioni: ["pane, uova e un frutto", "una bibita dolce e caramelle", "niente, così sei più leggero"],
         giusta: 0, aiuto: "Quale colazione ha cibi diversi?"
       }
     },
@@ -260,7 +260,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "Ieri hai corso tanto e oggi hai più fame del solito. Che cosa vuol dire?",
         perche: "Il corpo ha usato più energia e ne chiede altra. È un messaggio giusto da ascoltare.",
-        opzioni: ["il corpo chiede altra energia", "stai sbagliando qualcosa", "devi resistere"],
+        opzioni: ["il corpo chiede altra energia", "ieri hai mangiato troppo", "è meglio resistere fino a domani"],
         giusta: 0, aiuto: "Che cosa hai usato correndo?"
       }
     },
@@ -273,7 +273,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "Marta ha mal di pancia ogni lunedì prima di scuola. Che cosa conviene fare?",
         perche: "Può essere un'emozione oppure altro. Un adulto può aiutare a capirlo.",
-        opzioni: ["parlarne con un adulto di cui si fida", "non dirlo a nessuno", "non mangiare più"],
+        opzioni: ["parlarne con un adulto di cui si fida", "non dirlo a nessuno, tanto poi passa", "restare a casa tutti i lunedì"],
         giusta: 0, aiuto: "Succede spesso. Chi può aiutarla a capire?"
       }
     },
@@ -286,7 +286,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "D'inverno non sudi, ma ogni tanto hai sete lo stesso. Perché?",
         perche: "Il corpo perde acqua anche con la pipì e con il respiro. La sete ti avvisa quando serve bere.",
-        opzioni: ["l'acqua esce anche in altri modi", "la sete arriva a caso", "il freddo asciuga il sangue"],
+        opzioni: ["l'acqua esce anche con il respiro", "la sete arriva a caso, senza motivo", "d'inverno il corpo usa più sale"],
         giusta: 0, aiuto: "Soffia su un vetro freddo. Che cosa ci resta sopra?"
       }
     },
@@ -299,7 +299,7 @@ window.TESTI.livello4 = {
       domanda: {
         testo: "La mensa è rumorosa e hai solo dieci minuti. Quale cosa puoi provare?",
         perche: "Non sempre si può mangiare con calma. Anche solo i primi bocconi piano aiutano a sentire il corpo.",
-        opzioni: ["mangiare piano almeno i primi bocconi", "saltare il pranzo", "mangiare tutto in un minuto"],
+        opzioni: ["mangiare piano i primi bocconi", "mangiare tutto nel primo minuto", "saltare il pranzo e uscire prima"],
         giusta: 0, aiuto: "Quale scelta ti lascia sentire la fame e la sazietà?"
       }
     }
