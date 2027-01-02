@@ -15,6 +15,7 @@ Servono Google Chrome, `pip install playwright numpy scipy`, `ffmpeg`, `espeak-n
 | Voce dall'altoparlante | `python3 prove/telefono/livello_voce.py` |
 | iPhone e Android finti | `python3 prove/telefono/emula_telefoni.py` |
 | Cinque giocatori simulati | `python3 prove/telefono/simula_giocatori.py` |
+| Capitoli, ritorno alla mappa, stelle, conferma prima di cancellare | `python3 prove/telefono/capitoli.py` |
 | Dopo «Riprova» il mondo torna com'era | `python3 prove/telefono/riprova.py` |
 | Tavolo di progetto dei livelli 5, 6 e 7 | `python3 prove/telefono/progetta.py` |
 | Livelli 3 e 4 con ogni coppia di risposte del ragazzo | `python3 prove/telefono/simula_giocatori.py --scelte coppie --tipi attento` |

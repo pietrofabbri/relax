@@ -54,6 +54,8 @@ Torna a: [documentazione](README.md) · [presentazione del progetto](../README.m
 | `strumenti/collaudo.py` | **Collaudo**: gioca i livelli da soli, fotografa, misura e confronta il livello 2 con il livello 1 |
 | `strumenti/prestazioni.py` | Fotogrammi al secondo con la CPU 4 volte più lenta, scena per scena |
 | `strumenti/kit_prova.py` | Crea il kit da stampare per la prova con i ragazzi (`documentazione/prova-ragazzi/kit-prova.pdf`) |
+| `strumenti/lunghezza_risposte.js` | Controlla che la risposta giusta non si riconosca dalla lunghezza (`node strumenti/lunghezza_risposte.js`) |
+| `js/capitoli.js` | La scelta dei capitoli dalla mappa, il ritorno ai livelli e le stelle contate una volta per capitolo |
 | `strumenti/bot2.py` | Il giocatore automatico del livello 2 (usato da `collaudo.py`) |
 | `strumenti/estrai_testi.js` | Scrive tutte le frasi del gioco in un unico elenco JSON (`node strumenti/estrai_testi.js > testi.json`) |
 | `strumenti/analisi_didattica.py` | Leggibilità (Gulpease) per capitolo, parole e schermate, posizione della risposta giusta, concetti per capitolo → `documentazione/verifica/analisi.md` (usa `collaudo/risultati.json`) |
@@ -220,6 +222,8 @@ Senza `--rapido` mostra anche tutte le schermate di testo su altri tre schermi (
 ## Testi: come scriverli
 
 Frasi da dire ad alta voce a un ragazzo di 10-12 anni: soggetto, verbo, complemento. Evitare la formula «parola: spiegazione» con i due punti («Corna: per difendersi»), le coppie a effetto («non è X, è Y») e gli slogan: meglio «Le corna servono a difendersi». Una cosa per frase, ma la frase deve dire tutto quello che serve (chi, che cosa fare, come).
+
+**Risposte delle domande.** Le tre risposte devono essere lunghe più o meno uguali, e quelle sbagliate devono essere credibili. Dopo ogni modifica: `node strumenti/lunghezza_risposte.js`.
 
 ## Come provare il gioco
 

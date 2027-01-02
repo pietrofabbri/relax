@@ -4,7 +4,7 @@ Questo file serve a riprendere il lavoro **da zero**, con un altro account o in 
 
 **Come usarlo con Claude:** collega la repository `pietrofabbri/relax` alla nuova sessione e scrivi: *«Leggi RIPARTIRE.md e riprendi il progetto da dove è rimasto.»*
 
-Aggiornato al 26 dicembre 2026 (versione 27: livelli 3 e 4 nella mappa, voci registrate, appunti di chi prova).
+Aggiornato al 2 gennaio 2027 (versione 28: domande rifatte, capitoli da riaprire, carte intere, livello 3 più chiaro).
 
 ---
 
@@ -36,6 +36,14 @@ Aggiornato al 26 dicembre 2026 (versione 27: livelli 3 e 4 nella mappa, voci reg
 | `strumenti/` | Test automatici, preparazione fondali, QR, ambiente | sezione 5 qui sotto |
 
 ## 3. Dove siamo arrivati
+
+### Domande, capitoli, carte e scene (versione 28, 2 gennaio 2027)
+Migliorie scelte da Claude guardando i livelli 3 e 4 scena per scena e con i giocatori simulati. Gli appunti di Pietro non erano ancora arrivati.
+- **Domande.** In 59 domande su 74 la risposta giusta era la più lunga, e bastava guardare. Ne sono state riscritte 71. `node strumenti/lunghezza_risposte.js` si lamenta se succede di nuovo.
+- **Capitoli** (`js/capitoli.js`). Toccando un livello già cominciato si sceglie il capitolo da rigiocare. Dal pannello della storia si torna alla mappa. Le stelle contano una volta sola per capitolo e vale il risultato migliore. «Cancella tutto» chiede conferma. Impostazioni, album e storia fermano il gioco.
+- **Carte.** Sui telefoni bassi il testo di 28 carte su 51 era tagliato: in orizzontale ora la carta è larga.
+- **Scene.** L'onda di sabbia del livello 3 spariva dopo il primo giro di respiri: ora torna ogni volta e resta in vista. Le scritte «Catena x3, x4…» si danno il cambio (opzione `chiave` di `Mondo.scritta`). Nella tempesta di sabbia la seconda raffica comincia dopo il muretto.
+- Prova: `prove/telefono/capitoli.py`.
 
 ### Livelli 3 e 4 nella mappa, appunti di chi prova (versione 27)
 Dal 26 dicembre 2026 il videogioco lo porta avanti Claude; Pietro ci gioca e dice che cosa migliorare. Le scelte aperte dei livelli 3 e 4 sono state decise (`js/livelli/scelte-3.js`, `scelte-4.js`) e i due livelli sono nella mappa. Le 746 frasi nuove hanno la voce registrata di Nicola.
