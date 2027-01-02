@@ -1,126 +1,127 @@
 {
  "effetti": {
   "ding": {
-   "picco_db": -20.045033744563938,
-   "rms_db": -33.63515348945037,
-   "durata": 0.6461904761904762,
+   "picco_db": -19.966143028072036,
+   "rms_db": -33.396587867934066,
+   "durata": 0.6801133786848073,
    "nan": 0
   },
   "pop": {
-   "picco_db": -18.670058837871778,
-   "rms_db": -35.350251074678766,
-   "durata": 0.7325850340136054,
+   "picco_db": -18.666036253822682,
+   "rms_db": -35.75192064589416,
+   "durata": 0.8077777777777778,
    "nan": 0
   },
   "salto": {
-   "picco_db": -22.27798509125893,
-   "rms_db": -34.864746583100114,
-   "durata": 0.7773242630385487,
+   "picco_db": -22.21621992480397,
+   "rms_db": -35.008007682840685,
+   "durata": 0.7126984126984127,
    "nan": 0
   },
   "ops": {
-   "picco_db": -15.599518981241644,
-   "rms_db": -31.846595172984188,
-   "durata": 0.7457142857142857,
+   "picco_db": -15.669598954954267,
+   "rms_db": -31.79676280524669,
+   "durata": 0.7816553287981859,
    "nan": 0
   },
   "tuono": {
-   "picco_db": -4.087713493108556,
-   "rms_db": -23.21625311848986,
-   "durata": 1.624625850340136,
+   "picco_db": -5.708289972717322,
+   "rms_db": -22.81257082001972,
+   "durata": 1.6238321995464853,
    "nan": 0
   },
   "fiammata": {
-   "picco_db": -11.248963591218168,
-   "rms_db": -33.146093112333276,
-   "durata": 1.670204081632653,
+   "picco_db": -9.672642120297407,
+   "rms_db": -32.737074921173715,
+   "durata": 1.6017913832199546,
    "nan": 0
   },
   "whoosh": {
-   "picco_db": -22.80118896183832,
-   "rms_db": -37.73790035083809,
-   "durata": 0.7082312925170068,
+   "picco_db": -23.088445391248257,
+   "rms_db": -38.447182852533444,
+   "durata": 0.6759637188208617,
    "nan": 0
   },
   "razzo": {
-   "picco_db": -18.6764573956854,
-   "rms_db": -34.188497616281516,
-   "durata": 0.9580272108843537,
+   "picco_db": -19.22688964481745,
+   "rms_db": -34.14851995762709,
+   "durata": 0.9410657596371882,
    "nan": 0
   },
   "scoppio": {
-   "picco_db": -12.473400518494381,
-   "rms_db": -33.2741956715343,
-   "durata": 1.3093424036281178,
+   "picco_db": -12.699327150131356,
+   "rms_db": -32.590302185174615,
+   "durata": 1.3684807256235827,
    "nan": 0
   },
   "fanfara": {
-   "picco_db": -5.972111305375629,
-   "rms_db": -22.16208252645623,
-   "durata": 1.8731065759637189,
+   "picco_db": -5.977194236213121,
+   "rms_db": -22.300652191638235,
+   "durata": 1.8424943310657595,
    "nan": 0
   },
   "stella": {
-   "picco_db": -18.56520827317411,
-   "rms_db": -31.313554410109173,
-   "durata": 0.9333333333333333,
+   "picco_db": -18.534542425730468,
+   "rms_db": -31.378652341782384,
+   "durata": 0.7909977324263039,
    "nan": 0
   },
   "battito": {
-   "picco_db": -6.458697190645689,
-   "rms_db": -24.74760022596008,
-   "durata": 1.2303854875283446,
+   "picco_db": -6.359088202289397,
+   "rms_db": -24.983832485909957,
+   "durata": 1.1834467120181407,
    "nan": 0
   },
   "scoperta": {
-   "picco_db": -5.695382183318841,
-   "rms_db": -23.464576899228202,
-   "durata": 1.7142630385487527,
+   "picco_db": -5.723472071134199,
+   "rms_db": -23.199435904937285,
+   "durata": 1.5981859410430839,
    "nan": 0
   },
   "vento": {
-   "picco_db": -15.311012892987183,
-   "rms_db": -32.84178926934059,
-   "durata": 1.635124716553288,
+   "picco_db": -14.520770467948152,
+   "rms_db": -32.58647340385676,
+   "durata": 1.6517687074829932,
    "nan": 0
   },
   "tonfo": {
-   "picco_db": -16.82994577272043,
-   "rms_db": -31.812219028400698,
-   "durata": 0.9287301587301587,
+   "picco_db": -16.82449970399223,
+   "rms_db": -31.388509184184148,
+   "durata": 0.9364172335600907,
    "nan": 0
   },
   "musica-greca": {
-   "picco_db": -12.835397272602663,
-   "rms_db": -29.956129911141815,
-   "durata": 11.653174603174604,
+   "picco_db": -12.817877217845659,
+   "rms_db": -29.841286425714504,
+   "durata": 11.786054421768707,
    "nan": 0
   },
   "musica-andalusa": {
-   "picco_db": -9.473621358339484,
-   "rms_db": -30.296718376246673,
-   "durata": 11.374489795918368,
+   "picco_db": -9.408282249277685,
+   "rms_db": -30.623667702926962,
+   "durata": 11.48716553287982,
    "nan": 0
   },
   "musica-abbassata": {
-   "picco_db": -24.641336353521524,
-   "rms_db": -40.6313702588821,
-   "durata": 11.602789115646258,
+   "picco_db": -24.755974055627657,
+   "rms_db": -40.66840376609059,
+   "durata": 11.698730158730159,
    "nan": 0
   },
-  "_calo_musica_db": 10.675240347740285
+  "_calo_musica_db": 10.827117340376088
  },
  "voce": {
   "chiavi_diverse": 0,
   "fonti": {
-   "gioco": 1610,
+   "gioco": 1608,
+   "telefono": 12,
    "pezzi": 5
   },
   "suona": {
    "massimo": 0.22875815629959106,
    "abbassa": 0.25,
    "dopo": 0,
-   "abbassaDopo": 0.9938049912452698,
+   "abbassaDopo": 1,
    "parlando": false
   },
   "registrazione": {
@@ -152,9 +153,9 @@
    [
     "Hayy e l'isola",
     0.38,
-    2.0999773242630386,
-    0.6699022622336488,
-    26490
+    2.0399773242630386,
+    0.669512645490381,
+    25210
    ]
   ],
   "file_voci": 1,
@@ -168,7 +169,7 @@
    "8de5cd8c.m4a",
    "f95601d1.m4a"
   ],
-  "durata": 5.1505
+  "durata": 5.391199999999721
  },
  "pulsante": {
   "titolo": {
@@ -228,5 +229,16 @@
    ]
   }
  },
- "problemi": []
+ "problemi": [
+  "frase senza voce del gioco (userebbe quella del telefono): Scrivi un appunto",
+  "frase senza voce del gioco (userebbe quella del telefono): Che cosa miglioreresti qui?",
+  "frase senza voce del gioco (userebbe quella del telefono): Salva e gioca",
+  "frase senza voce del gioco (userebbe quella del telefono): Copia tutti",
+  "frase senza voce del gioco (userebbe quella del telefono): Schermata iniziale",
+  "frase senza voce del gioco (userebbe quella del telefono): Livello",
+  "frase senza voce del gioco (userebbe quella del telefono): inizio",
+  "frase senza voce del gioco (userebbe quella del telefono): corsa a piattaforme",
+  "frase senza voce del gioco (userebbe quella del telefono): Gli appunti restano su questo telefono finché non li copi.",
+  "frase senza voce del gioco (userebbe quella del telefono): Tieni premuto sul testo e scegli Copia."
+ ]
 }

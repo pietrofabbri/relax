@@ -548,7 +548,11 @@
       var rimbalzo = entra < 1 ? 0.3 + 0.9 * entra : 1 + Math.sin(Math.min(1, (s.t - 0.18) / 0.25) * Math.PI) * 0.15;
       var a = f > 0.75 ? (1 - f) / 0.25 : 1;
       ctx.save();
-      ctx.translate(s.x, s.y - s.t * s.sale);
+      /* vicino al bordo la scritta si sposta quanto basta per leggersi intera */
+      if (!s.largo) { ctx.font = "900 " + s.dim + "px 'Trebuchet MS', 'Arial Rounded MT Bold', sans-serif"; s.largo = ctx.measureText(s.testo).width + s.dim * 0.5; }
+      var x = s.x, sx = s.x - camera.x, mezza = s.largo / 2 + 12;
+      if (sx > -40 && sx < vw + 40 && s.largo < vw - 24) x = camera.x + Math.max(mezza, Math.min(vw - mezza, sx));
+      ctx.translate(x, s.y - s.t * s.sale);
       ctx.rotate(s.ruota * (1 - entra));
       ctx.scale(rimbalzo, rimbalzo);
       ctx.globalAlpha = a;

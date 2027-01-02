@@ -173,6 +173,7 @@ async def interruzione(b, p, base):
     await pg.goto(base + "/index.html")
     await pg.evaluate("Salvataggio.progressi('livello2').tappa = 'timone'; Salvataggio.salvaProgressi()")
     await pg.reload(); await tocca(pg, ".grande-gioca"); await tocca(pg, "#scegli-livello-2")
+    await tocca(pg, "#pannello-azioni .principale")     # «Continua»: dalla versione 28 prima si vedono i capitoli
     ok = await fino(pg, "document.getElementById('capitolo').textContent.includes(TESTI.livello2.capitoli.timone.titolo)", 10)
     esito("interruzione", "pagina ricaricata a metà: si riprende dal capitolo lasciato", ok, "")
     await ctx.close()

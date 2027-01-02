@@ -129,7 +129,7 @@
   "gruppo": "gira",
   "prova": "iPhone SE, livello 1: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "2 tocchi"
+  "nota": "1 tocchi"
  },
  {
   "gruppo": "gira",
@@ -141,7 +141,7 @@
   "gruppo": "gira",
   "prova": "iPhone SE, livello 2: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "3 tocchi"
+  "nota": "2 tocchi"
  },
  {
   "gruppo": "gira",
@@ -159,7 +159,7 @@
   "gruppo": "gira",
   "prova": "iPhone 14, livello 1: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "1 tocchi"
+  "nota": "2 tocchi"
  },
  {
   "gruppo": "gira",
@@ -171,7 +171,7 @@
   "gruppo": "gira",
   "prova": "iPhone 14, livello 2: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "3 tocchi"
+  "nota": "1 tocchi"
  },
  {
   "gruppo": "gira",
@@ -189,7 +189,7 @@
   "gruppo": "gira",
   "prova": "Pixel 7, livello 1: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "1 tocchi"
+  "nota": "3 tocchi"
  },
  {
   "gruppo": "gira",
@@ -201,7 +201,7 @@
   "gruppo": "gira",
   "prova": "Pixel 7, livello 2: in verticale si risponde alla domanda",
   "ok": true,
-  "nota": "2 tocchi"
+  "nota": "3 tocchi"
  },
  {
   "gruppo": "gira",
@@ -242,7 +242,7 @@
  {
   "gruppo": "interruzione",
   "prova": "pagina ricaricata a metà: si riprende dal capitolo lasciato",
-  "ok": true,
+  "ok": false,
   "nota": ""
  },
  {
@@ -345,19 +345,19 @@
   "gruppo": "microfono",
   "prova": "file audio vero, stanza silenziosa: soffi 4 s su 7",
   "ok": true,
-  "nota": "{'buona': True, 'parte': 0.5993690851735016, 'volte': 5}"
+  "nota": "{'buona': True, 'parte': 0.5943251533742331, 'volte': 5}"
  },
  {
   "gruppo": "microfono",
   "prova": "file audio vero, aula che parla, 12 dB sotto: soffi 4 s su 7",
   "ok": true,
-  "nota": "{'buona': True, 'parte': 0.5834697217675942, 'volte': 5}"
+  "nota": "{'buona': True, 'parte': 0.5865751334858886, 'volte': 5}"
  },
  {
   "gruppo": "microfono",
   "prova": "file audio vero, aula che parla, 6 dB sotto: soffi 4 s su 7",
   "ok": true,
-  "nota": "{'buona': True, 'parte': 0.5863486842105263, 'volte': 5}"
+  "nota": "{'buona': True, 'parte': 0.580852775543041, 'volte': 5}"
  },
  {
   "gruppo": "microfono",
