@@ -84,7 +84,8 @@
         { x: 4930, y: 660, w: 170, tipo: "crolla" }
       ],
       muri: [{ x: 2500, h: 300, w: 130 }, { x: 5700, h: 190, w: 120 }],
-      raffiche: [{ da: 1850, a: 2450, forza: -900, periodo: 5.5, durata: 1.6, ritardo: 2 }, { da: 5300, a: 6250, forza: -950, periodo: 5.4, durata: 1.7 }],
+      /* la seconda raffica comincia dopo il muretto: ombra, salto e vento insieme bloccavano chi gioca */
+      raffiche: [{ da: 1850, a: 2450, forza: -900, periodo: 5.5, durata: 1.6, ritardo: 2 }, { da: 5860, a: 6250, forza: -850, periodo: 5.4, durata: 1.5 }],
       ondate: [{ da: 3550, a: 4700, periodo: 4.6, vel: 500 }],
       ombre: [{ x: 2900, cosa: "palma" }, { x: 5480, cosa: "sasso" }],
       nemici: [

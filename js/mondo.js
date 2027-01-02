@@ -987,7 +987,9 @@
     /* scritta grande nel mondo che salta fuori e sale */
     scritta: function (testo, x, y, o) {
       o = o || {};
-      fx.scritte.push({ testo: testo, x: x, y: y, t: 0, vita: o.vita || 1.3, dim: o.dim || 64, colore: o.colore || "#ffd27a",
+      /* la stessa scritta nello stesso posto, o dello stesso tipo (chiave), prende il posto di quella di prima: non si ammucchiano */
+      fx.scritte = fx.scritte.filter(function (s) { return o.chiave ? s.chiave !== o.chiave : !(s.testo === testo && Math.abs(s.x - x) < 200 && Math.abs(s.y - y) < 160); });
+      fx.scritte.push({ testo: testo, chiave: o.chiave, x: x, y: y, t: 0, vita: o.vita || 1.3, dim: o.dim || 64, colore: o.colore || "#ffd27a",
         sale: o.sale === undefined ? 60 : o.sale, ruota: (Math.random() - 0.5) * 0.5 });
     },
     /* onda in coordinate del mondo */

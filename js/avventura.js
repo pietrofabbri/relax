@@ -622,7 +622,7 @@
         st.ultimoSeme = st.crono;
         M.onda(sm.x, sm.y, { r: 90 + st.catena * 14, colore: [255, 230, 140], vita: 0.45 });
         S.premio(10 * st.catena, sm.x, sm.y - 50, st.catena > 1 ? window.TESTI.avventura.catena + " x" + st.catena : null,
-          { nota: Math.min(9, st.catena + 2), dim: st.catena > 1 ? 50 : 44, scintille: 8 + st.catena * 3, colore: st.catena > 2 ? "#9cf0ff" : "#ffd27a" });
+          { chiave: "catena", nota: Math.min(9, st.catena + 2), dim: st.catena > 1 ? 50 : 44, scintille: 8 + st.catena * 3, colore: st.catena > 2 ? "#9cf0ff" : "#ffd27a" });
         if (st.contatori.semi === st.semi.length && st.semi.length > 3) {
           S.premio(100, p.x, p.y - 360, window.TESTI.avventura.tuttiSemi, { colore: "#ffe27a", dim: 70, scintille: 30 });
           M.fuochi(3, { x: p.x + 200, y: SUOLO, largo: 500 });

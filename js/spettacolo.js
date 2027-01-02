@@ -71,8 +71,8 @@
       stato.totale += tot;
       stato.presi += tot;
       if (x !== undefined) {
-        M.scritta(testo || ("+" + tot), x, y, { dim: o.dim || (testo ? 80 : 54), colore: o.colore || "#ffd27a" });
-        if (testo && tot) M.scritta("+" + tot, x + 10, y + 70, { dim: 40, colore: "#ffffff", vita: 1.1 });
+        M.scritta(testo || ("+" + tot), x, y, { chiave: o.chiave, dim: o.dim || (testo ? 80 : 54), colore: o.colore || "#ffd27a" });
+        if (testo && tot) M.scritta("+" + tot, x + 10, y + 70, { chiave: o.chiave && o.chiave + "+", dim: 40, colore: "#ffffff", vita: 1.1 });
         M.emetti("stella", x, y + 20, o.scintille || 12, { dispersione: 380 });
         if (tot >= 40) M.bagliore(x, y, null, Math.min(2, tot / 60));
       }

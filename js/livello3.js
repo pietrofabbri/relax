@@ -1184,14 +1184,15 @@
     var giri = []; for (var i = 0; i < cicli; i++) giri.push(i);
     return serie(giri, function (i) {
       if (persa) return null;
-      o.meta = Math.max(0.3, o.meta - 0.38); mondo.sabbia = 0.7;
+      /* a ogni giro l'onda torna più vicina, e mentre la si tiene ferma resta in vista sul bordo dello schermo */
+      o.meta = Math.min(Math.max(0.3, o.meta - 0.38), 0.64 - 0.08 * Math.min(i, 3)); mondo.sabbia = 0.7;
       allarme(124 + i * 4);
       M.scritta(D.cresce, sinuhe.x, SUOLO - 480, { dim: 52, colore: "#ffd27a", vita: 1.8 });
       return attendi(1500).then(function () { return daiUnNome(["allegria", "sollievo"]); }).then(function () {
         return respiri(3, {
           obiettivo: OB.onda,
-          durante: function (dt, fase) { if (fase === "fuori") o.meta = Math.min(1.3, o.meta + dt * 0.02); },
-          buono: function (q) { o.meta = Math.min(1.3, o.meta + (q === "lento" ? 0.2 : 0.15)); mondo.sabbia = Math.max(0.3, mondo.sabbia - 0.1); M.scritta(D.indietro, ondaX(), SUOLO - 380, { dim: 46, colore: "#9cf0b6", vita: 1.2 }); },
+          durante: function (dt, fase) { if (fase === "fuori") o.meta = Math.min(0.7, o.meta + dt * 0.02); },
+          buono: function (q) { o.meta = Math.min(0.7, o.meta + (q === "lento" ? 0.2 : 0.15)); mondo.sabbia = Math.max(0.3, mondo.sabbia - 0.1); M.scritta(D.indietro, ondaX(), SUOLO - 380, { dim: 46, colore: "#9cf0b6", vita: 1.2 }); },
           veloce: function () {
             if (!SC.si(7)) return;
             o.meta -= 0.2; M.scuoti(12, 0.4); M.scritta(D.avanza, sinuhe.x, SUOLO - 520, { dim: 40, colore: "#ffb0a0", vita: 1.5 });
